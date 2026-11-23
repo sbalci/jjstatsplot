@@ -8,6 +8,18 @@ refs:
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=BayesFactor"
         url: "https://CRAN.R-project.org/package=BayesFactor"
 
+    Bergsma2013:
+        type: article
+        author: "Bergsma, W."
+        year: 2013
+        title: "A bias-correction for Cramér's V and Tschuprow's T"
+        publisher: "Journal of the Korean Statistical Society"
+        volume: 42
+        issue: 3
+        pages: 323-328
+        doi: 10.1016/j.jkss.2012.10.002
+        url: "https://doi.org/10.1016/j.jkss.2012.10.002"
+
     ClinicoPathJamoviModule:
         type: software
         author: "Balci, S."
@@ -16,6 +28,63 @@ refs:
         publisher: "[R package]. Retrieved from https://github.com/sbalci/ClinicoPathJamoviModule"
         doi: 10.17605/OSF.IO/9SZUD
         url: "https://www.serdarbalci.com/ClinicoPathJamoviModule/"
+
+    Cohen1988:
+        type: book
+        author: Cohen, J.
+        year: 1988
+        title: Statistical Power Analysis for the Behavioral Sciences (2nd ed.)
+        publisher: Lawrence Erlbaum Associates
+        doi: 10.4324/9780203771587
+        url: "https://doi.org/10.4324/9780203771587"
+
+    DerSimonian1986:
+        type: article
+        author: "DerSimonian, R., & Laird, N."
+        year: 1986
+        title: Meta-analysis in clinical trials
+        publisher: Controlled Clinical Trials
+        volume: 7
+        issue: 3
+        pages: 177-188
+        doi: 10.1016/0197-2456(86)90046-2
+        url: "https://doi.org/10.1016/0197-2456(86)90046-2"
+
+    DescTools:
+        type: software
+        author: Andri Signorell
+        year: 2025
+        title: "DescTools: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=DescTools"
+        url: "https://CRAN.R-project.org/package=DescTools"
+
+    Hedges1981:
+        type: article
+        author: Hedges, L. V.
+        year: 1981
+        title: Distribution theory for Glass's estimator of effect size and related estimators
+        publisher: Journal of Educational Statistics
+        volume: 6
+        issue: 2
+        pages: 107-128
+        doi: 10.3102/10769986006002107
+        url: "https://doi.org/10.3102/10769986006002107"
+
+    PMCMRplus:
+        type: software
+        author: Thorsten Pohlert
+        year: 2024
+        title: "PMCMRplus: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=PMCMRplus"
+        url: "https://CRAN.R-project.org/package=PMCMRplus"
+
+    RColorBrewer:
+        type: software
+        author: Erich Neuwirth
+        year: 2022
+        title: "RColorBrewer: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=RColorBrewer"
+        url: "https://CRAN.R-project.org/package=RColorBrewer"
 
     RCorTestDocumentation:
         type: website
@@ -64,6 +133,18 @@ refs:
         title: "boot: R package"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=boot"
         url: "https://CRAN.R-project.org/package=boot"
+
+    btt:
+        type: article
+        author: "Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G."
+        year: 2009
+        title: Bayesian t tests for accepting and rejecting the null hypothesis
+        publisher: "Psychonomic Bulletin & Review"
+        volume: 16
+        issue: 2
+        pages: 225-237
+        doi: 10.3758/PBR.16.2.225
+        url: "https://doi.org/10.3758/PBR.16.2.225"
 
     car:
         type: software
@@ -129,6 +210,32 @@ refs:
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggalluvial"
         url: "https://CRAN.R-project.org/package=ggalluvial"
 
+    ggcorrplot:
+        type: software
+        author: Alboukadel Kassambara
+        year: 2026
+        title: "ggcorrplot: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggcorrplot"
+        url: "https://CRAN.R-project.org/package=ggcorrplot"
+
+    ggdist:
+        type: software
+        author: "Kay, M."
+        year: 2025
+        title: "ggdist: Visualizations of Distributions and Uncertainty"
+        publisher: "[R package]. IEEE Transactions on Visualization and Computer Graphics (2024), 30(1), 414-424"
+        doi: 10.1109/TVCG.2023.3327195
+        url: "https://mjskay.github.io/ggdist/"
+
+    allen_raincloud:
+        type: article
+        author: "Allen, M., Poggiali, D., Whitaker, K., Marshall, T. R., van Langen, J., & Kievit, R. A."
+        year: 2021
+        title: "Raincloud plots: a multi-platform tool for robust data visualization"
+        publisher: "Wellcome Open Research, 4, 63"
+        doi: 10.12688/wellcomeopenres.15191.2
+        url: "https://doi.org/10.12688/wellcomeopenres.15191.2"
+
     ggforce:
         type: software
         author: Thomas Lin Pedersen
@@ -146,6 +253,14 @@ refs:
         doi: 10.32614/CRAN.package.ggplot2
         url: "https://CRAN.R-project.org/package=ggplot2"
 
+    ggprism:
+        type: software
+        author: Charlotte Dawson
+        year: 2025
+        title: "ggprism: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggprism"
+        url: "https://CRAN.R-project.org/package=ggprism"
+
     ggpubr:
         type: software
         author: Alboukadel Kassambara
@@ -153,6 +268,14 @@ refs:
         title: "ggpubr: R package"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggpubr"
         url: "https://CRAN.R-project.org/package=ggpubr"
+
+    ggrain:
+        type: software
+        author: Nicholas Judd, Jordy van Langen, Micah Allen, Rogier Kievit
+        year: 2024
+        title: "ggrain: A Rainclouds Geom for ggplot2"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggrain"
+        url: "https://CRAN.R-project.org/package=ggrain"
 
     ggrepel:
         type: software
@@ -169,6 +292,14 @@ refs:
         title: "ggridges: Ridgeline Plots in ggplot2"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggridges"
         url: "https://CRAN.R-project.org/package=ggridges"
+
+    ggsegmentedtotalbar:
+        type: software
+        author: Ozancan Ozdemir
+        year: 2025
+        title: "ggsegmentedtotalbar: R package"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggsegmentedtotalbar"
+        url: "https://CRAN.R-project.org/package=ggsegmentedtotalbar"
 
     ggstatsplot:
         type: software
@@ -274,5 +405,76 @@ refs:
         title: "waffle: R package"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=waffle"
         url: "https://CRAN.R-project.org/package=waffle"
+
+    Cleveland1984:
+        type: article
+        author: "Cleveland, W. S., & McGill, R."
+        year: 1984
+        title: "Graphical perception: Theory, experimentation, and application to the development of graphical methods"
+        publisher: Journal of the American Statistical Association
+        volume: 79
+        issue: 387
+        pages: 531-554
+        doi: 10.1080/01621459.1984.10478080
+        url: "https://doi.org/10.1080/01621459.1984.10478080"
+
+    Kerby2014:
+        type: article
+        author: "Kerby, D. S."
+        year: 2014
+        title: "The simple difference formula: An approach to teaching nonparametric correlation"
+        publisher: Comprehensive Psychology
+        volume: 3
+        pages: 11.IT.3.1
+        doi: 10.2466/11.IT.3.1
+        url: "https://doi.org/10.2466/11.IT.3.1"
+
+    Phipson2010:
+        type: article
+        author: "Phipson, B., & Smyth, G. K."
+        year: 2010
+        title: "Permutation P-values should never be zero: Calculating exact P-values when permutations are randomly drawn"
+        publisher: Statistical Applications in Genetics and Molecular Biology
+        volume: 9
+        issue: 1
+        pages: Article 39
+        doi: 10.2202/1544-6115.1585
+        url: "https://doi.org/10.2202/1544-6115.1585"
+
+    bayestestR:
+        type: article
+        author: "Makowski, D., Ben-Shachar, M. S., & Lüdecke, D."
+        year: 2019
+        title: "bayestestR: Describing effects and their uncertainty, existence and significance within the Bayesian framework"
+        publisher: Journal of Open Source Software
+        volume: 4
+        issue: 40
+        pages: 1541
+        doi: 10.21105/joss.01541
+        url: "https://doi.org/10.21105/joss.01541"
+
+    datawizard:
+        type: article
+        author: "Patil, I., Makowski, D., Ben-Shachar, M. S., Wiernik, B. M., Bacher, E., & Lüdecke, D."
+        year: 2022
+        title: "datawizard: An R package for easy data preparation and statistical transformations"
+        publisher: Journal of Open Source Software
+        volume: 7
+        issue: 78
+        pages: 4684
+        doi: 10.21105/joss.04684
+        url: "https://doi.org/10.21105/joss.04684"
+
+    parameters:
+        type: article
+        author: "Lüdecke, D., Ben-Shachar, M. S., Patil, I., & Makowski, D."
+        year: 2020
+        title: "Extracting, Computing and Exploring the Parameters of Statistical Models using R"
+        publisher: Journal of Open Source Software
+        volume: 5
+        issue: 53
+        pages: 2445
+        doi: 10.21105/joss.02445
+        url: "https://doi.org/10.21105/joss.02445"
 
 ...

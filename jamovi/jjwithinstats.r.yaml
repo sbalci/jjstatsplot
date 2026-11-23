@@ -1,0 +1,230 @@
+---
+name:  jjwithinstats
+title: Box-Violin Plots to Compare Within Groups
+jrs:   '1.1'
+
+clearWith:
+    - dep1
+    - dep2
+    - dep3
+    - dep4
+    - clinicalpreset
+    - typestatistics
+    - seed
+    - pairwisecomparisons
+    - pairwisedisplay
+    - padjustmethod
+    - effsizetype
+    - pointpath
+    - centralityplotting
+    - centralitytype
+    - centralitypath
+    - violin
+    - boxplot
+    - point
+    - mytitle
+    - xtitle
+    - ytitle
+    - originaltheme
+    - resultssubtitle
+    - bfmessage
+    - conflevel
+    - k
+    - plotwidth
+    - plotheight
+    - showExplanations
+    - pairedEffects
+    - pairedEstimator
+    - pairedCIMethod
+    - pairedBootstrap
+    - pairedUnits
+    - pairedTimeRatios
+
+
+items:
+
+    - name:  todo
+      title: Analysis Guide
+      type:  Html
+
+
+    - name: warnings
+      title: Messages
+      type: Html
+      visible: true
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - typestatistics
+        - seed
+        - clinicalpreset
+        - bfmessage
+        - resultssubtitle
+        - effsizetype
+        - pairwisecomparisons
+        - centralityplotting
+
+    - name: interpretation
+      title: Clinical Interpretation
+      type: Html
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - typestatistics
+        - seed
+
+    - name: explanations
+      title: Explanations
+      type: Html
+      visible: (showExplanations)
+      clearWith:
+        - showExplanations
+
+    - name: plot
+      title: 'Violin Plots'
+      type: Image
+      width:  600
+      height: 450
+      renderFun: .plot
+      requiresData: true
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - typestatistics
+        - seed
+        - pairwisecomparisons
+        - pairwisedisplay
+        - padjustmethod
+        - effsizetype
+        - pointpath
+        - centralityplotting
+        - centralitytype
+        - centralitypath
+        - violin
+        - boxplot
+        - point
+        - mytitle
+        - xtitle
+        - ytitle
+        - originaltheme
+        - resultssubtitle
+        - bfmessage
+        - conflevel
+        - k
+        - plotwidth
+        - plotheight
+
+    - name: pairedChanges
+      title: Paired Changes
+      type: Table
+      visible: (pairedEffects)
+      rows: 0
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - pairedEffects
+        - pairedEstimator
+        - pairedCIMethod
+        - pairedBootstrap
+        - pairedUnits
+        - pairedTimeRatios
+        - clinicalpreset
+        - typestatistics
+        - pairwisecomparisons
+        - padjustmethod
+        - conflevel
+        - seed
+      columns:
+        - name: contrast
+          title: Contrast
+          type: text
+        - name: effect
+          title: Effect definition
+          type: text
+        - name: pairs
+          title: Pairs
+          type: integer
+        - name: units
+          title: Units
+          type: text
+        - name: estimate
+          title: Estimate
+          type: number
+          format: sf:4
+        - name: lower
+          title: Lower CI
+          type: number
+          format: sf:4
+        - name: upper
+          title: Upper CI
+          type: number
+          format: sf:4
+        - name: method
+          title: CI method
+          type: text
+        - name: test
+          title: Paired test
+          type: text
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: note
+          title: Estimation note
+          type: text
+
+    - name: summary
+      title: Analysis Summary
+      type: Html
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - typestatistics
+        - seed
+        - pairwisecomparisons
+        - centralityplotting
+        - pointpath
+
+    - name: ggpubrPlot
+      title: 'Publication-Ready Within-Subjects Plot (ggpubr)'
+      type: Image
+      width: 650
+      height: 450
+      renderFun: .plotGGPubr
+      requiresData: true
+      visible: (addGGPubrPlot)
+      clearWith:
+        - dep1
+        - dep2
+        - dep3
+        - dep4
+        - typestatistics
+        - seed
+        - ggpubrPlotType
+        - ggpubrPalette
+        - ggpubrAddStats
+        - ggpubrShowLines
+        - ggpubrAddPoints
+        - k
+        - conflevel
+
+
+
+refs:
+    - ClinicoPathJamoviModule
+    - ggstatsplot
+    - statsExpressions
+    - ggpubr
+    - DescTools
+    - digest
+...

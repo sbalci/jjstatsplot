@@ -2,14 +2,24 @@
 
 export("%>%")
 export("%||%")
+export(advancedraincloud)
 export(hullplot)
 export(jjarcdiagram)
 export(jjbarstats)
+export(jjbetweenstats)
+export(jjcorrmat)
+export(jjdotchart)
+export(jjdotplotstats)
 export(jjhistostats)
+export(jjpiestats)
 export(jjridges)
 export(jjscatterstats)
+export(jjsegmentedtotalbar)
+export(jjwithinstats)
 export(jwaffle)
 export(linechart)
+export(lollipop)
+export(raincloud)
 export(statsplot2)
 importFrom(BayesFactor,ttestBF)
 importFrom(R6,R6Class)
@@ -23,11 +33,20 @@ importFrom(digest,digest)
 importFrom(dplyr,
   across,
   all_of,
+  arrange,
+  count,
+  desc,
   distinct,
+  filter,
   group_by,
+  if_else,
+  inner_join,
   mutate,
   n,
-  summarise
+  slice_tail,
+  summarise,
+  transmute,
+  ungroup
 )
 importFrom(easyalluvial,alluvial_wide)
 importFrom(effectsize,
@@ -38,16 +57,24 @@ importFrom(effectsize,
 )
 importFrom(ggExtra,ggMarginal)
 importFrom(ggalluvial,StatStratum)
+importFrom(ggdist,
+  stat_dots,
+  stat_halfeye
+)
 importFrom(ggforce,geom_mark_hull)
 importFrom(ggplot2,
   aes,
   after_stat,
   annotate,
+  coord_flip,
   element_blank,
   element_line,
   element_rect,
   element_text,
+  expansion,
   facet_wrap,
+  geom_boxplot,
+  geom_col,
   geom_point,
   geom_text,
   geom_vline,
@@ -55,21 +82,34 @@ importFrom(ggplot2,
   labeller,
   labs,
   margin,
+  position_dodge,
   scale_color_manual,
   scale_color_viridis_d,
   scale_fill_brewer,
   scale_fill_gradient,
   scale_fill_manual,
   scale_fill_viridis_d,
+  scale_y_continuous,
   stat_ellipse,
   theme,
   theme_bw,
   theme_classic,
   theme_dark,
   theme_light,
-  theme_minimal
+  theme_minimal,
+  unit,
+  vars
 )
 importFrom(ggprism,prism_colour_pal)
+importFrom(ggpubr,
+  ggboxplot,
+  ggline,
+  ggpaired,
+  ggviolin,
+  stat_compare_means,
+  theme_pubr
+)
+importFrom(ggrain,geom_rain)
 importFrom(ggrepel,geom_text_repel)
 importFrom(ggridges,
   geom_density_ridges,
@@ -77,10 +117,15 @@ importFrom(ggridges,
   theme_ridges
 )
 importFrom(ggsegmentedtotalbar,ggsegmentedtotalbar)
+importFrom(ggstatsplot,
+  ggwithinstats,
+  theme_ggstatsplot
+)
 importFrom(glue,glue)
 importFrom(grDevices,
   adjustcolor,
   col2rgb,
+  colorRampPalette,
   rgb
 )
 importFrom(graphics,
@@ -98,6 +143,10 @@ importFrom(igraph,
 importFrom(jmvcore,.)
 importFrom(magrittr,"%>%")
 importFrom(methods,hasArg)
+importFrom(moments,
+  kurtosis,
+  skewness
+)
 importFrom(patchwork,wrap_plots)
 importFrom(purrr,
   imap,
@@ -109,16 +158,29 @@ importFrom(rlang,
 )
 importFrom(scales,
   alpha,
-  hue_pal
+  hue_pal,
+  percent
 )
 importFrom(stats,
+  aggregate,
   binomial,
+  chisq.test,
+  complete.cases,
   cov,
+  fisher.test,
   glm,
+  kruskal.test,
+  mantelhaen.test,
+  median,
   predict,
   qbeta,
+  qnorm,
   quantile,
-  var
+  sd,
+  setNames,
+  var,
+  wilcox.test,
+  xtabs
 )
 importFrom(statsExpressions,
   contingency_table,
@@ -126,6 +188,7 @@ importFrom(statsExpressions,
   oneway_anova,
   two_sample_test
 )
+importFrom(stringr,str_to_title)
 importFrom(tools,toTitleCase)
 importFrom(utils,
   sessionInfo,

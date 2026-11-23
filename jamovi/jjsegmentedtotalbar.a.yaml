@@ -1,0 +1,506 @@
+---
+name: jjsegmentedtotalbar
+title: "Segmented Total Bar Charts"
+menuGroup: JJStatsPlot
+menuSubgroup: 'Categorical vs Categorical'
+# menuSubtitle: "100 percent Stacked Bar Charts for Proportional Data"
+version: '1.1.6'
+jas: '1.2'
+
+description:
+    main: >
+        Create segmented total bar charts (100 percent stacked bars) that show proportional
+        breakdowns within categories. Designed for displaying composition data where
+        each bar represents 100 percent and segments show relative proportions.
+    R:
+        dontrun: true
+        usage: |
+            # Basic 100 percent stacked bar chart of clinical response by treatment arm
+            data(jjsegmentedtotalbar_test)
+            jjsegmentedtotalbar(
+                data = jjsegmentedtotalbar_test,
+                x_var = "treatment",
+                y_var = "tumor_response_score",
+                fill_var = "response_category",
+                show_plot = TRUE,
+                show_percentages = TRUE
+            )
+
+            # Count-affirmed contingency chi-square test on patient demographics
+            data(jjsegmentedtotalbar_demographics)
+            jjsegmentedtotalbar(
+                data = jjsegmentedtotalbar_demographics,
+                x_var = "treatment_center",
+                y_var = "patient_count",
+                fill_var = "ecog_performance_status",
+                y_is_count = TRUE,
+                show_statistical_tests = TRUE
+            )
+
+options:
+    - name: data
+      type: Data
+      description:
+        R: The data as a data frame.
+        jamovi: The dataset for segmented total bar chart visualization.
+
+    - name: analysis_preset
+      title: "Clinical Analysis Preset"
+      type: List
+      options:
+        - title: "Custom Configuration"
+          name: custom
+        - title: "Treatment Response Analysis"
+          name: treatment_response
+        - title: "Patient Demographics"
+          name: demographics
+        - title: "Biomarker Distribution"
+          name: biomarker
+        - title: "Quality Metrics"
+          name: quality
+        - title: "Temporal Analysis"
+          name: temporal
+      default: custom
+      description:
+        R: Predefined clinical analysis configurations.
+        jamovi: Choose from common clinical analysis templates.
+
+    - name: x_var
+      title: "Category Variable (X-axis)"
+      type: Variable
+      default: NULL
+      suggested: [nominal, ordinal]
+      permitted: [factor]
+      description:
+        R: Categorical variable for x-axis categories.
+        jamovi: Select categorical variable for the x-axis categories.
+
+    - name: y_var
+      title: "Value Variable (Y-axis)"
+      type: Variable
+      default: NULL
+      suggested: [continuous]
+      permitted: [numeric]
+      description:
+        R: Numeric variable for segment values.
+        jamovi: Select numeric variable for segment values.
+
+    - name: fill_var
+      title: "Segment Variable (Fill)"
+      type: Variable
+      default: NULL
+      suggested: [nominal, ordinal]
+      permitted: [factor]
+      description:
+        R: Categorical variable for bar segment colors and composition.
+        jamovi: Select variable to define bar segments and colors.
+
+    - name: facet_var
+      title: "Panel Variable (Optional)"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor]
+      default: NULL
+      description:
+        R: Optional variable for creating multiple panels.
+        jamovi: Optional variable to create separate panels.
+
+    - name: show_plot
+      title: "Plot"
+      type: Bool
+      default: false
+      description:
+        R: Show segmented total bar chart.
+        jamovi: Display segmented total bar chart.
+
+    - name: plot_type
+      title: "Plot Type"
+      type: List
+      options:
+        - title: "100 percent Stacked Bars (Traditional)"
+          name: stacked
+        - title: "Flerlage Segmented Total Bars"
+          name: flerlage
+      default: stacked
+      description:
+        R: Type of visualization - traditional 100 percent stacked bars or Flerlage-style segmented total bars.
+        jamovi: Choose between traditional percentage-based stacking or Kevin Flerlage's segmented total bar design that emphasizes both totals and composition.
+
+    - name: chart_style
+      title: "Chart Style"
+      type: List
+      options:
+        - title: "jamovi Default"
+          name: jamovi
+        - title: "Clean & Modern"
+          name: clean
+        - title: "Publication Ready"
+          name: publication
+        - title: "Presentation Style"
+          name: presentation
+        - title: "Clinical Research"
+          name: clinical
+        - title: "BBC News Style"
+          name: bbc_style
+        - title: "GraphPad Prism Style"
+          name: prism_style
+      default: clinical
+      description:
+        R: Overall visual style for the chart.
+        jamovi: Choose the visual style and theme for your chart.
+
+    - name: color_palette
+      title: "Color Palette"
+      type: List
+      options:
+        - title: "jamovi (Follow Global)"
+          name: jamovi
+        - title: "Default ggplot2"
+          name: default
+        - title: "Viridis"
+          name: viridis
+        - title: "RColorBrewer Set1"
+          name: set1
+        - title: "RColorBrewer Dark2"
+          name: dark2
+        - title: "RColorBrewer Paired"
+          name: paired
+        - title: "Clinical Research"
+          name: clinical
+        - title: "Colorblind Friendly"
+          name: colorblind
+        - title: "BBC Multi-color"
+          name: bbc_multi
+        - title: "Prism Colorblind Safe"
+          name: prism_colorblind_safe
+        - title: "Nature Journal"
+          name: nature
+        - title: "Science Journal"
+          name: science
+      default: clinical
+      description:
+        R: Color palette for segment fills.
+        jamovi: Choose color scheme for bar segments.
+
+    - name: show_percentages
+      title: "Percentages"
+      type: Bool
+      default: false
+      description:
+        R: Whether to display percentage labels on segments.
+        jamovi: Show percentage values on each segment.
+
+    - name: percentage_format
+      title: "Percentage Format"
+      type: List
+      options:
+        - title: "No Decimals (80 percent)"
+          name: integer
+        - title: "1 Decimal (80.5 percent)"
+          name: decimal1
+        - title: "2 Decimals (80.50 percent)"
+          name: decimal2
+      default: integer
+      description:
+        R: Format for percentage display.
+        jamovi: How to format percentage values.
+
+    - name: show_counts
+      title: "Raw counts"
+      type: Bool
+      default: false
+      description:
+        R: Whether to display raw count values on segments.
+        jamovi: Show raw count values in addition to percentages.
+
+    - name: label_threshold
+      title: "Min Segment Size for Labels (percent)"
+      type: Number
+      min: 0
+      max: 50
+      default: 5
+      description:
+        R: Minimum percentage for showing labels (0-50 percent).
+        jamovi: Only show labels for segments above this percentage threshold.
+
+    - name: orientation
+      title: "Bar Orientation"
+      type: List
+      options:
+        - title: "Vertical"
+          name: vertical
+        - title: "Horizontal"
+          name: horizontal
+      default: vertical
+      description:
+        R: Orientation of the bars.
+        jamovi: Whether bars should be vertical or horizontal.
+
+    - name: sort_categories
+      title: "Sort Categories"
+      type: List
+      options:
+        - title: "No Sorting"
+          name: none
+        - title: "By Total Value"
+          name: total
+        - title: "By Largest Segment"
+          name: largest_segment
+        - title: "Alphabetical"
+          name: alpha
+      default: none
+      description:
+        R: How to sort the categories.
+        jamovi: Sort categories by different criteria.
+
+    - name: plot_title
+      title: "Plot Title"
+      type: String
+      default: ""
+      description:
+        R: Main title for the plot.
+        jamovi: Enter a title for your chart.
+
+    - name: x_title
+      title: "X-axis Title"
+      type: String
+      default: ""
+      description:
+        R: Title for x-axis.
+        jamovi: Enter title for the x-axis.
+
+    - name: y_title
+      title: "Y-axis Title"
+      type: String
+      default: "Percentage"
+      description:
+        R: Title for y-axis.
+        jamovi: Enter title for the y-axis.
+
+    - name: legend_title
+      title: "Legend Title"
+      type: String
+      default: ""
+      description:
+        R: Title for the legend.
+        jamovi: Enter title for the legend.
+
+    - name: legend_position
+      title: "Legend Position"
+      type: List
+      options:
+        - title: "Right"
+          name: right
+        - title: "Left"
+          name: left
+        - title: "Top"
+          name: top
+        - title: "Bottom"
+          name: bottom
+        - title: "None"
+          name: none
+      default: right
+      description:
+        R: Position of the legend.
+        jamovi: Where to place the legend.
+
+    - name: bar_width
+      title: "Bar Width (0.1-1.0)"
+      type: Number
+      min: 0.1
+      max: 1.0
+      default: 0.8
+      description:
+        R: Width of the bars (0.1 to 1.0).
+        jamovi: Adjust the width of bars (0.1=thin, 1.0=wide).
+
+    - name: plot_width
+      title: "Plot Width"
+      type: Number
+      min: 4
+      max: 16
+      default: 10
+      description:
+        R: Width of the plot in inches.
+        jamovi: Set plot width for optimal display.
+
+    - name: plot_height
+      title: "Plot Height"
+      type: Number
+      min: 3
+      max: 12
+      default: 6
+      description:
+        R: Height of the plot in inches.
+        jamovi: Set plot height for optimal display.
+
+    - name: add_outline
+      title: "Segment outlines"
+      type: Bool
+      default: false
+      description:
+        R: Whether to add white outlines around segments.
+        jamovi: Add white borders around each segment for clarity.
+
+    - name: outline_color
+      title: "Outline Color"
+      type: List
+      options:
+        - title: "White"
+          name: white
+        - title: "Black"
+          name: black
+        - title: "Gray"
+          name: gray
+        - title: "None"
+          name: none
+      default: white
+      description:
+        R: Color for segment outlines.
+        jamovi: Choose color for segment borders.
+
+    - name: export_ready
+      title: "Export ready"
+      type: Bool
+      default: false
+      description:
+        R: Whether to optimize plot for high-quality export.
+        jamovi: Optimize plot for publication/presentation export.
+
+    - name: flerlage_show_labels
+      title: "Value labels (Flerlage)"
+      type: Bool
+      default: false
+      description:
+        R: Show value labels on Flerlage-style plots.
+        jamovi: Display totals and segment values as labels (only for Flerlage plot type).
+
+    - name: flerlage_label_size
+      title: "Label Size (Flerlage)"
+      type: Number
+      min: 2
+      max: 12
+      default: 4
+      description:
+        R: Size of value labels in Flerlage plots.
+        jamovi: Font size for value labels in Flerlage plot type.
+
+    - name: flerlage_label_color
+      title: "Label Color (Flerlage)"
+      type: List
+      options:
+        - title: "Black"
+          name: black
+        - title: "White"
+          name: white
+        - title: "Gray"
+          name: gray
+      default: black
+      description:
+        R: Color of value labels in Flerlage plots.
+        jamovi: Choose label color for Flerlage plot type.
+
+    - name: flerlage_alpha
+      title: "Background Transparency (Flerlage)"
+      type: Number
+      min: 0
+      max: 1
+      default: 0.3
+      description:
+        R: Transparency of background boxes (0=transparent, 1=opaque).
+        jamovi: Adjust transparency of background boxes in Flerlage plot type.
+
+    - name: flerlage_box_color
+      title: "Background Box Color (Flerlage)"
+      type: List
+      options:
+        - title: "Light Gray"
+          name: lightgrey
+        - title: "White"
+          name: white
+        - title: "Light Blue"
+          name: lightblue
+        - title: "Beige"
+          name: beige
+      default: lightgrey
+      description:
+        R: Color of background boxes in Flerlage plots.
+        jamovi: Choose background box color for Flerlage plot type.
+
+    # The chi-square is computed on cells that are sum(y_var). That is a
+    # contingency table only when y_var counts cases. Integrality cannot
+    # establish it - a whole-number measurement passes - and the statistic then
+    # scales with the measurement unit: the same money in cents instead of
+    # dollars moved chi2 from 277.5 to 27750.5 on data with no association at
+    # all. Nothing in the data can settle this, so the user has to state it.
+    - name: y_is_count
+      title: "Value Variable counts cases"
+      type: Bool
+      default: false
+      description:
+        R: >
+          Affirm that the Value Variable is a frequency (a number of cases), not a
+          measurement. Required before a chi-square test can be run, because the
+          test treats the summed values as cell counts.
+        jamovi: >
+          Tick only if the Value Variable holds counts of cases. If it is a
+          measurement (cost, size, score, duration), the chi-square is not
+          interpretable - its value depends on the unit you measured in.
+
+    - name: show_statistical_tests
+      title: "Statistical tests"
+      type: Bool
+      default: false
+      description:
+        R: Whether to perform chi-square tests for proportion differences.
+        jamovi: Add statistical tests comparing proportions across categories.
+
+    - name: fisher_exact
+      title: "Fisher's exact test"
+      type: Bool
+      default: false
+      description:
+        R: Whether to perform an exact Fisher contingency test (recommended when expected cell counts are below 5).
+        jamovi: Compute exact Fisher contingency p-values (and exact conditional odds ratio with CI for 2x2 tables).
+
+    - name: confidence_level
+      title: "Confidence Level"
+      type: Number
+      min: 0.8
+      max: 0.99
+      default: 0.95
+      description:
+        R: Confidence level for statistical tests (0.80-0.99).
+        jamovi: Confidence level for proportion comparisons and 2x2 exact odds ratio intervals.
+
+    - name: exclude_missing
+      title: "Exclude missing values"
+      type: Bool
+      default: true
+      description:
+        R: Whether to exclude rows with missing values in key variables.
+        jamovi: Automatically remove rows with missing data from the analysis.
+
+    - name: showInterpretation
+      title: "Chart Interpretation"
+      type: Bool
+      default: false
+      description:
+        R: Show plain-language chart interpretation panel.
+        jamovi: Display an automated plain-language overview of category and segment patterns.
+
+    - name: showSummary
+      title: "Clinical Summary"
+      type: Bool
+      default: false
+      description:
+        R: Show natural-language clinical summary and copy-ready manuscript sentence.
+        jamovi: Display a natural-language clinical summary and copy-ready report sentence.
+
+    - name: showExplanations
+      title: Explanations
+      type: Bool
+      default: false
+      description:
+        R: Show explanations of the statistical results.
+        jamovi: Show explanations of the statistical results.
