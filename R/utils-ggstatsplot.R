@@ -71,11 +71,14 @@ withBaseFormulaChar <- function(expr) {
 
     if (shield) {
         old <- get("as.character.formula", envir = tbl, inherits = FALSE)
-        assign("as.character.formula",
-               function(x, ...) as.character(unclass(x)), envir = tbl)
-        # add = TRUE so this still runs if `expr` itself registers an on.exit,
-        # and it runs on the error path as well as the happy one.
-        on.exit(assign("as.character.formula", old, envir = tbl), add = TRUE)
+        if (!isTRUE(attr(old, "jj_base_formula_shim"))) {
+            shim_fn <- function(x, ...) as.character(unclass(x))
+            attr(shim_fn, "jj_base_formula_shim") <- TRUE
+            assign("as.character.formula", shim_fn, envir = tbl)
+            # add = TRUE so this still runs if `expr` itself registers an on.exit,
+            # and it runs on the error path as well as the happy one.
+            on.exit(assign("as.character.formula", old, envir = tbl), add = TRUE)
+        }
     }
 
     force(expr)
@@ -85,9 +88,10 @@ withBaseFormulaChar <- function(expr) {
 #'
 #' Measured on statsExpressions 2.1.1 by computing each test under two seeds:
 #' parametric results never change; robust ones do (bootstrap intervals), except for
-#' correlations and contingency tables; Bayesian ones do for one- and two-sample tests,
-#' correlations and contingency tables (posterior draws); nonparametric ones only for
-#' three or more independent groups (the bootstrap interval of epsilon-squared).
+#' correlations and contingency tables; Bayesian ones do for one-, two- and multi-sample
+#' tests, correlations and contingency tables (posterior / MCMC draws); nonparametric
+#' ones do for three or more groups in between-subjects (bootstrap interval of
+#' epsilon-squared) and within-subjects (bootstrap interval of Kendall's W).
 #'
 #' @param type `typestatistics`: "parametric", "nonparametric", "robust" or "bayes".
 #' @param design "between", "within", "one_sample", "correlation" or "contingency".
@@ -97,8 +101,8 @@ withBaseFormulaChar <- function(expr) {
 #' @keywords internal
 statsSeedMatters <- function(type, design, k = 2L) {
     switch(design,
-        between     = type == "robust" || (type == "bayes" && k == 2) || (type == "nonparametric" && k >= 3),
-        within      = type == "robust" || (type == "bayes" && k == 2),
+        between     = type == "robust" || type == "bayes" || (type == "nonparametric" && k >= 3),
+        within      = type == "robust" || type == "bayes" || (type == "nonparametric" && k >= 3),
         one_sample  = type %in% c("robust", "bayes"),
         correlation = type == "bayes",
         contingency = type == "bayes",
@@ -122,13 +126,16 @@ statsSeedMatters <- function(type, design, k = 2L) {
 #' @noRd
 #' @keywords internal
 captionSeedMatters <- function(type, design, k = 2L, bfmessage = FALSE) {
-    if (!isTRUE(bfmessage) || !identical(type, "parametric")) return(FALSE)
+    if (!isTRUE(bfmessage)) return(FALSE)
+    if (identical(design, "contingency")) {
+        return(!identical(type, "bayes"))
+    }
+    if (!identical(type, "parametric")) return(FALSE)
     switch(design,
         between     = k == 2,
         within      = TRUE,
         one_sample  = TRUE,
         correlation = TRUE,
-        contingency = TRUE,
         FALSE)
 }
 
@@ -144,9 +151,19 @@ captionSeedMatters <- function(type, design, k = 2L, bfmessage = FALSE) {
 #' @noRd
 #' @keywords internal
 addSeedCaption <- function(plot, self, seed) {
-    text <- jmvcore::format(.("Random seed: {seed}"), seed = seed)
-    if (inherits(plot, "patchwork"))
-        return(plot + patchwork::plot_annotation(caption = text))
+    text <- .fmt(.("Random seed: {seed}"), seed = seed)
+    if (inherits(plot, "patchwork")) {
+        old <- plot$patches$annotation$caption
+        caption <- if (is.character(old) && any(nzchar(old))) {
+            paste(c(old, text), collapse = "\n")
+        } else if (is.language(old) || is.expression(old)) {
+            expr <- if (is.expression(old)) old[[1]] else old
+            as.expression(bquote(atop(.(expr), .(text))))
+        } else {
+            text
+        }
+        return(plot + patchwork::plot_annotation(caption = caption))
+    }
     old <- plot$labels$caption
     caption <- if (is.character(old) && any(nzchar(old))) {
         paste(c(old, text), collapse = "\n")

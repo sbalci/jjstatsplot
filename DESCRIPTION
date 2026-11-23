@@ -1,8 +1,8 @@
 Type: Package
 Package: jjstatsplot
 Title: Wrapper for 'ggstatsplot'
-Version: 1.0.82.03
-Date: 2026-09-17
+Version: 1.1.6
+Date: 2026-11-23
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -80,3 +80,4 @@ LazyData: true
 Suggests: knitr, rmarkdown, testthat
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
+Config/testthat/edition: 3

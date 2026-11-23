@@ -283,9 +283,11 @@ jjbarstatsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ClinicoPathJamoviModule",
                     "ggstatsplot",
                     "statsExpressions",
+                    "effectsize",
+                    "BayesFactor",
+                    "Fagerland2013",
                     "ggpubr",
-                    "digest",
-                    "ggthemes"),
+                    "digest"),
                 clearWith=list(
                     "dep",
                     "group",
@@ -322,7 +324,8 @@ jjbarstatsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ratio",
                     "clinicalpreset",
                     "typestatistics",
-                    "seed")))
+                    "seed",
+                    "addGGPubrBalloon")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="about",
@@ -377,7 +380,15 @@ jjbarstatsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 height=500,
                 renderFun=".plotBalloon",
                 requiresData=TRUE,
-                visible="(addGGPubrBalloon)"))}))
+                visible="(addGGPubrBalloon)",
+                clearWith=list(
+                    "dep",
+                    "group",
+                    "grvar",
+                    "counts",
+                    "paired",
+                    "addGGPubrBalloon",
+                    "ggpubrBalloonPalette")))}))
 
 jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "jjbarstatsBase",
@@ -387,7 +398,7 @@ jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jjstatsplot",
                 name = "jjbarstats",
-                version = c(1,0,81),
+                version = c(1,1,6),
                 options = options,
                 results = jjbarstatsResults$new(options=options),
                 data = data,
@@ -432,7 +443,9 @@ jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param seed Random seed for the statistics computed by posterior sampling
 #'   (the Bayesian contingency test, and the Bayes factor caption of a
 #'   frequentist test). The plot caption names the seed whenever it affected the
-#'   numbers shown. The default reproduces the previous fixed behavior.
+#'   numbers shown. Earlier versions did not seed these statistics, so their
+#'   results are not reproduced exactly; with a fixed seed the same analysis now
+#'   gives the same numbers on every run.
 #' @param originaltheme Use the ggstatsplot theme instead of the jamovi theme.
 #' @param palette Palette for the bar segments: an RColorBrewer palette, or
 #'   gdoc, the ggstatsplot default.

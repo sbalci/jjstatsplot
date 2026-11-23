@@ -1,12 +1,12 @@
 ---
 title: Wrapper for ggstatsplot
 name: jjstatsplot
-version: 1.0.82.03
+version: 1.1.6
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-09-17'
+date: '2026-11-23'
 type: R
 description: >
   Comprehensive statistical visualization module for jamovi featuring 17+
@@ -81,65 +81,10 @@ analyses:
     menuGroup: JJStatsPlot
     menuSubgroup: Continuous vs Continuous
     menuTitle: Scatter Plot
-    description: |
+    description: >
       Wrapper Function for ggstatsplot::ggscatterstats and
-      ggstatsplot::grouped_ggscatterstats to generate scatter plots
-      with correlation analysis and optional marginal distributions.
-    ribbon: analyses
-    category: analyses
-  - title: Correlation Matrix
-    name: jjcorrmat
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Continuous vs Continuous
-    menuTitle: Correlation Matrix
-    description: |
-      Wrapper Function for ggstatsplot::ggcorrmat and
-      ggstatsplot::grouped_ggcorrmat to generate correlation matrix
-      visualizations with significance testing.
-    ribbon: analyses
-    category: analyses
-  - title: Box-Violin Plots to Compare Between Groups
-    name: jjbetweenstats
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Box-Violin Plots to Compare Between Groups
-    menuSubtitle: Independent Samples
-    description: |
-      Wrapper Function for ggstatsplot::ggbetweenstats and
-      ggstatsplot::grouped_ggbetweenstats to generate Box-Violin Plots
-      for comparing continuous variables between groups with statistical
-      annotations.
-    ribbon: analyses
-    category: analyses
-  - title: Box-Violin Plots to Compare Within Groups
-    name: jjwithinstats
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Box-Violin Plots to Compare Within Groups
-    menuSubtitle: Repeated Continuous Measurements
-    ribbon: analyses
-    category: analyses
-    description: |
-      Wrapper Function for ggstatsplot::ggwithinstats and
-      ggstatsplot::grouped_ggwithinstats to generate violin plots
-      for repeated measurements and within-subjects analysis with
-      statistical annotations and significance testing.
-  - title: Horizontal Box-Violin Comparison
-    name: jjdotplotstats
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Horizontal Box-Violin Comparison
-    description: |-
-      Compares a continuous variable across groups and draws the comparison
-      horizontally - values on the x axis, group labels down the y axis - with
-      an optional vertical reference line. Wraps ggstatsplot::ggbetweenstats
-      and ggstatsplot::grouped_ggbetweenstats, so the figure is a box-violin
-      plot with the individual observations shown, and the test is a
-      between-groups comparison using every observation.
+      ggstatsplot::grouped_ggscatterstats to generate scatter plots with
+      correlation analysis and optional marginal distributions.
     ribbon: analyses
     category: analyses
   - title: Bar Charts
@@ -156,90 +101,6 @@ analyses:
       ggstatsplot::grouped_ggbarstats.
     ribbon: analyses
     category: analyses
-  - title: Segmented Total Bar Charts
-    name: jjsegmentedtotalbar
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Categorical
-    menuTitle: Segmented Total Bar Charts
-    description: >
-      Create segmented total bar charts (100 percent stacked bars) that show
-      proportional breakdowns within categories. Designed for displaying
-      composition data where each bar represents 100 percent and segments show
-      relative proportions.
-  - title: Pie Charts
-    name: jjpiestats
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Categorical
-    menuTitle: Pie Charts
-    description: |
-      'Wrapper Function for ggstatsplot::ggpiestats and
-      ggstatsplot::grouped_ggpiestats to generate Pie Charts with
-      statistical analysis.'
-    ribbon: analyses
-    category: analyses
-  - title: Raincloud Plot
-    name: raincloud
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Raincloud Plot
-    description: >
-      Creates Raincloud plots to visualize data distributions using ggdist
-      package.
-
-      Raincloud plots combine three visualization techniques: half-violin plots
-      showing 
-
-      distribution density, box plots showing summary statistics, and dot plots
-      showing 
-
-      individual data points. This provides a comprehensive view of data
-      distribution 
-
-      that reveals patterns traditional box plots might miss, including
-      multimodality
-
-      and distribution shape. Based on the ggdist R-Bloggers tutorial.
-  - title: Advanced Raincloud Plot
-    name: advancedraincloud
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Advanced Raincloud Plot
-    description: >
-      Creates advanced raincloud plots with longitudinal connections using
-      ggrain package.
-
-      This module complements the existing Raincloud Plot module by providing
-      advanced 
-
-      features including longitudinal data connections, Likert scale support,
-      and flexible
-
-      raincloud positioning. Perfect for repeated measures data, survey
-      analysis, and 
-
-      complex distribution visualization in clinical research. Uses the ggrain
-      package
-
-      for enhanced customization and connectivity features.
-  - title: Lollipop Chart
-    name: lollipop
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Lollipop Chart
-    description: >-
-      Creates lollipop charts for categorical data visualization following R
-      Graph Gallery best practices, with emphasis on clinical applications like
-      patient timelines, treatment outcomes, and biomarker comparisons. Uses
-      geom_segment() and geom_point() for optimal visual presentation.
   - title: Arc Diagram
     name: jjarcdiagram
     ns: jjstatsplot
@@ -286,45 +147,10 @@ analyses:
     menuTitle: Hull Plot
     description: >
       Creates Hull plots to visualize clusters and groups in scatter plots using
-      ggforce.
-
-      Hull plots draw polygonal boundaries around data points grouped by
-      categorical variables,
-
-      making it easy to identify customer segments, group membership, and data
-      clusters.
-
-      Based on the geom_mark_hull() function from ggforce package.
-  - title: Dot Chart (Summary vs Reference Value)
-    name: jjdotchart
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Categorical vs Continuous
-    menuTitle: Dot Chart (Summary vs Reference Value)
-    description: >
-      Cleveland dot chart for cross-sectional multi-unit benchmarking: collapses
-      finite complete observations within each level of Groups to a single
-      within-group location summary, orders the k groups ascending by summary
-      value with within-group confidence intervals and a dashed Reference Value
-      line, and runs an unweighted one-sample test of those k group summaries
-      (equal weight 1/k per group, sample size n = k groups rather than N
-      patients; per-stratum n = k_s when Split By is used) against the Reference
-      Value. Selecting Parametric plots group arithmetic means with Student-t
-      intervals and a one-sample t-test (Hedges' g); Nonparametric plots group
-      medians with percentile bootstrap intervals and a Wilcoxon signed-rank
-      test (rank-biserial r); Robust plots symmetric trimmed means with Yuen
-      Winsorized-t intervals and a bootstrapped trimmed-mean test; and Bayesian
-      plots Sheather-Jones kernel-density MAP modes with percentile bootstrap
-      intervals alongside a Gaussian Cauchy-JZS Bayes factor test (where
-      log_e(BF_01) > 0 favors the null hypothesis that the group-summary mean
-      equals the Reference Value). Because equal cluster weights can diverge
-      from caseload-weighted or precision-weighted benchmarks when group sizes
-      or within-group standard errors vary, an optional Weighted sensitivity
-      table compares unweighted (1/k), caseload-weighted cluster-robust (n_g/N),
-      and DerSimonian-Laird random-effects precision-weighted estimates against
-      the Reference Value; to compare groups directly using individual
-      observations, use Box-Violin Plots to Compare Between Groups instead.
+      ggforce. Hull plots draw polygonal boundaries around data points grouped
+      by categorical variables, making it easy to identify customer segments,
+      group membership, and data clusters. Based on the geom_mark_hull()
+      function from ggforce package.
 datasets:
   - name: histopathology including analysis
     path: histopathologyGraphsPlots.omv

@@ -36,10 +36,11 @@ continuous or categorical.}
 \item{grvar}{Optional grouping variable for creating grouped plots across
 multiple panels.}
 
-\item{subjectID}{Subject identifier for long-format repeated continuous
-outcomes. Each subject must have one row per condition; incomplete subjects
-are excluded. Sampling retains whole subjects. Not used for wide-format
-alluvial data.}
+\item{subjectID}{Subject identifier for long-format repeated measures
+(required for repeated continuous outcomes; optional for long-format
+repeated categorical data, which is automatically reshaped across all
+timepoints into wide format for alluvial diagrams). Leave NULL when
+categorical repeated data is already in wide format.}
 
 \item{direction}{Measurement design type. "independent" for
 between-subjects comparisons,  "repeated" for within-subjects/repeated
@@ -105,7 +106,7 @@ measures designs with various plot types including violin plots, scatter
 plots, bar charts, and alluvial diagrams.
 }
 \examples{
-\donttest{
+\dontrun{
 # Continuous outcome across groups: Grade is stored as the numbers
 # 1-3, so it is read as categorical (a notice says so) and a violin
 # plot with a nonparametric comparison is drawn.

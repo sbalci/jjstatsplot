@@ -4,7 +4,7 @@ title: Bar Charts
 menuGroup: JJStatsPlot
 menuSubgroup: 'Categorical vs Categorical'
 # menuSubtitle: 'Bar Charts, Grouped Bar Charts'
-version: '1.0.81'
+version: '1.1.6'
 jas: '1.2'
 
 description:
@@ -110,8 +110,9 @@ options:
           R: >
             Random seed for the statistics computed by posterior sampling (the Bayesian
             contingency test, and the Bayes factor caption of a frequentist test). The plot
-            caption names the seed whenever it affected the numbers shown. The default
-            reproduces the previous fixed behavior.
+            caption names the seed whenever it affected the numbers shown. Earlier versions
+            did not seed these statistics, so their results are not reproduced exactly; with a
+            fixed seed the same analysis now gives the same numbers on every run.
 
     - name: originaltheme
       title: Add GGStatsPlot layer
