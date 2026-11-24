@@ -101,9 +101,10 @@ options:
       default: density_ridges
       description:
           R: >
-            Type of ridge plot. 'density_ridges' for smooth curves, 'density_ridges_gradient'
-            adds color gradients, 'histogram_ridges' for discrete bins, 'violin_ridges'
-            for violin-style plots.
+            Type of ridge plot. 'ridgeline' for classic closed-baseline ridgelines,
+            'density_ridges' for smooth open-bottom curves, 'density_ridges_gradient'
+            for continuous X-value color gradients, 'histogram_ridges' for discrete bins,
+            and 'violin_ridges' for symmetric mirrored violin-style plots.
 
     - name: scale
       title: Ridge Height Scale
@@ -160,10 +161,11 @@ options:
       description:
           R: >
             Add boxplot elements inside each ridge for enhanced visualization
-            of quartiles and outliers.
+            of medians and quartiles (outlier dots are omitted to keep ridges
+            uncluttered; enable add_points to display individual observations).
 
     - name: add_points
-      title: Add data points
+      title: Data points
       type: Bool
       default: false
       description:
@@ -281,9 +283,10 @@ options:
       default: d
       description:
           R: >
-            Type of effect size to calculate and display. For skewed data (like lymph node counts), 
-            consider using nonparametric effect sizes: Cliff's Delta shows probability that one group 
-            has higher values, Hodges-Lehmann shift shows typical difference in units.
+            Type of effect size to calculate and display. For skewed data (like lymph node counts),
+            consider using nonparametric effect sizes: Cliff's Delta measures ordinal dominance
+            P(X1 > X2) - P(X1 < X2) ranging from -1 to +1, and Hodges-Lehmann shift estimates
+            the median pairwise difference in outcome units.
 
     # Visual Appearance
     - name: seed
@@ -492,12 +495,13 @@ options:
             Display sample size (n) for each group.
 
     - name: add_density_values
-      title: Density values
+      title: Peak (mode) X values
       type: Bool
       default: false
       description:
           R: >
-            Display density values at peaks.
+            Display the X-axis location (mode) at each ridge's density peak,
+            computed with the active bandwidth setting.
 
     - name: custom_annotations
       title: Custom Annotations
@@ -555,9 +559,13 @@ options:
             of a continuous variable across groups.
           R: >
             Clinical analysis preset for ridge plots. Biomarker Distribution: nonparametric
-            tests with Cliff's delta. Treatment Response: violin plots with Bonferroni correction.
-            Age by Stage: parametric tests with Cohen's d. Tumor Size: Hodges-Lehmann shift.
-            Lab Values: robust tests with Hedges' g. Survival Time: median with quartiles.
+            tests with Cliff's delta and FDR correction. Treatment Response: violin plots with
+            nonparametric tests, Cliff's delta, and Bonferroni correction. Age by Stage:
+            parametric tests with Cohen's d and Holm correction. Tumor Size: nonparametric
+            tests with Hodges-Lehmann shift and Holm correction. Lab Values: robust tests with
+            Hedges' g and FDR correction. Survival Time: descriptive median and quartiles only
+            (ridge plots cannot account for right-censoring; use Kaplan-Meier / log-rank for
+            censored survival inference).
 
     # Help & Guidance
     - name: showAboutPanel

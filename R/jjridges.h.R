@@ -515,7 +515,17 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "BayesFactor",
                     "RGraphGallery",
                     "moments",
-                    "tools"))
+                    "welch1947",
+                    "yuen1974",
+                    "cliff1993",
+                    "newcombe2006",
+                    "hodgeslehmann1963",
+                    "btt",
+                    "jeffreys1961",
+                    "leewagenmakers2013",
+                    "holm1979",
+                    "benjaminihochberg1995",
+                    "delacre2021"))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="notices",
@@ -523,7 +533,16 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "x_var",
                     "y_var",
+                    "fill_var",
+                    "facet_var",
+                    "plot_type",
+                    "bandwidth",
+                    "bandwidth_value",
+                    "add_quantiles",
+                    "quantiles",
+                    "custom_annotations",
                     "test_type",
+                    "p_adjust_method",
                     "show_stats",
                     "effsize_type",
                     "seed",
@@ -563,8 +582,11 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "x_var",
                     "y_var",
+                    "fill_var",
+                    "facet_var",
                     "show_stats",
                     "test_type",
+                    "p_adjust_method",
                     "effsize_type",
                     "seed",
                     "clinicalPreset")))
@@ -581,7 +603,9 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible=FALSE,
                 clearWith=list(
                     "show_stats",
-                    "test_type")))
+                    "test_type",
+                    "effsize_type",
+                    "clinicalPreset")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plot",
@@ -589,7 +613,7 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=450,
                 renderFun=".plot",
-                requiresData=TRUE,
+                requiresData=FALSE,
                 clearWith=list(
                     "x_var",
                     "y_var",
@@ -749,6 +773,9 @@ jjridgesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "x_var",
                     "y_var",
                     "plot_type",
+                    "add_boxplot",
+                    "show_stats",
+                    "test_type",
                     "clinicalPreset")))}))
 
 jjridgesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -793,9 +820,11 @@ jjridgesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   Creates color-coded segments within each ridge.
 #' @param facet_var Optional variable for creating separate panels. Useful for
 #'   comparing ridge plots across another dimension.
-#' @param plot_type Type of ridge plot. 'density_ridges' for smooth curves,
-#'   'density_ridges_gradient' adds color gradients, 'histogram_ridges' for
-#'   discrete bins, 'violin_ridges' for violin-style plots.
+#' @param plot_type Type of ridge plot. 'ridgeline' for classic
+#'   closed-baseline ridgelines, 'density_ridges' for smooth open-bottom curves,
+#'   'density_ridges_gradient' for continuous X-value color gradients,
+#'   'histogram_ridges' for discrete bins, and 'violin_ridges' for symmetric
+#'   mirrored violin-style plots.
 #' @param scale Controls ridge height and overlap. Values > 1 create
 #'   overlapping ridges, < 1 creates more separation between ridges.
 #' @param bandwidth Bandwidth selection for density estimation. Controls
@@ -804,7 +833,8 @@ jjridgesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   'custom'.
 #' @param binwidth Width of bins for histogram-style ridges.
 #' @param add_boxplot Add boxplot elements inside each ridge for enhanced
-#'   visualization of quartiles and outliers.
+#'   visualization of medians and quartiles (outlier dots are omitted to keep
+#'   ridges uncluttered; enable add_points to display individual observations).
 #' @param add_points Show individual data points below ridges as jittered
 #'   points.
 #' @param point_alpha Transparency of data points when shown.
@@ -822,9 +852,10 @@ jjridgesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param p_adjust_method Method for adjusting p-values in multiple
 #'   comparisons.
 #' @param effsize_type Type of effect size to calculate and display. For
-#'   skewed data (like lymph node counts),  consider using nonparametric effect
-#'   sizes: Cliff's Delta shows probability that one group  has higher values,
-#'   Hodges-Lehmann shift shows typical difference in units.
+#'   skewed data (like lymph node counts), consider using nonparametric effect
+#'   sizes: Cliff's Delta measures ordinal dominance P(X1 > X2) - P(X1 < X2)
+#'   ranging from -1 to +1, and Hodges-Lehmann shift estimates the median
+#'   pairwise difference in outcome units.
 #' @param seed Random seed for the bootstrap confidence interval of Cliff's
 #'   delta. The statistical tests table names the seed whenever it was used. The
 #'   default reproduces the previous fixed behavior.
@@ -851,16 +882,21 @@ jjridgesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param x_label Custom label for X axis.
 #' @param y_label Custom label for Y axis.
 #' @param add_sample_size Display sample size (n) for each group.
-#' @param add_density_values Display density values at peaks.
+#' @param add_density_values Display the X-axis location (mode) at each
+#'   ridge's density peak, computed with the active bandwidth setting.
 #' @param custom_annotations Custom text annotations in format
 #'   'x,y,text;x2,y2,text2'.
 #' @param width Width of the plot in pixels.
 #' @param height Height of the plot in pixels.
 #' @param clinicalPreset Clinical analysis preset for ridge plots. Biomarker
-#'   Distribution: nonparametric tests with Cliff's delta. Treatment Response:
-#'   violin plots with Bonferroni correction. Age by Stage: parametric tests
-#'   with Cohen's d. Tumor Size: Hodges-Lehmann shift. Lab Values: robust tests
-#'   with Hedges' g. Survival Time: median with quartiles.
+#'   Distribution: nonparametric tests with Cliff's delta and FDR correction.
+#'   Treatment Response: violin plots with nonparametric tests, Cliff's delta,
+#'   and Bonferroni correction. Age by Stage: parametric tests with Cohen's d
+#'   and Holm correction. Tumor Size: nonparametric tests with Hodges-Lehmann
+#'   shift and Holm correction. Lab Values: robust tests with Hedges' g and FDR
+#'   correction. Survival Time: descriptive median and quartiles only (ridge
+#'   plots cannot account for right-censoring; use Kaplan-Meier / log-rank for
+#'   censored survival inference).
 #' @param showAboutPanel Display comprehensive information about ridge plots,
 #'   interpretation guidance, and clinical examples.
 #' @param showAssumptions Display statistical assumptions, caveats, and

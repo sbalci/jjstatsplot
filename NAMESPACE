@@ -50,10 +50,10 @@ importFrom(dplyr,
 )
 importFrom(easyalluvial,alluvial_wide)
 importFrom(effectsize,
+  F_to_eta2,
+  F_to_omega2,
   cohens_d,
-  eta_squared,
-  hedges_g,
-  omega_squared
+  hedges_g
 )
 importFrom(ggExtra,ggMarginal)
 importFrom(ggalluvial,StatStratum)

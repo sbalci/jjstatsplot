@@ -31,35 +31,6 @@ description: >
   requests or reporting bugs, please open an issue at
   <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.
 analyses:
-  - title: Histogram
-    name: jjhistostats
-    ns: jjstatsplot
-    menuGroup: JJStatsPlot
-    menuSubgroup: Distribution
-    menuTitle: Histogram
-    description: |
-      'Wrapper Function for ggstatsplot::gghistostats and
-      ggstatsplot::grouped_gghistostats to generate Histogram.'
-    ribbon: analyses
-    category: analyses
-  - title: Advanced Ridge Plot
-    name: jjridges
-    ns: jjstatsplot
-    category: analyses
-    menuGroup: JJStatsPlot
-    menuSubgroup: Distribution
-    menuTitle: Advanced Ridge Plot
-    description: >
-      'Create advanced ridgeline plots.
-
-      Visualize distributions across groups with multiple style options,
-      annotations,
-
-      statistical overlays, and publication-ready formatting. Supports both
-      basic and
-
-      complex ridge plots with inside plots, double ridgelines, and color
-      gradients.'
   - title: Waffle Charts
     name: jwaffle
     ns: jjstatsplot
@@ -301,6 +272,35 @@ analyses:
       comprehensive view of data distribution that reveals patterns traditional
       box plots might miss, including multimodality and distribution shape.
       Based on Allen et al. (2021) and the ggdist package.
+  - title: Histogram
+    name: jjhistostats
+    ns: jjstatsplot
+    category: analyses
+    menuGroup: JJStatsPlot
+    menuSubgroup: Distribution
+    menuTitle: Histogram
+    description: >
+      Wrapper function for ggstatsplot::gghistostats and
+      ggstatsplot::grouped_gghistostats to generate statistical histograms with
+      optional clinical interpretation and ggpubr diagnostic plots.
+  - title: Advanced Ridge Plot
+    name: jjridges
+    ns: jjstatsplot
+    category: analyses
+    menuGroup: JJStatsPlot
+    menuSubgroup: Distribution
+    menuTitle: Advanced Ridge Plot
+    description: >
+      'Create advanced ridgeline plots.
+
+      Visualize distributions across groups with multiple style options,
+      annotations,
+
+      statistical overlays, and publication-ready formatting. Supports both
+      basic and
+
+      complex ridge plots with inside plots, double ridgelines, and color
+      gradients.'
 datasets:
   - name: histopathology including analysis
     path: histopathologyGraphsPlots.omv
