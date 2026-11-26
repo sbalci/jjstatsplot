@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-23'
+date: '2026-11-26'
 type: R
 description: >
   Comprehensive statistical visualization module for jamovi featuring 17+
@@ -38,12 +38,12 @@ analyses:
     menuSubgroup: Distribution
     menuTitle: Waffle Charts
     description: >
-      'Creates waffle charts to visualize categorical distributions and
+      Creates waffle charts to visualize categorical distributions and
       proportions using colored squares. Ideal for showing parts-of-whole
       relationships in clinical data such as disease subtypes, treatment
       outcomes, or risk category distributions. Each square represents a
       proportion of the total sample, making it easy to see relative frequencies
-      across categories.'
+      across categories.
     category: analyses
     ribbon: analyses
   - title: Scatter Plot
@@ -80,8 +80,8 @@ analyses:
     menuSubgroup: Network
     menuTitle: Arc Diagram
     description: >
-      'Creates arc diagrams for network visualization using the arcdiagram
-      package.'
+      Creates arc diagrams for network visualization using the vendored
+      arcdiagram renderer and igraph centrality engine.
   - title: Line Chart
     name: linechart
     ns: jjstatsplot

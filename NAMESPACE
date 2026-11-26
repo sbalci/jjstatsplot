@@ -57,6 +57,7 @@ importFrom(effectsize,
 )
 importFrom(ggExtra,ggMarginal)
 importFrom(ggalluvial,StatStratum)
+importFrom(ggcorrplot,ggcorrplot)
 importFrom(ggdist,
   stat_dots,
   stat_halfeye
@@ -147,6 +148,7 @@ importFrom(moments,
   kurtosis,
   skewness
 )
+importFrom(parameters,model_parameters)
 importFrom(patchwork,wrap_plots)
 importFrom(purrr,
   imap,
@@ -189,6 +191,7 @@ importFrom(statsExpressions,
   two_sample_test
 )
 importFrom(stringr,str_to_title)
+importFrom(tidyr,pivot_longer)
 importFrom(tools,toTitleCase)
 importFrom(utils,
   sessionInfo,

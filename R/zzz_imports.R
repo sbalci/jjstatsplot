@@ -21,5 +21,8 @@
 #' @importFrom ggridges geom_density_ridges stat_density_ridges theme_ridges
 #' @importFrom statsExpressions oneway_anova two_sample_test corr_test contingency_table
 #' @importFrom waffle geom_waffle
+#' @importFrom ggcorrplot ggcorrplot
+#' @importFrom parameters model_parameters
+#' @importFrom tidyr pivot_longer
 NULL
 

@@ -2,7 +2,7 @@ Type: Package
 Package: jjstatsplot
 Title: Wrapper for 'ggstatsplot'
 Version: 1.1.6
-Date: 2026-11-23
+Date: 2026-11-26
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -80,7 +80,7 @@ Remotes: gastonstat/arcdiagram@7be212cd632f182d332eaae088cd6f1db55d5848,
         ClinicoPath/waffle@f5150355d99521417cb406156b5ee0c626fe94a8
 Encoding: UTF-8
 LazyData: true
-Suggests: knitr, rmarkdown, testthat
+Suggests: knitr, metafor, rmarkdown, RProtoBuf, svglite, testthat
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
 Config/testthat/edition: 3
