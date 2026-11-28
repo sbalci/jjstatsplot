@@ -111,7 +111,7 @@ jjstatsplot::raincloud(
 - **Module Documentation**: [https://www.serdarbalci.com/jjstatsplot/](https://www.serdarbalci.com/jjstatsplot/)
 - **ClinicoPath Umbrella Ecosystem**: [https://www.serdarbalci.com/ClinicoPathJamoviModule/](https://www.serdarbalci.com/ClinicoPathJamoviModule/)
 - **ggstatsplot Upstream Package**: [https://www.indrapatil.com/ggstatsplot/](https://www.indrapatil.com/ggstatsplot/)
-- **Issue Tracker & Feature Requests**: [GitHub Issues](https://github.com/sbalci/jjstatsplot/issues)
+- **Issue Tracker & Feature Requests**: [GitHub Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues)
 
 ---
 

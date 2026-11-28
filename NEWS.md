@@ -1,3 +1,20 @@
+# jjstatsplot 1.1.6 (2026-11-26)
+
+Maintenance release addressing plot export reliability, saved-file size, table stability, option naming, translation strings, and package metadata:
+
+- **`jjdotchart`, `jjdotplotstats`**: Plots now export cleanly without running the analysis first by reading their validated render inputs (including statistical subtitles and Bayes-factor captions) from `image$state`.
+- **`jjridges`, `linechart`, `advancedraincloud`, `raincloud`, `hullplot`**: Switched all five plots to jamovi's data-driven render route (`requiresData: true`), removing the serialised `ggplot` object from `jjridges` plot state and raw data rows from `linechart`, `advancedraincloud`, `raincloud`, and `hullplot` plot state so saved `.omv` files stay compact and remain compatible across `ggplot2` upgrades.
+- **`jjhistostats` (breaking option rename for saved `.omv` files)**: Renamed the three dotted options `test.value`, `conf.level`, and `bf.message` to `testValue`, `confLevel`, and `bfMessage`, removing the JavaScript bracket-lookup workarounds and enabling UI gating on Bayes prior scale (`bfprior`).
+- **`linechart`**: Fixed the visibility expression error (`xvar && yvar`), and scaffolded the four fixed correlation summary rows (Pearson Correlation, R-squared, Regression Slope, Copy-Ready Summary) during `.init()` to avoid table reflow on update.
+- **`lollipop`**: Marked optional `highlight` with `allowNone: true` so the jamovi UI leaves it unselected until highlighting is enabled, added explicit `clearWith` dependencies to the Data Summary table so visual tweaks no longer blank it, and replaced failure-path output hiding and swallowed errors with `jmvcore::reject()`.
+- **Translations & UI polish**: Replaced spliced translation fragments in `jjarcdiagram` and `jjpiestats` with complete sentences; aligned `jjscatterstats` variable box labels to Title Case; grouped `raincloud` statistical controls inside their section headers; cleaned `jjridges` description formatting and bandwidth label.
+- **`jjridges`**: An invalid selection (no data, one group, a non-numeric X, an out-of-range scale) now puts the analysis in jamovi's error state with its message, instead of completing with an error notice and hidden outputs. Notice titles are now translatable.
+- **`advancedraincloud`**: When the raincloud layer cannot be drawn, or the trial-arm or time-point labels do not match the number of groups, the plot now says so in its caption; these fallbacks were previously silent.
+- **`jwaffle`**: A validation error is shown once, as the analysis error, rather than also being repeated in the instructions panel.
+- **`jjbarstats`, `jjsegmentedtotalbar`**: Three error messages are now translatable.
+- **`statsplot2`**: Changing an option while a plot is being built now restarts the analysis with the new settings, instead of possibly finishing with a simpler fallback plot of the old ones. Two unreachable "package not installed" checks were removed; the packages are always installed with the module, and a missing one is still reported up front.
+- **Dependencies & citations**: Pinned `ggstatsplot (>= 0.13.0)` in `Imports:`, dropped the redundant `gastonstat/arcdiagram` entry from `Remotes:` (arcdiagram helpers are vendored), and added a URL to the `jeffreys1961` reference.
+
 # jjstatsplot (development version)
 
 A development build, not released on its own. This build makes resampled and Bayesian results reproducible and shows the seed behind them on the
