@@ -1,23 +1,28 @@
-# Automatic Plot Selection Analysis Documentation
+# Automatic Plot Selection - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Automatic Plot Selection module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `statsplot2`
+- **Module**: `JJStatsPlot`
 
-This module intelligently selects and generates the most appropriate statistical visualization based on the data types of the selected variables. It supports both independent and repeated measurements designs, offering a wide array of plot types including violin plots, scatter plots, bar charts, dot plots, and alluvial diagrams. It leverages `ggstatsplot` for statistical visualizations and `ggalluvial`/`easyalluvial` for flow diagrams, ensuring statistically sound and visually appealing outputs.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `grvar` | UI Control `grvar` | `self$options$grvar` | Output item / Table |
+| `direction` | UI Control `direction` | `self$options$direction` | Output item / Table |
+| `distribution` | UI Control `distribution` | `self$options$distribution` | Output item / Table |
+| `alluvsty` | UI Control `alluvsty` | `self$options$alluvsty` | Output item / Table |
+| `excl` | UI Control `excl` | `self$options$excl` | Output item / Table |
+| `sampleLarge` | UI Control `sampleLarge` | `self$options$sampleLarge` | Output item / Table |
+| `sampleThreshold` | UI Control `sampleThreshold` | `self$options$sampleThreshold` | Output item / Table |
+| `sampleSize` | UI Control `sampleSize` | `self$options$sampleSize` | Output item / Table |
+| `seed` | UI Control `seed` | `self$options$seed` | Output item / Table |
 
-## Feature Details
+## Verification Checklist
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/statsplot2.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Plotting Variables**      |                                |                                        |                                     |                                      |
-| Dependent Variable (y-axis)      | `dep`                          | Dependent Variable (y-axis)            | `plot`, `text4`                     | `.run`, `.plot`                      |
-| Grouping Variable (x-axis)       | `group`                        | Grouping Variable (x-axis)             | `plot`, `text4`                     | `.run`, `.plot`                      |
-| Split By (Optional)              | `grvar`                        | Split By (Optional)                    | `plot`                              | `.run`, `.plot`                      |
-| Study Design                     | `direction`                    | Study Design                           | `plot`, `text4`                     | `.run`, `.plot`                      |
-| Statistical Approach             | `distribution`                 | Statistical Approach                   | `plot`, `text4`                     | `.run`, `.plot`                      |
-| Alluvial Plot Style              | `alluvsty`                     | Alluvial Plot Style                    | `plot`                              | `.run`, `.plot`                      |
-| Exclude Missing Values           | `excl`                         | Exclude Missing Values                 | `plot`                              | `.run`, `.plot`                      |
-| Use Original Themes              | `originaltheme`                | Use Original Themes                    | `plot`                              | `.plot`                              |

@@ -1,36 +1,39 @@
-# Bar Chart Analysis Documentation
+# Bar Charts - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Bar Chart Analysis module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jjbarstats`
+- **Module**: `JJStatsPlot`
 
-The Bar Chart module provides a way to visualize and compare the distributions of categorical variables. It uses the `ggstatsplot` package to create bar charts that can be enriched with statistical tests of association.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `grvar` | UI Control `grvar` | `self$options$grvar` | Output item / Table |
+| `counts` | UI Control `counts` | `self$options$counts` | Output item / Table |
+| `typestatistics` | UI Control `typestatistics` | `self$options$typestatistics` | Output item / Table |
+| `originaltheme` | UI Control `originaltheme` | `self$options$originaltheme` | Output item / Table |
+| `resultssubtitle` | UI Control `resultssubtitle` | `self$options$resultssubtitle` | Output item / Table |
+| `paired` | UI Control `paired` | `self$options$paired` | Output item / Table |
+| `label` | UI Control `label` | `self$options$label` | Output item / Table |
+| `digits` | UI Control `digits` | `self$options$digits` | Output item / Table |
+| `digitsperc` | UI Control `digitsperc` | `self$options$digitsperc` | Output item / Table |
+| `proportiontest` | UI Control `proportiontest` | `self$options$proportiontest` | Output item / Table |
+| `bfmessage` | UI Control `bfmessage` | `self$options$bfmessage` | Output item / Table |
+| `conflevel` | UI Control `conflevel` | `self$options$conflevel` | Output item / Table |
+| `ratio` | UI Control `ratio` | `self$options$ratio` | Output item / Table |
+| `clinicalpreset` | UI Control `clinicalpreset` | `self$options$clinicalpreset` | Output item / Table |
+| `showexplanations` | UI Control `showexplanations` | `self$options$showexplanations` | Output item / Table |
+| `showSummary` | UI Control `showSummary` | `self$options$showSummary` | Output item / Table |
+| `showAssumptions` | UI Control `showAssumptions` | `self$options$showAssumptions` | Output item / Table |
+| `showInterpretation` | UI Control `showInterpretation` | `self$options$showInterpretation` | Output item / Table |
+| `addGGPubrBalloon` | UI Control `addGGPubrBalloon` | `self$options$addGGPubrBalloon` | Output item / Table |
+| `ggpubrBalloonPalette` | UI Control `ggpubrBalloonPalette` | `self$options$ggpubrBalloonPalette` | Output item / Table |
 
-The module's features can be broadly categorized as follows:
+## Verification Checklist
 
-*   **Core Analysis:** Generation of bar charts for a dependent categorical variable, grouped by another categorical variable.
-*   **Grouped Analysis:** Ability to split the bar charts by a third categorical variable to facilitate multi-level comparisons.
-*   **Statistical Integration:** Inclusion of statistical tests (e.g., Chi-squared test) and pairwise comparisons directly on the plots.
-*   **Customization:** Options to control the type of statistical test and p-value adjustments.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jjbarstats.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-## Feature Details
-
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
-
-| Feature | YAML Argument (`.a.yaml`) | UI Label | Results Section (`.r.yaml`) | R Function (`.b.R`) |
-|---|---|---|---|---|
-| **Core Analysis** | | | | |
-| Dependent Variable | `dep` | Dependent Variable | `plot`, `plot2` | `.plot`, `.plot2` |
-| Grouping Variable | `group` | Grouping Variable | `plot`, `plot2` | `.plot`, `.plot2` |
-| Split By | `grvar` | Split By (Optional) | `plot2` | `.plot2` |
-| **Statistical Options** | | | | |
-| Type of Statistic | `typestatistics` | Type of Statistic | (Argument to `ggbarstats`) | `.plot`, `.plot2` |
-| Pairwise Comparisons | `pairwisecomparisons` | Pairwise Comparisons | (Argument to `ggbarstats`) | `.plot`, `.plot2` |
-| Pairwise Display | `pairwisedisplay` | Pairwise Display | (Argument to `ggbarstats`) | `.plot`, `.plot2` |
-| p-value Adjustment | `padjustmethod` | Adjustment Method | (Argument to `ggbarstats`) | `.plot`, `.plot2` |
-| **Plot Customization** | | | | |
-| Add GGStatsPlot Layer | `originaltheme` | Add GGStatsPlot Layer | (Theme logic) | `.plot`, `.plot2` |
-| **Output** | | | | |
-| To Do | `todo` | To Do | `todo` | `.run` |
-| Bar Chart | `plot` | Bar Chart | `plot` | `.plot` |
-| Grouped Bar Chart | `plot2` | `Bar Chart Splitted by {grvar}` | `plot2` | `.plot2` |

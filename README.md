@@ -23,11 +23,11 @@ With **19 distinct analysis types**, jjstatsplot covers everything from baseline
 | **Continuous Distributions** | **Histogram** | `jjhistostats` | Distribution visualization with Shapiro-Wilk normality testing, parametric/robust/Bayesian central tendency, and density overlays. |
 | **Continuous vs Continuous** | **Scatter Plot** | `jjscatterstats` | Pairwise association with Pearson/Spearman/robust correlation coefficients, regression fits, and marginal distribution plots. |
 | **Continuous vs Continuous** | **Correlation Matrix** | `jjcorrmat` | Multi-variable correlation matrices displaying pairwise correlation strength, significance markers, and clustering. |
-| **Continuous vs Continuous** | **Hull Plot** | `hullplot` | Bivariate scatter with convex polygonal hull boundaries highlighting distinct clinical clusters and group separation. |
-| **Group Comparisons** | **Between-Groups Box-Violin** | `jjbetweenstats` | Group comparison with violin plots, boxplots, raw data points, one-way ANOVA / Kruskal-Wallis, post-hoc tests, and effect sizes (eta-squared, Cohen's d). |
-| **Group Comparisons** | **Within-Subjects Box-Violin** | `jjwithinstats` | Repeated measures and matched-pair comparison using repeated measures ANOVA or Friedman tests with paired trajectory lines. |
-| **Group Comparisons** | **Horizontal Dot Plot** | `jjdotplotstats` | Horizontal box-violin mean comparison across categorical factors with detailed effect sizes and confidence intervals. |
-| **Group Comparisons** | **Dot Chart** | `jjdotchart` | Cleveland-style dot charts comparing observed group summaries against reference values or predefined clinical benchmarks. |
+| **Continuous vs Continuous** | **Hull Plot** | `hullplot` | Bivariate scatter with concave or convex polygonal hull boundaries (`ggforce::geom_mark_hull`) highlighting distinct clinical clusters and group separation. |
+| **Group Comparisons** | **Between-Groups Box-Violin** | `jjbetweenstats` | Group comparison with violin plots, boxplots, raw data points, one-way ANOVA / Kruskal-Wallis / trimmed-means / Bayesian tests, post-hoc tests, and effect sizes. |
+| **Group Comparisons** | **Within-Subjects Box-Violin** | `jjwithinstats` | Repeated measures and matched-pair comparison using repeated measures ANOVA, Friedman, trimmed-means, or Bayesian tests with paired trajectory lines. |
+| **Group Comparisons** | **Horizontal Box-Violin Comparison** | `jjdotplotstats` | Horizontal distribution and group-mean comparison across categorical factors with parametric, nonparametric, robust, and Bayesian statistics. |
+| **Group Comparisons** | **Dot Chart** | `jjdotchart` | Cleveland-style dot charts with Student-t, Yuen trimmed-mean, or bootstrap confidence intervals comparing group summaries against clinical benchmarks. |
 | **Categorical Associations** | **Bar Charts** | `jjbarstats` | Frequency comparisons with Pearson Chi-square, Fisher's exact test, Cramer's V effect size, and natural language summary annotations. |
 | **Categorical Associations** | **Pie Charts** | `jjpiestats` | Proportion visualization with chi-square goodness-of-fit testing for composition analysis. |
 | **Categorical Associations** | **Segmented Total Bar** | `jjsegmentedtotalbar` | Stacked proportion bars reporting both segment-level and aggregate total category statistics. |
@@ -47,7 +47,7 @@ With **19 distinct analysis types**, jjstatsplot covers everything from baseline
 - **Statistical Paradigms**: Switch seamlessly between parametric, non-parametric, robust, and Bayesian statistical frameworks.
 - **Grouped & Faceted Analysis**: Automatic multi-panel faceting by secondary clinical factors.
 - **Theme & Aesthetic Control**: Choose between native jamovi styling or ggstatsplot's color palettes and typography.
-- **Reproducibility**: All GUI interactions generate clean, reproducible R code using underlying tidyverse and ggstatsplot idioms.
+- **Reproducibility**: All GUI analyses run directly in R via `jjstatsplot::<analysis>()` calls (with jamovi Syntax Mode support and explicit random seeds for resampled/Bayesian statistics).
 
 ---
 
@@ -55,7 +55,7 @@ With **19 distinct analysis types**, jjstatsplot covers everything from baseline
 
 ### In jamovi (Recommended)
 
-1. Open **jamovi** (>= 2.6).
+1. Open **jamovi** (>= 2.7.27).
 2. Click **Modules** (top right) → **jamovi library**.
 3. Search for **jjstatsplot**.
 4. Click **Install**.
@@ -79,28 +79,28 @@ jjstatsplot::jjhistostats(
   data = iris,
   dep = "Sepal.Length",
   xlab = "Sepal Length (cm)",
-  results.subtitle = TRUE
+  resultssubtitle = TRUE
 )
 
-# 2. Between-group box-violin comparison with ANOVA/Kruskal-Wallis
+# 2. Between-group box-violin comparison with Kruskal-Wallis test
 jjstatsplot::jjbetweenstats(
-  data = mtcars,
+  data = transform(mtcars, cyl = factor(cyl)),
   dep = "mpg",
   group = "cyl",
-  type = "nonparametric"
+  typestatistics = "nonparametric"
 )
 
-# 3. Correlation matrix with significance levels
+# 3. Correlation matrix with significance markers
 jjstatsplot::jjcorrmat(
   data = mtcars,
-  vars = vars(mpg, hp, wt, qsec)
+  dep = c("mpg", "hp", "wt", "qsec")
 )
 
-# 4. Raincloud plot combining density, boxplot, and points
+# 4. Raincloud plot combining half-density, boxplot, and raw observations
 jjstatsplot::raincloud(
   data = iris,
-  dep = "Sepal.Width",
-  group = "Species"
+  dep_var = "Sepal.Width",
+  group_var = "Species"
 )
 ```
 
@@ -118,6 +118,18 @@ jjstatsplot::raincloud(
 ## 📄 Citation
 
 If you use jjstatsplot in your research, please cite:
+
+```bibtex
+@software{balci2026jjstatsplot,
+  title   = {jjstatsplot: Statistical Visualizations for jamovi},
+  author  = {Serdar Balci},
+  year    = {2026},
+  version = {1.1.6},
+  url     = {https://www.serdarbalci.com/jjstatsplot/}
+}
+```
+
+And the umbrella ClinicoPath project:
 
 ```bibtex
 @manual{balci2026clinicopath,

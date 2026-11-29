@@ -218,34 +218,34 @@ ggstatsplot::grouped_gghistostats to generate statistical histograms with
 optional clinical interpretation and ggpubr diagnostic plots.
 }
 \examples{
-\dontrun{
-# Load bundled test dataset
-data(jjhistostats_test)
+\donttest{
+# Load bundled dataset
+data(histopathology)
 
 # Basic histogram with parametric one-sample test
 jjhistostats(
-  data = jjhistostats_test,
-  dep = "age_years",
+  data = histopathology,
+  dep = "Age",
   typestatistics = "parametric",
   resultssubtitle = TRUE
 )
 
 # Multiple histograms with centrality line
 jjhistostats(
-  data = jjhistostats_test,
-  dep = c("age_years", "tumor_size_mm", "bmi"),
+  data = histopathology,
+  dep = c("Age", "OverallTime", "MeasurementA"),
   centralityline = TRUE,
   resultssubtitle = TRUE
 )
 
-# Grouped histogram by disease stage
+# Grouped histogram by study group
 jjhistostats(
-  data = jjhistostats_test,
-  dep = "psa_level",
-  grvar = "disease_stage",
+  data = histopathology,
+  dep = "Age",
+  grvar = "Group",
   typestatistics = "nonparametric",
   changebinwidth = TRUE,
-  binwidth = 2.0
+  binwidth = 5.0
 )
 }
 }

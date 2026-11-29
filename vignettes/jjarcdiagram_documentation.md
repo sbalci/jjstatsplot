@@ -1,38 +1,43 @@
-# Arc Diagram Analysis Documentation
+# Arc Diagram - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Arc Diagram Analysis module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jjarcdiagram`
+- **Module**: `JJStatsPlotT`
 
-The Arc Diagram Analysis module is a powerful tool for visualizing relationships and connections between entities. It provides a wide range of statistical analyses and visualizations to explore network structures and patterns.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `source` | UI Control `source` | `self$options$source` | Output item / Table |
+| `target` | UI Control `target` | `self$options$target` | Output item / Table |
+| `weight` | UI Control `weight` | `self$options$weight` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `analysisPreset` | UI Control `analysisPreset` | `self$options$analysisPreset` | Output item / Table |
+| `showNodes` | UI Control `showNodes` | `self$options$showNodes` | Output item / Table |
+| `nodeSize` | UI Control `nodeSize` | `self$options$nodeSize` | Output item / Table |
+| `nodeSizeValue` | UI Control `nodeSizeValue` | `self$options$nodeSizeValue` | Output item / Table |
+| `sortNodes` | UI Control `sortNodes` | `self$options$sortNodes` | Output item / Table |
+| `sortDecreasing` | UI Control `sortDecreasing` | `self$options$sortDecreasing` | Output item / Table |
+| `horizontal` | UI Control `horizontal` | `self$options$horizontal` | Output item / Table |
+| `arcWidth` | UI Control `arcWidth` | `self$options$arcWidth` | Output item / Table |
+| `arcWidthValue` | UI Control `arcWidthValue` | `self$options$arcWidthValue` | Output item / Table |
+| `arcTransparency` | UI Control `arcTransparency` | `self$options$arcTransparency` | Output item / Table |
+| `directed` | UI Control `directed` | `self$options$directed` | Output item / Table |
+| `aggregateEdges` | UI Control `aggregateEdges` | `self$options$aggregateEdges` | Output item / Table |
+| `weightMode` | UI Control `weightMode` | `self$options$weightMode` | Output item / Table |
+| `arcColorMode` | UI Control `arcColorMode` | `self$options$arcColorMode` | Output item / Table |
+| `colorByGroup` | UI Control `colorByGroup` | `self$options$colorByGroup` | Output item / Table |
+| `showStats` | UI Control `showStats` | `self$options$showStats` | Output item / Table |
+| `showLegend` | UI Control `showLegend` | `self$options$showLegend` | Output item / Table |
+| `labelSize` | UI Control `labelSize` | `self$options$labelSize` | Output item / Table |
+| `plotTitle` | UI Control `plotTitle` | `self$options$plotTitle` | Output item / Table |
+| `showSummary` | UI Control `showSummary` | `self$options$showSummary` | Output item / Table |
+| `showAssumptions` | UI Control `showAssumptions` | `self$options$showAssumptions` | Output item / Table |
+| `showGlossary` | UI Control `showGlossary` | `self$options$showGlossary` | Output item / Table |
 
-The module's features can be broadly categorized as follows:
+## Verification Checklist
 
-*   **Core Arc Diagram Analysis:** Basic statistics and visualizations to understand the structure of the network.
-*   **Advanced Layout Options:** Customization options for the visual representation of the arc diagram.
-*   **Node and Edge Properties:** Analysis of attributes associated with nodes and edges in the network.
-*   **Interactive Features:** Tools for exploring and manipulating the arc diagram.
-*   **Export Options:** Capabilities to save the generated diagrams in various formats.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jjarcdiagram.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-## Feature Details
-
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
-
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Analysis**                |                                |                                        |                                     |                                      |
-| Nodes                            | `nodes`                        | Nodes                                  | `arcDiagramOverview`                | `.calculateArcDiagram`               |
-| Edges                            | `edges`                        | Edges                                  | `arcDiagramOverview`                | `.calculateArcDiagram`               |
-| Node Labels                      | `nodeLabels`                   | Node Labels                            | `arcDiagramOverview`                | `.calculateArcDiagram`               |
-| Edge Weights                     | `edgeWeights`                  | Edge Weights                           | `arcDiagramOverview`                | `.calculateArcDiagram`               |
-| **Visualization Options**        |                                |                                        |                                     |                                      |
-| Show Arc Diagram                 | `showArcDiagram`               | Show Arc Diagram                       | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| Layout Type                      | `layoutType`                   | Layout Type                            | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| Node Color By                    | `nodeColorBy`                  | Node Color By                          | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| Edge Color By                    | `edgeColorBy`                  | Edge Color By                          | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| Node Size By                     | `nodeSizeBy`                   | Node Size By                           | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| Edge Thickness By                | `edgeThicknessBy`              | Edge Thickness By                      | `arcDiagramPlot`                    | `.plotArcDiagram`                    |
-| **Advanced Features**            |                                |                                        |                                     |                                      |
-| Centrality Measures              | `calculateCentrality`          | Calculate Centrality Measures          | `centralityResults`                 | `.calculateCentrality`               |
-| Community Detection              | `performCommunityDetection`    | Perform Community Detection            | `communityDetectionResults`         | `.performCommunityDetection`         |
-| Export Plot                      | `exportPlot`                   | Export Plot                            | `exportOptions`                     | `.exportArcDiagram`                  |

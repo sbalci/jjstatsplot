@@ -1,11 +1,11 @@
 ---
-title: "Use jjstatsplot in R"
-author: "ClinicoPath Development Team"
-date: "`r Sys.Date()`"
+title: "Using jjstatsplot in R"
+author: "Serdar Balci (ClinicoPath Project)"
+date: "2026-11-29"
 output: html_document
 ---
 
-```{r, include = FALSE}
+```{r setup, include=FALSE}
 knitr::opts_chunk$set(
   echo = TRUE,
   eval = FALSE,
@@ -14,80 +14,67 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
+# Using jjstatsplot Directly in R
+
+Every analysis available in the jamovi **JJStatsPlot** ribbon is also an exported R function in the `jjstatsplot` package. Calling any function returns a `jmvcore::ResultsGroup` object containing the rendered plots, summary tables, interpretation panels, and notices.
+
+```{r load}
 library(jjstatsplot)
 ```
 
+## Complete Function Reference (19 Shipped Analyses)
 
-All functions
+| Function | jamovi Menu Path | Primary Use |
+| :--- | :--- | :--- |
+| `jjhistostats()` | Distribution -> Histogram | Univariate distribution & one-sample test |
+| `jjridges()` | Distribution -> Advanced Ridge Plot | Multi-group ridgeline densities |
+| `jwaffle()` | Distribution -> Waffle Charts | Unit-square categorical proportions |
+| `jjbetweenstats()` | Categorical vs Continuous -> Box-Violin Plots to Compare Between Groups | Independent-group comparisons |
+| `jjwithinstats()` | Categorical vs Continuous -> Box-Violin Plots to Compare Within Groups | Paired / repeated-measures comparisons (wide format) |
+| `jjdotplotstats()` | Categorical vs Continuous -> Horizontal Box-Violin Comparison | Horizontal group-mean comparisons |
+| `jjdotchart()` | Categorical vs Continuous -> Dot Chart (Summary vs Reference Value) | Group summaries vs clinical reference value |
+| `raincloud()` | Categorical vs Continuous -> Raincloud Plot | Half-density + boxplot + raw points |
+| `advancedraincloud()` | Categorical vs Continuous -> Advanced Raincloud Plot | Longitudinal & clinical raincloud plots |
+| `lollipop()` | Categorical vs Continuous -> Lollipop Chart | Ranked categorical comparisons |
+| `jjscatterstats()` | Continuous vs Continuous -> Scatter Plot | Bivariate correlation & marginal distributions |
+| `jjcorrmat()` | Continuous vs Continuous -> Correlation Matrix | Multi-variable zero-order / partial correlation matrix |
+| `hullplot()` | Continuous vs Continuous -> Hull Plot | Bivariate clusters with concave/convex hulls |
+| `jjbarstats()` | Categorical vs Categorical -> Bar Charts | Contingency bar charts with statistical tests |
+| `jjpiestats()` | Categorical vs Categorical -> Pie Charts | Pie/donut charts with goodness-of-fit or association tests |
+| `jjsegmentedtotalbar()` | Categorical vs Categorical -> Segmented Total Bar Charts | 100% stacked composition charts & count tests |
+| `linechart()` | Lines -> Line Chart | Time-series and trend plots (numeric, factor, Date/POSIXt) |
+| `jjarcdiagram()` | Network -> Arc Diagram | Weighted/unweighted network arc diagrams |
+| `statsplot2()` | All-In-One -> Automatic Plot Selection | Automatic chart selection by variable type |
 
-jjbarstats()
-	
+## Bundled Datasets
 
-Bar Charts
+```r
+data("histopathology", package = "jjstatsplot")
+data("hullplot_clinical_data", package = "jjstatsplot")
+data("categorical_quality_data", package = "jjstatsplot")
+```
 
-jjbarstatsClass
-	
+## Accessing Result Elements in R
 
-Bar Charts
+```r
+res <- jjstatsplot::jjbetweenstats(
+  data = histopathology,
+  dep = "Age",
+  group = "Group",
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
+)
 
-jjbetweenstats()
-	
+# Inspect the main plot (prints in interactive R sessions)
+res$plot
 
-Box-Violin Plots to Compare Between Groups
-
-jjbetweenstatsClass
-	
-
-Violin Plots to Compare Between Groups
-
-jjcorrmat()
-	
-
-Correlation Matrix
-
-jjcorrmatClass
-	
-
-Correlation Matrix
-
-jjdotplotstats()
-	
-
-Dot Chart
-
-jjdotplotstatsClass
-	
-
-Dot Chart
-
-jjhistostats()
-	
-
-Histogram
-
-jjhistostatsClass
-	
-
-Histogram
-
-jjpiestats()
-	
-
-Pie Charts
-
-jjpiestatsClass
-	
-
-Pie Charts
-
-jjscatterstats()
-	
-
-Scatter Plot
-
-jjscatterstatsClass
-	
-
-Scatter Plot
-
+# When grvar (Split By) is supplied, grouped plots live in res$plot2
+res_grouped <- jjstatsplot::jjbetweenstats(
+  data = histopathology,
+  dep = "Age",
+  group = "Grade_Level",
+  grvar = "Sex",
+  typestatistics = "nonparametric"
+)
+res_grouped$plot2
+```

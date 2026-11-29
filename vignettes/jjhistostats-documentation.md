@@ -1,384 +1,294 @@
-# jjhistostats Function Documentation
+# Histogram (`jjhistostats`) - Developer Documentation
+
+> Companion documents in this suite: [Feature Mapping](jjhistostats_documentation.md) | [Testing Checklist](testing_jjhistostats.md) | [Comprehensive Vignette](jjstatsplot-jjhistostats-comprehensive.Rmd)
 
 ## 1. Overview
 
 - **Function**: `jjhistostats`
+- **Title**: Histogram
+- **Version**: `1.1.7` (`jas: 1.2`, `jrs: 1.1`, `jus: 3.0`)
+- **Module / Menu Group**: `JJStatsPlotT` (test slot for `JJStatsPlot`; subgroup `Distribution`)
 - **Files**:
-  - `jamovi/jjhistostats.u.yaml` — UI
-  - `jamovi/jjhistostats.a.yaml` — Options
-  - `R/jjhistostats.b.R` — Backend
-  - `jamovi/jjhistostats.r.yaml` — Results
-- **Summary**: The jjhistostats function creates statistical histograms with clinical interpretation for continuous variables. It wraps ggstatsplot functions to provide distribution analysis with normality tests, centrality measures, and clinical context for biomarker, lab value, and patient characteristic analysis.
+  - `jamovi/jjhistostats.u.yaml` — User Interface definition
+  - `jamovi/jjhistostats.a.yaml` — Analysis options & schema definition
+  - `R/jjhistostats.b.R` — Backend R6 implementation (`jjhistostatsClass`)
+  - `jamovi/jjhistostats.r.yaml` — Results layout & output schemas
+  - `jamovi/js/jjhistostats.events.js` — Client-side UI event handlers (clinical presets, validation clamps, complementary colors)
+- **Summary**: `jjhistostats` wraps `ggstatsplot::gghistostats()` and `ggpubr` (`gghistogram`, `ggdensity`, `ggqqplot`, `ggecdf`) to produce single-variable, multi-variable, and grouped histograms with optional one-sample location tests (parametric Student *t* + exact Hedges' *g*, nonparametric Wilcoxon signed-rank + rank-biserial *r*, robust bootstrap-*t* on trimmed means, and Bayesian one-sample *t*-test), clinical presets, severity-ranked clinical/statistical warnings, and plain-language clinical interpretation.
+
+### 1a. Changelog
+
+- **Date**: 2026-11-24
+- **Summary**:
+  - Refreshed and deduplicated the full documentation suite against active schemas (`version: '1.1.7'`) and verified backend behavior (515 passing automated tests).
+  - Documented all 40 non-data options, including `seed`, `alternative`, `trimlevel`, `bfprior`, and `originaltheme` that were absent from the 2026-08-29 baseline.
+  - Updated result titles, `clearWith` dependencies, density-scale alignment in `ggpubr`, clinical preset non-clobbering rules, and statistical edge-case guards (`n < 3`, zero Winsorized variance, directional Bayes log-scale overflow protection, exact-zero Wilcoxon ties, `addNA()` grouping levels).
+- **Changes**:
+  - **Options**: Added `seed`, `alternative`, `trimlevel`, `bfprior`, `originaltheme`; tightened `conf.level` bounds to `[0.5, 0.999]`; fixed `binwidth` documentation to `(max(x) - min(x)) / sqrt(N)`; uncommented `R: usage:` examples referencing `jjhistostats_test`; switched `description: main:` to folded `>` scalar.
+  - **Backend**: Added `.cleanGgtheme()`, `.buildOneSidedRobustExpr()`, `.buildDirectionalBayesExpr()`, `.patchRobustZeroP()`, `.formatConfPct()`, `.formatPWithOp()`, `private$.statsComputed` seed-caption gating, non-clobbering `.applyClinicalPreset()`, `max_bins = 5000` preset-aware guard, `n < 3` and `WRS2::trimse() <= 0` guards, `y = "density"` in `.plotGGPubr`/`.plotGGPubr2`, and pre-`todo` validation before `jmvcore::reject()`.
+  - **Results schema**: Fixed `plot2` title to `` `Histogram Split by ${grvar}` ``; added `addDistributionDiagnostics` to top-level `clearWith:`; added `plotwidth`/`plotheight` to `ggpubrPlot`/`ggpubrPlot2` `clearWith:`; verified `requiresData: true` on all 7 `Image` outputs and 8/8 `refs:` in `jamovi/00refs.yaml`.
+  - **Diagrams**: Updated Mermaid flowchart and focused execution-flow diagrams to reflect `.init()`, `.validateInputs()`, `.prepareData()`, `.applyClinicalPreset()`, and multi-renderer flow.
+
+---
 
 ## 2. UI Controls → Options Map
 
-| UI Control | Type | Label | Binds to Option | Defaults & Constraints | Visibility/Enable Rules |
-|------------|------|-------|----------------|----------------------|-------------------------|
-| dep | VariablesListBox | Variables | dep | suggested: continuous, permitted: numeric | Always visible |
-| grvar | VariablesListBox | Split By (Optional) | grvar | maxItemCount: 1, suggested: ordinal/nominal | Always visible |
-| clinicalPreset | ComboBox | Clinical Presets | clinicalPreset | default: custom | Events: onChange_clinicalPreset |
-| typestatistics | ComboBox | Statistical Analysis | typestatistics | default: parametric | Events: onChange_typestatistics |
-| test.value | TextBox | Test Value | test.value | default: 0, format: number | Events: onChange_test_value |
-| conf.level | TextBox | Confidence Level | conf.level | default: 0.95, min: 0, max: 1 | Events: onChange_conf_level |
-| bf.message | CheckBox | Bayes Factor Message | bf.message | default: false | Always visible |
-| digits | TextBox | Decimal Places | digits | default: 2, min: 0, max: 5 | Events: onChange_digits |
-| title | TextBox | Plot Title | title | default: '', format: string | Always visible |
-| subtitle | TextBox | Plot Subtitle | subtitle | default: '', format: string | Always visible |
-| caption | TextBox | Plot Caption | caption | default: '', format: string | Always visible |
-| xlab | TextBox | X-axis Label | xlab | default: '', format: string | Always visible |
-| resultssubtitle | CheckBox | Statistical Results | resultssubtitle | default: false | Always visible |
-| showInterpretation | CheckBox | Show Clinical Interpretation | showInterpretation | default: false | Always visible |
-| changebinwidth | CheckBox | Change Bin Width | changebinwidth | default: false | Always visible |
-| binwidth | TextBox | Bin Width | binwidth | default: 1.1, format: number | Enable: changebinwidth |
-| binfill | TextBox | Bin Fill Color | binfill | default: 'skyblue' | Events: onChange_binfill |
-| bincolor | TextBox | Bin Border Color | bincolor | default: 'black' | Always visible |
-| binalpha | TextBox | Bin Transparency | binalpha | default: 0.7, min: 0, max: 1 | Events: onChange_binalpha |
-| centralityline | CheckBox | Centrality Line | centralityline | default: false | Always visible |
-| centralitytype | ComboBox | Centrality Type | centralitytype | default: default | Enable: centralityline |
-| centralitylinecolor | TextBox | Centrality Line Color | centralitylinecolor | default: 'blue' | Enable: centralityline |
-| centralitylinewidth | TextBox | Centrality Line Width | centralitylinewidth | default: 1, min: 0.1, max: 5 | Enable: centralityline |
-| centralitylinetype | ComboBox | Centrality Line Type | centralitylinetype | default: dashed | Enable: centralityline |
-| plotwidth | TextBox | Plot Width | plotwidth | default: 600, min: 300, max: 1200 | Events: onChange_plotwidth |
-| plotheight | TextBox | Plot Height | plotheight | default: 450, min: 300, max: 800 | Events: onChange_plotheight |
+All 40 non-data `.a.yaml` options bind 1:1 to controls in `jamovi/jjhistostats.u.yaml`.
 
-## 3. Options Reference (.a.yaml)
+| CollapseBox / Section | UI Control (`type`, `name`) | Label / Title | Binds to Option | Defaults & Constraints | Enable / Event Rules |
+|---|---|---|---|---|---|
+| Top (`VariableSupplier`) | `VariablesListBox` `dep` | Variables | `dep` | `Variables`, `suggested: [continuous]`, `permitted: [numeric]` | Required target |
+| Top (`VariableSupplier`) | `VariablesListBox` `grvar` | Split by (optional) | `grvar` | `Variable`, `default: NULL`, `maxItemCount: 1`, `permitted: [factor]` | Optional target |
+| Analysis Options | `ComboBox` `clinicalPreset` | Clinical preset | `clinicalPreset` | `custom` \| `lab_values` \| `biomarkers` \| `patient_chars` \| `pathology_scores` | `change: onChange_clinicalPreset` |
+| Analysis Options | `ComboBox` `typestatistics` | Type of statistic | `typestatistics` | `parametric` \| `nonparametric` \| `robust` \| `bayes` | `change: onChange_typestatistics` |
+| Analysis Options | `TextBox` `seed` | Random seed | `seed` | `Integer`, `default: 20250101` | Always enabled |
+| Analysis Options | `CheckBox` `resultssubtitle` | Statistical results | `resultssubtitle` | `Bool`, `default: false` | Gates stats options |
+| Analysis Options | `CheckBox` `enableOneSampleTest` | Custom null value | `enableOneSampleTest` | `Bool`, `default: false` | Gates `test.value` |
+| Analysis Options | `TextBox` `test.value` | Test value | `test.value` | `Number`, `default: 0` | `enable: (enableOneSampleTest)` |
+| Analysis Options | `TextBox` `conf.level` | Confidence level | `conf.level` | `Number`, `default: 0.95`, `[0.5, 0.999]` | `enable: (resultssubtitle)` (no JS event — dotted name) |
+| Analysis Options | `CheckBox` `bf.message` | Bayes factor | `bf.message` | `Bool`, `default: false` | `enable: (resultssubtitle)` |
+| Analysis Options | `TextBox` `digits` | Decimal places | `digits` | `Integer`, `default: 2`, `[0, 5]` | `enable: (resultssubtitle)`, `change: onChange_digits` |
+| Analysis Options | `CheckBox` `showInterpretation` | Clinical interpretation | `showInterpretation` | `Bool`, `default: false` | Always enabled |
+| Analysis Options | `ComboBox` `alternative` | Test direction | `alternative` | `two.sided` \| `greater` \| `less` | `enable: (resultssubtitle)` |
+| Analysis Options | `TextBox` `trimlevel` | Trim proportion | `trimlevel` | `Number`, `default: 0.2`, `[0, 0.4]` | `enable: (typestatistics:robust \|\| centralitytype:robust)` |
+| Analysis Options | `TextBox` `bfprior` | Bayes prior scale | `bfprior` | `Number`, `default: 0.707`, `[0.1, 2]` | Always enabled (used by `bayes` and parametric `bf.message`) |
+| Histogram | `CheckBox` `changebinwidth` | Manual bin width | `changebinwidth` | `Bool`, `default: false` | Gates `binwidth` |
+| Histogram | `TextBox` `binwidth` | Bin width | `binwidth` | `Number`, `default: 1.1` (`> 0`) | `enable: (changebinwidth)`, `change: onChange_binwidth` |
+| Histogram | `TextBox` `binfill` | Bin fill color | `binfill` | `String`, `default: 'skyblue'` | `change: onChange_binfill` |
+| Histogram | `TextBox` `bincolor` | Bin border color | `bincolor` | `String`, `default: 'black'` | Always enabled |
+| Histogram | `TextBox` `binalpha` | Bin transparency | `binalpha` | `Number`, `default: 0.7`, `[0, 1]` | `change: onChange_binalpha` |
+| Centrality Line | `CheckBox` `centralityline` | Centrality line | `centralityline` | `Bool`, `default: false` | Gates centrality controls |
+| Centrality Line | `ComboBox` `centralitytype` | Centrality measure | `centralitytype` | `default` \| `parametric` \| `nonparametric` \| `robust` \| `bayes` | `enable: (centralityline)` |
+| Centrality Line | `TextBox` `centralitylinecolor` | Centrality line color | `centralitylinecolor` | `String`, `default: 'blue'` | `enable: (centralityline)` |
+| Centrality Line | `TextBox` `centralitylinewidth` | Centrality line width | `centralitylinewidth` | `Number`, `default: 1`, `[0.1, 5]` | `enable: (centralityline)`, `change: onChange_centralitylinewidth` |
+| Centrality Line | `ComboBox` `centralitylinetype` | Centrality line type | `centralitylinetype` | `solid` \| `dashed` \| `dotted` \| `dotdash` \| `longdash` \| `twodash` | `enable: (centralityline)` |
+| Plot Labels | `TextBox` `title` | Plot title | `title` | `String`, `default: ''` | Always enabled |
+| Plot Labels | `TextBox` `subtitle` | Plot subtitle | `subtitle` | `String`, `default: ''` | `enable: (!resultssubtitle)` |
+| Plot Labels | `TextBox` `caption` | Plot caption | `caption` | `String`, `default: ''` | Always enabled |
+| Plot Labels | `TextBox` `xlab` | X-axis label | `xlab` | `String`, `default: ''` | Always enabled |
+| Plot Size and Theme | `TextBox` `plotwidth` | Plot width | `plotwidth` | `Integer`, `default: 600`, `[300, 1200]` | `change: onChange_plotwidth` |
+| Plot Size and Theme | `TextBox` `plotheight` | Plot height | `plotheight` | `Integer`, `default: 450`, `[300, 800]` | `change: onChange_plotheight` |
+| Plot Size and Theme | `CheckBox` `originaltheme` | Original ggstatsplot theme | `originaltheme` | `Bool`, `default: false` | Always enabled |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `addGGPubrPlot` | Publication-ready histogram | `addGGPubrPlot` | `Bool`, `default: false` | Gates ggpubr histogram options |
+| Publication-Ready Plots (ggpubr) | `TextBox` `ggpubrPalette` | Fill color | `ggpubrPalette` | `String`, `default: '#0073C2FF'` | `enable: (addGGPubrPlot)` |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `ggpubrAddDensity` | Density curve | `ggpubrAddDensity` | `Bool`, `default: false` | `enable: (addGGPubrPlot)` |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `ggpubrAddMean` | Mean line | `ggpubrAddMean` | `Bool`, `default: false` | `enable: (addGGPubrPlot)` |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `addDistributionDiagnostics` | Distribution diagnostics | `addDistributionDiagnostics` | `Bool`, `default: false` | Gates density/QQ/ECDF controls |
+| Publication-Ready Plots (ggpubr) | `TextBox` `ggpubrDensityColor` | Density plot fill color | `ggpubrDensityColor` | `String`, `default: '#0073C2FF'` | `enable: (addDistributionDiagnostics)` |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `ggpubrShowQQ` | QQ plot | `ggpubrShowQQ` | `Bool`, `default: false` | `enable: (addDistributionDiagnostics)` |
+| Publication-Ready Plots (ggpubr) | `CheckBox` `ggpubrShowECDF` | ECDF plot | `ggpubrShowECDF` | `Bool`, `default: false` | `enable: (addDistributionDiagnostics)` |
 
-| Name | Type | Default | Description | Downstream Effects |
-|------|------|---------|-------------|-------------------|
-| **data** | Data | — | The data frame | Source data for all analysis |
-| **dep** | Variables | — | One or more continuous numeric variables for histograms | Determines number of plots, validated in `.validateInputs()`, iterated in `.plot()` |
-| **grvar** | Variable | — | Optional grouping variable for comparison | Enables grouped_gghistostats, adjusts plot2 size in `.init()` |
-| **typestatistics** | List | parametric | Statistical test type (parametric/nonparametric/robust/bayes) | Controls statistical methods in gghistostats, triggers performance warnings for bayes |
-| **centralityline** | Bool | false | Display vertical line at central tendency | Passed to centrality.plotting in gghistostats |
-| **changebinwidth** | Bool | false | Enable manual bin width control | Gates binwidth parameter usage |
-| **binwidth** | Number | 1.1 | Manual bin width for histogram | Only used when changebinwidth=true |
-| **resultssubtitle** | Bool | false | Display statistical results in plot subtitle | Passed to results.subtitle in gghistostats |
-| **showInterpretation** | Bool | false | Generate clinical interpretation | Controls interpretation HTML output generation |
-| **clinicalPreset** | List | custom | Predefined clinical configurations | Triggers events to set multiple options via JavaScript |
-| **test.value** | Number | 0 | Value for one-sample test comparison | Passed to gghistostats for hypothesis testing |
-| **conf.level** | Number | 0.95 | Confidence level for intervals | Used in statistical calculations (0-1 range) |
-| **bf.message** | Bool | false | Display Bayes Factor in subtitle | Controls Bayesian statistics display |
-| **digits** | Integer | 2 | Decimal places in statistics | Controls precision of displayed values |
-| **xlab** | String | '' | Custom x-axis label | Overrides default variable name |
-| **title** | String | '' | Plot title | Main title for histogram |
-| **subtitle** | String | '' | Plot subtitle | Overrides statistical results if provided |
-| **caption** | String | '' | Plot caption | Bottom text for plot |
-| **centralitytype** | List | default | Central tendency measure type | Controls mean/median/trimmed mean display |
-| **binfill** | String | skyblue | Histogram bin fill color | Aesthetic control via bin.args |
-| **bincolor** | String | black | Histogram bin border color | Aesthetic control via bin.args |
-| **binalpha** | Number | 0.7 | Bin transparency (0-1) | Aesthetic control via bin.args |
-| **centralitylinecolor** | String | blue | Centrality line color | Aesthetic via centrality.line.args |
-| **centralitylinewidth** | Number | 1 | Centrality line width | Aesthetic via centrality.line.args |
-| **centralitylinetype** | List | dashed | Line type for centrality | Aesthetic via centrality.line.args |
-| **plotwidth** | Integer | 600 | Plot width in pixels | Sets plot dimensions in `.init()` |
-| **plotheight** | Integer | 450 | Plot height in pixels | Sets plot dimensions in `.init()` |
+---
 
-## 4. Backend Usage (.b.R)
+## 3. Options Reference (`.a.yaml`)
 
-### Key `self$options` References:
+- **Data & Variables**:
+  - `data` (`Data`): Input data frame.
+  - `dep` (`Variables`, numeric): One or more continuous numeric variables; multiple variables stack vertically into multi-panel plots.
+  - `grvar` (`Variable`, factor, default `NULL`): Optional grouping factor for faceted histograms (`plot2`, `ggpubrPlot2`).
+- **Clinical Presets**:
+  - `clinicalPreset` (`List`, default `custom`): Pre-configures `typestatistics`, `centralityline`, `centralitytype`, `resultssubtitle`, `showInterpretation`, `bf.message`, and (for `pathology_scores`) `changebinwidth = TRUE` / `binwidth = 1.0`. In R, `.applyClinicalPreset()` only populates options still at their schema defaults so explicit user overrides are never silently clobbered.
+- **Statistical Analysis & Test Parameters**:
+  - `typestatistics` (`List`, default `parametric`): Selects the one-sample location test (`parametric` Student *t*, `nonparametric` Wilcoxon signed-rank, `robust` bootstrap-*t* on trimmed mean, `bayes` Bayesian one-sample *t*). Does not run a normality test (Shapiro–Wilk is reported separately in clinical warnings and `interpretation`).
+  - `resultssubtitle` (`Bool`, default `false`): Enables the statistical subtitle on `plot`/`plot2`.
+  - `enableOneSampleTest` (`Bool`, default `false`) & `test.value` (`Number`, default `0`): When `enableOneSampleTest` is `TRUE`, `test.value` supplies the null hypothesis value; when `FALSE`, `ggstatsplot` tests against `0` (flagged by a band-1 warning when `resultssubtitle = TRUE`).
+  - `alternative` (`List`, default `two.sided`): Test direction (`two.sided`, `greater`, `less`). One-sided robust uses `.buildOneSidedRobustExpr()` (Phipson–Smyth `(b+1)/(B+1)`, `B = 2000`); directional Bayes uses `.buildDirectionalBayesExpr()` (log-scale `bf@bayesFactor$bf[1]` + unconstrained posterior median/ETI).
+  - `trimlevel` (`Number`, default `0.2`, `[0, 0.4]`): Symmetric tail trimming proportion for `robust` tests and robust centrality lines.
+  - `bfprior` (`Number`, default `0.707`, `[0.1, 2]`): Cauchy prior scale *r* for Bayesian one-sample tests and parametric `bf.message` captions.
+  - `conf.level` (`Number`, default `0.95`, `[0.5, 0.999]`): Confidence / credible interval level formatted without rounding `99.9%` to `100%`.
+  - `bf.message` (`Bool`, default `false`): Displays a Bayes factor caption beneath parametric histograms when `resultssubtitle = TRUE`.
+  - `digits` (`Integer`, default `2`, `[0, 5]`): Decimal places for subtitle statistics.
+  - `seed` (`Integer`, default `20250101`): Seed passed to `withr::with_seed()` for resampling/MCMC paths (`robust`, `bayes`, parametric `bf.message`); stamped in caption only when a statistical test actually ran (`private$.statsComputed`).
+  - `showInterpretation` (`Bool`, default `false`): Displays the `interpretation` HTML panel (descriptives, population-moment skewness $g_1$, Shapiro–Wilk test for $3 \le n \le 5000$, and practical guidance).
+- **Histogram, Centrality, Labels, Sizing & Theme**:
+  - `changebinwidth` (`Bool`, default `false`) & `binwidth` (`Number`, default `1.1`): Manual bin width; automatic width is $(\max(x) - \min(x)) / \sqrt{N_{\text{finite}}}$. Guarded by `max_bins = 5000` (including preset-set binwidths).
+  - `binfill`, `bincolor`, `binalpha` (`skyblue`, `black`, `0.7`): Histogram bar aesthetics.
+  - `centralityline` (`Bool`, default `false`), `centralitytype` (`default`), `centralitylinecolor` (`blue`), `centralitylinewidth` (`1`), `centralitylinetype` (`dashed`): Vertical centrality line configuration.
+  - `xlab`, `title`, `subtitle`, `caption`: Custom labels (`subtitle` is ignored when `resultssubtitle = TRUE` and `caption` when `bf.message` occupies the caption, both disclosed in `todo`).
+  - `plotwidth` (`600`, `[300, 1200]`), `plotheight` (`450`, `[300, 800]`): Pixel dimensions per panel; stacked multi-variable heights scale by `1.15 * length(dep)`.
+  - `originaltheme` (`Bool`, default `false`): Uses `ggstatsplot::theme_ggstatsplot()` instead of jamovi's theme (cleaned via `.cleanGgtheme()` to strip conflicting discrete fill scales).
+- **Publication-Ready `ggpubr` & Diagnostics**:
+  - `addGGPubrPlot` (`false`), `ggpubrPalette` (`#0073C2FF`), `ggpubrAddDensity` (`false`, switches bars to `y = "density"` / `ylab = "Density"`), `ggpubrAddMean` (`false`): Controls `ggpubrPlot` and `ggpubrPlot2`.
+  - `addDistributionDiagnostics` (`false`), `ggpubrDensityColor` (`#0073C2FF`), `ggpubrShowQQ` (`false`), `ggpubrShowECDF` (`false`): Controls `densityPlot`, `qqPlot`, and `ecdfPlot`.
 
-**self$options$dep** (lines 27, 53, 110, 498, 523, 594, 619, 630, 669)
-- **Code Locations**: `.init()`, `.calculateOptionsHash()`, `.prepareData()`, `.run()`, `.plot()`, `.plot2()`
-- **Logic Summary**: Primary variable selection, determines plot count, validation checks
-- **Result Population**: Controls plot generation, interpretation content
+---
 
-**self$options$grvar** (lines 36, 40, 58, 280, 675, 696)
-- **Code Locations**: `.init()`, `.calculateOptionsHash()`, `.generateClinicalWarnings()`, `.plot2()`
-- **Logic Summary**: Optional grouping for comparative analysis
-- **Result Population**: Enables plot2 output, adjusts dimensions
+## 4. Backend Usage (`.b.R`)
 
-**self$options$typestatistics** (lines 59, 301, 466)
-- **Code Locations**: `.calculateOptionsHash()`, `.generatePerformanceWarnings()`, `.prepareOptions()`
-- **Logic Summary**: Controls statistical method selection, triggers Bayesian warnings
-- **Result Population**: Affects subtitle content, performance messages in todo
+Key R6 methods in `R/jjhistostats.b.R` (`jjhistostatsClass`):
 
-**self$options$showInterpretation** (lines 339, 580)
-- **Code Locations**: `.generateClinicalInterpretation()`, `.run()`
-- **Logic Summary**: Gates clinical interpretation generation
-- **Result Population**: Controls interpretation HTML output visibility
+| Method | Options Consumed | Responsibility & Result Population |
+|---|---|---|
+| `.applyClinicalPreset()` / `.option()` | `clinicalPreset`, plus all preset-controlled options | Populates `private$overrides` only for options at schema default; clears overrides on `custom`. |
+| `.init()` | `dep`, `grvar`, `plotwidth`, `plotheight`, `addGGPubrPlot`, `addDistributionDiagnostics` | Computes dynamic panel dimensions for `plot`, `plot2` (guarded `num_levels >= 1`), `ggpubrPlot`, `ggpubrPlot2`, `densityPlot`, `qqPlot`, `ecdfPlot`. |
+| `.validateInputs()` | `dep`, `grvar`, `changebinwidth`, `binwidth` (via `.option()`), `conf.level`, `trimlevel`, `bfprior`, `digits`, `binalpha`, `centralitylinewidth` | Validates numeric types, finite values, $n \ge 3$, positive binwidth, `max_bins <= 5000`, and parameter bounds; returns `list(valid, message)`. |
+| `.prepareData()` | `dep` | Rejects factors via `jmvcore::reject()`, coerces with `jmvcore::toNumeric()`, sanitizes non-finite values to `NA_real_`. |
+| `.prepareOptions()` / `.prepareAesthetics()` | All statistical, label, bin, and centrality options | Normalizes resolved options (honoring `clinicalPreset`) into clean argument lists. |
+| `.buildOneSidedRobustExpr()` | `trimlevel`, `test.value`, `alternative`, `conf.level`, `digits`, `seed` | One-sided bootstrap-*t* on trimmed mean (`B = 2000`, Phipson–Smyth *p*-value, `.formatConfPct()`). |
+| `.buildDirectionalBayesExpr()` | `bfprior`, `test.value`, `alternative`, `conf.level`, `digits`, `seed` | Reads `bf_dir@bayesFactor$bf[1]` directly on log scale; draws posterior from unconstrained `ttestBF()` with finite-draw filter. |
+| `.patchRobustZeroP()` | `digits` | Replaces `WRS2::trimcibt` zero-exceedance floor (`<= 1e-300`) with `p < "0.005"` for all `digits` (`0..5`). |
+| `.generateSingleHistogram()` / `.generateHistogram()` | All `ggstatsplot` options + `dep`, `grvar`, `originaltheme` | Builds single/multi/grouped histograms; enforces `n < 3`, constancy, and `WRS2::trimse() <= 0` guards; tracks `private$.statsComputed`. |
+| `.generateClinicalWarnings()` / `.generatePerformanceWarnings()` | `dep`, `grvar`, `typestatistics`, `resultssubtitle`, `enableOneSampleTest`, `test.value`, `alternative`, `trimlevel`, `bfprior`, `bf.message`, `addDistributionDiagnostics`, `subtitle`, `caption` | Emits severity-ranked warnings (zero-null, Shapiro–Wilk non-normality, Wilcoxon normal approx/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, small *n*/groups, missing data, outliers, pooled diagnostics) into `results$todo`. |
+| `.generateClinicalInterpretation()` | `dep`, `showInterpretation` (via `.option()`) | Populates `results$interpretation` HTML with significant-digit descriptives, $g_1$ skewness, Shapiro–Wilk test (`.formatPWithOp()`), and non-contradictory clinical guidance. |
+| `.run()` | All options | Runs `.applyClinicalPreset()`, renders welcome card when `dep` empty, runs `.validateInputs()` + `jmvcore::reject()` *before* writing `todo`, composes severity-sorted warnings into `results$todo`, updates `results$interpretation`. |
+| `.plot()` / `.plot2()` | All histogram options | Renders `plot` and `plot2` via `withr::with_seed()`, conditionally stamping `"Random seed:"` only when `private$.statsComputed` is `TRUE`. |
+| `.plotGGPubr()` / `.plotGGPubr2()` | `addGGPubrPlot`, `ggpubrPalette`, `ggpubrAddDensity`, `ggpubrAddMean`, `dep`, `grvar` | Renders `ggpubrPlot` and `ggpubrPlot2` using safe `.x`/`.g` columns; enforces `y = "density"` when `ggpubrAddDensity = TRUE`. |
+| `.plotDensity()` / `.plotQQ()` / `.plotECDF()` | `addDistributionDiagnostics`, `ggpubrDensityColor`, `ggpubrShowQQ`, `ggpubrShowECDF`, `dep` | Renders `densityPlot`, `qqPlot`, and `ecdfPlot` using safe `.x` column. |
 
-**self$options$changebinwidth** (lines 60, 221, 471)
-- **Code Locations**: `.calculateOptionsHash()`, `.validateInputs()`, `.prepareOptions()`
-- **Logic Summary**: Determines if manual binwidth is used
-- **Result Population**: Affects histogram bin resolution
+---
 
-**self$options$binwidth** (lines 61, 222, 472)
-- **Code Locations**: `.calculateOptionsHash()`, `.validateInputs()`, `.prepareOptions()`
-- **Logic Summary**: Manual bin width value when enabled
-- **Result Population**: Controls histogram granularity
+## 5. Results Definition (`.r.yaml`)
 
-### Cache System Implementation:
-```r
-# Lines 54-93: MD5 hash-based cache invalidation
-.calculateOptionsHash = function() {
-    options_to_hash <- list(dep, grvar, typestatistics, ...)
-    digest::digest(options_to_hash, algo = "md5")
-}
-```
+| Output ID | Type | Title | Mode / `requiresData` | Visibility Rule | `clearWith` Scope | Population Entry Point |
+|---|---|---|---|---|---|---|
+| `todo` | `Html` | To Do | — | Always visible | Top-level (34 options incl. `addDistributionDiagnostics`) | `.run()` (`setContent()`) |
+| `plot2` | `Image` | ``Histogram Split by ${grvar}`` | raster / `requiresData: true` | `(grvar)` | Top-level | `.plot2()` |
+| `plot` | `Image` | Histogram | raster / `requiresData: true` | Always visible | Top-level | `.plot()` |
+| `interpretation` | `Html` | Clinical Interpretation | — | `(showInterpretation)` | Top-level | `.run()` (`setVisible()` + `setContent()`) |
+| `ggpubrPlot` | `Image` | Publication-Ready Histogram ggpubr | raster / `requiresData: true` | `(addGGPubrPlot)` | `dep`, `ggpubrPalette`, `ggpubrAddDensity`, `ggpubrAddMean`, `plotwidth`, `plotheight` | `.plotGGPubr()` |
+| `ggpubrPlot2` | `Image` | ``Publication-Ready Histogram ggpubr by ${grvar}`` | raster / `requiresData: true` | `(addGGPubrPlot && !is.null(grvar))` | `dep`, `grvar`, `ggpubrPalette`, `ggpubrAddDensity`, `ggpubrAddMean`, `plotheight` | `.plotGGPubr2()` |
+| `densityPlot` | `Image` | Density Plot ggpubr | raster / `requiresData: true` | `(addDistributionDiagnostics)` | `dep`, `ggpubrDensityColor` | `.plotDensity()` |
+| `qqPlot` | `Image` | QQ Plot - Normality Assessment ggpubr | raster / `requiresData: true` | `(addDistributionDiagnostics && ggpubrShowQQ)` | `dep`, `ggpubrDensityColor` | `.plotQQ()` |
+| `ecdfPlot` | `Image` | Empirical CDF ggpubr | raster / `requiresData: true` | `(addDistributionDiagnostics && ggpubrShowECDF)` | `dep`, `ggpubrDensityColor` | `.plotECDF()` |
 
-### Clinical Warnings System:
-```r
-# Lines 229-294: Clinical assumption checking
-.generateClinicalWarnings = function(data, variables) {
-    # Checks: sample size < 30, outliers > 3 MAD, constant values, few unique values
-    # Group size warnings for grouped analysis
-}
-```
+Citations (`refs:` — all 8 verified in `jamovi/00refs.yaml`): `ClinicoPathJamoviModule`, `ggplot2`, `ggstatsplot`, `statsExpressions`, `ggpubr`, `WRS2`, `BayesFactor`, `effectsize`.
 
-### Performance Warnings:
-```r
-# Lines 296-335: Bayesian analysis performance alerts
-if (typestatistics == "bayes" && n_rows > 1000) {
-    "SLOW COMPUTATION WARNING: may take several minutes"
-}
-```
-
-## 5. Results Definition (.r.yaml)
-
-| Output ID | Type | Title | Visibility | Schema/Content |
-|-----------|------|-------|------------|----------------|
-| **todo** | Html | To Do | Always visible | Instructions and warnings HTML |
-| **plot** | Image | Histogram | requiresData: true | Main histogram image, renderFun: .plot |
-| **plot2** | Image | Histogram Splitted by {grvar} | visible: (grvar), requiresData: true | Grouped histogram, renderFun: .plot2 |
-| **interpretation** | Html | Clinical Interpretation | visible: (showInterpretation) | Clinical analysis HTML content |
-
-### Population Entry Points:
-- **todo**: Set via `self$results$todo$setContent()` at lines 102, 462, 502, 537, 543, 569
-- **plot**: Rendered by `.plot()` method (lines 591-662)
-- **plot2**: Rendered by `.plot2()` method (lines 666-744)
-- **interpretation**: Set via `self$results$interpretation$setContent()` at line 583
+---
 
 ## 6. Data Flow Diagram (UI → Options → Backend → Results)
 
 ```mermaid
 flowchart TD
-  subgraph UI[.u.yaml]
-    U1[dep: Variables selector]
-    U2[grvar: Split By selector]
-    U3[clinicalPreset: ComboBox]
-    U4[typestatistics: ComboBox]
-    U5[showInterpretation: CheckBox]
-    U6[centralityline: CheckBox]
-    U7[binwidth: TextBox]
+  subgraph UI["jamovi/jjhistostats.u.yaml + .events.js"]
+    U1["VariablesListBox: dep, grvar"]
+    U2["Analysis Options: clinicalPreset, typestatistics, seed, alternative, test.value, trimlevel, bfprior"]
+    U3["Histogram & Centrality: binwidth, bin*, centrality*, labels, plotwidth/height, originaltheme"]
+    U4["Publication-Ready & Diagnostics: addGGPubrPlot, ggpubr*, addDistributionDiagnostics"]
   end
 
-  subgraph A[.a.yaml Options]
-    A1[dep: Variables list]
-    A2[grvar: Variable]
-    A3[clinicalPreset: List=custom]
-    A4[typestatistics: List=parametric]
-    A5[showInterpretation: Bool=false]
-    A6[centralityline: Bool=false]
-    A7[binwidth: Number=1.1]
+  subgraph A["jamovi/jjhistostats.a.yaml"]
+    A1["40 Typed Options (13 Bool default: false)"]
   end
 
-  subgraph B[R/jjhistostats.b.R]
-    B1{{.validateInputs}}
-    B2{{.prepareData + caching}}
-    B3{{.generateHistogram}}
-    B4{{.generateClinicalWarnings}}
-    B5{{.generateClinicalInterpretation}}
-    B6{{gghistostats/grouped_gghistostats}}
+  subgraph B["R/jjhistostats.b.R (jjhistostatsClass)"]
+    B0{{"init(): .applyClinicalPreset() + dynamic setSize()"}}
+    B1{{"run(): .validateInputs() -> jmvcore::reject()"}}
+    B2{{"prepareData(): numeric/factor check + NaN->NA"}}
+    B3{{"Clinical/Perf Warnings + Interpretation"}}
+    B4{{"ggstatsplot Engine: .plot() / .plot2() + 1-sided robust / Bayes"}}
+    B5{{"ggpubr Engine: .plotGGPubr/2, .plotDensity, .plotQQ, .plotECDF"}}
   end
 
-  subgraph RY[.r.yaml Outputs]
-    R1[[todo: Instructions/Warnings]]
-    R2[[plot: Main histogram]]
-    R3[[plot2: Grouped histogram]]
-    R4[[interpretation: Clinical HTML]]
+  subgraph RY["jamovi/jjhistostats.r.yaml"]
+    R1[["todo (Html) & interpretation (Html)"]]
+    R2[["plot & plot2 (Image, requiresData: true)"]]
+    R3[["ggpubrPlot, ggpubrPlot2, densityPlot, qqPlot, ecdfPlot (Image)"]]
   end
 
   U1 --> A1
-  U2 --> A2
-  U3 --> A3
-  U4 --> A4
-  U5 --> A5
-  U6 --> A6
-  U7 --> A7
-  
-  A1 --> B1
-  A2 --> B1
-  A4 --> B4
-  
+  U2 --> A1
+  U3 --> A1
+  U4 --> A1
+  A1 --> B0
+  B0 --> B1
   B1 --> B2
   B2 --> B3
-  B3 --> B6
-  B4 --> R1
-  
-  A5 --> B5
-  B5 --> R4
-  
-  B6 --> R2
-  A2 --> R3
-  B6 --> R3
+  B2 --> B4
+  B2 --> B5
+  B3 --> R1
+  B4 --> R2
+  B5 --> R3
 ```
+
+---
 
 ## 7. Execution Sequence (User Action → Results)
 
 ### User Input Flow
+
 ```mermaid
 flowchart LR
-  A[User selects variables] --> B[Options updated] --> C[Backend processes]
-  C --> D[Results displayed]
+  A["User selects dep/options"] --> B["JS events clamp bounds / apply preset"] --> C["jamovi invokes .init() & .run()"]
 ```
 
-### Decision Logic
+### Validation & Decision Logic
+
 ```mermaid
 flowchart TD
-  A[Check dep variables] -->|None selected| B[Show welcome message]
-  A -->|Variables selected| C[Validate inputs]
-  C -->|Invalid| D[Show error]
-  C -->|Valid| E[Process data]
-  E --> F[Generate warnings]
-  F --> G[Create plots]
-  G --> H[Generate interpretation]
+  A["dep selected?"] -->|No| B["Render theme-safe Welcome card in todo"]
+  A -->|Yes| C[".validateInputs()"]
+  C -->|Invalid| D["jmvcore::reject() before mutating todo"]
+  C -->|Valid| E[".prepareData() + severity-ranked warnings + interpretation"]
 ```
 
-### Result Processing
+### Plot Rendering Flow
+
 ```mermaid
 flowchart TD
-  A[Backend calculations] --> B[Update todo with warnings]
-  A --> C[Generate histogram plot]
-  A --> D[Create grouped plot if grvar]
-  A --> E[Build interpretation if enabled]
-  B --> F[Display all results]
-  C --> F
-  D --> F
-  E --> F
+  A["Renderer invoked (.plot / .plot2 / .plotGGPubr*)"] --> B["Re-check .validateInputs() & .prepareData()"]
+  B --> C{"n_finite < 3, constant, or trimse <= 0?"}
+  C -->|Yes| D["Draw histogram + refusal subtitle (no Random seed caption)"]
+  C -->|No| E["Run stats under withr::with_seed(seed) + render ggplot"]
 ```
 
 **Step-by-step execution flow:**
+1. User selects `dep` (and optional `grvar`) and configures options; `jjhistostats.events.js` applies client presets and clamps numeric inputs.
+2. `.init()` resolves preset overrides via `.applyClinicalPreset()` and sets panel dimensions on `plot`, `plot2`, `ggpubrPlot`, `ggpubrPlot2`, and diagnostic plots.
+3. `.run()` renders the theme-safe welcome card if `dep` is empty; otherwise it validates inputs and calls `jmvcore::reject()` before altering any result panel.
+4. On valid input, `.run()` sanitizes data, computes severity-ordered clinical/performance warnings into `results$todo`, and populates `results$interpretation` when enabled.
+5. Each visible `Image` renderer runs independently (`requiresData: true`), guards degenerate subgroups (`n < 3`, constant, zero Winsorized SE), computes seeded statistics when applicable, and prints the composed `ggplot`/`patchwork`/`ggarrange` figure.
 
-1. **User interacts with UI controls** → Variables selected in dep, optional grvar, preset chosen
-2. **Backend validation** (`private$.validateInputs()`) → Check variables exist, data not empty, binwidth positive
-3. **Data processing** (`private$.prepareData()`) → Convert to numeric if needed, exclude NA, cache results
-4. **Clinical checks** (`private$.generateClinicalWarnings()`) → Sample size, outliers, constant values warnings
-5. **Performance checks** (`private$.generatePerformanceWarnings()`) → Bayesian analysis timing alerts
-6. **Analysis execution** → Call ggstatsplot functions with prepared parameters
-7. **Results population** → 
-   - `self$results$todo$setContent()` for warnings
-   - `.plot()` renders main histogram
-   - `.plot2()` renders grouped histogram if grvar
-   - `self$results$interpretation$setContent()` if showInterpretation
-8. **Display application** → Show visible results per `.r.yaml` rules
-
-```mermaid
-graph TD
-  Opt1[dep variables] --> R1[plot: Main histogram]
-  Opt2[grvar] --> R2[plot2: Grouped histogram]
-  Opt3[showInterpretation] --> R3[interpretation: Clinical HTML]
-  Opt4[typestatistics=bayes] --> R4[todo: Performance warning]
-```
+---
 
 ## 8. Change Impact Guide
 
-### Key Option Changes:
+- **`clinicalPreset`**: Populates default options only (preserves explicit non-default user settings in R; clears all overrides when switched back to `custom`). Switching to `pathology_scores` sets `binwidth = 1.0`, which is still enforced by the `max_bins = 5000` guard on wide-range data.
+- **`typestatistics` / `alternative` / `resultssubtitle`**: Toggling `resultssubtitle` activates hypothesis testing and disables custom `subtitle`. Switching to `robust` (`B = 2000` when one-sided) or `bayes` increases compute time (~0.7 s parametric/nonparametric vs ~2.1 s robust at $n = 10{,}000$) and stamps `"Random seed:"` only when a test actually executes.
+- **`changebinwidth` / `binwidth`**: Very small manual binwidths on wide ranges are rejected at `max_bins = 5000` with a suggested binwidth for ~30 bins.
+- **`grvar`**: Drops `NA` grouping values (including `addNA()` explicit-NA levels), ignores unused 0-row factor levels, counts finite `dep` values per populated group for small-group warnings ($n < 10$), and skips tests on subgroups with $n < 3$.
+- **`ggpubrAddDensity`**: Switches `ggpubrPlot` and `ggpubrPlot2` to `y = "density"` / `ylab = "Density"` so histogram bars and density curve share the same probability-density scale.
 
-**dep (Variables)**
-- **If changed**: Entire analysis recalculates, plot count adjusts, new clinical warnings
-- **Common pitfalls**: Non-numeric variables need conversion, empty selections show welcome
-- **Recommended defaults**: Start with single variable for faster initial analysis
-
-**typestatistics**
-- **If changed**: Statistical method changes, Bayesian triggers performance warnings
-- **Common pitfalls**: Bayesian very slow for large datasets (>1000 rows)
-- **Recommended defaults**: parametric for normal data, nonparametric for skewed
-
-**clinicalPreset**
-- **If changed**: Multiple options auto-configured via JavaScript events
-- **Common pitfalls**: Overrides manual settings
-- **Recommended defaults**: custom for manual control, lab_values for clinical data
-
-**showInterpretation**
-- **If changed**: Toggles clinical interpretation generation
-- **Performance implications**: Additional computation for statistics and text generation
-- **Recommended defaults**: false for quick analysis, true for clinical reporting
-
-**changebinwidth/binwidth**
-- **If changed**: Manual histogram resolution control
-- **Common pitfalls**: Too small creates noise, too large hides patterns
-- **Recommended defaults**: Auto-calculation (changebinwidth=false)
+---
 
 ## 9. Example Usage
 
-**Example dataset requirements:**
-- Continuous numeric variables (age, BMI, lab values, biomarkers)
-- Optional categorical grouping variable (treatment group, disease stage)
-- Minimum 30 observations for reliable parametric tests
-
-**Example option payload:**
-```yaml
-dep: ["age_years", "tumor_size_mm"]
-grvar: "treatment_group"
-typestatistics: "parametric"
-centralityline: true
-showInterpretation: true
-clinicalPreset: "lab_values"
-```
-
-**Expected outputs:**
-- Main histogram showing age and tumor size distributions with mean lines
-- Grouped histograms comparing distributions across treatment groups
-- Clinical interpretation with distribution shape assessment
-- Warnings for small sample sizes or extreme outliers
-
-## 10. Appendix (Schemas & Snippets)
-
-### Cache System Implementation
+- **Dataset requirements**: A data frame containing at least one continuous numeric column with $\ge 3$ finite observations, and an optional factor column for grouping (see bundled `jjhistostats_test`, $n = 150$).
+- **Example option payload (R)**:
 ```r
-# Lines 86-93: Cache invalidation check
-.shouldRefreshCache = function() {
-    current_hash <- private$.calculateOptionsHash()
-    if (is.null(private$.optionsHash) || 
-        private$.optionsHash != current_hash) {
-        private$.optionsHash <- current_hash
-        return(TRUE)
-    }
-    return(FALSE)
-}
-```
+data(jjhistostats_test)
 
-### Histogram Generation Core
-```r
-# Lines 148-195: Shared plot generation
-.generateHistogram = function(data, x_var, options_data, 
-                              aesthetics_data, grvar_sym = NULL) {
-    base_args <- list(
-        data = data,
-        x = rlang::sym(x_var),
-        type = options_data$typestatistics,
-        centrality.plotting = options_data$centralityline,
-        binwidth = options_data$binwidth,
-        # ... aesthetic arguments
-    )
-    
-    if (is.null(grvar_sym)) {
-        do.call(ggstatsplot::gghistostats, base_args)
-    } else {
-        do.call(ggstatsplot::grouped_gghistostats, base_args)
-    }
-}
-```
-
-### Clinical Interpretation Builder
-```r
-# Lines 366-389: Distribution assessment
-var_interpretation <- paste0(
-    "<h4>", var, "</h4>",
-    "<li><strong>Distribution shape:</strong> ",
-    if (abs(skewness_val) < 0.5) {
-        "Approximately symmetric (suitable for parametric tests)"
-    } else if (skewness_val > 0.5) {
-        "Right-skewed (consider nonparametric tests)"
-    } else {
-        "Left-skewed (consider nonparametric tests)"
-    }
+jjhistostats(
+  data = jjhistostats_test,
+  dep = "psa_level",
+  grvar = "disease_stage",
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE,
+  enableOneSampleTest = TRUE,
+  test.value = 4.0,
+  alternative = "greater",
+  centralityline = TRUE,
+  showInterpretation = TRUE,
+  addGGPubrPlot = TRUE,
+  ggpubrAddDensity = TRUE,
+  seed = 20250101
 )
 ```
+- **Expected outputs**: `todo` (clinical advisories including one-sided test, Wilcoxon pseudomedian, and exact-zero-tie disclosures), `plot` (pooled histogram), `plot2` (stage-faceted histograms with one-sided Wilcoxon subtitles), `interpretation` (skewness + Shapiro–Wilk summary), and `ggpubrPlot`/`ggpubrPlot2` (density-scaled histograms with density overlay).
 
-### Events System Integration
-The function integrates with `jamovi/js/jjhistostats.events.js` for dynamic UI updates:
-- `onChange_clinicalPreset`: Sets multiple options based on clinical context
-- `onChange_typestatistics`: Adjusts centrality type and Bayes Factor display
-- `onChange_binwidth`: Validates bin width with guidance
-- Performance warnings for Bayesian analysis displayed dynamically
+---
+
+## 10. Appendix (Key Binding Snippets)
+
+```r
+# Non-clobbering preset reads in R/jjhistostats.b.R
+.option = function(option) {
+  if (option %in% names(private$overrides)) return(private$overrides[[option]])
+  opt_obj <- self$options$option(option)
+  if (!is.null(opt_obj)) return(opt_obj$value)
+  NULL
+}
+
+# Safe non-syntactic variable handling in ggstatsplot & ggpubr
+x_sym <- rlang::sym(depvar)          # ggstatsplot::gghistostats(data = df, x = !!x_sym, ...)
+plot_df <- data.frame(.x = x_vec)    # ggpubr::gghistogram(data = plot_df, x = ".x", ...)
+```

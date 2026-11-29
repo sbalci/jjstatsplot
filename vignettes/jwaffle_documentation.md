@@ -1,25 +1,28 @@
-# Waffle Charts Analysis Documentation
+# Waffle Charts - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Waffle Charts Analysis module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jwaffle`
+- **Module**: `JJStatsPlotT`
 
-This module creates comprehensive waffle charts to visualize distributions and proportions. Waffle charts are particularly effective for displaying categorical data with a focus on individual units, making them ideal for representing proportions, survey responses, or resource allocation in a visually intuitive grid format. The module offers customizable rows, color palettes, and options for faceting and flipping the chart, ensuring a professional and publication-ready appearance.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `counts` | UI Control `counts` | `self$options$counts` | Output item / Table |
+| `groups` | UI Control `groups` | `self$options$groups` | Output item / Table |
+| `facet` | UI Control `facet` | `self$options$facet` | Output item / Table |
+| `rows` | UI Control `rows` | `self$options$rows` | Output item / Table |
+| `flip` | UI Control `flip` | `self$options$flip` | Output item / Table |
+| `color_palette` | UI Control `color_palette` | `self$options$color_palette` | Output item / Table |
+| `show_legend` | UI Control `show_legend` | `self$options$show_legend` | Output item / Table |
+| `mytitle` | UI Control `mytitle` | `self$options$mytitle` | Output item / Table |
+| `legendtitle` | UI Control `legendtitle` | `self$options$legendtitle` | Output item / Table |
+| `showSummaries` | UI Control `showSummaries` | `self$options$showSummaries` | Output item / Table |
+| `showExplanations` | UI Control `showExplanations` | `self$options$showExplanations` | Output item / Table |
 
-## Feature Details
+## Verification Checklist
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jwaffle.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Variables**               |                                |                                        |                                     |                                      |
-| Counts (Optional)                | `counts`                       | Counts (Optional)                      | `plot`                              | `.run`, `.plot`                      |
-| Groups                           | `groups`                       | Groups                                 | `plot`                              | `.run`, `.plot`                      |
-| Facet By (Optional)              | `facet`                        | Facet By (Optional)                    | `plot`                              | `.run`, `.plot`                      |
-| **Chart Customization**          |                                |                                        |                                     |                                      |
-| Number of Rows                   | `rows`                         | Number of Rows                         | `plot`                              | `.run`, `.plot`                      |
-| Flip Chart                       | `flip`                         | Flip Chart                             | `plot`                              | `.run`, `.plot`                      |
-| Color Palette                    | `color_palette`                | Color Palette                          | `plot`                              | `.run`, `.plot`, `.generateColorPalette` |
-| Show Legend                      | `show_legend`                  | Show Legend                            | `plot`                              | `.plot`                              |
-| Title                            | `mytitle`                      | Title                                  | `plot`                              | `.plot`                              |
-| Legend Title                     | `legendtitle`                  | Legend Title                           | `plot`                              | `.plot`                              |

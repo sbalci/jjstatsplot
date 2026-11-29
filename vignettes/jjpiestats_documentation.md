@@ -1,34 +1,39 @@
-# Pie Chart Analysis Documentation
+# Pie Charts - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Pie Chart Analysis module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jjpiestats`
+- **Module**: `JJStatsPlot`
 
-The Pie Chart module provides a straightforward way to visualize categorical data using pie charts. It leverages the `ggstatsplot` package to not only create the visualizations but also to include statistical tests of proportions and associations directly on the plot.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `grvar` | UI Control `grvar` | `self$options$grvar` | Output item / Table |
+| `typestatistics` | UI Control `typestatistics` | `self$options$typestatistics` | Output item / Table |
+| `originaltheme` | UI Control `originaltheme` | `self$options$originaltheme` | Output item / Table |
+| `counts` | UI Control `counts` | `self$options$counts` | Output item / Table |
+| `ratio` | UI Control `ratio` | `self$options$ratio` | Output item / Table |
+| `paired` | UI Control `paired` | `self$options$paired` | Output item / Table |
+| `label` | UI Control `label` | `self$options$label` | Output item / Table |
+| `digits` | UI Control `digits` | `self$options$digits` | Output item / Table |
+| `conflevel` | UI Control `conflevel` | `self$options$conflevel` | Output item / Table |
+| `proportiontest` | UI Control `proportiontest` | `self$options$proportiontest` | Output item / Table |
+| `bfmessage` | UI Control `bfmessage` | `self$options$bfmessage` | Output item / Table |
+| `messages` | UI Control `messages` | `self$options$messages` | Output item / Table |
+| `clinicalpreset` | UI Control `clinicalpreset` | `self$options$clinicalpreset` | Output item / Table |
+| `showexplanations` | UI Control `showexplanations` | `self$options$showexplanations` | Output item / Table |
+| `resultssubtitle` | UI Control `resultssubtitle` | `self$options$resultssubtitle` | Output item / Table |
+| `showSummary` | UI Control `showSummary` | `self$options$showSummary` | Output item / Table |
+| `showAssumptions` | UI Control `showAssumptions` | `self$options$showAssumptions` | Output item / Table |
+| `showInterpretation` | UI Control `showInterpretation` | `self$options$showInterpretation` | Output item / Table |
+| `addGGPubrDonut` | UI Control `addGGPubrDonut` | `self$options$addGGPubrDonut` | Output item / Table |
+| `ggpubrDonutPalette` | UI Control `ggpubrDonutPalette` | `self$options$ggpubrDonutPalette` | Output item / Table |
 
-The module's features can be broadly categorized as follows:
+## Verification Checklist
 
-*   **Core Analysis:** Generation of single or grouped pie charts.
-*   **Statistical Integration:** Inclusion of statistical tests (e.g., Chi-squared test) as subtitles on the plots.
-*   **Customization:** Options to control the appearance of the plots, including themes and statistical details.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jjpiestats.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-## Feature Details
-
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
-
-| Feature | YAML Argument (`.a.yaml`) | UI Label | Results Section (`.r.yaml`) | R Function (`.b.R`) |
-|---|---|---|---|---|
-| **Core Analysis** | | | | |
-| Dependent Variable | `dep` | Dependent Variable | `plot1`, `plot2`, `plot4` | `.plot1`, `.plot2`, `.plot4` |
-| Grouping Variable | `group` | Grouping Variable: (Optional) | `plot2`, `plot4` | `.plot2`, `.plot4` |
-| Split By | `grvar` | Split By (Optional) | `plot4` | `.plot4` |
-| **Statistical Options** | | | | |
-| Type of Statistic | `typestatistics` | Type of Statistic | (Argument to `ggpiestats`) | `.prepareOptions` |
-| Statistical Results | `resultssubtitle` | Statistical Results | (Argument to `ggpiestats`) | `.plot1`, `.plot2` |
-| **Plot Customization** | | | | |
-| Add GGStatsPlot Layer | `originaltheme` | Add GGStatsPlot Layer | `plot1`, `plot2`, `plot4` | `.plot1`, `.plot2`, `.plot4` |
-| **Output** | | | | |
-| To Do | `todo` | To Do | `todo` | `.run` |
-| Single Pie Chart | `plot1` | `${dep}` | `plot1` | `.plot1` |
-| Grouped Pie Chart | `plot2` | `${group} - {dep}` | `plot2` | `.plot2` |
-| Split Pie Charts | `plot4` | `${group} - {dep} by {grvar}` | `plot4` | `.plot4` |

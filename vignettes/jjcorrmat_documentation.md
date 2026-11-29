@@ -1,29 +1,39 @@
-# Correlation Matrix Analysis Documentation
+# Correlation Matrix - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Correlation Matrix Analysis module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jjcorrmat`
+- **Module**: `JJStatsPlotT`
 
-The Correlation Matrix module provides a visual representation of the correlations between multiple continuous variables. It uses the `ggstatsplot` package to generate a correlation matrix plot, which can be customized to show different types of correlation coefficients and can be grouped by a categorical variable.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `grvar` | UI Control `grvar` | `self$options$grvar` | Output item / Table |
+| `typestatistics` | UI Control `typestatistics` | `self$options$typestatistics` | Output item / Table |
+| `bayesseed` | UI Control `bayesseed` | `self$options$bayesseed` | Bayesian seed (Table & Plot) |
+| `matrixtype` | UI Control `matrixtype` | `self$options$matrixtype` | Output item / Table |
+| `matrixmethod` | UI Control `matrixmethod` | `self$options$matrixmethod` | Output item / Table |
+| `siglevel` | UI Control `siglevel` | `self$options$siglevel` | Output item / Table |
+| `conflevel` | UI Control `conflevel` | `self$options$conflevel` | Output item / Table |
+| `padjustmethod` | UI Control `padjustmethod` | `self$options$padjustmethod` | Output item / Table |
+| `k` | UI Control `k` | `self$options$k` | Plot label decimals |
+| `partial` | UI Control `partial` | `self$options$partial` | Output item / Table |
+| `naHandling` | UI Control `naHandling` | `self$options$naHandling` | Output item / Table |
+| `lowcolor` | UI Control `lowcolor` | `self$options$lowcolor` | Plot palette |
+| `midcolor` | UI Control `midcolor` | `self$options$midcolor` | Plot palette |
+| `highcolor` | UI Control `highcolor` | `self$options$highcolor` | Plot palette |
+| `originaltheme` | UI Control `originaltheme` | `self$options$originaltheme` | Plot theme |
+| `title` | UI Control `title` | `self$options$title` | Output item / Table |
+| `subtitle` | UI Control `subtitle` | `self$options$subtitle` | Output item / Table |
+| `caption` | UI Control `caption` | `self$options$caption` | Output item / Table |
+| `showexplanations` | UI Control `showexplanations` | `self$options$showexplanations` | Output item / Table |
+| `plotwidth` | UI Control `plotwidth` | `self$options$plotwidth` | Output item / Table |
+| `plotheight` | UI Control `plotheight` | `self$options$plotheight` | Output item / Table |
 
-The module's features can be broadly categorized as follows:
+## Verification Checklist
 
-*   **Core Analysis:** Calculation and visualization of a correlation matrix for a set of continuous variables.
-*   **Grouped Analysis:** Ability to generate separate correlation matrices for each level of a grouping variable.
-*   **Statistical Options:** Selection of different correlation types (parametric, non-parametric, robust, or Bayesian).
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jjcorrmat.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-## Feature Details
-
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
-
-| Feature | YAML Argument (`.a.yaml`) | UI Label | Results Section (`.r.yaml`) | R Function (`.b.R`) |
-|---|---|---|---|---|
-| **Core Analysis** | | | | |
-| Dependent Variables | `dep` | Dependent Variables | `plot`, `plot2` | `.prepareOptions`, `.plot`, `.plot2` |
-| Split By | `grvar` | Split By (Optional) | `plot2` | `.plot2` |
-| **Statistical Options** | | | | |
-| Type of Statistic | `typestatistics` | Type of Statistic | (Argument to `ggcorrmat`) | `.prepareOptions`, `.plot`, `.plot2` |
-| **Output** | | | | |
-| To Do | `todo` | To Do | `todo` | `.run` |
-| Correlation Matrix | `plot` | Chart | `plot` | `.plot` |
-| Grouped Correlation Matrix | `plot2` | Chart | `plot2` | `.plot2` |

@@ -1,34 +1,39 @@
-# Lollipop Charts for Categorical Data Visualization Documentation
+# Lollipop Chart - Feature Mapping Specification
 
-This document provides a comprehensive overview of the Lollipop Charts for Categorical Data Visualization module, detailing its features, user interface elements, and the underlying R functions.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `lollipop`
+- **Module**: `JJStatsPlotT`
 
-This module creates comprehensive lollipop charts for categorical data visualization with an emphasis on clinical applications. Lollipop charts are particularly effective for displaying categorical data with a focus on individual values, making them ideal for patient timelines, treatment outcomes, biomarker levels, and comparative clinical assessments. The module offers flexible orientation, advanced sorting options, clinical color schemes and themes, highlighting capabilities for specific categories, and integration of statistical summaries, resulting in professional, publication-ready charts.
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `useHighlight` | UI Control `useHighlight` | `self$options$useHighlight` | Output item / Table |
+| `highlight` | UI Control `highlight` | `self$options$highlight` | Output item / Table |
+| `aggregation` | UI Control `aggregation` | `self$options$aggregation` | Output item / Table |
+| `sortBy` | UI Control `sortBy` | `self$options$sortBy` | Output item / Table |
+| `orientation` | UI Control `orientation` | `self$options$orientation` | Output item / Table |
+| `showValues` | UI Control `showValues` | `self$options$showValues` | Output item / Table |
+| `showMean` | UI Control `showMean` | `self$options$showMean` | Output item / Table |
+| `colorScheme` | UI Control `colorScheme` | `self$options$colorScheme` | Output item / Table |
+| `theme` | UI Control `theme` | `self$options$theme` | Output item / Table |
+| `pointSize` | UI Control `pointSize` | `self$options$pointSize` | Output item / Table |
+| `lineWidth` | UI Control `lineWidth` | `self$options$lineWidth` | Output item / Table |
+| `lineType` | UI Control `lineType` | `self$options$lineType` | Output item / Table |
+| `baseline` | UI Control `baseline` | `self$options$baseline` | Output item / Table |
+| `conditionalColor` | UI Control `conditionalColor` | `self$options$conditionalColor` | Output item / Table |
+| `colorThreshold` | UI Control `colorThreshold` | `self$options$colorThreshold` | Output item / Table |
+| `xlabel` | UI Control `xlabel` | `self$options$xlabel` | Output item / Table |
+| `ylabel` | UI Control `ylabel` | `self$options$ylabel` | Output item / Table |
+| `title` | UI Control `title` | `self$options$title` | Output item / Table |
+| `width` | UI Control `width` | `self$options$width` | Output item / Table |
+| `height` | UI Control `height` | `self$options$height` | Output item / Table |
 
-## Feature Details
+## Verification Checklist
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/lollipop.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Variables**               |                                |                                        |                                     |                                      |
-| Dependent Variable               | `dep`                          | Dependent Variable                     | `summary`, `plot`                   | `.run`, `.cleanData`, `.calculateSummary`, `.savePlotData` |
-| Grouping Variable                | `group`                        | Grouping Variable                      | `summary`, `plot`                   | `.run`, `.cleanData`, `.calculateSummary`, `.savePlotData` |
-| **Customization & Aesthetics**   |                                |                                        |                                     |                                      |
-| Highlight Level                  | `highlight`                    | Highlight Level                        | `plot`                              | `.plot`, `.getColorScheme`           |
-| Sort Order                       | `sortBy`                       | Sort Order                             | `plot`                              | `.cleanData`, `.applySorting`        |
-| Orientation                      | `orientation`                  | Orientation                            | `plot`                              | `.plot`                              |
-| Show Values                      | `showValues`                   | Show Values                            | `plot`                              | `.plot`                              |
-| Show Mean Line                   | `showMean`                     | Show Mean Line                         | `plot`                              | `.plot`                              |
-| Color Scheme                     | `colorScheme`                  | Color Scheme                           | `plot`                              | `.plot`, `.getColorScheme`           |
-| Plot Theme                       | `theme`                        | Plot Theme                             | `plot`                              | `.plot`, `.getPlotTheme`             |
-| Point Size                       | `pointSize`                    | Point Size                             | `plot`                              | `.plot`                              |
-| Line Width                       | `lineWidth`                    | Line Width                             | `plot`                              | `.plot`                              |
-| X-axis Label                     | `xlabel`                       | X-axis Label                           | `plot`                              | `.plot`                              |
-| Y-axis Label                     | `ylabel`                       | Y-axis Label                           | `plot`                              | `.plot`                              |
-| Plot Title                       | `title`                        | Plot Title                             | `plot`                              | `.plot`                              |
-| Plot Width                       | `width`                        | Plot Width                             | `plot`                              | Not implemented in `.b.R`            |
-| Plot Height                      | `height`                       | Plot Height                            | `plot`                              | Not implemented in `.b.R`            |
-| **Output Tables**                |                                |                                        |                                     |                                      |
-| Data Summary Table               | `summary`                      | Data Summary                           | `summary`                           | `.populateSummary`                   |

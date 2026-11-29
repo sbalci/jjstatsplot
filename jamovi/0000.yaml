@@ -9,27 +9,17 @@ maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
 date: '2026-11-29'
 type: R
 description: >
-  Comprehensive statistical visualization module for jamovi featuring 17+
-
+  Comprehensive statistical visualization module for jamovi featuring 19
   analysis types with publication-ready plots and statistical annotations. Wraps
-
   ggstatsplot functions for histograms, scatter plots, correlation matrices,
-
-  between/within-group comparisons, bar/pie/waffle charts, plus advanced
-
-  visualizations including raincloud plots, ridge plots, arc diagrams, lollipop
-
-  charts, line charts, and segmented bar charts. Features automatic plot
-
-  selection, dual-mode operation for single/grouped variables, statistical
-
-  testing integration, and point-and-click interface for researchers requiring
-
-  sophisticated data visualization without coding. For comments, suggestions,
-  feature 
-
-  requests or reporting bugs, please open an issue at
-  <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.
+  between/within-group comparisons, and bar/pie/waffle charts, plus advanced
+  visualizations including raincloud plots, ridge plots, hull plots, arc
+  diagrams, lollipop charts, line charts, and segmented total bar charts.
+  Features automatic plot selection, dual-mode operation for single/grouped
+  variables, statistical testing integration, and a point-and-click interface
+  for researchers requiring sophisticated data visualization without coding. For
+  comments, suggestions, feature requests, or reporting bugs, please open an
+  issue at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.
 analyses:
   - title: Waffle Charts
     name: jwaffle

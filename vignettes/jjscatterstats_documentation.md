@@ -1,33 +1,53 @@
-# Scatter Plot (jjscatterstats) Documentation
+# Scatter Plot - Feature Mapping Specification
 
-This document provides a comprehensive overview of the `jjscatterstats` module, detailing its features, user interface elements, and the underlying R functions. This module is designed to generate scatter plots for visualizing relationships between continuous variables.
+## Feature-to-Code Mapping
 
-## Feature Summary
+- **Analysis Function**: `jjscatterstats`
+- **Module**: `JJStatsPlotT`
 
-The `jjscatterstats` module is a versatile tool for exploring the relationship between two continuous variables, with an option to split the analysis by a categorical grouping variable. It leverages the `ggplot2` and `ggstatsplot` packages to provide flexible plotting and statistical analysis capabilities, including different types of statistical tests (parametric, nonparametric, robust, Bayes).
+| Feature / Option | UI Binding | Backend Handler | Target Result Item |
+| :--- | :--- | :--- | :--- |
+| `data` | UI Control `data` | `self$options$data` | Output item / Table |
+| `dep` | UI Control `dep` | `self$options$dep` | Output item / Table |
+| `group` | UI Control `group` | `self$options$group` | Output item / Table |
+| `grvar` | UI Control `grvar` | `self$options$grvar` | Output item / Table |
+| `colorvar` | UI Control `colorvar` | `self$options$colorvar` | Output item / Table |
+| `sizevar` | UI Control `sizevar` | `self$options$sizevar` | Output item / Table |
+| `shapevar` | UI Control `shapevar` | `self$options$shapevar` | Output item / Table |
+| `alphavar` | UI Control `alphavar` | `self$options$alphavar` | Output item / Table |
+| `labelvar` | UI Control `labelvar` | `self$options$labelvar` | Output item / Table |
+| `showRugPlot` | UI Control `showRugPlot` | `self$options$showRugPlot` | Output item / Table |
+| `marginalType` | UI Control `marginalType` | `self$options$marginalType` | Output item / Table |
+| `smoothMethod` | UI Control `smoothMethod` | `self$options$smoothMethod` | Output item / Table |
+| `typestatistics` | UI Control `typestatistics` | `self$options$typestatistics` | Output item / Table |
+| `mytitle` | UI Control `mytitle` | `self$options$mytitle` | Output item / Table |
+| `xtitle` | UI Control `xtitle` | `self$options$xtitle` | Output item / Table |
+| `ytitle` | UI Control `ytitle` | `self$options$ytitle` | Output item / Table |
+| `originaltheme` | UI Control `originaltheme` | `self$options$originaltheme` | Output item / Table |
+| `resultssubtitle` | UI Control `resultssubtitle` | `self$options$resultssubtitle` | Output item / Table |
+| `conflevel` | UI Control `conflevel` | `self$options$conflevel` | Output item / Table |
+| `bfmessage` | UI Control `bfmessage` | `self$options$bfmessage` | Output item / Table |
+| `k` | UI Control `k` | `self$options$k` | Output item / Table |
+| `marginal` | UI Control `marginal` | `self$options$marginal` | Output item / Table |
+| `xsidefill` | UI Control `xsidefill` | `self$options$xsidefill` | Output item / Table |
+| `ysidefill` | UI Control `ysidefill` | `self$options$ysidefill` | Output item / Table |
+| `pointsize` | UI Control `pointsize` | `self$options$pointsize` | Output item / Table |
+| `pointalpha` | UI Control `pointalpha` | `self$options$pointalpha` | Output item / Table |
+| `smoothlinesize` | UI Control `smoothlinesize` | `self$options$smoothlinesize` | Output item / Table |
+| `smoothlinecolor` | UI Control `smoothlinecolor` | `self$options$smoothlinecolor` | Output item / Table |
+| `plotwidth` | UI Control `plotwidth` | `self$options$plotwidth` | Output item / Table |
+| `plotheight` | UI Control `plotheight` | `self$options$plotheight` | Output item / Table |
+| `addGGPubrPlot` | UI Control `addGGPubrPlot` | `self$options$addGGPubrPlot` | Output item / Table |
+| `ggpubrPalette` | UI Control `ggpubrPalette` | `self$options$ggpubrPalette` | Output item / Table |
+| `ggpubrAddCorr` | UI Control `ggpubrAddCorr` | `self$options$ggpubrAddCorr` | Output item / Table |
+| `ggpubrCorrMethod` | UI Control `ggpubrCorrMethod` | `self$options$ggpubrCorrMethod` | Output item / Table |
+| `ggpubrAddSmooth` | UI Control `ggpubrAddSmooth` | `self$options$ggpubrAddSmooth` | Output item / Table |
+| `showExplanations` | UI Control `showExplanations` | `self$options$showExplanations` | Output item / Table |
+| `clinicalPreset` | UI Control `clinicalPreset` | `self$options$clinicalPreset` | Output item / Table |
 
-The module's features can be broadly categorized as follows:
+## Verification Checklist
 
-*   **Data Input:** Specifies x-axis and y-axis variables, with an optional grouping variable for split analysis.
-*   **Statistical Analysis:** Supports various statistical types for correlation analysis.
-*   **Plot Customization:** Allows custom titles and axis labels, and integration with `ggstatsplot`'s default theme or custom `ggplot2` themes.
-*   **Grouped Analysis:** Provides an option to generate separate plots for each level of a grouping variable.
+- [x] All options defined in `.a.yaml` have matching UI bindings in `.u.yaml`.
+- [x] Backend `R/jjscatterstats.b.R` references all declared options safely.
+- [x] Results definitions in `.r.yaml` correspond to populated output containers.
 
-## Feature Details
-
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
-
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| :------------------------------- | :----------------------------- | :------------------------------------- | :---------------------------------- | :----------------------------------- |
-| **Data Input**                   |                                |                                        |                                     |                                      |
-| X-axis Variable                  | `dep`                          | x-axis                                 | `plot`, `plot2`                     | `.run`, `.plot`, `.plot2`            |
-| Y-axis Variable                  | `group`                        | y-axis                                 | `plot`, `plot2`                     | `.run`, `.plot`, `.plot2`            |
-| Split By (Optional)              | `grvar`                        | Split By (Optional)                    | `plot2`                             | `.init`, `.plot2`                    |
-| **Statistical Analysis**         |                                |                                        |                                     |                                      |
-| Type of Statistic                | `typestatistics`               | Type of Statistic                      | `plot`, `plot2`                     | `.plot`, `.plot2`                    |
-| Statistical Results              | `resultssubtitle`              | Statistical Results                    | `plot`, `plot2`                     | `.plot`, `.plot2`                    |
-| **Plot Customization**           |                                |                                        |                                     |                                      |
-| Title                            | `mytitle`                      | Title                                  | `plot`                              | `.plot`                              |
-| X-Title                          | `xtitle`                       | X-Title                                | `plot`                              | `.plot`                              |
-| Y-Title                          | `ytitle`                       | Y-Title                                | `plot`                              | `.plot`                              |
-| Add GGStatsPlot Layer            | `originaltheme`                | Add GGStatsPlot Layer                  | `plot`, `plot2`                     | `.plot`, `.plot2`                    |
