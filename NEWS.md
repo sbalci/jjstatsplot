@@ -1,6 +1,16 @@
-# jjstatsplot 1.1.6 (2026-11-26)
+# jjstatsplot 1.1.6 (2026-11-29)
 
 Maintenance release addressing plot export reliability, saved-file size, table stability, option naming, translation strings, and package metadata:
+
+- **Statistical corrections**: Use the tied margins for exact small-sample perfect Spearman p-values; keep unestimable correlation cells missing; make weighted network betweenness independent of distance units.
+- **Column-name safety and missing data**: Use fixed isolated donut aesthetics and collision-free working columns. Exclude genuine missing factor codes while preserving literal `NA` labels and factor metadata.
+- **Validation and controls**: Reject configured fatal inputs, preserve restart conditions, and make manual edits leave clinical presets. Methods and log-scale guidance now describe the operations actually performed.
+- **Results presentation**: Advanced raincloud computed results use six native numeric tables. Hull, pie and ridge educational/report panels have explicit opt-in controls; targeted help and ridge translation strings are corrected.
+
+- **Restart handling**: Preserve jamovi restart signals in ridge statistics, arc diagrams, and pie renderers instead of displaying them as calculation errors.
+- **Bar charts, histograms, pie charts, and correlation matrices**: Bound main, split, and optional image dimensions to 4096 pixels per side, including large variable selections; missing or unused split levels no longer inflate the requested canvas.
+- **Raincloud**: Give a clear error when the dependent variable is reused for grouping, faceting, or color. Reuse among the categorical roles remains supported.
+- **Scatter plot**: Use consistent American spelling in the invalid-color warning.
 
 - **`jjdotchart`, `jjdotplotstats`**: Plots now export cleanly without running the analysis first by reading their validated render inputs (including statistical subtitles and Bayes-factor captions) from `image$state`.
 - **`jjridges`, `linechart`, `advancedraincloud`, `raincloud`, `hullplot`**: Switched all five plots to jamovi's data-driven render route (`requiresData: true`), removing the serialised `ggplot` object from `jjridges` plot state and raw data rows from `linechart`, `advancedraincloud`, `raincloud`, and `hullplot` plot state so saved `.omv` files stay compact and remain compatible across `ggplot2` upgrades.
@@ -13,11 +23,10 @@ Maintenance release addressing plot export reliability, saved-file size, table s
 - **`jwaffle`**: A validation error is shown once, as the analysis error, rather than also being repeated in the instructions panel.
 - **`jjbarstats`, `jjsegmentedtotalbar`**: Three error messages are now translatable.
 - **`statsplot2`**: Changing an option while a plot is being built now restarts the analysis with the new settings, instead of possibly finishing with a simpler fallback plot of the old ones. Two unreachable "package not installed" checks were removed; the packages are always installed with the module, and a missing one is still reported up front.
-- **Dependencies & citations**: Pinned `ggstatsplot (>= 0.13.0)` in `Imports:`, dropped the redundant `gastonstat/arcdiagram` entry from `Remotes:` (arcdiagram helpers are vendored), and added a URL to the `jeffreys1961` reference.
+- **Dependencies & citations**: Require `ggstatsplot (>= 1.0.0)` for its explicit subject-ID and palette APIs, with its effective prerequisite `R (>= 4.3.0)`. Dropped the redundant `gastonstat/arcdiagram` entry from `Remotes:` (arcdiagram helpers are vendored), and added a URL to the `jeffreys1961` reference.
+- **Citation metadata**: Identify jjstatsplot in the citation title, repository, website, and description. The umbrella ClinicoPath project and its archive identifiers remain credited as a separate reference.
 
-# jjstatsplot (development version)
-
-A development build, not released on its own. This build makes resampled and Bayesian results reproducible and shows the seed behind them on the
+This release also makes resampled and Bayesian results reproducible and shows the seed behind them on the
 plot. Hull Plot no longer depends on two optional libraries, and several option controls that never
 switched on or off now work.
 

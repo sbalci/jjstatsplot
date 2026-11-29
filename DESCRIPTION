@@ -2,7 +2,7 @@ Type: Package
 Package: jjstatsplot
 Title: Wrapper for 'ggstatsplot'
 Version: 1.1.6
-Date: 2026-11-26
+Date: 2026-11-29
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -22,7 +22,7 @@ License: GPL (>= 2)
 URL: https://www.serdarbalci.com/jjstatsplot/,
         https://github.com/sbalci/jjstatsplot
 BugReports: https://github.com/sbalci/ClinicoPathJamoviModule/issues/
-Depends: R (>= 4.1.0)
+Depends: R (>= 4.3.0)
 Imports: 
     BayesFactor,
     boot,
@@ -44,7 +44,7 @@ Imports:
     ggrepel,
     ggridges,
     ggsegmentedtotalbar,
-    ggstatsplot (>= 0.13.0),
+    ggstatsplot (>= 1.0.0),
     glue,
     graphics,
     grDevices,

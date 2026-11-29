@@ -2,7 +2,7 @@
 # Visit https://bit.ly/cffinit to generate yours today!
 
 cff-version: 1.2.0
-title: "ClinicoPath jamovi Module"
+title: "jjstatsplot: Statistical Visualizations for jamovi"
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
@@ -12,49 +12,17 @@ authors:
     family-names: Balci
     email: serdarbalci@serdarbalci.com
     orcid: 'https://orcid.org/0000-0002-7852-3851'
-date-released: '2026-11-26'
+date-released: '2026-11-29'
 version: "1.1.6"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.3997188
-    description: zenodo
-  - type: doi
-    value: 10.17605/OSF.IO/9SZUD
-    description: OSF
-  - type: url
-    value: 'https://github.com/sbalci/ClinicoPathJamoviModule/'
-    description: GitHub
-  - type: url
-    value: 'https://sbalci.github.io/ClinicoPathJamoviModule/'
-    description: webpage
-  - type: url
-    value: >-
-      https://github.com/sbalci/ClinicoPathJamoviModule/issues/
-    description: BugReports
-  - type: url
-    value: 'https://github.com/sbalci/ClinicoPathDescriptives/'
-    description: ClinicoPathDescriptives
-  - type: url
-    value: 'https://github.com/sbalci/jjstatsplot'
-    description: jjstatsplot
-  - type: url
-    value: 'https://github.com/sbalci/meddecide'
-    description: meddecide
-  - type: url
-    value: 'https://github.com/sbalci/jsurvival'
-    description: jsurvival
-  - type: url
-    value: 'https://github.com/sbalci/OncoPath'
-    description: OncoPath
-repository-code: 'https://github.com/sbalci/ClinicoPathJamoviModule/'
-url: 'https://www.serdarbalci.com/ClinicoPathJamoviModule'
+repository-code: 'https://github.com/sbalci/jjstatsplot'
+url: 'https://www.serdarbalci.com/jjstatsplot/'
 abstract: >-
-  Comprehensive Analysis for Clinicopathological Research: ClinicoPath
-  is a jamovi module that helps researchers generate natural language
-  summaries of their datasets, create cross tables with statistical tests,
-  perform survival analyses with tables and plots, conduct medical decision
-  analysis, create statistical visualizations, and perform specialized
-  oncological patient follow-up analyses including waterfall and swimmer plots. 
+  jjstatsplot is a jamovi module in the ClinicoPath project providing
+  19 analyses for statistical visualization, including ggstatsplot wrappers,
+  distribution and group-comparison plots, correlation matrices, raincloud
+  and ridge plots, bar and pie charts, arc diagrams, and line charts.
+  It combines a point-and-click interface with statistical annotations
+  and publication-ready plots for research datasets.
 keywords:
   - jamovi
   - module
@@ -63,8 +31,27 @@ keywords:
   - pathology
   - research
   - biostatistics
-  - survival
-  - agreement
-  - descriptives
+  - ggstatsplot
+  - statistical visualization
+  - group comparisons
+  - correlation
   - plots
 license: GPL-2.0-or-later
+references:
+  - type: software
+    title: "ClinicoPath jamovi Module"
+    authors:
+      - given-names: Serdar
+        family-names: Balci
+        email: serdarbalci@serdarbalci.com
+        orcid: 'https://orcid.org/0000-0002-7852-3851'
+    repository-code: 'https://github.com/sbalci/ClinicoPathJamoviModule/'
+    url: 'https://www.serdarbalci.com/ClinicoPathJamoviModule'
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.3997188
+        description: ClinicoPath Zenodo record
+      - type: doi
+        value: 10.17605/OSF.IO/9SZUD
+        description: ClinicoPath OSF record
+    scope: "Umbrella project from which jjstatsplot is distributed."
