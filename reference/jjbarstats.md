@@ -187,12 +187,12 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # jjbarstats(
 #     data = jjbarstats_test,
 #     dep = "response",
 #     group = "treatment",
 #     resultssubtitle = TRUE
 # )
-} # }
+# }
 ```

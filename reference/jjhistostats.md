@@ -298,34 +298,121 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Load bundled test dataset
-data(jjhistostats_test)
+# \donttest{
+# Load bundled dataset
+data(histopathology)
 
 # Basic histogram with parametric one-sample test
 jjhistostats(
-  data = jjhistostats_test,
-  dep = "age_years",
+  data = histopathology,
+  dep = "Age",
   typestatistics = "parametric",
   resultssubtitle = TRUE
 )
+#> 
+#>  HISTOGRAM
+#> 
+#>  You have selected to make a histogram.
+#>  <div style='background-color: rgba(255, 202, 33, 0.23); border: 1px
+#>  solid #ffeaa7; padding: 10px; margin: 5px 0; color: inherit;'>Clinical
+#>  and performance considerations
+#>  The statistical subtitle is testing against zero.
+#>  The subtitle on the histogram is a one-sample t-test asking whether
+#>  the center of your data differs from 0. This is the default null,
+#>  because 'Custom null value' is switched off so no test value is
+#>  supplied. Every observed value lies on one side of 0. Whether a test
+#>  against zero is significant still depends on the data, sample size and
+#>  selected method. Use zero only when it is a scientifically meaningful
+#>  null value.
+#>  What to do:
+#>  • Switch on Custom null value and set Test value to a clinically
+#>  meaningful comparison - a reference-range limit, a treatment
+#>  threshold, or a published population norm; or
+#>  • Switch off Statistical results for a purely descriptive histogram.
+#>  Turning off 'Custom null value' alone does *not* remove the test.
+#>  'Age' is not normally distributed (Shapiro-Wilk p = 4.4e-07), but the
+#>  subtitle is reporting a parametric one-sample t-test, which assumes
+#>  approximate normality. At n = 249 the central limit theorem makes the
+#>  t-test fairly robust to this, so treat it as a caution rather than an
+#>  error. Switch Type of statistic to Nonparametric (Wilcoxon
+#>  signed-rank) if you want a test that makes no normality assumption.
+#>  Rows with missing values were excluded. Every statistic and histogram
+#>  below is computed on the remaining observations - Age: n = 249 of 250
+#>  (0.4% missing).
+
 
 # Multiple histograms with centrality line
 jjhistostats(
-  data = jjhistostats_test,
-  dep = c("age_years", "tumor_size_mm", "bmi"),
+  data = histopathology,
+  dep = c("Age", "OverallTime", "MeasurementA"),
   centralityline = TRUE,
   resultssubtitle = TRUE
 )
+#> 
+#>  HISTOGRAM
+#> 
+#>  You have selected to make a histogram.
+#>  <div style='background-color: rgba(255, 202, 33, 0.23); border: 1px
+#>  solid #ffeaa7; padding: 10px; margin: 5px 0; color: inherit;'>Clinical
+#>  and performance considerations
+#>  The statistical subtitle is testing against zero.
+#>  The subtitle on the histogram is a one-sample t-test asking whether
+#>  the center of your data differs from 0. This is the default null,
+#>  because 'Custom null value' is switched off so no test value is
+#>  supplied. Every observed value lies on one side of 0. Whether a test
+#>  against zero is significant still depends on the data, sample size and
+#>  selected method. Use zero only when it is a scientifically meaningful
+#>  null value.
+#>  What to do:
+#>  • Switch on Custom null value and set Test value to a clinically
+#>  meaningful comparison - a reference-range limit, a treatment
+#>  threshold, or a published population norm; or
+#>  • Switch off Statistical results for a purely descriptive histogram.
+#>  Turning off 'Custom null value' alone does *not* remove the test.
+#>  'Age' is not normally distributed (Shapiro-Wilk p = 4.4e-07), but the
+#>  subtitle is reporting a parametric one-sample t-test, which assumes
+#>  approximate normality. At n = 249 the central limit theorem makes the
+#>  t-test fairly robust to this, so treat it as a caution rather than an
+#>  error. Switch Type of statistic to Nonparametric (Wilcoxon
+#>  signed-rank) if you want a test that makes no normality assumption.
+#>  'OverallTime' is not normally distributed (Shapiro-Wilk p = 2.81e-16),
+#>  but the subtitle is reporting a parametric one-sample t-test, which
+#>  assumes approximate normality. At n = 248 the central limit theorem
+#>  makes the t-test fairly robust to this, so treat it as a caution
+#>  rather than an error. Switch Type of statistic to Nonparametric
+#>  (Wilcoxon signed-rank) if you want a test that makes no normality
+#>  assumption.
+#>  Rows with missing values were excluded. Every statistic and histogram
+#>  below is computed on the remaining observations - Age: n = 249 of 250
+#>  (0.4% missing); OverallTime: n = 248 of 250 (0.8% missing).
+#>  Detected 41 extreme outliers in 'OverallTime' (more than 3 scaled MAD
+#>  from the median). Consider reviewing data quality, or using the robust
+#>  method.
 
-# Grouped histogram by disease stage
+
+# Grouped histogram by study group
 jjhistostats(
-  data = jjhistostats_test,
-  dep = "psa_level",
-  grvar = "disease_stage",
+  data = histopathology,
+  dep = "Age",
+  grvar = "Group",
   typestatistics = "nonparametric",
   changebinwidth = TRUE,
-  binwidth = 2.0
+  binwidth = 5.0
 )
-} # }
+#> 
+#>  HISTOGRAM
+#> 
+#>  You have selected to make a histogram.
+#>  <div style='background-color: rgba(255, 202, 33, 0.23); border: 1px
+#>  solid #ffeaa7; padding: 10px; margin: 5px 0; color: inherit;'>Clinical
+#>  and performance considerations
+#>  Rows with missing values were excluded. Every statistic and histogram
+#>  below is computed on the remaining observations - Age: n = 249 of 250
+#>  (0.4% missing); Group (grouped plot): n = 249 of 250 (0.4% missing).
+#>  Pooled diagnostics note: normality, skewness, and outlier
+#>  considerations above are computed on the pooled sample, whereas the
+#>  grouped histogram tests each subgroup separately.
+
+
+# }
 ```

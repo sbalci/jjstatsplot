@@ -204,32 +204,69 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Load test data
-data(jjpiestats_test)
+# \donttest{
+# Load bundled dataset
+data(histopathology)
 
 # Basic pie chart
 jjpiestats(
-  data = jjpiestats_test,
-  dep = "treatment_response",
+  data = histopathology,
+  dep = "Grade_Level",
   typestatistics = "parametric"
 )
+#> 
+#>  PIE CHARTS
+#> Missing values excluded
+#> 1 of 250 rows (0.4%) were excluded because of missing values in the analysis variables: Grade_Level.
+#>  Pie chart analysis ready Variable: Grade_Level.
+#> 
+#>  Data prepared: 249 observations (cached).
+#> 
+#>  Statistical method: Pearson's chi-squared goodness-of-fit test.
+
 
 # Pie chart with grouping
 jjpiestats(
-  data = jjpiestats_test,
-  dep = "treatment_response",
-  group = "treatment_arm",
+  data = histopathology,
+  dep = "LVI",
+  group = "Group",
   resultssubtitle = TRUE
 )
+#> 
+#>  PIE CHARTS
+#> Missing values excluded
+#> 2 of 250 rows (0.8%) were excluded because of missing values in the analysis variables: LVI, Group.
+#>  Pie chart analysis ready Variable: LVI, grouped by Group.
+#> 
+#>  Data prepared: 248 observations (cached).
+#> 
+#>  Statistical method: Pearson's chi-squared test of independence.
+
+
 
 # Grouped pie charts by split variable
 jjpiestats(
-  data = jjpiestats_test,
-  dep = "disease_severity",
-  group = "gender",
-  grvar = "hospital_site",
+  data = histopathology,
+  dep = "LVI",
+  group = "Group",
+  grvar = "Sex",
   typestatistics = "nonparametric"
 )
-} # }
+#> 
+#>  PIE CHARTS
+#> Missing values in Split By excluded from split panels
+#> 1 row(s) had missing values in Split By ('Sex') and were excluded from the split-panel chart.
+#> 
+#> Missing values excluded
+#> 2 of 250 rows (0.8%) were excluded because of missing values in the analysis variables: LVI, Group.
+#>  Pie chart analysis ready Variable: LVI, grouped by Group, split by
+#>  Sex.
+#> 
+#>  Data prepared: 248 observations (cached).
+#> 
+#>  Statistical method: Pearson's chi-squared test of independence.
+
+
+
+# }
 ```

@@ -19,41 +19,25 @@ question.
 
 ## Step 1: The Analysis in jamovi
 
-1.  Load the `advancedraincloud_data.omv` dataset into jamovi.
-2.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Advanced** -\> **Raincloud Plot**.
+1.  Load the `histopathology` dataset into jamovi.
+2.  From the main analysis ribbon, click **JJStatsPlot -\> Categorical
+    vs Continuous -\> Advanced Raincloud Plot**.
+3.  In the analysis panel:
+    - Move `MeasurementA` to **Y-Axis Variable (Continuous)**.
+    - Move `Group` to **X-Axis Variable (Grouping)**.
 
-------------------------------------------------------------------------
-
-\[Screenshot of the jamovi analysis ribbon showing the path to the
-Raincloud Plot.\] \*\*\*
-
-3.  In the analysis window:
-    - Move the `score` variable to the **Dependent Variable** box.
-    - Move the `group` variable to the **Grouping Variable** box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-## Step 2: The Output Plot
-
-jamovi will generate the following raincloud plot:
+## Step 2: Equivalent R Code
 
 ``` r
 
-# Load raincloud data
-data("advancedraincloud_data", package = "ClinicoPath")
-
-# Ensure the grouping variable is a factor
-advancedraincloud_data$group <- factor(advancedraincloud_data$group)
+data("histopathology", package = "jjstatsplot")
+histopathology$Group <- factor(histopathology$Group)
 
 advancedraincloud(
-  data = advancedraincloud_data,
-  y_var = "score",
-  x_var = "group",
-  plot_title = "Score Distribution by Group with Raincloud Plot"
+  data = histopathology,
+  y_var = "MeasurementA",
+  x_var = "Group",
+  plot_title = "Measurement A Distribution by Study Group"
 )
 ```
 

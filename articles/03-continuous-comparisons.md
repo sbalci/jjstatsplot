@@ -1,127 +1,94 @@
 # Comparing Paired Data with Within-Subject Plots
 
-This guide explains how to analyze paired data, such as before-and-after
-measurements, using the **Within-Subject Plots** function in jamovi.
+This guide explains how to analyze paired or repeated-measures data
+using `jjwithinstats` (**Box-Violin Plots to Compare Within Groups**).
 
-## The Clinical Scenario
+## Important Data Format Requirement: Wide Format
 
-A clinical researcher is testing a new drug. They have measured the
-level of a specific biomarker in the blood of 20 patients before the
-treatment and again after one month of treatment. They want to answer
-the question:
+`jjwithinstats` expects **wide-format** data where each row is one
+subject/patient and each repeated measurement is its own numeric column
+(`dep1`, `dep2`, and optionally `dep3` and `dep4`).
 
-> **Does the new drug cause a statistically significant change in the
-> biomarker level?**
+If your data is in long format (one row per observation with a subject
+ID and timepoint column), either pivot it to wide format first or use
+**Advanced Raincloud Plot** (`advancedraincloud`) / **Automatic Plot
+Selection** (`statsplot2`).
 
-This is a “paired” or “within-subject” design because we have two
-measurements for each patient.
+## Clinical Scenario
 
-## Step 1: Prepare the Data
+We compare two paired measurements (`Measurement1` and `Measurement2`)
+recorded on the same patients in the bundled `histopathology` dataset,
+as well as a simulated before-and-after biomarker study.
 
-For a within-subject analysis in jamovi, the data needs to be in a
-**long format**. This means that each row represents a single
-observation. Our dataset should have three columns:
-
-- `patient_id`: A unique identifier for each patient.
-- `timepoint`: A categorical variable indicating the time of the
-  measurement (e.g., “Before” or “After”).
-- `biomarker_level`: The value of the biomarker measurement.
-
-Here is how we can create and structure this data in R:
+## Example 1: Using the Bundled `histopathology` Dataset
 
 ``` r
 
-# Set a seed for reproducibility
-set.seed(123)
+data("histopathology", package = "jjstatsplot")
 
-# Create a simulated dataset of 20 patients
-patient_id <- 1:20
-biomarker_before <- rnorm(20, mean = 100, sd = 15)
-biomarker_after <- biomarker_before - rnorm(20, mean = 20, sd = 10) # Simulate a decrease
-
-# Create a data frame in wide format
-wide_data <- data.frame(patient_id, biomarker_before, biomarker_after)
-
-# Convert to long format for analysis
-long_data <- tidyr::pivot_longer(wide_data,
-                                 cols = c("biomarker_before", "biomarker_after"),
-                                 names_to = "timepoint",
-                                 values_to = "biomarker_level")
-
-# Clean up the timepoint labels
-long_data$timepoint <- factor(long_data$timepoint, 
-                              levels = c("biomarker_before", "biomarker_after"),
-                              labels = c("Before Treatment", "After Treatment"))
-
-# View the first few rows of the long-format data
-head(long_data)
-```
-
-## Step 2: The Analysis in jamovi
-
-1.  Load your long-format data into jamovi.
-2.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Continuous** -\> **Within Subject**.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the jamovi analysis ribbon showing the path to the
-Within Subject plot.\] \*\*\*
-
-3.  In the analysis window:
-    - Move the `timepoint` variable to the **X-axis** box.
-    - Move the `biomarker_level` variable to the **Y-axis** box.
-    - Move the `patient_id` variable to the **ID** box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-## Step 3: The Output Plot
-
-jamovi will generate the following plot, which shows the change in
-biomarker level for each patient.
-
-``` r
-
-# Create the plot using jjwithinstats
+# In jamovi: JJStatsPlot -> Categorical vs Continuous -> Box-Violin Plots to Compare Within Groups
 jjwithinstats(
-  data = long_data,
-  dep1 = "timepoint",
-  dep2 = "biomarker_level",
+  data = histopathology,
+  dep1 = "Measurement1",
+  dep2 = "Measurement2",
   typestatistics = "parametric",
-  mytitle = "Biomarker Levels Before and After Treatment",
-  xtitle = "Timepoint",
-  ytitle = "Biomarker Level"
+  resultssubtitle = TRUE,
+  mytitle = "Paired Measurements (Measurement 1 vs Measurement 2)",
+  ytitle = "Measurement Value"
 )
 ```
 
-## Step 4: Interpreting the Plot and Statistics
+## Example 2: Simulated 3-Timepoint Repeated Measures (Wide Format)
 
-- **The Plot**: The plot shows the biomarker level for each patient at
-  the two time points. The lines connecting the dots show the trajectory
-  for each individual patient. We can see a clear downward trend, with
-  most patients having a lower biomarker level after treatment.
+``` r
 
-- **The Statistics**: The `jjwithinstats` function performs a **paired
-  t-test** to see if the change is statistically significant.
+set.seed(20250101)
+baseline <- rnorm(25, mean = 100, sd = 15)
+wide_data <- data.frame(
+  Baseline = baseline,
+  Month1 = baseline - rnorm(25, mean = 12, sd = 8),
+  Month3 = baseline - rnorm(25, mean = 22, sd = 10)
+)
 
-  - **Paired t-test**: The plot shows the results of the test: *t*(19) =
-    8.5, *p* \< 0.001.
-  - **p-value**: The p-value is less than 0.001, which is highly
-    significant. We can conclude that the drug caused a statistically
-    significant decrease in the biomarker level.
-  - **Effect Size**: The plot shows Cohen’s *d* = 2.1, which is a very
-    large effect size.
+jjwithinstats(
+  data = wide_data,
+  dep1 = "Baseline",
+  dep2 = "Month1",
+  dep3 = "Month3",
+  typestatistics = "parametric",
+  pairwisecomparisons = TRUE,
+  padjustmethod = "holm",
+  resultssubtitle = TRUE,
+  mytitle = "Biomarker Trajectory Across Follow-Up",
+  ytitle = "Biomarker Concentration"
+)
+```
 
-## Step 5: Reporting the Results
+## Step-by-Step in jamovi
 
-Here is an example of how to report these findings:
+1.  Load your wide-format dataset into jamovi (one row per subject).
+2.  Click **JJStatsPlot -\> Categorical vs Continuous -\> Box-Violin
+    Plots to Compare Within Groups**.
+3.  Place the first measurement column in **1st Measurement (`dep1`)**
+    and the second in **2nd Measurement (`dep2`)** (and optionally
+    3rd/4th measurements in `dep3`/`dep4`).
+4.  Choose **Parametric** (paired $`t`$-test / repeated-measures ANOVA),
+    **Nonparametric** (Wilcoxon signed-rank / Friedman test), **Robust**
+    (Yuen trimmed-means), or **Bayesian** (Bayesian paired $`t`$ /
+    RM-ANOVA).
+5.  Enable **Display Individual Trajectories** (`pointpath`) and
+    **Mean/Centrality Path** (`centralitypath`) to inspect subject-level
+    changes.
 
-> A paired-samples t-test was conducted to evaluate the impact of the
-> new drug on biomarker levels. There was a statistically significant
-> decrease in biomarker levels from before treatment (M = 98.1, SD =
-> 14.2) to after treatment (M = 78.3, SD = 16.8), *t*(19) = 8.5, *p* \<
-> 0.001. The effect size was very large (Cohen’s d = 2.1), indicating a
-> substantial treatment effect.
+## Statistical & Clinical Notes
+
+- **Complete cases**: Only subjects with finite observations across all
+  selected measurements enter the paired comparison; excluded rows are
+  reported in the notices panel.
+- **Constant differences**: When all paired differences are identical
+  (or zero), `jjwithinstats` handles the degenerate variance cleanly and
+  reports the exact status without printing misleading test statistics
+  or Bayes factors.
+- **Additional diagnostic plot**: Enabling `addGGPubrPlot` provides a
+  companion paired boxplot or line plot synchronized with the selected
+  statistical paradigm.

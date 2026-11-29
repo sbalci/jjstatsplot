@@ -1,97 +1,85 @@
-# Troubleshooting Guide for ClinicoPath
+# Troubleshooting Guide for jjstatsplot
 
 ## Troubleshooting Guide
 
-This guide will help you solve the most common issues you might
-encounter when using the ClinicoPath module in jamovi.
+This guide addresses common issues when using **jjstatsplot** in jamovi
+or directly from R.
 
-### Common Problems and Solutions
+### Common Problems in jamovi
 
-#### “My plot is blank or doesn’t show up!”
+#### “My plot is blank or only shows instructions”
 
-This is a common issue. Here are a few things to check:
+1.  **Required variable slots**: Confirm all required boxes are filled
+    (for example, both **Dependent Variable** and **Grouping Variable**,
+    or at least two columns for `jjcorrmat` and `jjwithinstats`).
+2.  **Variable measure types**: In jamovi’s Data tab, double-click a
+    column header to verify its measure type (`Continuous` for numeric
+    measurements, `Nominal` or `Ordinal` for categorical factors). A
+    numeric column imported as `Text` will be rejected by continuous
+    analyses.
+3.  **Filtered or missing rows**: If active row filters or missing
+    values (`NA`) remove all complete cases, the analysis displays a
+    validation message rather than an empty plot.
 
-1.  **Are the variables in the right boxes?** Make sure you have moved
-    your variables from the list on the left into the correct analysis
-    boxes on the right (e.g., `Dependent Variable`,
-    `Grouping Variable`).
+#### “I get an error about insufficient observations, zero variance, or sparse tables”
 
-2.  **Is there enough data?** Some plots require a minimum amount of
-    data. For example, if you are comparing groups, you need to have at
-    least a few patients in each group.
+- **Group size & variance**: Parametric tests require at least 2
+  observations per group and non-zero variance. Check group counts using
+  **Exploration -\> Descriptives** or switch to **Nonparametric** when
+  assumptions are violated.
+- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: McNemar’s test
+  requires a 2x2 table (two total distinct levels across the two paired
+  variables) and at least one discordant pair.
+- **Within-subjects format (`jjwithinstats`)**: Supply repeated
+  measurements in **wide format** (one numeric column per timepoint in
+  `dep1`, `dep2`, …), not stacked long format.
+- **Network weights (`jjarcdiagram`)**: Edge weights must be
+  non-negative; in **Distance** mode, zero-length edges are rejected
+  because path length 0 is undefined.
 
-3.  **Are you using the correct variable type?** Make sure you are using
-    continuous variables (like age or lab values) and categorical
-    variables (like treatment groups or diagnosis) in the correct
-    places. If a variable is being treated as text instead of a number
-    or a category, it can cause problems.
+#### “Labels are overlapping or text looks crowded”
 
-------------------------------------------------------------------------
+- **Adjust Plot Dimensions**: Most `jjstatsplot` analyses provide
+  explicit **Plot Width** and **Plot Height** controls (capped at 4096
+  px per side). Increasing height for horizontal charts or width for
+  many groups resolves most label collisions.
+- **Export vector graphics**: Right-click the figure and export to
+  **SVG** or **PDF** for crisp manuscript typography.
 
-\[Screenshot of the jamovi data view showing how to change a variable’s
-data type from “Text” to “Continuous” or “Nominal”.\] \*\*\*
+#### “Saved `.omv` file from an older `jjhistostats` version”
 
-#### “I get an error message about ‘insufficient data’ or ‘missing values’.”
+In `jjstatsplot 1.1.6`, three dotted `jjhistostats` options were renamed
+to camelCase (`test.value` -\> `testValue`, `conf.level` -\>
+`confLevel`, `bf.message` -\> `bfMessage`). Re-selecting those values
+once in jamovi updates the saved analysis cleanly.
 
-This usually means that there are gaps in your dataset.
+### Common Issues When Calling jjstatsplot in R
 
-- **Check for empty cells**: Look at your data spreadsheet in jamovi. If
-  there are a lot of empty cells for the variables you are trying to
-  analyze, the analysis might fail. You may need to decide if you should
-  remove the patients with missing data or use a different analysis
-  method.
+- **`object '...' not found`**: Check `names(your_data)` for exact
+  capitalization and spaces, and pass column names as character strings
+  (e.g., `dep = "Age"`).
+- **Grouped plots (`grvar`)**: When `grvar` is set, the grouped
+  multi-panel figure is stored in `result$plot2` while `result$plot`
+  holds the ungrouped view (or is hidden).
+- **Reproducibility of resampled or Bayesian intervals**: Pass an
+  explicit integer `seed` (or `randomSeed`, depending on the analysis)
+  to verify that borderline intervals or Bayes factors are stable across
+  resamples.
+- **Required `highlight` argument in
+  [`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)**:
+  Because `highlight` is a jamovi `Level` option, pass
+  `highlight = NULL` when highlighting is disabled in R scripts.
 
-- **Check group sizes**: If you are comparing groups, make sure each
-  group has enough patients. You can do this by running a simple
-  frequency table (`Analyses` -\> `Exploration` -\> `Descriptives` and
-  move your grouping variable to the `Variables` box).
+### Reporting Issues
 
-#### “The text on my plot is too small or overlapping.”
-
-- **Resize the plot**: You can make the plot bigger by clicking and
-  dragging the bottom-right corner of the plot in the jamovi results
-  window. This will often fix overlapping text.
-
-- **Export at a higher resolution**: When you export the plot as an
-  image, you can increase the resolution (DPI) in the export options.
-  This will make the text sharper and easier to read.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the jamovi export dialog showing the resolution (DPI)
-setting.\] \*\*\*
-
-### For R Users: Common Issues
-
-If you are using the `ClinicoPath` package directly in R, here are some
-common issues:
-
-- **`Error: object 'variable_name' not found`**: This almost always
-  means you have a typo in a variable name or the variable does not
-  exist in your data frame. Use `names(your_data)` to check the exact
-  spelling of your variable names.
-
-- **`Error: Aesthetics must be either length 1 or the same as the data`**:
-  This error often happens when there are missing values (`NA`) in your
-  grouping variable. Make sure to filter out rows with missing values
-  before plotting.
-
-- **Blank plots**: If you are using a grouped analysis (with the `grvar`
-  argument), the plot is stored in the `plot2` element of the results
-  object (e.g., `result$plot2`).
-
-### When to Ask for Help
-
-If you have tried these solutions and are still having trouble, you can
-ask for help. The best place to do this is on the **ClinicoPath GitHub
-Issues page**:
+Report bugs or request features on the umbrella issue tracker:
 
 <https://github.com/sbalci/ClinicoPathJamoviModule/issues>
 
-When you report an issue, please include the following information:
+Please include:
 
-1.  The version of jamovi you are using (`Help` -\> `About`).
-2.  The version of the ClinicoPath module you have installed.
-3.  A description of the problem and the steps you took to get there.
-4.  The exact error message you are seeing.
-5.  If possible, a screenshot of the problem.
+1.  Your jamovi version (**Help -\> About**) or `R.version.string`.
+2.  Your `jjstatsplot` version (`packageVersion("jjstatsplot")`).
+3.  A minimal reproducible dataset and the exact options selected
+    (jamovi **Syntax Mode** output is ideal).
+4.  The exact error or notice message displayed.

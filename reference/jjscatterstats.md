@@ -277,7 +277,7 @@ A results object containing:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 # Load test data
 data("mtcars")
 
@@ -290,6 +290,25 @@ jjscatterstats(
   conflevel = 0.95,
   k = 2
 )
+#> 
+#>  SCATTER PLOT
+#> 
+#>  Important data or statistical assumption cautions were detected for
+#>  this correlation; review the Warnings section below before
+#>  interpreting the coefficient.
+#> 
+#>  You have selected to use a scatter plot with correlation analysis.
+#> 
+#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
+#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
+#>  relationship is not a straight line: a curved fit explains 76% of the
+#>  variation where a straight one explains 60%. This correlation measures
+#>  only the linear part, so it understates a real association here - a
+#>  coefficient near zero does NOT mean the two variables are unrelated.
+#>  Read the scatter plot itself before concluding anything.
+#> 
+#>  Completed Pearson correlation on 32 complete pairs.
+
 
 # Scatter plot with marginal histograms
 jjscatterstats(
@@ -304,6 +323,25 @@ jjscatterstats(
   smoothlinesize = 2,
   smoothlinecolor = "red"
 )
+#> 
+#>  SCATTER PLOT
+#> 
+#>  Important data or statistical assumption cautions were detected for
+#>  this correlation; review the Warnings section below before
+#>  interpreting the coefficient.
+#> 
+#>  You have selected to use a scatter plot with correlation analysis.
+#> 
+#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
+#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
+#>  relationship is not a straight line: a curved fit explains 76% of the
+#>  variation where a straight one explains 60%. This correlation measures
+#>  only the linear part, so it understates a real association here - a
+#>  coefficient near zero does NOT mean the two variables are unrelated.
+#>  Read the scatter plot itself before concluding anything.
+#> 
+#>  Completed Pearson correlation on 32 complete pairs.
+
 
 # Grouped scatter plot by number of cylinders
 jjscatterstats(
@@ -315,5 +353,31 @@ jjscatterstats(
   bfmessage = FALSE,
   resultssubtitle = TRUE
 )
-} # }
+#> 
+#>  SCATTER PLOT
+#> 
+#>  Important data or statistical assumption cautions were detected for
+#>  this correlation; review the Warnings section below before
+#>  interpreting the coefficient.
+#> 
+#>  You have selected to use a scatter plot with correlation analysis.
+#> 
+#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
+#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>One
+#>  test per group, unadjusted. Each of the 3 panels shows its own
+#>  correlation tested at the nominal level, with no correction for the
+#>  fact that 3 tests are being read together. If you are screening groups
+#>  rather than testing one pre-specified comparison, adjust the p-values
+#>  yourself (Holm or FDR over the 3 values) before drawing conclusions.
+#> 
+#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
+#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>Very
+#>  small sample in subgroup(s): 6 (n = 7). Correlations from fewer than
+#>  10 pairs have very wide confidence intervals and should be treated as
+#>  descriptive only.
+#> 
+#>  Completed Spearman correlation on 32 complete pairs across 3 groups.
+
+
+# }
 ```

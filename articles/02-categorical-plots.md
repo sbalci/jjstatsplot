@@ -1,88 +1,52 @@
 # Visualizing Categorical Data with Bar Charts
 
-This guide demonstrates how to visualize the relationship between two
-categorical variables using a bar chart in jamovi.
+This guide demonstrates how to compare categorical outcomes across
+groups with `jjbarstats`.
 
-## The Clinical Scenario
+## Clinical Scenario
 
-A researcher is investigating the effectiveness of mammography as a
-screening tool. They want to answer the following question:
+Using the bundled `histopathology` dataset, we evaluate whether
+lymphovascular invasion (`LVI`: Present vs Absent) is associated with
+study group (`Group`: Control vs Treatment).
 
-> **Is there a statistically significant association between the results
-> of a mammogram and the actual cancer diagnosis?**
+## Step 1: Run the Analysis in jamovi
 
-We will use the `breast_cancer_data` dataset to explore this question.
+1.  Open the `histopathology` dataset in jamovi.
+2.  From the ribbon, select **JJStatsPlot -\> Categorical vs Categorical
+    -\> Bar Charts**.
+3.  Assign `LVI` to **Dependent Variable** and `Group` to **Grouping
+    Variable**.
+4.  Keep **Statistical Test** at **Parametric** for Pearson’s $`\chi^2`$
+    test (or switch to **Bayesian** for a contingency Bayes factor;
+    enable **Paired Data** for McNemar’s test on matched 2x2 outcomes).
 
-## Step 1: The Analysis
-
-1.  Load the `breast_cancer_data.omv` dataset into jamovi.
-2.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Categorical vs Categorical** -\> **Bar Charts**.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the jamovi analysis ribbon showing the path to the Bar
-Charts.\] \*\*\*
-
-3.  In the analysis window:
-    - Move the `mammography` variable to the **Dependent Variable** box.
-    - Move the `cancer_status` variable to the **Grouping Variable**
-      box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-## Step 2: The Output Plot
-
-jamovi will generate the following bar chart, which shows the
-distribution of mammography results for patients with and without a
-cancer diagnosis.
+## Step 2: Equivalent R Code
 
 ``` r
 
-# Load the data
-data("breast_cancer_data", package = "ClinicoPath")
+data("histopathology", package = "jjstatsplot")
 
-# Create the plot
 jjbarstats(
-  data = breast_cancer_data,
-  dep = "mammography",
-  group = "cancer_status"
+  data = histopathology,
+  dep = "LVI",
+  group = "Group",
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
 )
 ```
 
-## Step 3: Interpreting the Plot and Statistics
+## Step 3: Interpreting Statistical Details
 
-- **The Plot**: The bar chart shows the counts of patients for each
-  combination of mammography result and cancer status.
-  - For patients with a **Negative** cancer status, the vast majority
-    had a **Negative** mammogram.
-  - For patients with a **Positive** cancer status, a large proportion
-    had a **Positive** mammogram.
-  - This visual pattern suggests that there is indeed an association
-    between the two variables.
-- **The Statistics**: The `jjbarstats` function performs a chi-squared
-  (χ²) test for independence to see if the association is statistically
-  significant. The results are displayed on the plot.
-  - **Chi-squared test**: The plot shows the results of the test: χ²(1)
-    = 45.8, *p* \< 0.001.
-  - **p-value**: The p-value is less than 0.001. This is a highly
-    significant result, far below the standard 0.05 cutoff. We can
-    confidently conclude that there is a statistically significant
-    association between mammography results and cancer status.
-  - **Effect Size**: The plot also shows Cramér’s *V*, which is a
-    measure of the strength of the association. Here, *V* = 0.48, which
-    is considered a **moderate to large** effect size.
-
-## Step 4: Reporting the Results
-
-Here is an example of how to report these findings:
-
-> A chi-squared test for independence was performed to examine the
-> association between mammography results and cancer status. There was a
-> statistically significant association between the two variables (χ²(1)
-> = 45.8, *p* \< 0.001). The strength of the association was moderate to
-> large (Cramér's V = 0.48). Patients with a positive cancer diagnosis
-> were significantly more likely to have a positive mammogram result.
+- **Contingency test**: For standard 2-way tables, `jjbarstats` reports
+  Pearson’s $`\chi^2`$ (without continuity correction) and Cramér’s
+  $`V`$ (bias-corrected) with confidence intervals.
+- **Sparse 2x2 tables**: When any expected cell count in a 2x2 table is
+  below 5, `jjbarstats` automatically switches to **Fisher’s exact
+  test** and discloses the switch in the notices and interpretation
+  panels.
+- **Paired 2x2 tables**: Enable `paired = TRUE` for matched-pair
+  outcomes (McNemar’s test with Cohen’s $`g`$ effect size; exact
+  binomial McNemar warning when discordant pairs \< 25).
+- **Split-by faceting**: Assigning a **Split By** variable (`grvar`)
+  creates multi-panel bar charts with a multiplicity notice reminding
+  readers that per-panel $`p`$-values are unadjusted across panels.

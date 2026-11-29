@@ -2,9 +2,157 @@
 
 ## jjstatsplot 1.1.6 (2026-11-29)
 
-Maintenance release addressing plot export reliability, saved-file size,
-table stability, option naming, translation strings, and package
-metadata:
+Comprehensive pre-release audit and maintenance release addressing
+statistical accuracy, numerical stability, clinical reporting, plot
+export reliability, saved-file size, table stability, option naming,
+translation strings, documentation, and package metadata:
+
+### Critical statistical, mathematical & clinical fixes (19-analysis pre-release audit)
+
+- **`jjhistostats`**: Replaced unstable directional Bayes-factor
+  numerical integration with exact closed-form JZS g-mixture log-space
+  quadrature (eliminating sign-flip cancellation at large opposite-tail
+  $`|t|`$), restricted the two-sided BF caption to two-sided tests,
+  patched zero-rounded p-values on one-sided tests, guarded all-missing
+  grouping columns in diagnostic plots, fixed multi-variable grouped
+  plot height, and ensured non-pathology presets do not retain manual
+  bin widths.
+- **`jjbetweenstats`**: Fixed unconditional failure of Bayesian one-way
+  ANOVA on `statsExpressions 2.1.1` via a direct
+  [`BayesFactor::anovaBF`](https://rdrr.io/pkg/BayesFactor/man/anovaBF.html) +
+  Gelman Bayesian $`R^2`$ fallback reading log-BFs without overflow;
+  enabled 3+-group parametric BF captions; clamped 3+-group robust
+  $`\hat{\xi}`$ and its confidence interval to `[0, 1]`; fixed
+  Games-Howell secondary axis notation (`p_GH-adj.`) and unadjusted
+  (`none`) axis labels; gated 2-group variance-assumption notes and
+  mixed 2-/3+-group summaries accurately.
+- **`jjwithinstats`**: Hardened paired-effect skewness and
+  constant-difference checks with relative floating-point tolerance;
+  gated Bayes-factor stand-down and $`\eta^2`$/$`\omega^2`$ notices to
+  parametric tests; validated missing variable names before subsetting;
+  prevented spurious BF/seed captions on zero-change pairs; fixed ggpubr
+  paired line plots, validation, title, and responsive plot sizing.
+- **`jjdotplotstats`**: Eliminated
+  [`exp()`](https://rdrr.io/r/base/Log.html) overflow to `NA` on large
+  Bayesian ANOVA Bayes factors by reading `@bayesFactor$bf[1]` directly
+  in log space; fixed Kruskal-Wallis BCa bootstrap to stratify resamples
+  by group and guard negative bias-correction bounds; honored the jamovi
+  color palette when Original Theme is off; fixed 2D multi-panel canvas
+  sizing.
+- **`jjdotchart`**: Fixed an erroneous Jacobian factor (`1 / (1 - r^2)`)
+  in the nonparametric rank-biserial confidence interval formula (which
+  inflated CIs near $`|r| \to 1`$); formatted tiny p-values in
+  scientific notation with `<` threshold handling; guarded `h < 2`
+  trimmed-mean CIs; added log-scale
+  [`BayesFactor::ttestBF`](https://rdrr.io/pkg/BayesFactor/man/ttestBF.html)
+  overflow protection; clarified inverse-variance vs equal-weight
+  summaries and 2D grouped canvas sizing.
+- **`jjscatterstats`**: Synchronized per-stratum random seeds and factor
+  ordering between single and grouped robust/Bayesian panels; extended
+  exact log-space permutation p-values for tied perfect Spearman
+  correlations to any sample size; aligned Bayesian clinical summaries
+  with both $`\log_e(\mathrm{BF}_{01})`$ and HDI exclusion of zero;
+  guarded zero-variance Winsorized collapse; respected user-chosen
+  confidence levels in significance wording and fixed grouped loess
+  overlays.
+- **`jjcorrmat`**: Added seeded percentile bootstrap confidence
+  intervals for robust (percentage-bend) correlations in both zero-order
+  and partial modes; computed exact Spearman p-values and marked
+  boundary $`|r| = 1`$ intervals as `NA`; fixed false pairwise
+  missing-data warnings and minimum pairwise `effective_n` reporting;
+  corrected the Bayesian prior description
+  (`shifted Beta(1.414, 1.414), rscale = 0.707`); aligned strict
+  `p < siglevel` cross-out boundary; guarded Winsorized collapse and
+  per-group partial fallback tracking.
+- **`jjbarstats` & `jjpiestats`**: Preserved `theme_pie()` blank
+  grids/axes under jamovi themes in `jjpiestats`; aligned test-name
+  labels with Fisher exact swaps across all panels; allowed valid 2x2
+  paired tables with a zero row or column (union of levels = 2); fixed
+  double-operator `p_Fisher = < 0.001` formatting; prioritized Bayesian
+  mode over McNemar 2x2 rejection; extended discrete palettes cleanly
+  beyond 8–9 categories; expanded clinical interpretation guides to
+  branch cleanly across Bayesian, McNemar (Cohen’s $`g`$), 1-way
+  (Pearson’s $`C`$), and 2-way (Cramér’s $`V`$) analyses; aligned
+  `jjpiestats` `biomarker` preset to parametric.
+- **`statsplot2`**: Fixed grouped dispatch so
+  `repeated_continuous_continuous` and `repeated_continuous_factor` no
+  longer draw invalid violin plots; improved long-format repeated
+  categorical reshaping (ignoring `NA` subject IDs, checking variation
+  across all timepoints, supporting 2+ timepoints in alluvial plots);
+  swapped dependent/group roles cleanly in
+  `independent_continuous_factor` summaries; prevented seed captions on
+  non-statistical fallback plots; checked contingency expected counts
+  across split strata.
+- **`raincloud`**: Upgraded variance homogeneity diagnostics from
+  normality-sensitive Bartlett’s test to median-centered Brown-Forsythe
+  / Levene’s test (routing zero-variance groups safely under `auto`);
+  interpolated `ggprism` palettes cleanly when group count exceeds
+  palette size; rendered distinct outlined outlier markers aligned to
+  dodge positions; disclosed Samuelson’s inequality ($`n \le 10`$) for
+  Z-score outlier detection; made report phrasing locale-independent.
+- **`advancedraincloud`**: Fixed
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  column-name shadowing; fixed 2-level change-score follow-up selection
+  regardless of alphabetical factor order; used exact `log(y)` when all
+  values are strictly positive (applying a `+0.01` offset only when
+  zeros are present, consistently across plot, change scores, cutoffs,
+  reference range, and Methods text); fixed MCID bands to
+  $`\pm \text{MCID}`$ and log-scale CV lower bounds; aligned `ggrain`
+  flanking boxplot positioning, legend labels, and fallback longitudinal
+  lines.
+- **`jjridges`**: Wired `showAboutPanel` and `showAssumptions`
+  visibility properly; bounded per-ridge mean/median indicators to
+  individual ridge baselines; interpolated Brewer palettes for many
+  groups; wrapped pairwise tests in
+  [`tryCatch()`](https://rdrr.io/r/base/conditions.html) and sanitized
+  non-finite Hodges-Lehmann confidence bounds; guarded
+  [`bw.SJ()`](https://rdrr.io/r/stats/bandwidth.html) fallback
+  reporting.
+- **`hullplot`**: Fixed
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  column-name shadowing; prevented jamovi discrete scales from
+  overriding custom `color_palette` in jamovi theme mode; gated
+  confidence ellipses on both $`n \ge 4`$ and non-singular 2D
+  covariance; fixed `discrim_index` to df-weighted pooled within-group
+  SD excluding $`n < 2`$ groups; added backend option-range validation
+  and excessive hull-expansion notice.
+- **`jjsegmentedtotalbar`**: Fixed horizontal faceted
+  `scales = "free_y"` and axis-title restoration under `bbc_style`;
+  ranked `Most Variable Segment` by across-category percentage SD
+  (preventing CV saturation on rare segments); reported all tied maximal
+  Haberman standardized residuals with Bonferroni threshold checks;
+  fixed Fisher’s exact cell formatting and added CMH failure /
+  opposing-OR heterogeneity warnings.
+- **`jwaffle`**: Normalized empty string option values cleanly; required
+  at least two positive-count categories; evaluated sample-size and
+  rare-category notices per facet panel; preserved factor-level order in
+  summaries; wrapped multi-panel facets into balanced 2D grids; bounded
+  `rows` to `<= 50` and prevented duplicated legacy warning output.
+- **`linechart`**: Added full `Date`/`POSIXt` X-axis support across
+  cleaning, trendlines, correlations, and reference lines; rejected
+  duplicate variable roles; fitted group-interaction models when
+  `groupby` is active; rendered pointwise mean ± 95% $`t`$-CI ribbons
+  for repeated categorical X values
+  (`confidence = TRUE, smooth = FALSE`); guarded sparse/categorical
+  smoothers with clean fallbacks and added pooled-slope caveats.
+- **`lollipop`**: Added finite validation for `baseline` and
+  `colorThreshold`; scaled tie and threshold tolerances to data
+  magnitude (preventing false ties on small-scale biomarkers); gated
+  log-scale outlier suggestions on strictly positive data; fixed
+  `aggregation = "sum"` spread and mean-line disclosures; stabilized
+  sorting of duplicate groups when `aggregation = "none"`; honored
+  jamovi’s host `ggtheme` under `theme = "default"`.
+- **`jjarcdiagram`**: Fixed a predecessor-DAG cycle bug in
+  `.exactWeightedBetweenness()` by skipping settled nodes and tightening
+  relative tolerance (`1e-14`), aligning the extreme dynamic-range
+  warning to `> 1e12`; guarded all-missing `group` columns from crashing
+  [`legend()`](https://rdrr.io/r/graphics/legend.html); excluded removed
+  self-loops before node-group majority voting; clarified Distance-mode
+  summed-distance vs unweighted-connection hub reporting; reversed
+  vertical layout ordering to read top-to-bottom and expanded margins
+  dynamically for long labels.
+
+### Prior 1.1.6 architecture, stability & metadata updates
 
 - **Statistical corrections**: Use the tied margins for exact
   small-sample perfect Spearman p-values; keep unestimable correlation
@@ -149,9 +297,11 @@ on or off now work.
   groups, and the Bayes-factor caption of a parametric test. When both
   appear, the seed line sits under the Bayes-factor caption. The same
   line now appears in `jjdotplotstats`, `statsplot2`, and in `jjcorrmat`
-  with Bayesian correlations (on the plot and under the table). In
-  `jjdotchart` it appears on every chart and under the summary table,
-  because the error bars are always bootstrap intervals.
+  with robust or Bayesian correlations (on the plot and under the
+  table). In `jjdotchart` it appears on every chart and under the
+  summary table for consistency (Parametric uses Student-$`t`$
+  intervals, Robust uses Yuen trimmed-mean intervals, and Nonparametric
+  / Bayesian use seeded resampling).
 
 ### Fixed – option controls that did not respond
 

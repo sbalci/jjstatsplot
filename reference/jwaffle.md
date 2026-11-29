@@ -59,7 +59,7 @@ jwaffle(
 - rows:
 
   Number of rows in the 100-square waffle chart grid (default: 10 for a
-  10x10 grid).
+  10x10 grid; 1 to 50).
 
 - flip:
 
