@@ -1,0 +1,262 @@
+# Horizontal Box-Violin Comparison
+
+Compares a continuous variable across independent groups and draws the
+comparison horizontally - values along the x axis and group labels down
+the y axis - with violins, boxplots, individual observations, and an
+optional vertical reference threshold line. Wraps ggstatsplot
+between-group comparisons using Welch's t-test or Welch's ANOVA
+(parametric), Mann-Whitney U or Kruskal-Wallis (nonparametric), Yuen or
+Wilcox 20 percent trimmed-mean tests (robust), and Jeffreys-Zellner-Siow
+Bayes factors (Bayesian). For a Cleveland dot chart with one summary
+point per group tested against a reference value, use Dot Chart (Summary
+vs Reference Value) instead.
+
+## Usage
+
+``` r
+jjdotplotstats(
+  data,
+  dep,
+  group,
+  grvar = NULL,
+  typestatistics = "parametric",
+  effsizetype = "biased",
+  pairwisedisplay = "significant",
+  padjustmethod = "holm",
+  centralityplotting = FALSE,
+  centralitytype = "parametric",
+  mytitle = "",
+  xtitle = "",
+  ytitle = "",
+  originaltheme = FALSE,
+  colorpalette = "jamovi",
+  resultssubtitle = FALSE,
+  testvalue = 0,
+  bfmessage = FALSE,
+  conflevel = 0.95,
+  k = 2,
+  testvalueline = FALSE,
+  centralityparameter = "mean",
+  centralityk = 2,
+  seed = 42,
+  showexplanation = FALSE,
+  plotwidth = 650,
+  plotheight = 450
+)
+```
+
+## Arguments
+
+- data:
+
+  The data as a data frame.
+
+- dep:
+
+  A continuous numeric variable for which the distribution will be
+  displayed across different groups using dot plots.
+
+- group:
+
+  A categorical variable that defines the groups for comparison. Each
+  level will be displayed as a separate group in the dot plot.
+
+- grvar:
+
+  Optional grouping variable to create separate dot plots for each level
+  of this variable (grouped analysis).
+
+- typestatistics:
+
+  Choose the between-group statistical family: Parametric runs Welch's
+  unequal-variance two-sample t-test (2 groups) or Welch's one-way ANOVA
+  (3+ groups), assuming approximate within-group normality and
+  independent observations without requiring equal variances across
+  groups; Nonparametric runs the Mann-Whitney U test (2 groups) or
+  Kruskal-Wallis test (3+ groups) on ranks; Robust compares 20 percent
+  trimmed means via Yuen's test (2 groups) or Wilcox's heteroscedastic
+  t1way test (3+ groups); Bayesian computes Jeffreys-Zellner-Siow Bayes
+  factors and posterior effect estimates.
+
+- effsizetype:
+
+  Effect size quantifies practical significance. Which statistic you get
+  depends on how many groups are compared, because the underlying
+  statistics package uses one vocabulary for a two-group test and
+  another for a three-or-more-group one. 'biased' and 'eta' both give
+  Cohen's d with two groups and partial eta-squared with three or more;
+  'unbiased' and 'omega' both give Hedges' g with two groups and partial
+  omega-squared with three or more. Rules of thumb: d and g small=0.2,
+  medium=0.5, large=0.8; eta-squared and omega-squared small=0.01,
+  medium=0.06, large=0.14. Two limits: it applies to the parametric test
+  only - the nonparametric, robust and Bayesian tests each report one
+  fixed effect size of their own - and it reaches the single figure
+  only, since the Split By panels always use the statistics package
+  default. The analysis says so when either limit applies.
+
+- pairwisedisplay:
+
+  Which post-hoc comparisons between individual pairs of groups are
+  drawn as brackets on comparisons of three or more groups (two-group
+  comparisons have only one pair, already tested in the subtitle).
+  Parametric comparisons use the Games-Howell studentized-range
+  procedure under Holm (default), or pairwise Welch unequal-variance
+  t-tests with Benjamini-Hochberg, Bonferroni, or no multiplicity
+  adjustment when those options are chosen; nonparametric comparisons
+  use Dunn's test; robust comparisons use Yuen's trimmed-mean linear
+  contrasts; and Bayesian comparisons display unadjusted natural-log JZS
+  Bayes factors across all pairs.
+
+- padjustmethod:
+
+  Multiplicity adjustment for post-hoc pairwise p values when three or
+  more groups are compared. For nonparametric (Dunn) and robust (Yuen)
+  comparisons, Holm, Benjamini-Hochberg, or Bonferroni adjustment is
+  applied directly. For parametric comparisons, 'holm' (default) uses
+  the single-step Games-Howell studentized-range procedure for
+  family-wise error control without double-adjusting, 'fdr' and
+  'bonferroni' apply Benjamini-Hochberg false-discovery-rate or
+  Bonferroni adjustment to pairwise Welch unequal-variance t-tests, and
+  'none' reports unadjusted pairwise Welch t-test p values with a
+  multiplicity warning. Bayesian pairwise comparisons report Bayes
+  factors rather than p values and are unaffected.
+
+- centralityplotting:
+
+  Display lines showing the central tendency (mean, median, or trimmed
+  mean) for each group. Helps visualize group differences at a glance.
+
+- centralitytype:
+
+  Type of central tendency to display: Mean is the average but sensitive
+  to outliers; Median is the middle value and robust to outliers;
+  Trimmed mean excludes extreme values; Bayesian provides probabilistic
+  estimate.
+
+- mytitle:
+
+  Main title for the plot. Leave blank for automatic title generation
+  based on your variables.
+
+- xtitle:
+
+  Label for the horizontal axis showing the continuous variable values.
+  Leave blank to use variable name.
+
+- ytitle:
+
+  Label for the vertical axis showing the group categories. Leave blank
+  to use variable name.
+
+- originaltheme:
+
+  Use the original ggstatsplot theme instead of jamovi's default theme.
+  The original theme may be more suitable for publications.
+
+- colorpalette:
+
+  Discrete color palette for group violins and points. 'jamovi' follows
+  the user's global jamovi plot palette; 'okabeito', 'viridis', and
+  'dark2' provide explicit color-blind-safe overrides.
+
+- resultssubtitle:
+
+  Display statistical test results (p-value, effect size, confidence
+  interval) as a subtitle below the plot. Recommended for most analyses.
+
+- testvalue:
+
+  Position of the optional reference line, in the units of the dependent
+  variable. Use it to mark a clinically meaningful threshold such as an
+  upper limit of normal. No hypothesis test is performed against this
+  value; it only draws a line, and only when 'Reference value line' is
+  ticked.
+
+- bfmessage:
+
+  Add a caption reporting the natural logarithm of the JZS Bayes factor
+  for the null over the alternative hypothesis, log_e(BF_01), with
+  Cauchy prior scale r = 0.707 alongside a two-group parametric test. On
+  the log_e(BF_01) scale, 0 indicates equal support (BF_01 = 1),
+  negative values favor a group difference (below -1.10 moderate
+  evidence, BF_10 \> 3; below -2.30 strong evidence, BF_10 \> 10), and
+  positive values favor the null hypothesis of no difference (above
+  +1.10 moderate; above +2.30 strong; Jeffreys, 1961; Lee & Wagenmakers,
+  2014). Applies only when Statistical Test Type is parametric,
+  Statistical results in plot is enabled, and exactly two groups are
+  compared.
+
+- conflevel:
+
+  Confidence level for intervals (0.95 = 95 percent confidence
+  interval). This represents the probability that the true population
+  parameter lies within the calculated interval. 95 percent is standard
+  for most analyses.
+
+- k:
+
+  Number of decimal places for statistical results (p-values, effect
+  sizes). More decimal places show greater precision but may not be
+  clinically meaningful.
+
+- testvalueline:
+
+  Draw a dashed vertical line at 'Reference Line Value'. Useful for
+  marking a clinical threshold or a normal reference limit. This is a
+  visual annotation only.
+
+- centralityparameter:
+
+  Whether a central tendency line is drawn. Only 'none' has an effect of
+  its own: it suppresses the line. 'mean' and 'median' both simply allow
+  the line, and which statistic it marks is decided by 'Central Tendency
+  Measure' (centralitytype), not here - selecting 'mean' while
+  centralitytype is 'nonparametric' still draws the median, and the
+  analysis says so. Retained with all three levels so existing scripts
+  keep running.
+
+- centralityk:
+
+  Deprecated and ignored. The statistics package no longer accepts a
+  separate precision for the centrality labels; they follow 'Statistical
+  Precision (Decimal Places)'. Retained so existing scripts keep
+  running, and removed from the user interface.
+
+- seed:
+
+  Random seed controlling bootstrap resampling for nonparametric (3+
+  groups) and robust effect-size confidence intervals, Markov chain
+  Monte Carlo posterior sampling for Bayesian tests and Bayes factor
+  captions, and horizontal point jittering. Fixing the seed ensures that
+  re-rendering on the same data reproduces identical intervals and point
+  positions; frequentist parametric test statistics and closed-form
+  confidence intervals do not depend on the seed unless Bayes factor
+  caption is enabled.
+
+- showexplanation:
+
+  Show a panel that states the assumptions behind the test that was run,
+  reports the result as a sentence in plain language, and gives a
+  copy-ready methods line for a report.
+
+- plotwidth:
+
+  Width of the plot in pixels. Larger values provide more detail but may
+  not fit well in reports. Default: 650 pixels.
+
+- plotheight:
+
+  Height of the plot in pixels. Adjust based on number of groups to
+  ensure readability. Default: 450 pixels.
+
+## Value
+
+A results object containing:
+
+|                       |     |     |     |     |          |
+|-----------------------|-----|-----|-----|-----|----------|
+| `results$todo`        |     |     |     |     | a html   |
+| `results$notices`     |     |     |     |     | a html   |
+| `results$explanation` |     |     |     |     | a html   |
+| `results$plot2`       |     |     |     |     | an image |
+| `results$plot`        |     |     |     |     | an image |

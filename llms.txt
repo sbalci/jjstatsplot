@@ -1,0 +1,430 @@
+# jjstatsplot
+
+## A statistical visualization bridge for jamovi based on ggstatsplot and modern R plotting packages
+
+[![R-CMD-check](https://github.com/sbalci/jjstatsplot/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sbalci/jjstatsplot/actions/workflows/R-CMD-check.yaml)
+[![jamovi](https://img.shields.io/badge/jamovi-module-blue)](https://www.jamovi.org)
+[![ggstatsplot-wrapper](https://img.shields.io/badge/ggstatsplot-wrapper-orange)](https://www.indrapatil.com/ggstatsplot/)
+[![License: GPL (\>=
+2)](https://img.shields.io/badge/license-GPL%20(%3E=%202)-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://www.serdarbalci.com/jjstatsplot/)
+
+## Statistical Visualization Made Simple
+
+**jjstatsplot** brings the power of
+[ggstatsplot](https://www.indrapatil.com/ggstatsplot/) and modern
+statistical plotting tools to [jamovi](https://www.jamovi.org), making
+publication-ready statistical visualizations accessible through an
+intuitive point-and-click interface. It automatically integrates
+hypothesis tests, effect sizes, confidence intervals, sample sizes, and
+distribution diagnostics directly onto your figures—without writing a
+single line of code.
+
+With **19 distinct analysis types**, jjstatsplot covers everything from
+baseline univariate distributions to multi-group comparisons, network
+arcs, ridgeline density plots, and automated intelligent plot selection.
+
+------------------------------------------------------------------------
+
+## ✨ Key Features & Analysis Suite (19 Analyses)
+
+| Category | Analysis | Function | Statistical Details & Clinical Applications |
+|:---|:---|:---|:---|
+| **Continuous Distributions** | **Histogram** | `jjhistostats` | Distribution visualization with Shapiro-Wilk normality testing, parametric/robust/Bayesian central tendency, and density overlays. |
+| **Continuous vs Continuous** | **Scatter Plot** | `jjscatterstats` | Pairwise association with Pearson/Spearman/robust correlation coefficients, regression fits, and marginal distribution plots. |
+| **Continuous vs Continuous** | **Correlation Matrix** | `jjcorrmat` | Multi-variable correlation matrices displaying pairwise correlation strength, significance markers, and clustering. |
+| **Continuous vs Continuous** | **Hull Plot** | `hullplot` | Bivariate scatter with convex polygonal hull boundaries highlighting distinct clinical clusters and group separation. |
+| **Group Comparisons** | **Between-Groups Box-Violin** | `jjbetweenstats` | Group comparison with violin plots, boxplots, raw data points, one-way ANOVA / Kruskal-Wallis, post-hoc tests, and effect sizes (eta-squared, Cohen’s d). |
+| **Group Comparisons** | **Within-Subjects Box-Violin** | `jjwithinstats` | Repeated measures and matched-pair comparison using repeated measures ANOVA or Friedman tests with paired trajectory lines. |
+| **Group Comparisons** | **Horizontal Dot Plot** | `jjdotplotstats` | Horizontal box-violin mean comparison across categorical factors with detailed effect sizes and confidence intervals. |
+| **Group Comparisons** | **Dot Chart** | `jjdotchart` | Cleveland-style dot charts comparing observed group summaries against reference values or predefined clinical benchmarks. |
+| **Categorical Associations** | **Bar Charts** | `jjbarstats` | Frequency comparisons with Pearson Chi-square, Fisher’s exact test, Cramer’s V effect size, and natural language summary annotations. |
+| **Categorical Associations** | **Pie Charts** | `jjpiestats` | Proportion visualization with chi-square goodness-of-fit testing for composition analysis. |
+| **Categorical Associations** | **Segmented Total Bar** | `jjsegmentedtotalbar` | Stacked proportion bars reporting both segment-level and aggregate total category statistics. |
+| **Categorical Associations** | **Waffle Charts** | `jwaffle` | Square icon/matrix waffle charts for intuitive patient-level proportion and ratio visualization. |
+| **Advanced Distributions** | **Raincloud Plot** | `raincloud` | Integrated distribution display combining raw scatter points (jitter), boxplot summary, and smoothed half-density cloud. |
+| **Advanced Distributions** | **Advanced Raincloud** | `advancedraincloud` | Enhanced raincloud plot supporting longitudinal tracking, multi-group stratification, and custom orientation. |
+| **Advanced Distributions** | **Ridgeline Plot** | `jjridges` | Staggered multi-group density ridges (joyplots) for comparing biomarker distribution shifts across stages or cohorts. |
+| **Network & Flows** | **Arc Diagram** | `jjarcdiagram` | Network arc diagrams displaying connections and co-occurrence strength between discrete pathological entities. |
+| **Trends & Time Series** | **Line Chart** | `linechart` | Longitudinal trajectory and trend plots with error bars, confidence intervals, and slope change annotations. |
+| **Ranked Data** | **Lollipop Chart** | `lollipop` | Clean, high-data-to-ink ratio lollipop plots for comparing ranked numerical values across extensive categories. |
+| **Automated Selection** | **Automatic Plot Selection** | `statsplot2` | Intelligent plotting engine that automatically inspects selected variable types and renders the optimal statistical plot. |
+
+------------------------------------------------------------------------
+
+## 🚀 Advanced Capabilities
+
+- **Statistical Paradigms**: Switch seamlessly between parametric,
+  non-parametric, robust, and Bayesian statistical frameworks.
+- **Grouped & Faceted Analysis**: Automatic multi-panel faceting by
+  secondary clinical factors.
+- **Theme & Aesthetic Control**: Choose between native jamovi styling or
+  ggstatsplot’s color palettes and typography.
+- **Reproducibility**: All GUI interactions generate clean, reproducible
+  R code using underlying tidyverse and ggstatsplot idioms.
+
+------------------------------------------------------------------------
+
+## 📦 Installation
+
+### In jamovi (Recommended)
+
+1.  Open **jamovi** (\>= 2.6).
+2.  Click **Modules** (top right) → **jamovi library**.
+3.  Search for **jjstatsplot**.
+4.  Click **Install**.
+
+### As an R Package
+
+``` r
+
+# Install development version from GitHub
+remotes::install_github("sbalci/jjstatsplot")
+```
+
+------------------------------------------------------------------------
+
+## 🏃 Quick Start (R Interface)
+
+``` r
+
+library(jjstatsplot)
+
+# 1. Distribution analysis with statistical test
+jjstatsplot::jjhistostats(
+  data = iris,
+  dep = "Sepal.Length",
+  xlab = "Sepal Length (cm)",
+  results.subtitle = TRUE
+)
+
+# 2. Between-group box-violin comparison with ANOVA/Kruskal-Wallis
+jjstatsplot::jjbetweenstats(
+  data = mtcars,
+  dep = "mpg",
+  group = "cyl",
+  type = "nonparametric"
+)
+
+# 3. Correlation matrix with significance levels
+jjstatsplot::jjcorrmat(
+  data = mtcars,
+  vars = vars(mpg, hp, wt, qsec)
+)
+
+# 4. Raincloud plot combining density, boxplot, and points
+jjstatsplot::raincloud(
+  data = iris,
+  dep = "Sepal.Width",
+  group = "Species"
+)
+```
+
+------------------------------------------------------------------------
+
+## 📚 Documentation & Resources
+
+- **Module Documentation**: <https://www.serdarbalci.com/jjstatsplot/>
+- **ClinicoPath Umbrella Ecosystem**:
+  <https://www.serdarbalci.com/ClinicoPathJamoviModule/>
+- **ggstatsplot Upstream Package**:
+  <https://www.indrapatil.com/ggstatsplot/>
+- **Issue Tracker & Feature Requests**: [GitHub
+  Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues)
+
+------------------------------------------------------------------------
+
+## 📄 Citation
+
+If you use jjstatsplot in your research, please cite:
+
+``` bibtex
+@manual{balci2026clinicopath,
+  title  = {ClinicoPath: jamovi Module for Clinicopathological Research},
+  author = {Serdar Balci},
+  year   = {2026},
+  url    = {https://www.serdarbalci.com/ClinicoPathJamoviModule/},
+  doi    = {10.5281/zenodo.3997188}
+}
+```
+
+Please also cite the underlying package: - Patil, I. (2021).
+Visualizations with statistical details: The ‘ggstatsplot’ approach.
+*Journal of Open Source Software*, 6(61), 3167.
+
+## 📝 License
+
+GPL (\>= 2) — see the
+[LICENSE.md](https://www.serdarbalci.com/jjstatsplot/LICENSE.md) file
+for details.
+
+# Package index
+
+## All functions
+
+- [`advancedraincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md)
+  : Advanced Raincloud Plot
+- [`advancedraincloudClass`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloudClass.md)
+  : Advanced Raincloud Plot with Longitudinal Support
+- [`histopathology`](https://www.serdarbalci.com/jjstatsplot/reference/histopathology.md)
+  : histopathology
+- [`hullplot()`](https://www.serdarbalci.com/jjstatsplot/reference/hullplot.md)
+  : Hull Plot
+- [`hullplotClass`](https://www.serdarbalci.com/jjstatsplot/reference/hullplotClass.md)
+  : Hull Plot for Group Visualization
+- [`jjarcdiagram()`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)
+  : Arc Diagram
+- [`jjarcdiagramClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagramClass.md)
+  : Arc Diagram
+- [`jjbarstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)
+  : Bar Charts
+- [`jjbarstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstatsClass.md)
+  : Bar Charts
+- [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
+  : Box-Violin Plots to Compare Between Groups
+- [`jjbetweenstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstatsClass.md)
+  : Box-Violin Plots to Compare Between Groups
+- [`jjcorrmat()`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)
+  : Correlation Matrix
+- [`jjcorrmatClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmatClass.md)
+  : Correlation Matrix
+- [`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md)
+  : Dot Chart (Summary vs Reference Value)
+- [`jjdotchartClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchartClass.md)
+  : Dot Chart (Summary vs Reference Value)
+- [`jjdotplotstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)
+  : Horizontal Box-Violin Comparison
+- [`jjdotplotstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstatsClass.md)
+  : Horizontal Box-Violin Comparison
+- [`jjhistostats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)
+  : Histogram
+- [`jjhistostatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostatsClass.md)
+  : Histogram
+- [`jjpiestats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)
+  : Pie Charts
+- [`jjpiestatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestatsClass.md)
+  : Pie Charts
+- [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md)
+  : Advanced Ridge Plot
+- [`jjridgesClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjridgesClass.md)
+  : Advanced Ridge Plot
+- [`jjscatterstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)
+  : Scatter Plot
+- [`jjscatterstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstatsClass.md)
+  : Scatter Plot
+- [`jjsegmentedtotalbar()`](https://www.serdarbalci.com/jjstatsplot/reference/jjsegmentedtotalbar.md)
+  : Segmented Total Bar Charts
+- [`jjsegmentedtotalbarClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjsegmentedtotalbarClass.md)
+  : Segmented Total Bar Charts
+- [`jjstatsplot-package`](https://www.serdarbalci.com/jjstatsplot/reference/jjstatsplot-package.md)
+  [`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/reference/jjstatsplot-package.md)
+  : jjstatsplot: Wrapper for ggstatsplot
+- [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
+  : Box-Violin Plots to Compare Within Groups
+- [`jjwithinstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstatsClass.md)
+  : Box-Violin Plots to Compare Within Groups
+- [`jwaffle()`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md)
+  : Waffle Charts
+- [`jwaffleClass`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffleClass.md)
+  : Waffle Charts for Categorical Data Visualization
+- [`linechart()`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)
+  : Line Chart
+- [`linechartClass`](https://www.serdarbalci.com/jjstatsplot/reference/linechartClass.md)
+  : Line Chart for Time Series and Trend Analysis
+- [`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)
+  : Lollipop Chart
+- [`lollipopClass`](https://www.serdarbalci.com/jjstatsplot/reference/lollipopClass.md)
+  : Lollipop Charts for Categorical Data Visualization
+- [`raincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/raincloud.md)
+  : Raincloud Plot
+- [`raincloudClass`](https://www.serdarbalci.com/jjstatsplot/reference/raincloudClass.md)
+  : Raincloud Plot for Distribution Visualization
+- [`statsplot2()`](https://www.serdarbalci.com/jjstatsplot/reference/statsplot2.md)
+  : Automatic Plot Selection
+- [`statsplot2Class`](https://www.serdarbalci.com/jjstatsplot/reference/statsplot2Class.md)
+  : Automatic Plot Selection
+
+# Articles
+
+### All vignettes
+
+- [What's New in jjstatsplot
+  1.0.52](https://www.serdarbalci.com/jjstatsplot/articles/00-whats-new-1-0-52.md):
+
+- [jjStatsPlot 01: Statistical Visualization for
+  Pathologists](https://www.serdarbalci.com/jjstatsplot/articles/01-introduction.md):
+
+- [jamovi User Guide for
+  ClinicoPath](https://www.serdarbalci.com/jjstatsplot/articles/01-jamovi-user-guide.md):
+
+- [Visualizing Categorical Data with Bar
+  Charts](https://www.serdarbalci.com/jjstatsplot/articles/02-categorical-plots.md):
+
+- [Comparing Paired Data with Within-Subject
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/03-continuous-comparisons.md):
+
+- [Continuous Variable
+  Comparisons](https://www.serdarbalci.com/jjstatsplot/articles/04-continuous-comparisons-alt.md):
+
+- [Exploring Relationships with Scatter
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/05-correlations-scatterplots.md):
+
+- [BBC-Style Data Visualization - Professional News
+  Graphics](https://www.serdarbalci.com/jjstatsplot/articles/06-BBC-style-data-visualization.md):
+
+- [Use jjstatsplot in
+  R](https://www.serdarbalci.com/jjstatsplot/articles/06-use-in-r.md):
+
+- [Advanced Bar Charts - 7 Professional
+  Approaches](https://www.serdarbalci.com/jjstatsplot/articles/07-advancedbarplot.md):
+
+  Comprehensive guide to creating professional bar charts with multiple
+  visualization approaches, BBC styling, and GraphPad Prism integration.
+
+- [Continuous Variable
+  Comparisons](https://www.serdarbalci.com/jjstatsplot/articles/legacy/07-continuous-comparisons-legacy.md):
+
+- [Advanced Distribution Visualization with Raincloud
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/08-advancedraincloud.md):
+
+- [Categorical Plot
+  Functions](https://www.serdarbalci.com/jjstatsplot/articles/legacy/08-categorical-plots-legacy.md):
+
+- [Complete Analysis Gallery - All jjstatsplot
+  Functions](https://www.serdarbalci.com/jjstatsplot/articles/09-analysis-gallery.md):
+
+- [Base Graphics Visualization - Fast & Customizable Base R
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/09-basegraphics.md):
+
+- [Categorical Plot
+  Functions](https://www.serdarbalci.com/jjstatsplot/articles/legacy/09-continuous-comparisons-legacy.md):
+
+- [Correlations and Scatter
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/legacy/10-correlations-scatterplots-legacy.md):
+
+- [jjstatsplot: Statistical Visualization for Clinical
+  Research](https://www.serdarbalci.com/jjstatsplot/articles/legacy/11-introduction-legacy.md):
+
+- [Economist-Style Distribution Plots - Professional Data
+  Visualization](https://www.serdarbalci.com/jjstatsplot/articles/12-economistplots.md):
+
+- [jjstatsplot Plot
+  Gallery](https://www.serdarbalci.com/jjstatsplot/articles/13-quick-reference.md):
+
+- [Clinical Classification Analysis with Machine
+  Learning](https://www.serdarbalci.com/jjstatsplot/articles/14-clinical-classification-comprehensive.md):
+
+- [R Programming Guide for
+  jjstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/14-r-programming-guide.md):
+
+- [Scientific Visualization with Grafify: Comprehensive
+  Guide](https://www.serdarbalci.com/jjstatsplot/articles/15-grafify-comprehensive.md):
+
+- [Troubleshooting Guide for
+  ClinicoPath](https://www.serdarbalci.com/jjstatsplot/articles/15-troubleshooting-faq.md):
+
+- [Complex UpSet Plot Visualization with
+  jcomplexupset](https://www.serdarbalci.com/jjstatsplot/articles/16-jcomplexupset-comprehensive.md):
+
+- [Statistical Data Extraction from
+  ggstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/17-jextractggstats-comprehensive.md):
+
+- [Complete Analysis Gallery - All jjstatsplot
+  Functions](https://www.serdarbalci.com/jjstatsplot/articles/legacy/18-analysis-gallery-legacy.md):
+
+- [Forest Plot Visualization with
+  jforester](https://www.serdarbalci.com/jjstatsplot/articles/18-jforester-comprehensive.md):
+
+- [Visualizing Regression Models with Forest
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/19-jforestmodel-comprehensive.md):
+
+- [Advanced Heatmap Visualization with
+  jggheatmap](https://www.serdarbalci.com/jjstatsplot/articles/20-jggheatmap-comprehensive.md):
+
+- [Ridge Plot Visualization with
+  jggridges](https://www.serdarbalci.com/jjstatsplot/articles/21-jggridges-comprehensive.md):
+
+- [Comprehensive Guide to Sankey & Alluvial Diagrams with
+  jggsankeyfier](https://www.serdarbalci.com/jjstatsplot/articles/22-jggsankeyfier-comprehensive.md):
+
+- [Comprehensive Guide to Enhanced Statistical Visualization with
+  jggstats](https://www.serdarbalci.com/jjstatsplot/articles/23-jggstats-comprehensive.md):
+
+- [Comprehensive Bar Chart Analysis with
+  jjbarstats](https://www.serdarbalci.com/jjstatsplot/articles/23-jjbarstats-comprehensive.md):
+
+- [Complete jamovi User Guide for
+  jjstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/legacy/24-jamovi-user-guide-legacy.md):
+
+- [Network Visualization with
+  jjarcdiagram](https://www.serdarbalci.com/jjstatsplot/articles/24-jjarcdiagram-comprehensive.md):
+
+- [High-Performance Violin Plot Analysis with
+  jjbetweenstats](https://www.serdarbalci.com/jjstatsplot/articles/24-jjbetweenstats-comprehensive.md):
+
+- [jjcorrmat: Comprehensive Correlation Matrix
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/25-jjcorrmat-comprehensive.md):
+
+- [jjdotplotstats: Comprehensive Dot Plot
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/26-jjdotplotstats-comprehensive.md):
+
+- [jjhistostats: Comprehensive Histogram
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/27-jjhistostats-comprehensive.md):
+
+- [jjpiestats: Pie Charts with Performance Optimization and
+  Visualization Best
+  Practices](https://www.serdarbalci.com/jjstatsplot/articles/28-jjpiestats-comprehensive.md):
+
+- [jjridges: Ridgeline
+  Plots](https://www.serdarbalci.com/jjstatsplot/articles/29-jjridges-comprehensive.md):
+
+- [Quick Reference Guide for
+  jjstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/legacy/29-quick-reference-legacy.md):
+
+- [Line Charts for Clinical Time Series and Trend
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/30-linechart-comprehensive.md):
+
+- [R Programming Guide for
+  jjstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/legacy/30-r-programming-guide-legacy.md):
+
+- [jjscatterstats: Comprehensive Scatter Plot
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/31-jjscatterstats-comprehensive.md):
+
+- [Predictive Power Score (PPS) Analysis with
+  jpps](https://www.serdarbalci.com/jjstatsplot/articles/31-jpps-comprehensive.md):
+
+- [High-Performance Scatter Plots with
+  jscattermore](https://www.serdarbalci.com/jjstatsplot/articles/31-jscattermore-comprehensive.md):
+
+- [Lollipop Charts for Clinical Categorical Data
+  Visualization](https://www.serdarbalci.com/jjstatsplot/articles/31-lollipop-comprehensive.md):
+
+- [Troubleshooting Guide and FAQ for
+  jjstatsplot](https://www.serdarbalci.com/jjstatsplot/articles/legacy/31-troubleshooting-faq-legacy.md):
+
+- [Social Science Statistical Visualization with
+  jsjplot](https://www.serdarbalci.com/jjstatsplot/articles/32-jsjplot-comprehensive.md):
+
+- [jjtreemap: Comprehensive Treemap
+  Visualization](https://www.serdarbalci.com/jjstatsplot/articles/33-jjtreemap-comprehensive.md):
+
+- [Comprehensive Descriptive Statistics with
+  jsummarytools](https://www.serdarbalci.com/jjstatsplot/articles/33-jsummarytools-comprehensive.md):
+
+- [jjwithinstats: Comprehensive Within-Subjects
+  Analysis](https://www.serdarbalci.com/jjstatsplot/articles/34-jjwithinstats-comprehensive.md):
+
+- [Professional Violin Plots with
+  jviolin](https://www.serdarbalci.com/jjstatsplot/articles/34-jviolin-comprehensive.md):
+
+- [Clinical Research Visualization with
+  jvisr](https://www.serdarbalci.com/jjstatsplot/articles/35-jvisr-comprehensive.md):
+
+- [Professional Waffle Charts with
+  jwaffle](https://www.serdarbalci.com/jjstatsplot/articles/36-jwaffle-comprehensive.md):
+
+- [jjstatsplot: Statistical Visualization with Oncology
+  Data](https://www.serdarbalci.com/jjstatsplot/articles/jjstatsplot-01-oncodatasets-examples.md):
+
+- [Use jjstatsplot in
+  R](https://www.serdarbalci.com/jjstatsplot/articles/use-jjstatsplot-in-R.md):
