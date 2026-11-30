@@ -42,7 +42,7 @@ library(jjstatsplot)
 | `jjbarstats()` | Categorical vs Categorical -> Bar Charts | Contingency bar charts with statistical tests |
 | `jjpiestats()` | Categorical vs Categorical -> Pie Charts | Pie/donut charts with goodness-of-fit or association tests |
 | `jjsegmentedtotalbar()` | Categorical vs Categorical -> Segmented Total Bar Charts | 100% stacked composition charts & count tests |
-| `linechart()` | Lines -> Line Chart | Time-series and trend plots (numeric, factor, Date/POSIXt) |
+| `linechart()` | Lines -> Line Chart | Time-series and trend plots (numeric, factor, R `Date`/`POSIXct`; slope per day/second) |
 | `jjarcdiagram()` | Network -> Arc Diagram | Weighted/unweighted network arc diagrams |
 | `statsplot2()` | All-In-One -> Automatic Plot Selection | Automatic chart selection by variable type |
 

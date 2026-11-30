@@ -4,7 +4,7 @@
 
 - **Function**: `jwaffle`
 - **Title**: Waffle Charts
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jwaffle.u.yaml` - User Interface Definition
   - `jamovi/jwaffle.a.yaml` - Options & Schema Definition

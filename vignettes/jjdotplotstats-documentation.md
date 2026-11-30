@@ -4,13 +4,13 @@
 
 - **Function**: `jjdotplotstats`
 - **Title**: Horizontal Box-Violin Comparison
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjdotplotstats.u.yaml` - User Interface Definition
   - `jamovi/jjdotplotstats.a.yaml` - Options & Schema Definition
   - `jamovi/jjdotplotstats.r.yaml` - Results Layout & Tables
   - `R/jjdotplotstats.b.R` - Backend Implementation
-- **Summary**: Compares a continuous variable across groups and draws the comparison horizontally - values on the x axis, group labels down the y axis - with an optional vertical reference line. Wraps ggstatsplot::ggbetweenstats and ggstatsplot::grouped_ggbetweenstats, so the figure is a box-violin plot with the individual observations shown, and the test is a between-groups comparison using every observation.  This analysis was previously titled "Dot Chart", which described neither the figure nor the statistic: it draws violins and boxplots, not a dot chart, and it is a between-groups test rather than a one-sample one. For a genuine Cleveland dot chart - one summary point per label, tested against a reference value - use "Dot Chart (Summary vs Reference Value)", which wraps ggstatsplot::ggdotplotstats.  Prefer this over "Box-Violin Plots to Compare Between Groups" when the group labels are long or numerous, since the horizontal layout gives them room, or when a clinical threshold line is useful.
+- **Summary**: Compares a continuous variable across groups and draws the comparison horizontally - values on the x axis, group labels down the y axis - with an optional vertical reference line. Wraps ggstatsplot::ggbetweenstats and ggstatsplot::grouped_ggbetweenstats, so the figure is a box-violin plot with the individual observations shown, and the test is a between-groups comparison using every observation.  This analysis was previously titled "Dot Chart", which described neither the figure nor the statistic: it draws violins and boxplots, not a dot chart, and it is a between-groups test rather than a one-sample one. For a genuine Cleveland dot chart - one summary point per label, tested against a reference value - use "Dot Chart (Summary vs Reference Value)" (jjdotchart), which follows the ggstatsplot::ggdotplotstats design but computes its summaries, intervals and one-sample test itself.  Prefer this over "Box-Violin Plots to Compare Between Groups" when the group labels are long or numerous, since the horizontal layout gives them room, or when a clinical threshold line is useful.
 
 ## 1a. Changelog
 

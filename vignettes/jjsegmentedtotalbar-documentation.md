@@ -4,7 +4,7 @@
 
 - **Function**: `jjsegmentedtotalbar`
 - **Title**: Segmented Total Bar Charts
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjsegmentedtotalbar.u.yaml` - User Interface Definition
   - `jamovi/jjsegmentedtotalbar.a.yaml` - Options & Schema Definition
@@ -55,8 +55,11 @@
 | `flerlage_box_color` | `List` | `lightgrey` | Background Box Color (Flerlage) |
 | `y_is_count` | `Bool` | `FALSE` | Value Variable counts cases |
 | `show_statistical_tests` | `Bool` | `FALSE` | Statistical tests |
+| `fisher_exact` | `Bool` | `FALSE` | Fisher's exact test |
 | `confidence_level` | `Number` | `0.95` | Confidence Level |
 | `exclude_missing` | `Bool` | `TRUE` | Exclude missing values |
+| `showInterpretation` | `Bool` | `FALSE` | Chart Interpretation |
+| `showSummary` | `Bool` | `FALSE` | Clinical Summary |
 | `showExplanations` | `Bool` | `FALSE` | Explanations |
 
 ## 3. Results Definition (`.r.yaml`)
@@ -72,7 +75,7 @@
 | `clinical_summary` | `Html` | `Clinical Summary` |  |
 | `statistical_tests` | `Table` | `Statistical Tests` |  |
 | `preset_guidance` | `Html` | `Template Guidance` |  |
-| `warnings` | `Html` | `Warnings` |  |
+| `warnings` | `Html` | `Analysis Notices` |  |
 | `explanations` | `Html` | `Explanations` |  |
 
 ## 4. Architecture & Data Flow Diagram

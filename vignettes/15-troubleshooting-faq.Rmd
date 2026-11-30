@@ -35,13 +35,13 @@ This guide addresses common issues when using **jjstatsplot** in jamovi or direc
 
 ### "Saved `.omv` file from an older `jjhistostats` version"
 
-In `jjstatsplot 1.1.6`, three dotted `jjhistostats` options were renamed to camelCase (`test.value` -> `testValue`, `conf.level` -> `confLevel`, `bf.message` -> `bfMessage`). Re-selecting those values once in jamovi updates the saved analysis cleanly.
+In `jjstatsplot 1.1.6`, three dotted `jjhistostats` options were renamed to camelCase (`test.value` -> `testValue`, `conf.level` -> `confLevel`, `bf.message` -> `bfMessage`). Values saved under the old names are not carried over when an older `.omv` file is opened: the options return to their defaults, so re-enter the test value, confidence level and Bayes-factor setting once and re-save the file.
 
 ## Common Issues When Calling jjstatsplot in R
 
 - **`object '...' not found`**: Check `names(your_data)` for exact capitalization and spaces, and pass column names as character strings (e.g., `dep = "Age"`).
 - **Grouped plots (`grvar`)**: When `grvar` is set, the grouped multi-panel figure is stored in `result$plot2` while `result$plot` holds the ungrouped view (or is hidden).
-- **Reproducibility of resampled or Bayesian intervals**: Pass an explicit integer `seed` (or `randomSeed`, depending on the analysis) to verify that borderline intervals or Bayes factors are stable across resamples.
+- **Reproducibility of resampled or Bayesian intervals**: Pass an explicit integer `seed` (named `bayesseed` in `jjcorrmat` and `jitter_seed` in `advancedraincloud`) to verify that borderline intervals or Bayes factors are stable across resamples.
 - **Required `highlight` argument in `lollipop()`**: Because `highlight` is a jamovi `Level` option, pass `highlight = NULL` when highlighting is disabled in R scripts.
 
 ## Reporting Issues

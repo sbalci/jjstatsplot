@@ -4,13 +4,13 @@
 
 - **Function**: `jjridges`
 - **Title**: Ridge Plot
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjridges.u.yaml` - User Interface Definition
   - `jamovi/jjridges.a.yaml` - Options & Schema Definition
   - `jamovi/jjridges.r.yaml` - Results Layout & Tables
   - `R/jjridges.b.R` - Backend Implementation
-- **Summary**: 'Create advanced ridgeline plots. Visualize distributions across groups with multiple style options, annotations, statistical overlays, and publication-ready formatting. Supports both basic and complex ridge plots with inside plots, double ridgelines, and color gradients.'
+- **Summary**: 'Create advanced ridgeline plots. Visualize distributions across groups with multiple style options, annotations, statistical overlays, and publication-ready formatting. Supports both basic and complex ridge plots with inside boxplots, data points, quantile lines, and color gradients.' The optional pairwise tests treat observations as independent; long-format repeated measures should be analysed with `jjwithinstats` or `advancedraincloud` instead.
 
 ## 1a. Changelog
 
@@ -32,7 +32,7 @@
 | `bandwidth_value` | `Number` | `1` | Custom Bandwidth |
 | `binwidth` | `Number` | `1` | Histogram Bin Width |
 | `add_boxplot` | `Bool` | `FALSE` | Boxplot inside |
-| `add_points` | `Bool` | `FALSE` | Add data points |
+| `add_points` | `Bool` | `FALSE` | Data points |
 | `point_alpha` | `Number` | `0.3` | Point Transparency |
 | `add_quantiles` | `Bool` | `FALSE` | Quantile lines |
 | `quantiles` | `String` | `0.25, 0.5, 0.75` | Quantile Values |
@@ -42,6 +42,7 @@
 | `test_type` | `List` | `parametric` | Statistical Test |
 | `p_adjust_method` | `List` | `none` | P-value Adjustment |
 | `effsize_type` | `List` | `d` | Effect Size Type |
+| `seed` | `Integer` | `20250101` | Random seed |
 | `alpha` | `Number` | `0.8` | Ridge Transparency |
 | `color_palette` | `List` | `clinical_colorblind` | Color Palette |
 | `custom_colors` | `String` | `#3498db,#e74c3c,#2ecc71,#f39c12` | Custom Colors |
@@ -61,11 +62,14 @@
 | `x_label` | `String` | `` | X Axis Label |
 | `y_label` | `String` | `` | Y Axis Label |
 | `add_sample_size` | `Bool` | `FALSE` | Sample sizes |
-| `add_density_values` | `Bool` | `FALSE` | Density values |
+| `add_density_values` | `Bool` | `FALSE` | Peak (mode) X values |
 | `custom_annotations` | `String` | `` | Custom Annotations |
 | `width` | `Number` | `800` | Plot Width |
 | `height` | `Number` | `600` | Plot Height |
 | `clinicalPreset` | `List` | `custom` | Clinical Preset |
+| `showClinicalSummary` | `Bool` | `FALSE` | Clinical summary |
+| `showReportSummary` | `Bool` | `FALSE` | Copy-ready report summary |
+| `showInterpretation` | `Bool` | `FALSE` | Interpretation guide |
 | `showAboutPanel` | `Bool` | `FALSE` | About panel |
 | `showAssumptions` | `Bool` | `FALSE` | Statistical assumptions |
 

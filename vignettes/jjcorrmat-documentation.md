@@ -4,7 +4,7 @@
 
 - **Function**: `jjcorrmat`
 - **Title**: Correlation Matrix
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjcorrmat.u.yaml` - User Interface Definition
   - `jamovi/jjcorrmat.a.yaml` - Options & Schema Definition

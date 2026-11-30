@@ -1,13 +1,13 @@
 # Histogram (`jjhistostats`) - Developer Documentation
 
-> Companion documents in this suite: [Feature Mapping](jjhistostats_documentation.md) | [Testing Checklist](testing_jjhistostats.md) | [Comprehensive Vignette](jjstatsplot-jjhistostats-comprehensive.Rmd)
+> Companion documents in this suite: [Feature Mapping](jjhistostats_documentation.md) | [Comprehensive Vignette](27-jjhistostats-comprehensive.Rmd)
 
 ## 1. Overview
 
 - **Function**: `jjhistostats`
 - **Title**: Histogram
 - **Version**: `1.1.7` (`jas: 1.2`, `jrs: 1.1`, `jus: 3.0`)
-- **Module / Menu Group**: `JJStatsPlotT` (test slot for `JJStatsPlot`; subgroup `Distribution`)
+- **Module / Menu Group**: `JJStatsPlot` (subgroup `Distribution`)
 - **Files**:
   - `jamovi/jjhistostats.u.yaml` — User Interface definition
   - `jamovi/jjhistostats.a.yaml` — Analysis options & schema definition
@@ -18,13 +18,14 @@
 
 ### 1a. Changelog
 
+- **1.1.6 option rename (breaks saved `.omv` files)**: the dotted options `test.value`, `conf.level` and `bf.message` are now `testValue`, `confLevel` and `bfMessage`; the names below use the new spelling throughout.
 - **Date**: 2026-11-24
 - **Summary**:
   - Refreshed and deduplicated the full documentation suite against active schemas (`version: '1.1.7'`) and verified backend behavior (515 passing automated tests).
   - Documented all 40 non-data options, including `seed`, `alternative`, `trimlevel`, `bfprior`, and `originaltheme` that were absent from the 2026-08-29 baseline.
   - Updated result titles, `clearWith` dependencies, density-scale alignment in `ggpubr`, clinical preset non-clobbering rules, and statistical edge-case guards (`n < 3`, zero Winsorized variance, directional Bayes log-scale overflow protection, exact-zero Wilcoxon ties, `addNA()` grouping levels).
 - **Changes**:
-  - **Options**: Added `seed`, `alternative`, `trimlevel`, `bfprior`, `originaltheme`; tightened `conf.level` bounds to `[0.5, 0.999]`; fixed `binwidth` documentation to `(max(x) - min(x)) / sqrt(N)`; uncommented `R: usage:` examples referencing `jjhistostats_test`; switched `description: main:` to folded `>` scalar.
+  - **Options**: Added `seed`, `alternative`, `trimlevel`, `bfprior`, `originaltheme`; tightened `confLevel` bounds to `[0.5, 0.999]`; fixed `binwidth` documentation to `(max(x) - min(x)) / sqrt(N)`; uncommented `R: usage:` examples referencing `jjhistostats_test`; switched `description: main:` to folded `>` scalar.
   - **Backend**: Added `.cleanGgtheme()`, `.buildOneSidedRobustExpr()`, `.buildDirectionalBayesExpr()`, `.patchRobustZeroP()`, `.formatConfPct()`, `.formatPWithOp()`, `private$.statsComputed` seed-caption gating, non-clobbering `.applyClinicalPreset()`, `max_bins = 5000` preset-aware guard, `n < 3` and `WRS2::trimse() <= 0` guards, `y = "density"` in `.plotGGPubr`/`.plotGGPubr2`, and pre-`todo` validation before `jmvcore::reject()`.
   - **Results schema**: Fixed `plot2` title to `` `Histogram Split by ${grvar}` ``; added `addDistributionDiagnostics` to top-level `clearWith:`; added `plotwidth`/`plotheight` to `ggpubrPlot`/`ggpubrPlot2` `clearWith:`; verified `requiresData: true` on all 7 `Image` outputs and 8/8 `refs:` in `jamovi/00refs.yaml`.
   - **Diagrams**: Updated Mermaid flowchart and focused execution-flow diagrams to reflect `.init()`, `.validateInputs()`, `.prepareData()`, `.applyClinicalPreset()`, and multi-renderer flow.
@@ -43,15 +44,15 @@ All 40 non-data `.a.yaml` options bind 1:1 to controls in `jamovi/jjhistostats.u
 | Analysis Options | `ComboBox` `typestatistics` | Type of statistic | `typestatistics` | `parametric` \| `nonparametric` \| `robust` \| `bayes` | `change: onChange_typestatistics` |
 | Analysis Options | `TextBox` `seed` | Random seed | `seed` | `Integer`, `default: 20250101` | Always enabled |
 | Analysis Options | `CheckBox` `resultssubtitle` | Statistical results | `resultssubtitle` | `Bool`, `default: false` | Gates stats options |
-| Analysis Options | `CheckBox` `enableOneSampleTest` | Custom null value | `enableOneSampleTest` | `Bool`, `default: false` | Gates `test.value` |
-| Analysis Options | `TextBox` `test.value` | Test value | `test.value` | `Number`, `default: 0` | `enable: (enableOneSampleTest)` |
-| Analysis Options | `TextBox` `conf.level` | Confidence level | `conf.level` | `Number`, `default: 0.95`, `[0.5, 0.999]` | `enable: (resultssubtitle)` (no JS event — dotted name) |
-| Analysis Options | `CheckBox` `bf.message` | Bayes factor | `bf.message` | `Bool`, `default: false` | `enable: (resultssubtitle)` |
+| Analysis Options | `CheckBox` `enableOneSampleTest` | Custom null value | `enableOneSampleTest` | `Bool`, `default: false` | Gates `testValue` |
+| Analysis Options | `TextBox` `testValue` | Test value | `testValue` | `Number`, `default: 0` | `enable: (enableOneSampleTest)` |
+| Analysis Options | `TextBox` `confLevel` | Confidence level | `confLevel` | `Number`, `default: 0.95`, `[0.5, 0.999]` | `enable: (resultssubtitle)`, `change: onChange_confLevel` |
+| Analysis Options | `CheckBox` `bfMessage` | Bayes factor | `bfMessage` | `Bool`, `default: false` | `enable: (resultssubtitle)`, `change: onChange_bfMessage` |
 | Analysis Options | `TextBox` `digits` | Decimal places | `digits` | `Integer`, `default: 2`, `[0, 5]` | `enable: (resultssubtitle)`, `change: onChange_digits` |
 | Analysis Options | `CheckBox` `showInterpretation` | Clinical interpretation | `showInterpretation` | `Bool`, `default: false` | Always enabled |
 | Analysis Options | `ComboBox` `alternative` | Test direction | `alternative` | `two.sided` \| `greater` \| `less` | `enable: (resultssubtitle)` |
 | Analysis Options | `TextBox` `trimlevel` | Trim proportion | `trimlevel` | `Number`, `default: 0.2`, `[0, 0.4]` | `enable: (typestatistics:robust \|\| centralitytype:robust)` |
-| Analysis Options | `TextBox` `bfprior` | Bayes prior scale | `bfprior` | `Number`, `default: 0.707`, `[0.1, 2]` | Always enabled (used by `bayes` and parametric `bf.message`) |
+| Analysis Options | `TextBox` `bfprior` | Bayes prior scale | `bfprior` | `Number`, `default: 0.707`, `[0.1, 2]` | `enable: (resultssubtitle && (typestatistics:bayes \|\| (typestatistics:parametric && bfMessage)))` |
 | Histogram | `CheckBox` `changebinwidth` | Manual bin width | `changebinwidth` | `Bool`, `default: false` | Gates `binwidth` |
 | Histogram | `TextBox` `binwidth` | Bin width | `binwidth` | `Number`, `default: 1.1` (`> 0`) | `enable: (changebinwidth)`, `change: onChange_binwidth` |
 | Histogram | `TextBox` `binfill` | Bin fill color | `binfill` | `String`, `default: 'skyblue'` | `change: onChange_binfill` |
@@ -87,24 +88,24 @@ All 40 non-data `.a.yaml` options bind 1:1 to controls in `jamovi/jjhistostats.u
   - `dep` (`Variables`, numeric): One or more continuous numeric variables; multiple variables stack vertically into multi-panel plots.
   - `grvar` (`Variable`, factor, default `NULL`): Optional grouping factor for faceted histograms (`plot2`, `ggpubrPlot2`).
 - **Clinical Presets**:
-  - `clinicalPreset` (`List`, default `custom`): Pre-configures `typestatistics`, `centralityline`, `centralitytype`, `resultssubtitle`, `showInterpretation`, `bf.message`, and (for `pathology_scores`) `changebinwidth = TRUE` / `binwidth = 1.0`. In R, `.applyClinicalPreset()` only populates options still at their schema defaults so explicit user overrides are never silently clobbered.
+  - `clinicalPreset` (`List`, default `custom`): Pre-configures `typestatistics`, `centralityline`, `centralitytype`, `resultssubtitle`, `showInterpretation`, `bfMessage`, and (for `pathology_scores`) `changebinwidth = TRUE` / `binwidth = 1.0`. In R, `.applyClinicalPreset()` only populates options still at their schema defaults so explicit user overrides are never silently clobbered.
 - **Statistical Analysis & Test Parameters**:
   - `typestatistics` (`List`, default `parametric`): Selects the one-sample location test (`parametric` Student *t*, `nonparametric` Wilcoxon signed-rank, `robust` bootstrap-*t* on trimmed mean, `bayes` Bayesian one-sample *t*). Does not run a normality test (Shapiro–Wilk is reported separately in clinical warnings and `interpretation`).
   - `resultssubtitle` (`Bool`, default `false`): Enables the statistical subtitle on `plot`/`plot2`.
-  - `enableOneSampleTest` (`Bool`, default `false`) & `test.value` (`Number`, default `0`): When `enableOneSampleTest` is `TRUE`, `test.value` supplies the null hypothesis value; when `FALSE`, `ggstatsplot` tests against `0` (flagged by a band-1 warning when `resultssubtitle = TRUE`).
+  - `enableOneSampleTest` (`Bool`, default `false`) & `testValue` (`Number`, default `0`): When `enableOneSampleTest` is `TRUE`, `testValue` supplies the null hypothesis value; when `FALSE`, `ggstatsplot` tests against `0` (flagged by a band-1 warning when `resultssubtitle = TRUE`).
   - `alternative` (`List`, default `two.sided`): Test direction (`two.sided`, `greater`, `less`). One-sided robust uses `.buildOneSidedRobustExpr()` (Phipson–Smyth `(b+1)/(B+1)`, `B = 2000`); directional Bayes uses `.buildDirectionalBayesExpr()` (log-scale `bf@bayesFactor$bf[1]` + unconstrained posterior median/ETI).
   - `trimlevel` (`Number`, default `0.2`, `[0, 0.4]`): Symmetric tail trimming proportion for `robust` tests and robust centrality lines.
-  - `bfprior` (`Number`, default `0.707`, `[0.1, 2]`): Cauchy prior scale *r* for Bayesian one-sample tests and parametric `bf.message` captions.
-  - `conf.level` (`Number`, default `0.95`, `[0.5, 0.999]`): Confidence / credible interval level formatted without rounding `99.9%` to `100%`.
-  - `bf.message` (`Bool`, default `false`): Displays a Bayes factor caption beneath parametric histograms when `resultssubtitle = TRUE`.
+  - `bfprior` (`Number`, default `0.707`, `[0.1, 2]`): Cauchy prior scale *r* for Bayesian one-sample tests and parametric `bfMessage` captions.
+  - `confLevel` (`Number`, default `0.95`, `[0.5, 0.999]`): Confidence / credible interval level formatted without rounding `99.9%` to `100%`.
+  - `bfMessage` (`Bool`, default `false`): Displays a Bayes factor caption beneath parametric histograms when `resultssubtitle = TRUE`.
   - `digits` (`Integer`, default `2`, `[0, 5]`): Decimal places for subtitle statistics.
-  - `seed` (`Integer`, default `20250101`): Seed passed to `withr::with_seed()` for resampling/MCMC paths (`robust`, `bayes`, parametric `bf.message`); stamped in caption only when a statistical test actually ran (`private$.statsComputed`).
+  - `seed` (`Integer`, default `20250101`): Seed passed to `withr::with_seed()` for resampling/MCMC paths (`robust`, `bayes`, parametric `bfMessage`); stamped in caption only when a statistical test actually ran (`private$.statsComputed`).
   - `showInterpretation` (`Bool`, default `false`): Displays the `interpretation` HTML panel (descriptives, population-moment skewness $g_1$, Shapiro–Wilk test for $3 \le n \le 5000$, and practical guidance).
 - **Histogram, Centrality, Labels, Sizing & Theme**:
   - `changebinwidth` (`Bool`, default `false`) & `binwidth` (`Number`, default `1.1`): Manual bin width; automatic width is $(\max(x) - \min(x)) / \sqrt{N_{\text{finite}}}$. Guarded by `max_bins = 5000` (including preset-set binwidths).
   - `binfill`, `bincolor`, `binalpha` (`skyblue`, `black`, `0.7`): Histogram bar aesthetics.
   - `centralityline` (`Bool`, default `false`), `centralitytype` (`default`), `centralitylinecolor` (`blue`), `centralitylinewidth` (`1`), `centralitylinetype` (`dashed`): Vertical centrality line configuration.
-  - `xlab`, `title`, `subtitle`, `caption`: Custom labels (`subtitle` is ignored when `resultssubtitle = TRUE` and `caption` when `bf.message` occupies the caption, both disclosed in `todo`).
+  - `xlab`, `title`, `subtitle`, `caption`: Custom labels (`subtitle` is ignored when `resultssubtitle = TRUE` and `caption` when `bfMessage` occupies the caption, both disclosed in `todo`).
   - `plotwidth` (`600`, `[300, 1200]`), `plotheight` (`450`, `[300, 800]`): Pixel dimensions per panel; stacked multi-variable heights scale by `1.15 * length(dep)`.
   - `originaltheme` (`Bool`, default `false`): Uses `ggstatsplot::theme_ggstatsplot()` instead of jamovi's theme (cleaned via `.cleanGgtheme()` to strip conflicting discrete fill scales).
 - **Publication-Ready `ggpubr` & Diagnostics**:
@@ -121,14 +122,14 @@ Key R6 methods in `R/jjhistostats.b.R` (`jjhistostatsClass`):
 |---|---|---|
 | `.applyClinicalPreset()` / `.option()` | `clinicalPreset`, plus all preset-controlled options | Populates `private$overrides` only for options at schema default; clears overrides on `custom`. |
 | `.init()` | `dep`, `grvar`, `plotwidth`, `plotheight`, `addGGPubrPlot`, `addDistributionDiagnostics` | Computes dynamic panel dimensions for `plot`, `plot2` (guarded `num_levels >= 1`), `ggpubrPlot`, `ggpubrPlot2`, `densityPlot`, `qqPlot`, `ecdfPlot`. |
-| `.validateInputs()` | `dep`, `grvar`, `changebinwidth`, `binwidth` (via `.option()`), `conf.level`, `trimlevel`, `bfprior`, `digits`, `binalpha`, `centralitylinewidth` | Validates numeric types, finite values, $n \ge 3$, positive binwidth, `max_bins <= 5000`, and parameter bounds; returns `list(valid, message)`. |
+| `.validateInputs()` | `dep`, `grvar`, `changebinwidth`, `binwidth` (via `.option()`), `confLevel`, `trimlevel`, `bfprior`, `digits`, `binalpha`, `centralitylinewidth` | Validates numeric types, finite values, $n \ge 3$, positive binwidth, `max_bins <= 5000`, and parameter bounds; returns `list(valid, message)`. |
 | `.prepareData()` | `dep` | Rejects factors via `jmvcore::reject()`, coerces with `jmvcore::toNumeric()`, sanitizes non-finite values to `NA_real_`. |
 | `.prepareOptions()` / `.prepareAesthetics()` | All statistical, label, bin, and centrality options | Normalizes resolved options (honoring `clinicalPreset`) into clean argument lists. |
-| `.buildOneSidedRobustExpr()` | `trimlevel`, `test.value`, `alternative`, `conf.level`, `digits`, `seed` | One-sided bootstrap-*t* on trimmed mean (`B = 2000`, Phipson–Smyth *p*-value, `.formatConfPct()`). |
-| `.buildDirectionalBayesExpr()` | `bfprior`, `test.value`, `alternative`, `conf.level`, `digits`, `seed` | Reads `bf_dir@bayesFactor$bf[1]` directly on log scale; draws posterior from unconstrained `ttestBF()` with finite-draw filter. |
+| `.buildOneSidedRobustExpr()` | `trimlevel`, `testValue`, `alternative`, `confLevel`, `digits`, `seed` | One-sided bootstrap-*t* on trimmed mean (`B = 2000`, Phipson–Smyth *p*-value, `.formatConfPct()`). |
+| `.buildDirectionalBayesExpr()` | `bfprior`, `testValue`, `alternative`, `confLevel`, `digits`, `seed` | Reads `bf_dir@bayesFactor$bf[1]` directly on log scale; draws posterior from unconstrained `ttestBF()` with finite-draw filter. |
 | `.patchRobustZeroP()` | `digits` | Replaces `WRS2::trimcibt` zero-exceedance floor (`<= 1e-300`) with `p < "0.005"` for all `digits` (`0..5`). |
 | `.generateSingleHistogram()` / `.generateHistogram()` | All `ggstatsplot` options + `dep`, `grvar`, `originaltheme` | Builds single/multi/grouped histograms; enforces `n < 3`, constancy, and `WRS2::trimse() <= 0` guards; tracks `private$.statsComputed`. |
-| `.generateClinicalWarnings()` / `.generatePerformanceWarnings()` | `dep`, `grvar`, `typestatistics`, `resultssubtitle`, `enableOneSampleTest`, `test.value`, `alternative`, `trimlevel`, `bfprior`, `bf.message`, `addDistributionDiagnostics`, `subtitle`, `caption` | Emits severity-ranked warnings (zero-null, Shapiro–Wilk non-normality, Wilcoxon normal approx/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, small *n*/groups, missing data, outliers, pooled diagnostics) into `results$todo`. |
+| `.generateClinicalWarnings()` / `.generatePerformanceWarnings()` | `dep`, `grvar`, `typestatistics`, `resultssubtitle`, `enableOneSampleTest`, `testValue`, `alternative`, `trimlevel`, `bfprior`, `bfMessage`, `addDistributionDiagnostics`, `subtitle`, `caption` | Emits severity-ranked warnings (zero-null, Shapiro–Wilk non-normality, Wilcoxon normal approx/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, small *n*/groups, missing data, outliers, pooled diagnostics) into `results$todo`. |
 | `.generateClinicalInterpretation()` | `dep`, `showInterpretation` (via `.option()`) | Populates `results$interpretation` HTML with significant-digit descriptives, $g_1$ skewness, Shapiro–Wilk test (`.formatPWithOp()`), and non-contradictory clinical guidance. |
 | `.run()` | All options | Runs `.applyClinicalPreset()`, renders welcome card when `dep` empty, runs `.validateInputs()` + `jmvcore::reject()` *before* writing `todo`, composes severity-sorted warnings into `results$todo`, updates `results$interpretation`. |
 | `.plot()` / `.plot2()` | All histogram options | Renders `plot` and `plot2` via `withr::with_seed()`, conditionally stamping `"Random seed:"` only when `private$.statsComputed` is `TRUE`. |
@@ -161,7 +162,7 @@ Citations (`refs:` — all 8 verified in `jamovi/00refs.yaml`): `ClinicoPathJamo
 flowchart TD
   subgraph UI["jamovi/jjhistostats.u.yaml + .events.js"]
     U1["VariablesListBox: dep, grvar"]
-    U2["Analysis Options: clinicalPreset, typestatistics, seed, alternative, test.value, trimlevel, bfprior"]
+    U2["Analysis Options: clinicalPreset, typestatistics, seed, alternative, testValue, trimlevel, bfprior"]
     U3["Histogram & Centrality: binwidth, bin*, centrality*, labels, plotwidth/height, originaltheme"]
     U4["Publication-Ready & Diagnostics: addGGPubrPlot, ggpubr*, addDistributionDiagnostics"]
   end
@@ -252,10 +253,10 @@ flowchart TD
 
 ## 9. Example Usage
 
-- **Dataset requirements**: A data frame containing at least one continuous numeric column with $\ge 3$ finite observations, and an optional factor column for grouping (see bundled `jjhistostats_test`, $n = 150$).
+- **Dataset requirements**: A data frame containing at least one continuous numeric column with $\ge 3$ finite observations, and an optional factor column for grouping (e.g. `jjhistostats_test`, $n = 150$, which ships with the ClinicoPath umbrella package, not with jjstatsplot).
 - **Example option payload (R)**:
 ```r
-data(jjhistostats_test)
+data("jjhistostats_test", package = "ClinicoPath")  # dataset ships with ClinicoPath
 
 jjhistostats(
   data = jjhistostats_test,
@@ -264,7 +265,7 @@ jjhistostats(
   typestatistics = "nonparametric",
   resultssubtitle = TRUE,
   enableOneSampleTest = TRUE,
-  test.value = 4.0,
+  testValue = 4.0,
   alternative = "greater",
   centralityline = TRUE,
   showInterpretation = TRUE,

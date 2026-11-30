@@ -27,8 +27,8 @@ Using the bundled `histopathology` dataset, we examine the correlation between t
 
 1. Load `histopathology` into jamovi.
 2. From the ribbon, select **JJStatsPlot -> Continuous vs Continuous -> Scatter Plot**.
-3. Assign `MeasurementA` to **X-Axis Variable (`dep`)** and `MeasurementB` to **Y-Axis Variable (`group`)**.
-4. Optionally assign `Group` to **Split By (`grvar`)** to evaluate the association separately within each subgroup.
+3. Assign `MeasurementA` to **X-Axis** (`dep`) and `MeasurementB` to **Y-Axis** (`group`).
+4. Optionally assign `Group` to **Split By (Optional)** (`grvar`) to evaluate the association separately within each subgroup.
 
 ## Step 2: Equivalent R Code
 
@@ -49,7 +49,7 @@ jjscatterstats(
   ytitle = "Measurement B"
 )
 
-# Grouped robust (percentage-bend) correlation by study group
+# Grouped robust (20% Winsorized) correlation by study group
 jjscatterstats(
   data = histopathology,
   dep = "MeasurementA",
@@ -64,5 +64,7 @@ jjscatterstats(
 
 - **Parametric**: Pearson product-moment correlation $r$ with Fisher-$z$ confidence interval and OLS regression line.
 - **Nonparametric**: Spearman rank correlation $\rho$ (including exact log-space permutation $p$-values for tied perfect correlations).
-- **Robust**: Percentage-bend correlation resistant to bivariate outliers, with seeded bootstrap confidence intervals synchronized across single and grouped panels.
+- **Robust**: 20% Winsorized Pearson correlation, resistant to marginal outliers, with seeded bootstrap confidence intervals synchronized across single and grouped panels.
 - **Bayesian**: Bayesian Pearson correlation reporting $\log_e(\mathrm{BF}_{01})$, posterior median $\hat{\rho}$, and highest density credible interval (HDI).
+
+A non-significant correlation does not show that the variables are unrelated (the relationship may be weak, non-monotonic, or the sample too small), and a correlation in observational data does not establish causation.

@@ -10,7 +10,7 @@
   - `jamovi/raincloud.a.yaml` - Options & Schema Definition
   - `jamovi/raincloud.r.yaml` - Results Layout & Tables
   - `R/raincloud.b.R` - Backend Implementation
-- **Summary**: Creates Raincloud plots to visualize data distributions using ggdist package. Raincloud plots combine three visualization techniques: half-violin plots showing  distribution density, box plots showing summary statistics, and dot plots showing  individual data points. This provides a comprehensive view of data distribution  that reveals patterns traditional box plots might miss, including multimodality and distribution shape. Based on the ggdist R-Bloggers tutorial.
+- **Summary**: Creates Raincloud plots to visualize data distributions using ggdist package. Raincloud plots combine three visualization techniques: half-violin plots showing  distribution density, box plots showing summary statistics, and dot plots showing  individual data points. This provides a comprehensive view of data distribution  that reveals patterns traditional box plots might miss, including multimodality and distribution shape. Based on the ggdist R-Bloggers tutorial. The optional normality, variance and group-comparison tests treat observations as independent; long-format repeated measures should be analysed with `jjwithinstats` or `advancedraincloud` instead.
 
 ## 1a. Changelog
 

@@ -4,7 +4,7 @@
 
 - **Function**: `lollipop`
 - **Title**: Lollipop Chart
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/lollipop.u.yaml` - User Interface Definition
   - `jamovi/lollipop.a.yaml` - Options & Schema Definition
@@ -24,13 +24,13 @@
 | `data` | `Data` | `NULL` |  |
 | `dep` | `Variable` | `NULL` | Dependent Variable |
 | `group` | `Variable` | `NULL` | Grouping Variable |
-| `useHighlight` | `Bool` | `FALSE` | Use highlight |
+| `useHighlight` | `Bool` | `FALSE` | Highlighting |
 | `highlight` | `Level` | `NULL` | Highlight Level |
-| `aggregation` | `List` | `none` | Data Aggregation |
+| `aggregation` | `List` | `mean` | Data Aggregation (`none`, `mean`, `median`, `sum`) |
 | `sortBy` | `List` | `original` | Sort Order |
-| `orientation` | `List` | `vertical` | Orientation |
-| `showValues` | `Bool` | `FALSE` | Values |
-| `showMean` | `Bool` | `FALSE` | Mean line |
+| `orientation` | `List` | `vertical` | Chart orientation |
+| `showValues` | `Bool` | `FALSE` | Value labels |
+| `showMean` | `Bool` | `FALSE` | Mean reference line |
 | `colorScheme` | `List` | `default` | Color Scheme |
 | `theme` | `List` | `default` | Plot Theme |
 | `pointSize` | `Number` | `3` | Point Size |
@@ -41,7 +41,7 @@
 | `colorThreshold` | `Number` | `0` | Color Threshold |
 | `xlabel` | `String` | `` | X-axis Label |
 | `ylabel` | `String` | `` | Y-axis Label |
-| `title` | `String` | `` | Plot Title |
+| `title` | `String` | `` | Chart title |
 | `width` | `Integer` | `800` | Plot Width |
 | `height` | `Integer` | `600` | Plot Height |
 

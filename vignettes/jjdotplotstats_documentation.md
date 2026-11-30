@@ -3,7 +3,7 @@
 ## Feature-to-Code Mapping
 
 - **Analysis Function**: `jjdotplotstats`
-- **Module**: `JJStatsPlotT` (`v1.0.82`)
+- **Module**: `JJStatsPlot`
 
 | Feature / Option | UI Binding (`.u.yaml`) | Backend Handler (`R/jjdotplotstats.b.R`) | Target Result Item(s) (`.r.yaml`) |
 | :--- | :--- | :--- | :--- |

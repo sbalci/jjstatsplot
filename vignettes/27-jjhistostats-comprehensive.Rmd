@@ -1,426 +1,341 @@
 ---
-title: "jjhistostats: Comprehensive Histogram Analysis"
+title: "jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics"
 author: "ClinicoPath"
 date: "`r Sys.Date()`"
 output: html_document
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  eval = TRUE, echo = TRUE, collapse = TRUE, comment = "#>",
+  warning = FALSE, message = FALSE, fig.width = 7, fig.height = 5
+)
+library(jjstatsplot)
+```
+
+> **Note:** The `jjhistostats()` function is designed primarily for use within **jamovi's GUI** (`JJStatsPlot` → `Distribution` → `Histogram`). The R calls below demonstrate every option and feature reproducibly.
+
 ## Overview
 
-The `jjhistostats` function provides a comprehensive interface for creating statistical histograms that visualize the distribution of continuous variables with normality testing and statistical summaries. This function is a wrapper around `ggstatsplot::gghistostats` and `ggstatsplot::grouped_gghistostats`, offering both single and grouped histogram visualizations with advanced statistical analysis.
+`jjhistostats` creates single-variable, multi-variable, and grouped histograms that visualize the distribution of continuous variables. It wraps `ggstatsplot::gghistostats` and `ggstatsplot::grouped_gghistostats`, and adds optional one-sample location inference, publication-ready density/mean overlays (`ggpubr`), distribution diagnostics (density, Q-Q, and ECDF plots), severity-ranked clinical/statistical warnings, and plain-language clinical interpretation.
 
-## Key Features
+Four one-sample statistical families are supported when **Statistical results** (`resultssubtitle = TRUE`) is enabled. The `typestatistics` option selects which one is reported in the subtitle:
 
-- **Multiple distribution assessment methods**: Parametric (Shapiro-Wilk), nonparametric (Anderson-Darling), robust, and Bayesian approaches
-- **Flexible bin width control**: Automatic or manual bin width specification
-- **Normal curve overlay**: Compare data distribution with theoretical normal distribution
-- **Centrality indicators**: Display mean, median, or robust centrality measures
-- **Multi-variable support**: Create multiple histograms in a single analysis
-- **Grouped analysis**: Separate histograms for different subgroups
-- **Performance optimized**: Uses internal caching to eliminate redundant computations
+- **Parametric (`"parametric"`, default)**: One-sample Student *t*-test with exact Hedges' *g* and noncentral-*t* confidence intervals.
+- **Nonparametric (`"nonparametric"`)**: One-sample Wilcoxon signed-rank test with rank-biserial correlation *r* (disclosing continuity-corrected normal approximation at small *n*, pseudomedian symmetry assumptions, and exact zero-tie exclusions).
+- **Robust (`"robust"`)**: Bootstrap-*t* test on a symmetric trimmed mean (20% by default, `trimlevel`; `WRS2` two-sided; Phipson–Smyth one-sided with `B = 2000`, zero-exceedance floor patching, and zero-Winsorized-variance guards).
+- **Bayesian (`"bayes"`)**: Bayesian one-sample *t*-test (`BayesFactor`) with user-configurable Cauchy prior scale `bfprior` (default 0.707), overflow-safe log-scale directional Bayes factors, and unconstrained posterior credible intervals.
 
-## Installation and Setup
+The variable is compared with `testValue` only when `enableOneSampleTest = TRUE`; otherwise ggstatsplot's default null of 0 is used, which is rarely meaningful for clinical data. **None of these is a normality test.** A non-significant result does not show that the mean/median equals `testValue`. When a parametric test is shown, a Shapiro-Wilk normality check is reported separately as a clinical warning (it is not the subtitle test).
 
-```{r setup}
-#| echo: true
-#| eval: false
+## Installation and Datasets
 
-# Install ClinicoPath if not already installed
+```{r install, eval=FALSE}
+# install.packages("remotes"); remotes::install_github("sbalci/jjstatsplot")
 library(jjstatsplot)
-
-library(jjstatsplot)
-library(ggplot2)
 ```
 
-## Quick Start
+These example datasets ship with the ClinicoPath umbrella package (`remotes::install_github("sbalci/ClinicoPathJamoviModule")`), not with jjstatsplot, so they are loaded with `data(..., package = "ClinicoPath")`.
 
-### Basic Histogram
+| Dataset | N | Key Features | Primary Use |
+|---|---:|---|---|
+| `jjhistostats_test` | 150 | `age_years`, `tumor_size_mm`, `bmi`, `psa_level`, `hemoglobin`, `treatment`, `disease_stage` | Basic, multi-variable, styling, binning, and grouped examples |
+| `jjhistostats_labvalues` | 120 | `glucose`, `cholesterol`, `triglycerides`, `creatinine`, `patient_group` | `lab_values` preset, parametric & Bayesian tests |
+| `jjhistostats_pathology` | 130 | `ki67_index`, `mitotic_count`, `tumor_cellularity`, `tumor_grade`, `organ` | `pathology_scores` preset with unit bin width |
+| `jjhistostats_skewed` | 100 | `cea`, `ca199`, `afp`, `crp`, `cancer_type` | `biomarkers` preset, nonparametric & robust tests |
+| `jjhistostats_grouped` | 180 | `age_years`, `biomarker_level`, `response_value`, `treatment`, `disease_stage` | Grouped histograms and faceted `ggpubr` plots |
+| `jjhistostats_bimodal` | 140 | `age_bimodal`, `tumor_burden`, `population` | Distribution diagnostics (density, Q-Q, ECDF) & Shapiro–Wilk |
+| `jjhistostats_small` | 25 | `age`, `measurement`, `score`, `group` | Small-sample and small-group edge cases |
 
-```{r basic-example}
-#| echo: true
-#| eval: false
+## Data Requirements
 
-# Load test data
-data(jjhistostats_test_data)
+The input data should be a data frame with:
 
-# Basic histogram with normality testing
-result <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "age_years",
-  typestatistics = "parametric",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
+- **Continuous variables** (`dep`): one or more numeric columns for histogram analysis
+- **Grouping variable** (`grvar`, optional): a factor or character column for stratified analysis
+- **Missing values**: excluded per variable
+- **Reasonable sample size**: at least 10-15 observations per group for meaningful analysis
+
+```{r data-structure}
+data("jjhistostats_test", package = "ClinicoPath")
+str(jjhistostats_test)
+```
+
+### Key options at a glance
+
+- **`typestatistics`**: which one-sample location test is shown in the subtitle (see Overview); `testValue`, `alternative`, `confLevel`, `trimlevel`, `bfprior`, `bfMessage`, `digits` and `seed` refine it.
+- **`centralityline`**: vertical line for central tendency. With `centralitytype = "default"` it follows `typestatistics`: mean (parametric), median (nonparametric), trimmed mean (robust), MAP estimate (Bayesian).
+- **`changebinwidth`** + **`binwidth`**: manual bin width (see [Binning](#binning)).
+- **`addGGPubrPlot`** + **`ggpubrAddDensity`** / **`ggpubrAddMean`**: an additional ggpubr histogram with a density curve / mean line (`ggpubrAddDensity` has no effect unless `addGGPubrPlot = TRUE`).
+- **`addDistributionDiagnostics`**: density, Q-Q (`ggpubrShowQQ`) and ECDF (`ggpubrShowECDF`) plots for judging normality visually.
+- **`clinicalPreset`**, **`showInterpretation`**: clinical defaults and plain-language interpretation.
+
+---
+
+## 1. Basic & Multi-Variable Histograms
+
+By default, all 13 boolean display/testing checkboxes are `FALSE`, producing a fast, purely descriptive histogram with automatic bin width $(\max(x) - \min(x)) / \sqrt{N_{\text{finite}}}$.
+
+```{r basic-descriptive}
+res_basic <- jjhistostats(
+  data = jjhistostats_test,
+  dep = "age_years"
 )
-
-# View the plot
-result$plot
+res_basic$plot
 ```
 
-### Multiple Variables Histogram
+Selecting multiple continuous variables stacks them vertically with automatically scaled height (`1.15 * length(dep) * plotheight`).
 
-```{r multiple-example}
-#| echo: true
-#| eval: false
-
-# Multiple histograms in one analysis
-result_multiple <- jjhistostats(
-  data = jjhistostats_test_data,
+```{r multi-variable}
+res_multi <- jjhistostats(
+  data = jjhistostats_test,
   dep = c("age_years", "tumor_size_mm", "bmi"),
-  typestatistics = "parametric",
-  resultssubtitle = TRUE,
-  centralityline = TRUE
-)
-
-# View the combined plot
-result_multiple$plot
-```
-
-### Grouped Histogram
-
-```{r grouped-example}
-#| echo: true
-#| eval: false
-
-# Grouped histogram by disease stage
-result_grouped <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "psa_level",
-  grvar = "disease_stage",
-  typestatistics = "nonparametric",
-  ggpubrAddDensity = TRUE,
-  changebinwidth = TRUE,
-  binwidth = 2.0
-)
-
-# View the grouped plot
-result_grouped$plot2
-```
-
-## Function Parameters
-
-### Core Parameters
-
-- **`data`**: Input data frame containing the variables to analyze
-- **`dep`**: One or more continuous numeric variables for histogram creation
-- **`grvar`**: Optional grouping variable for stratified analysis
-- **`typestatistics`**: Type of normality test to perform
-
-### Statistical Methods
-
-The `typestatistics` parameter supports four different approaches:
-
-1. **"parametric"** (default): Shapiro-Wilk normality test
-   - Best for sample sizes 3 < n < 5000
-   - Tests null hypothesis of normality
-   - Most commonly used in clinical research
-
-2. **"nonparametric"**: Anderson-Darling test
-   - More powerful than Shapiro-Wilk for detecting departures from normality
-   - Better for detecting deviations in the tails
-   - Good for larger sample sizes
-
-3. **"robust"**: Robust normality tests
-   - Less sensitive to outliers
-   - Uses robust statistical measures
-   - Good when data may have contamination
-
-4. **"bayes"**: Bayesian normality assessment
-   - Provides Bayes factors for normality
-   - Quantifies evidence for/against normality
-   - Incorporates prior beliefs
-
-### Display Options
-
-#### Binning Control
-
-- **`changebinwidth`**: Enable manual bin width control
-- **`binwidth`**: Specify exact bin width (when changebinwidth = TRUE)
-
-Automatic binning uses the formula: `(max(x) - min(x)) / sqrt(n)`
-
-#### Visual Elements
-
-- **`centralityline`**: Display vertical line for central tendency
-  - Mean for parametric analysis
-  - Median for nonparametric analysis
-  - Trimmed mean for robust analysis
-
-- **`normalcurve`**: Overlay theoretical normal distribution
-  - Uses sample mean and standard deviation
-  - Helps visualize departure from normality
-
-- **`resultssubtitle`**: Show statistical test results as subtitle
-
-## Performance Optimizations
-
-### Version History
-
-The function has been significantly optimized for performance:
-
-**Previous Issues:**
-- Redundant data processing in `.plot()` and `.plot2()` methods
-- No caching infrastructure
-- Repeated variable conversion and formula construction
-- Inefficient multi-variable handling
-
-**Current Optimizations:**
-- **Data Caching**: Uses `.prepareData()` method to cache processed data
-- **Options Caching**: Uses `.prepareOptions()` method to cache option processing
-- **Eliminated Redundancy**: Both plot methods now use cached results
-- **Efficient Multi-Variable Processing**: Shared data preparation for multiple histograms
-- **Better Progress Feedback**: Clear user messaging during processing
-
-### Performance Benefits
-
-```{r performance-comparison}
-#| echo: true
-#| eval: false
-
-# Performance comparison (conceptual)
-# Before optimization:
-# - Data processed separately for each plot method
-# - Variable conversion repeated for each histogram
-# - Options processing duplicated
-
-# After optimization:
-# - Data processed once and cached
-# - Variable conversion done once for all variables
-# - Significant speedup for multiple variables and grouped analysis
-```
-
-## Advanced Usage Examples
-
-### Distribution Shape Analysis
-
-```{r distribution-shapes}
-#| echo: true
-#| eval: false
-
-# Analyze different distribution shapes in the test data
-
-# Normal distribution (age)
-age_hist <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "age_years",
-  typestatistics = "parametric",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE,
-  resultssubtitle = TRUE
-)
-
-# Right-skewed distribution (tumor size)
-tumor_hist <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "tumor_size_mm",
-  typestatistics = "nonparametric",
-  ggpubrAddDensity = TRUE,
-  changebinwidth = TRUE,
-  binwidth = 5
-)
-
-# Bimodal distribution (PSA levels)
-psa_hist <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "psa_level",
-  typestatistics = "robust",
-  ggpubrAddDensity = TRUE,
-  changebinwidth = TRUE,
-  binwidth = 3
-)
-```
-
-### Clinical Biomarker Analysis
-
-```{r clinical-example}
-#| echo: true
-#| eval: false
-
-# Comprehensive biomarker distribution analysis
-biomarkers <- c("hemoglobin_level", "creatinine_level", "crp_level")
-
-# Analyze all biomarkers simultaneously
-biomarker_analysis <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = biomarkers,
-  typestatistics = "parametric",
   centralityline = TRUE,
   resultssubtitle = TRUE,
-  ggpubrAddDensity = TRUE
+  showInterpretation = TRUE
 )
-
-# Stratified analysis by treatment group
-biomarker_by_treatment <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = "crp_level",
-  grvar = "treatment_group",
-  typestatistics = "nonparametric",
-  ggpubrAddDensity = TRUE,
-  changebinwidth = TRUE,
-  binwidth = 5
-)
+res_multi$plot
 ```
 
-### Normality Assessment Workflow
+---
 
-```{r normality-assessment}
-#| echo: true
-#| eval: false
+## 2. Clinical Presets
 
-# Systematic normality testing across multiple methods
-variable_of_interest <- "ejection_fraction"
+Four presets configure statistical defaults for common pathology and laboratory workflows while preserving any explicit non-default option you pass:
 
-# Parametric approach (Shapiro-Wilk)
-norm_parametric <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable_of_interest,
+- `"lab_values"`: parametric, mean centrality line, Bayes factor caption, clinical interpretation.
+- `"biomarkers"`: nonparametric (Wilcoxon), median centrality line, clinical interpretation.
+- `"patient_chars"`: parametric, mean centrality line, interpretation off.
+- `"pathology_scores"`: nonparametric, unit manual bin width (`binwidth = 1.0`), median centrality line, clinical interpretation.
+
+No preset switches on **Statistical results** (`resultssubtitle`): the one-sample test compares against `testValue` (0 unless you set one), so turn it on yourself together with a clinically meaningful test value.
+
+```{r clinical-presets}
+data("jjhistostats_labvalues", package = "ClinicoPath")
+data("jjhistostats_pathology", package = "ClinicoPath")
+
+res_lab <- jjhistostats(
+  data = jjhistostats_labvalues,
+  dep = "glucose",
+  clinicalPreset = "lab_values"
+)
+
+res_path <- jjhistostats(
+  data = jjhistostats_pathology,
+  dep = "mitotic_count",
+  clinicalPreset = "pathology_scores"
+)
+res_path$plot
+```
+
+---
+
+## 3. One-Sample Statistical Tests & Directionality
+
+Enable `resultssubtitle = TRUE` and `enableOneSampleTest = TRUE` to test against a clinically meaningful reference threshold (`testValue`) rather than `0`.
+
+### Parametric one-sided test
+
+```{r parametric-one-sided}
+res_param <- jjhistostats(
+  data = jjhistostats_labvalues,
+  dep = "glucose",
   typestatistics = "parametric",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
+  resultssubtitle = TRUE,
+  enableOneSampleTest = TRUE,
+  testValue = 100,
+  alternative = "greater",
+  confLevel = 0.90,
+  bfMessage = FALSE,
+  digits = 3,
+  seed = 20250101
 )
+res_param$plot
+```
 
-# Nonparametric approach (Anderson-Darling)
-norm_nonparametric <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable_of_interest,
+### Nonparametric (Wilcoxon signed-rank) & Robust (trimmed-mean bootstrap-*t*)
+
+```{r nonparametric-and-robust}
+data("jjhistostats_skewed", package = "ClinicoPath")
+
+res_np <- jjhistostats(
+  data = jjhistostats_skewed,
+  dep = "crp",
   typestatistics = "nonparametric",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
+  resultssubtitle = TRUE,
+  enableOneSampleTest = TRUE,
+  testValue = 5.0,
+  alternative = "greater"
 )
 
-# Robust approach
-norm_robust <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable_of_interest,
+res_rob <- jjhistostats(
+  data = jjhistostats_skewed,
+  dep = "ca199",
   typestatistics = "robust",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
+  trimlevel = 0.15,
+  resultssubtitle = TRUE,
+  enableOneSampleTest = TRUE,
+  testValue = 37.0,
+  alternative = "two.sided",
+  confLevel = 0.95,
+  seed = 42
 )
+res_rob$plot
+```
 
-# Bayesian approach
-norm_bayes <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable_of_interest,
+### Bayesian one-sample *t*-test
+
+```{r bayesian-test}
+res_bayes <- jjhistostats(
+  data = jjhistostats_labvalues,
+  dep = "cholesterol",
   typestatistics = "bayes",
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
+  bfprior = 1.0,
+  resultssubtitle = TRUE,
+  enableOneSampleTest = TRUE,
+  testValue = 200,
+  alternative = "less",
+  confLevel = 0.95,
+  seed = 42
 )
+res_bayes$plot
 ```
 
-### Custom Binning Strategies
+### Choosing a method
+
+- **Use parametric** (one-sample t-test) for roughly symmetric data or moderately large samples
+- **Use nonparametric** (Wilcoxon signed-rank) for skewed or ordinal data; it tests location (pseudo-median), not the mean
+- **Use robust** (trimmed mean) when outliers are present
+- **Use Bayesian** when you want the relative evidence (Bayes factor) for the test value versus an alternative
+
+### Reading the result
+
+- **p <= alpha**: the location (mean, pseudo-median or trimmed mean) differs from `testValue` more than expected by chance
+- **p > alpha**: the data are compatible with `testValue`, but this does not prove the location equals it
+- **Visual inspection**: Always combine with the histogram; a Shapiro-Wilk warning (parametric test) flags marked non-normality
+
+---
+
+## 4. Grouped Analysis, Aesthetics, Labels & Theme
+
+Specify `grvar` to create faceted per-group histograms (`plot2`), and customize bin width, colors, centrality lines, labels, dimensions, and theme.
+
+```{r grouped-and-styled}
+data("jjhistostats_grouped", package = "ClinicoPath")
+
+res_grouped <- jjhistostats(
+  data = jjhistostats_grouped,
+  dep = "biomarker_level",
+  grvar = "treatment",
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE,
+  centralityline = TRUE,
+  centralitytype = "nonparametric",
+  centralitylinecolor = "#D55E00",
+  centralitylinewidth = 1.5,
+  centralitylinetype = "dotted",
+  changebinwidth = TRUE,
+  binwidth = 5.0,
+  binfill = "#56B4E9",
+  bincolor = "#003366",
+  binalpha = 0.65,
+  xlab = "Biomarker concentration (ng/mL)",
+  title = "Biomarker Distribution by Treatment Arm",
+  caption = "ClinicoPath grouped histogram example",
+  plotwidth = 650,
+  plotheight = 450,
+  originaltheme = TRUE
+)
+res_grouped$plot2
+```
+
+Custom subtitles are displayed when `resultssubtitle = FALSE`:
+
+```{r custom-subtitle}
+res_sub <- jjhistostats(
+  data = jjhistostats_test,
+  dep = "hemoglobin",
+  resultssubtitle = FALSE,
+  title = "Baseline Hemoglobin",
+  subtitle = "Descriptive cohort distribution (no hypothesis test)",
+  xlab = "Hemoglobin (g/dL)"
+)
+res_sub$plot
+```
+
+---
+
+## 5. Publication-Ready `ggpubr` Plots & Distribution Diagnostics
+
+When `ggpubrAddDensity = TRUE`, both `ggpubrPlot` and `ggpubrPlot2` automatically plot bars on the probability-density scale (`y = "density"`, `ylab = "Density"`) so bars and density curves share the exact same axis.
+
+```{r ggpubr-and-diagnostics}
+data("jjhistostats_bimodal", package = "ClinicoPath")
+
+res_diag <- jjhistostats(
+  data = jjhistostats_grouped,
+  dep = "response_value",
+  grvar = "disease_stage",
+  addGGPubrPlot = TRUE,
+  ggpubrPalette = "#0073C2FF",
+  ggpubrAddDensity = TRUE,
+  ggpubrAddMean = TRUE,
+  addDistributionDiagnostics = TRUE,
+  ggpubrDensityColor = "#009E73",
+  ggpubrShowQQ = TRUE,
+  ggpubrShowECDF = TRUE,
+  showInterpretation = TRUE
+)
+res_diag$ggpubrPlot
+res_diag$densityPlot
+res_diag$qqPlot
+res_diag$ecdfPlot
+```
+
+---
+
+## 6. Binning {#binning}
+
+Automatic binning (`changebinwidth = FALSE`) uses bin width $(\max(x) - \min(x)) / \sqrt{N_{\text{finite}}}$; set `changebinwidth = TRUE` and `binwidth` to override it. The same variable with different bin widths:
 
 ```{r binning-strategies}
-#| echo: true
-#| eval: false
-
-# Different binning approaches for the same variable
-variable <- "lab_score"
-
-# Automatic binning
+# Automatic binning (recommended starting point)
 auto_bins <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable,
+  data = jjhistostats_test,
+  dep = "age_years",
   changebinwidth = FALSE
 )
 
 # Fine binning (many narrow bins)
 fine_bins <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable,
+  data = jjhistostats_test,
+  dep = "age_years",
   changebinwidth = TRUE,
   binwidth = 2
 )
 
 # Coarse binning (few wide bins)
 coarse_bins <- jjhistostats(
-  data = jjhistostats_test_data,
-  dep = variable,
+  data = jjhistostats_test,
+  dep = "age_years",
   changebinwidth = TRUE,
   binwidth = 10
 )
+coarse_bins$plot
 ```
 
-## Data Requirements
+General binning guidelines:
 
-### Input Data Structure
+- Automatic binning is good for initial exploration
+- Manual binning considerations: small datasets (n < 50): 5-10 bins; medium datasets (n = 50-200): 10-20 bins; large datasets (n > 200): 20+ bins
+- Rule of thumb for bin width: `binwidth ≈ (max - min) / desired_number_of_bins`
+- For integer data (counts, scores), consider `binwidth = 1`
 
-The input data should be a data frame with:
+---
 
-- **Continuous variables**: Numeric columns for histogram analysis
-- **Grouping variables**: Factor or character columns for stratified analysis
-- **Complete cases**: Missing values are automatically excluded
-- **Reasonable sample size**: At least 10-15 observations per group for meaningful analysis
+## 7. Interpretation and Clinical Use
 
-### Example Data Structure
-
-```{r data-structure}
-#| echo: true
-#| eval: false
-
-# Structure of test data
-str(jjhistostats_test_data)
-
-# Key variables:
-# - age_years: Normal distribution (20-95 years)
-# - tumor_size_mm: Right-skewed distribution (3-150 mm)
-# - ejection_fraction: Left-skewed distribution (15-80%)
-# - psa_level: Bimodal distribution (0.1-100 ng/mL)
-# - bmi: Nearly normal distribution (15-45 kg/m²)
-# - disease_stage: Ordered factor (Stage I-IV)
-# - treatment_group: Factor (Control, Treatment A, Treatment B)
-```
-
-## Best Practices
-
-### Variable Selection and Preparation
-
-1. **Choose appropriate variables**: 
-   - Ensure variables are truly continuous
-   - Check for reasonable ranges and outliers
-   
-2. **Sample size considerations**:
-   - Minimum 10-15 observations for basic histogram
-   - At least 30 observations for reliable normality testing
-   - Consider power for detecting departures from normality
-
-3. **Handle missing data**: 
-   - Understand missing data patterns
-   - Document exclusions due to missing values
-   
-4. **Outlier assessment**:
-   - Identify potential outliers before analysis
-   - Consider robust methods if outliers are present
-
-### Statistical Method Selection
-
-- **Use parametric** for well-behaved, moderately-sized samples (n=30-5000)
-- **Use nonparametric** for larger samples or when concerned about tail behavior
-- **Use robust** when outliers are present or data quality is uncertain
-- **Use Bayesian** when you want to quantify evidence for normality
-
-### Binning Strategy Guidelines
-
-```{r binning-guidelines}
-#| echo: true
-#| eval: false
-
-# General binning guidelines:
-
-# Automatic binning (recommended starting point)
-# - Good for initial exploration
-# - Uses sqrt(n) rule or Sturges' formula
-
-# Manual binning considerations:
-# Small datasets (n < 50): 5-10 bins
-# Medium datasets (n = 50-200): 10-20 bins
-# Large datasets (n > 200): 20+ bins
-
-# Rule of thumb for bin width:
-# binwidth ≈ (max - min) / desired_number_of_bins
-```
-
-### Interpretation Guidelines
-
-#### Histogram Shape Assessment
+### Histogram shape assessment
 
 - **Normal**: Bell-shaped, symmetric around mean
 - **Right-skewed**: Long tail extending to the right
@@ -428,38 +343,113 @@ str(jjhistostats_test_data)
 - **Bimodal**: Two distinct peaks
 - **Uniform**: Relatively flat across the range
 
-#### Normality Test Interpretation
+### Best practices
 
-- **p > 0.05**: Fail to reject normality (data may be normal)
-- **p <= 0.05**: Reject normality (data significantly non-normal)
-- **Visual inspection**: Always combine with histogram visual assessment
+1. **Choose appropriate variables**: ensure variables are truly continuous; check for reasonable ranges and outliers.
+2. **Sample size considerations**: minimum 10-15 observations for a basic histogram. Normality tests have little power in small samples and flag trivial departures in large ones; rely mainly on the histogram and Q-Q plot.
+3. **Handle missing data**: understand missing data patterns and document exclusions due to missing values.
+4. **Outlier assessment**: identify potential outliers before analysis; consider robust methods if outliers are present.
 
-## Troubleshooting
+### Distribution analysis in research
 
-### Common Issues
+Histograms are essential for:
 
-1. **"Data contains no (complete) rows"**
-   - Check for missing values in selected variables
+- **Data exploration**: Understanding variable distributions before analysis
+- **Assumption checking**: Visually judging normality before parametric tests (see `addDistributionDiagnostics`)
+- **Outlier detection**: Identifying unusual values
+- **Data quality assessment**: Detecting measurement errors or data entry issues
+
+Typical research scenarios:
+
+1. **Clinical Trials**: Assess baseline characteristics and endpoint distributions
+2. **Epidemiology**: Examine exposure and outcome variable distributions
+3. **Laboratory Medicine**: Establish reference ranges and quality control
+4. **Biomarker Studies**: Understand biomarker distributions across populations
+
+### Normality assessment workflow
+
+```{r clinical-workflow, eval=FALSE}
+# Typical clinical research workflow (clinical_data = your own data frame)
+
+# Step 1: Initial exploration
+initial_assessment <- jjhistostats(
+  data = clinical_data,
+  dep = c("primary_endpoint", "key_biomarker"),
+  addGGPubrPlot = TRUE,
+  ggpubrAddDensity = TRUE,
+  centralityline = TRUE
+)
+
+# Step 2: Visual normality diagnostics (density, Q-Q, ECDF)
+normality_check <- jjhistostats(
+  data = clinical_data,
+  dep = "primary_endpoint",
+  addDistributionDiagnostics = TRUE,
+  ggpubrShowQQ = TRUE,
+  ggpubrShowECDF = TRUE
+)
+
+# Step 3: Stratified analysis
+stratified_analysis <- jjhistostats(
+  data = clinical_data,
+  dep = "primary_endpoint",
+  grvar = "treatment_group",
+  typestatistics = "parametric"
+)
+
+# Step 4: Decision for downstream analysis
+# Based on the distribution shape, choose appropriate statistical tests
+```
+
+---
+
+## 8. Edge Cases & Built-in Safety Guards
+
+`jjhistostats` includes explicit clinical and numerical guards for small samples, missing grouping values, `n < 3` subgroups, constant values, and heavy ties in the trimmed core.
+
+```{r edge-cases}
+data("jjhistostats_small", package = "ClinicoPath")
+
+# Small sample (n = 25) and small groups (< 10): surfaces advisory warnings in `todo`
+res_small <- jjhistostats(
+  data = jjhistostats_small,
+  dep = "score",
+  grvar = "group",
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE
+)
+
+# Subgroup with n = 2 refuses statistical subtitle rather than collapsing Hedges' g to 0
+df_tiny <- data.frame(
+  v = c(1:10, 20, 25),
+  g = factor(c(rep("Adequate", 10), "Tiny", "Tiny"))
+)
+res_tiny <- jjhistostats(
+  data = df_tiny,
+  dep = "v",
+  grvar = "g",
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
+)
+res_tiny$plot2
+```
+
+## 9. Troubleshooting
+
+1. **"The dataset contains no complete rows."** or **"No data to plot for '...'"**
+   - Check for missing values in selected variables and any active row filters
    - Ensure at least some complete cases exist
-   - Consider imputation strategies
-
 2. **Binning issues**
-   - If automatic binning creates too few/many bins, use manual binwidth
-   - For integer data, consider binwidth = 1
+   - If automatic binning creates too few/many bins, use manual `binwidth`
+   - For integer data, consider `binwidth = 1`
    - For continuous data, experiment with different bin widths
-
 3. **Performance issues**
-   - The optimized version should be much faster
-   - For very large datasets (n > 10,000), consider sampling
+   - Datasets above 5,000 rows trigger a "Large dataset" note; the Bayesian method is the slowest
    - Multiple variables create multiple plots - expect longer processing
 
-### Error Handling
+Example error handling when scripting:
 
-```{r error-handling}
-#| echo: true
-#| eval: false
-
-# Example error handling
+```{r error-handling, eval=FALSE}
 tryCatch(
   {
     result <- jjhistostats(
@@ -481,98 +471,14 @@ tryCatch(
 )
 ```
 
-## Technical Details
+## References
 
-### Underlying Functions
-
-The `jjhistostats` function is built on:
-
-- **ggstatsplot::gghistostats**: For single histograms
-- **ggstatsplot::grouped_gghistostats**: For grouped analyses
-- **jmvcore**: For data handling and option processing
-
-### Caching Implementation
-
-```{r caching-details}
-#| echo: true
-#| eval: false
-
-# Internal caching structure (conceptual)
-# private$.processedData: Cached cleaned data with converted variables
-# private$.processedOptions: Cached option processing including binwidth
-#
-# Benefits:
-# - Eliminates redundant jmvcore::naOmit() calls
-# - Avoids repeated variable conversion
-# - Shares processed data between plot methods
-# - Optimizes multi-variable processing
-```
-
-## Clinical Applications
-
-### Distribution Analysis in Research
-
-Histograms are essential for:
-
-- **Data exploration**: Understanding variable distributions before analysis
-- **Assumption checking**: Verifying normality for parametric tests
-- **Outlier detection**: Identifying unusual values
-- **Data quality assessment**: Detecting measurement errors or data entry issues
-
-### Research Scenarios
-
-1. **Clinical Trials**: Assess baseline characteristics and endpoint distributions
-2. **Epidemiology**: Examine exposure and outcome variable distributions
-3. **Laboratory Medicine**: Establish reference ranges and quality control
-4. **Biomarker Studies**: Understand biomarker distributions across populations
-
-### Normality Assessment Workflow
-
-```{r clinical-workflow}
-#| echo: true
-#| eval: false
-
-# Typical clinical research workflow
-
-# Step 1: Initial exploration
-initial_assessment <- jjhistostats(
-  data = clinical_data,
-  dep = c("primary_endpoint", "key_biomarker"),
-  ggpubrAddDensity = TRUE,
-  centralityline = TRUE
-)
-
-# Step 2: Formal normality testing
-normality_test <- jjhistostats(
-  data = clinical_data,
-  dep = "primary_endpoint",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# Step 3: Stratified analysis
-stratified_analysis <- jjhistostats(
-  data = clinical_data,
-  dep = "primary_endpoint",
-  grvar = "treatment_group",
-  typestatistics = "parametric"
-)
-
-# Step 4: Decision for downstream analysis
-# Based on normality results, choose appropriate statistical tests
-```
-
-## Conclusion
-
-The optimized `jjhistostats` function provides:
-
-- **High performance**: Significant speed improvements through caching
-- **Statistical rigor**: Multiple normality testing approaches
-- **Flexibility**: Comprehensive customization options for binning and display
-- **Clinical relevance**: Designed for biomedical research applications
-- **Usability**: Clear documentation and comprehensive examples
-
-The function is well-suited for clinical research, biomarker analysis, data exploration, and any scenario requiring robust distribution visualization and normality assessment.
+- Patil, I. (2021). Visualizations with statistical details: The `ggstatsplot` approach. *Journal of Open Source Software*, 6(61), 3167.
+- Patil, I. (2021). `statsExpressions`: R package for tidy dataframes and expressions with statistical details. *Journal of Open Source Software*, 6(61), 3236.
+- Kassambara, A. (2023). `ggpubr`: `ggplot2` Based Publication Ready Plots.
+- Mair, P., & Wilcox, R. (2020). Robust statistical methods in R using the `WRS2` package. *Behavior Research Methods*, 52, 464–488.
+- Morey, R. D., & Rouder, J. N. (2024). `BayesFactor`: Computation of Bayes Factors for Common Designs.
+- Ben-Shachar, M. S., Lüdecke, D., & Makowski, D. (2020). `effectsize`: Estimation of Effect Size Indices and Standardized Parameters. *Journal of Open Source Software*, 5(56), 2815.
 
 ## Session Information
 

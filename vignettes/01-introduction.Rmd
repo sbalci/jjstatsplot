@@ -23,10 +23,10 @@ knitr::opts_chunk$set(
 
 ## Module Overview (19 Shipped Analyses)
 
-All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized into six subgroups:
+All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized into seven submenus (Distribution, Categorical vs Continuous, Continuous vs Continuous, Categorical vs Categorical, Lines, Network, All-In-One):
 
 ### 1. Distribution
-- **Histogram** (`jjhistostats`): One-sample parametric, nonparametric, robust, or Bayesian distribution tests with centrality lines and optional ggpubr diagnostic panels.
+- **Histogram** (`jjhistostats`): Optional one-sample location test against a test value (Student's t, Wilcoxon signed-rank, trimmed-mean bootstrap, or Bayesian t) with centrality lines and optional ggpubr diagnostic panels.
 - **Advanced Ridge Plot** (`jjridges`): Multi-group density ridgeline plots with quantiles, summary indicators, and pairwise tests.
 - **Waffle Charts** (`jwaffle`): Proportions displayed as unit-square grids with optional faceting.
 
@@ -40,7 +40,7 @@ All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized int
 - **Lollipop Chart** (`lollipop`): Clean ranked category comparisons with aggregation, sorting, highlighting, and clinical threshold coloring.
 
 ### 3. Continuous vs Continuous
-- **Scatter Plot** (`jjscatterstats`): Bivariate scatter plots with Pearson, Spearman, percentage-bend robust, or Bayesian correlation and optional marginal histograms.
+- **Scatter Plot** (`jjscatterstats`): Bivariate scatter plots with Pearson, Spearman, robust (20% Winsorized), or Bayesian correlation and optional marginal histograms.
 - **Correlation Matrix** (`jjcorrmat`): Zero-order or partial correlation matrices with significance cross-outs and confidence intervals.
 - **Hull Plot** (`hullplot`): Bivariate scatter plots with concave or convex polygonal hulls (`ggforce::geom_mark_hull`) and cluster diagnostics.
 
@@ -50,7 +50,7 @@ All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized int
 - **Segmented Total Bar Charts** (`jjsegmentedtotalbar`): 100% stacked composition charts (plus Flerlage style) with count-affirmed chi-squared, Fisher's exact, and CMH testing.
 
 ### 5. Lines, Network & All-In-One
-- **Line Chart** (`linechart`): Time-series and trend plots supporting numeric, categorical, and Date/POSIXt x-axes, confidence ribbons, and smoothers.
+- **Line Chart** (`linechart`): Time-series and trend plots supporting numeric, categorical, and R `Date`/`POSIXct` x-axes (jamovi text date columns are treated as categories), confidence ribbons, and smoothers.
 - **Arc Diagram** (`jjarcdiagram`): Weighted or unweighted network arc diagrams with degree/strength and betweenness centrality.
 - **Automatic Plot Selection** (`statsplot2`): Automatically chooses an appropriate visualization and statistical test from the types of the selected variables.
 
@@ -124,6 +124,7 @@ jjbetweenstats(
 jjhistostats(
   data = clinical_data,
   dep = "Age",
+  enableOneSampleTest = TRUE,   # without this, testValue is ignored and the test is against 0
   testValue = 50,
   typestatistics = "parametric",
   resultssubtitle = TRUE,
@@ -183,9 +184,11 @@ hullplot(
 
 ## Choosing a Statistical Paradigm
 
-Most statistical plot analyses in `jjstatsplot` let you choose among four paradigms:
+Most statistical plot analyses in `jjstatsplot` let you choose among four paradigms (the categorical analyses `jjbarstats`/`jjpiestats` offer only frequentist and Bayesian tests):
 
 - **Parametric**: Classical mean-based tests (Welch's $t$, one-way ANOVA, Pearson $r$, Pearson $\chi^2$).
 - **Nonparametric**: Rank-based tests (Mann-Whitney $U$, Kruskal-Wallis, Friedman, Spearman $\rho$).
-- **Robust**: Trimmed-mean / Winsorized procedures (Yuen's $t$, heteroscedastic one-way trimmed ANOVA, percentage-bend correlation) that resist outliers.
-- **Bayesian**: Bayes factors ($\mathrm{BF}_{01}$ / $\mathrm{BF}_{10}$) and credible intervals (HDI) with explicit random seeds for reproducibility.
+- **Robust**: Trimmed-mean / Winsorized procedures (Yuen's $t$, heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that resist outliers.
+- **Bayesian**: Bayes factors ($\mathrm{BF}_{10}$ = evidence for the alternative relative to the null; $\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}$) and credible intervals, with explicit random seeds for reproducibility.
+
+Whichever paradigm you choose, a non-significant result does not show that groups are equal or that variables are unrelated, and an association in observational data does not establish causation.

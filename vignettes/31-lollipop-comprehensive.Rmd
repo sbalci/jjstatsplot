@@ -21,7 +21,7 @@ suppressPackageStartupMessages({
   library(jmvcore)
   library(ggplot2)
   library(dplyr)
-  if (requireNamespace("ClinicoPath", quietly = TRUE)) {
+  if (requireNamespace("jjstatsplot", quietly = TRUE)) {
     library(jjstatsplot)
   }
 })
@@ -78,11 +78,14 @@ Lollipop charts are a modern and effective visualization tool that combines the 
 ## Descriptive Statistics in Lollipop Charts
 
 ### Central Tendency Measures
-Lollipop charts can incorporate reference lines for:
+`lollipop()` can draw one reference line, the overall **mean** (`showMean = TRUE`):
 
 - **Mean**: $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$
-- **Median**: The middle value when data is ordered
-- **Mode**: The most frequently occurring value (for discrete data)
+
+When a category has several rows, `aggregation` decides what each lollipop shows
+(`"mean"` by default, or `"median"`, `"sum"`, or `"none"` for one lollipop per row).
+Stems start at `baseline` (default 0), and `conditionalColor = TRUE` colours
+points above/below `colorThreshold`.
 
 ### Variability Measures
 Understanding the spread of data displayed:
@@ -97,12 +100,12 @@ Lollipop charts are particularly effective for displaying **ranked data**:
 - **Ascending Order**: Lowest to highest values
 - **Descending Order**: Highest to lowest values  
 - **Alphabetical Order**: Categorical ordering
-- **Clinical Significance**: Custom ordering based on clinical importance
+- **Original Order**: Data order (`sortBy = "original"`); for a clinically meaningful custom order, set the factor levels before the analysis
 
 ## Comparative Analysis
 
 ### Between-Group Comparisons
-When comparing categories, consider:
+`lollipop()` is descriptive and runs no hypothesis tests. When comparing categories, consider (with a separate analysis):
 
 - **Effect Size**: Clinical significance of differences
 - **Confidence Intervals**: Uncertainty around individual estimates
@@ -127,6 +130,7 @@ lollipop(
   data = your_data,
   dep = "continuous_variable",      # Y-axis values
   group = "categorical_variable",   # X-axis categories
+  highlight = NULL,                  # required argument; NULL = no highlight
   sortBy = "original",              # Sorting method
   orientation = "vertical",         # Chart orientation
   colorScheme = "default",          # Color palette
@@ -139,6 +143,8 @@ lollipop(
 ### Core Variables
 - **`dep`**: The continuous dependent variable (biomarker levels, scores, measurements)
 - **`group`**: The categorical grouping variable (patients, treatments, departments)
+- **`highlight`**: A level of `group` to emphasise; it is a required argument of the R function (pass `NULL` for none) and takes effect only with `useHighlight = TRUE`
+- **`aggregation`**: How several rows per category are summarised (`"mean"` default, `"median"`, `"sum"`, `"none"`)
 
 ### Sorting Options
 - **`original`**: Maintains data order
@@ -243,6 +249,7 @@ biomarker_analysis <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  highlight = NULL,
   title = "Patient Biomarker Levels",
   ylabel = "Biomarker Level (ng/mL)",
   xlabel = "Patient ID"
@@ -255,7 +262,7 @@ print(biomarker_analysis)
 ### Clinical Interpretation
 - **Individual Assessment**: Each lollipop represents one patient's biomarker level
 - **Quick Identification**: Easily spot patients with elevated levels (>60 ng/mL)
-- **Clinical Thresholds**: Can add reference lines for clinical decision points
+- **Clinical Thresholds**: Use `conditionalColor`/`colorThreshold` to colour values above a decision point, or `baseline` to start stems at it
 - **Patient Communication**: Clear visualization for explaining results to patients
 
 ## Example 2: Treatment Response Comparison
@@ -266,6 +273,7 @@ treatment_analysis <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  highlight = NULL,
   sortBy = "value_desc",
   title = "Treatment Response Comparison",
   ylabel = "Response Score (%)",
@@ -279,7 +287,7 @@ print(treatment_analysis)
 - **Ranking**: Treatments ordered by effectiveness (highest to lowest)
 - **Comparative Efficacy**: Clear visual comparison of response rates
 - **Treatment Selection**: Supports clinical decision-making
-- **Performance Gaps**: Identifies significant differences between treatments
+- **Performance Gaps**: Shows the size of differences; whether they are statistically significant needs a separate test (the chart runs none)
 
 ## Example 3: Patient Timeline Visualization
 
@@ -289,6 +297,7 @@ timeline_analysis <- lollipop(
   data = timeline_data,
   dep = "days_to_event",
   group = "patient_id",
+  highlight = NULL,
   showMean = TRUE,
   title = "Patient Timeline Analysis",
   ylabel = "Days to Event",
@@ -304,6 +313,10 @@ print(timeline_analysis)
 - **Risk Stratification**: Patients with early events may need intensive follow-up
 - **Resource Allocation**: Plan clinical resources based on event timing
 
+> Patients without an event (e.g. "Stable") contribute follow-up time, not time to
+> an event (censored observations). A per-patient lollipop and its mean ignore
+> censoring; use survival methods (Kaplan-Meier) to summarise time to event.
+
 # Advanced Customization Options
 
 ## Sorting and Orientation
@@ -315,6 +328,7 @@ biomarker_sorted_asc <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  highlight = NULL,
   sortBy = "value_asc",
   title = "Biomarker Levels - Sorted Ascending",
   ylabel = "Biomarker Level (ng/mL)"
@@ -330,6 +344,7 @@ treatment_sorted_desc <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  highlight = NULL,
   sortBy = "value_desc",
   title = "Treatment Response - Ranked by Effectiveness",
   ylabel = "Response Score (%)"
@@ -345,6 +360,7 @@ treatment_horizontal <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  highlight = NULL,
   orientation = "horizontal",
   sortBy = "value_desc",
   title = "Treatment Response - Horizontal Layout",
@@ -364,6 +380,7 @@ biomarker_clinical <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  highlight = NULL,
   colorScheme = "clinical",
   theme = "publication",
   title = "Biomarker Levels - Clinical Theme"
@@ -379,6 +396,7 @@ treatment_colorblind <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  highlight = NULL,
   colorScheme = "colorblind",
   sortBy = "value_desc",
   title = "Treatment Response - Colorblind Safe"
@@ -394,6 +412,7 @@ timeline_viridis <- lollipop(
   data = timeline_data,
   dep = "days_to_event",
   group = "patient_id",
+  highlight = NULL,
   colorScheme = "viridis",
   theme = "minimal",
   title = "Patient Timeline - Viridis Theme"
@@ -413,6 +432,7 @@ biomarker_highlight <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  useHighlight = TRUE,
   highlight = "P003",  # Highlight patient P003
   title = "Biomarker Levels - Patient P003 Highlighted",
   ylabel = "Biomarker Level (ng/mL)"
@@ -428,6 +448,7 @@ treatment_highlight <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  useHighlight = TRUE,
   highlight = "Combination_E",
   sortBy = "value_desc",
   title = "Treatment Response - Best Treatment Highlighted"
@@ -445,6 +466,7 @@ biomarker_values <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  highlight = NULL,
   showValues = TRUE,
   sortBy = "value_desc",
   title = "Biomarker Levels with Value Labels"
@@ -460,6 +482,7 @@ treatment_mean <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  highlight = NULL,
   showMean = TRUE,
   showValues = TRUE,
   title = "Treatment Response with Mean Reference"
@@ -477,6 +500,7 @@ timeline_custom <- lollipop(
   data = timeline_data,
   dep = "days_to_event",
   group = "patient_id",
+  highlight = NULL,
   pointSize = 5,
   lineWidth = 2,
   title = "Patient Timeline - Custom Appearance",
@@ -493,6 +517,7 @@ biomarker_large <- lollipop(
   data = biomarker_data,
   dep = "biomarker_level",
   group = "patient_id",
+  highlight = NULL,
   width = 1000,
   height = 700,
   title = "Biomarker Levels - Large Format"
@@ -520,6 +545,7 @@ quality_dashboard <- lollipop(
   data = quality_data,
   dep = "value",
   group = "metric",
+  highlight = NULL,
   sortBy = "value_desc",
   showValues = TRUE,
   title = "Hospital Quality Metrics Dashboard",
@@ -554,6 +580,7 @@ survey_analysis <- lollipop(
   data = survey_data,
   dep = "satisfaction_score",
   group = "category",
+  highlight = NULL,
   sortBy = "value_desc",
   orientation = "horizontal",
   showValues = TRUE,
@@ -590,6 +617,7 @@ diagnostic_sensitivity <- lollipop(
   data = diagnostic_data,
   dep = "sensitivity",
   group = "test",
+  useHighlight = TRUE,
   sortBy = "value_desc",
   showValues = TRUE,
   highlight = "Test_D",
@@ -685,7 +713,7 @@ if (requireNamespace("stats", quietly = TRUE)) {
   cat("p-value =", round(kruskal_test$p.value, 6), "\n")
   cat("Interpretation:", ifelse(kruskal_test$p.value < 0.05, 
                               "Significant differences between groups", 
-                              "No significant differences between groups"), "\n")
+                              "No statistically significant difference detected (not evidence that the groups are equal)"), "\n")
 }
 ```
 
@@ -699,6 +727,7 @@ comprehensive_analysis <- lollipop(
   data = treatment_data,
   dep = "response_score",
   group = "treatment",
+  useHighlight = TRUE,
   highlight = "Combination_E",
   sortBy = "value_desc",
   orientation = "horizontal",

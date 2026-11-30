@@ -1,8 +1,8 @@
 # Histogram (`jjhistostats`) Feature Mapping
 
-> For architecture, Mermaid data-flow diagrams, validation rules, and execution sequence, see [Developer Documentation](jjhistostats-documentation.md). For QA scenarios, see [Testing Checklist](testing_jjhistostats.md).
+> For architecture, Mermaid data-flow diagrams, validation rules, and execution sequence, see [Developer Documentation](jjhistostats-documentation.md).
 
-This document maps every feature and option of `jjhistostats` (`version: 1.1.7`, `JJStatsPlot` / `JJStatsPlotT`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
+This document maps every feature and option of `jjhistostats` (`version: 1.1.7`, menu group `JJStatsPlot`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
 
 ## Feature Summary
 
@@ -29,10 +29,10 @@ This document maps every feature and option of `jjhistostats` (`version: 1.1.7`,
 | Reproducibility seed | `seed` | Random seed | `plot`, `plot2` (caption) | `.plot`, `.plot2`, `.buildOneSidedRobustExpr`, `.buildDirectionalBayesExpr` |
 | Statistical subtitle toggle | `resultssubtitle` | Statistical results | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Custom null switch | `enableOneSampleTest` | Custom null value | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateClinicalWarnings` |
-| Null comparison value | `test.value` | Test value | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Null comparison value | `testValue` | Test value | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Test direction | `alternative` | Test direction | `plot`, `plot2`, `todo` | `.prepareOptions`, `.buildOneSidedRobustExpr`, `.buildDirectionalBayesExpr` |
-| Confidence / credible level | `conf.level` | Confidence level | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.formatConfPct` |
-| Parametric Bayes factor caption | `bf.message` | Bayes factor | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Confidence / credible level | `confLevel` | Confidence level | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.formatConfPct` |
+| Parametric Bayes factor caption | `bfMessage` | Bayes factor | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Decimal precision | `digits` | Decimal places | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.patchRobustZeroP` |
 | Trimmed-mean proportion | `trimlevel` | Trim proportion | `plot`, `plot2`, `todo` | `.validateInputs`, `.prepareOptions`, `.buildOneSidedRobustExpr`, `.generateClinicalWarnings` |
 | Cauchy prior scale *r* | `bfprior` | Bayes prior scale | `plot`, `plot2`, `todo` | `.validateInputs`, `.prepareOptions`, `.buildDirectionalBayesExpr`, `.generateClinicalWarnings` |

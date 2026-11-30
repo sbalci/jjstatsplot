@@ -4,7 +4,7 @@
 
 - **Function**: `advancedraincloud`
 - **Title**: Advanced Raincloud Plot
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/advancedraincloud.u.yaml` - User Interface Definition
   - `jamovi/advancedraincloud.a.yaml` - Options & Schema Definition
@@ -52,7 +52,7 @@
 | `show_effect_size` | `Bool` | `FALSE` | Effect size |
 | `effect_size_type` | `List` | `cohens_d` | Effect Size Type |
 | `show_change_scores` | `Bool` | `FALSE` | Change analysis |
-| `baseline_group` | `String` | `` | Baseline Group Identifier |
+| `baseline_group` | `String` | `` | Baseline Group Identifier. Change from baseline is computed per subject against the follow-up level(s) that come AFTER the baseline in factor-level order, so time-point levels must be in chronological order (alphabetical "Screening, Week12, Week4" would pick the wrong follow-up); the app names the follow-up level it used and warns when the ordering is non-numeric |
 | `responder_threshold` | `Number` | `20` | Response Threshold (%) |
 | `show_sample_size` | `Bool` | `FALSE` | Sample sizes |
 | `show_missing_info` | `Bool` | `FALSE` | Missing data info |
@@ -76,6 +76,12 @@
 | `todo` | `Html` | `Instructions` |  |
 | `analysisNotes` | `Html` | `Analysis Notes` |  |
 | `plot` | `Image` | `Advanced Raincloud Plot` |  |
+| `summaryTable` | `Table` | `Summary Statistics` |  |
+| `comparisonTable` | `Table` | `Group Comparisons` |  |
+| `effectSizeTable` | `Table` | `Effect Size Estimates` |  |
+| `changeSummaryTable` | `Table` | `Change Score Summary` |  |
+| `responseTable` | `Table` | `Response Categories` |  |
+| `missingDataTable` | `Table` | `Missing Data by Variable` |  |
 | `statistics` | `Html` | `Summary Statistics` |  |
 | `comparisons` | `Html` | `Group Comparisons` |  |
 | `interpretation` | `Html` | `Feature Guide` |  |

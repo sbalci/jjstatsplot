@@ -25,20 +25,26 @@
 | `dep` | `Variable` | `NULL` | Outcome - Dependent Variable (y-axis) |
 | `group` | `Variable` | `NULL` | Comparison Groups (x-axis) |
 | `grvar` | `Variable` | `NULL` | Split By (Optional) |
+| `subjectID` | `Variable` | `NULL` | Subject ID (Repeated Measures). If an ID repeats while `direction = "independent"`, the analysis stops and asks you to choose the Repeated design (paired data are never given an independent-groups test) |
 | `direction` | `List` | `independent` | Study Design |
 | `distribution` | `List` | `p` | Statistical Approach |
+| `forceContinuous` | `Bool` | `FALSE` | Treat all numeric variables as continuous |
 | `alluvsty` | `List` | `t1` | Alluvial Plot Style |
+| `showSummary` | `Bool` | `FALSE` | Result sentence |
+| `showExplanations` | `Bool` | `FALSE` | Explanation and interpretation |
 | `excl` | `Bool` | `FALSE` | Exclude missing values |
 | `sampleLarge` | `Bool` | `FALSE` | Sample large datasets |
 | `sampleThreshold` | `Integer` | `10000` | Sample Above (rows) |
 | `sampleSize` | `Integer` | `5000` | Rows To Keep |
 | `seed` | `Integer` | `42` | Random Seed |
+| `originaltheme` | `Bool` | `FALSE` | Original ggstatsplot theme |
 
 ## 3. Results Definition (`.r.yaml`)
 
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
 | `notices` | `Preformatted` | `Important Information` |  |
+| `summary` | `Html` | `Result sentence` |  |
 | `todo` | `Html` | `To Do` |  |
 | `ExplanationMessage` | `Html` | `Explanation` |  |
 | `plot` | `Image` | `Automatically Selected Plot` |  |

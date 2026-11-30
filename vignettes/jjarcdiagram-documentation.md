@@ -4,13 +4,13 @@
 
 - **Function**: `jjarcdiagram`
 - **Title**: Arc Diagram
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjarcdiagram.u.yaml` - User Interface Definition
   - `jamovi/jjarcdiagram.a.yaml` - Options & Schema Definition
   - `jamovi/jjarcdiagram.r.yaml` - Results Layout & Tables
   - `R/jjarcdiagram.b.R` - Backend Implementation
-- **Summary**: 'Creates arc diagrams for network visualization using the arcdiagram package.'
+- **Summary**: 'Creates arc diagrams for network visualization.' Drawn with a vendored copy of the arcdiagram package's `arcplot()` (`R/jjarcdiagram-arcplot.R`); the external arcdiagram package is not required.
 
 ## 1a. Changelog
 
@@ -29,18 +29,18 @@
 | `analysisPreset` | `List` | `custom` | Analysis Type |
 | `showNodes` | `Bool` | `FALSE` | Nodes |
 | `nodeSize` | `List` | `fixed` | Node Size |
-| `nodeSizeValue` | `Number` | `2` | Fixed Node Size |
-| `sortNodes` | `List` | `none` | Sort Nodes |
-| `sortDecreasing` | `Bool` | `FALSE` | Sort decreasing |
+| `nodeSizeValue` | `Number` | `2` | Node size value |
+| `sortNodes` | `List` | `none` | Node order |
+| `sortDecreasing` | `Bool` | `FALSE` | Descending order |
 | `horizontal` | `Bool` | `FALSE` | Horizontal layout |
 | `arcWidth` | `List` | `fixed` | Arc Width |
-| `arcWidthValue` | `Number` | `1` | Fixed Arc Width |
-| `arcTransparency` | `Number` | `0.5` | Arc Transparency |
+| `arcWidthValue` | `Number` | `1` | Arc width value |
+| `arcTransparency` | `Number` | `0.5` | Arc opacity |
 | `directed` | `Bool` | `FALSE` | Directed network |
-| `aggregateEdges` | `Bool` | `TRUE` | Aggregate duplicate edges |
+| `aggregateEdges` | `Bool` | `TRUE` | Duplicate edge aggregation |
 | `weightMode` | `List` | `strength` | Edge Weight Interpretation |
 | `arcColorMode` | `List` | `source` | Arc Coloring (for Groups) |
-| `colorByGroup` | `Bool` | `FALSE` | Color nodes by group |
+| `colorByGroup` | `Bool` | `FALSE` | Node color by group |
 | `showStats` | `Bool` | `FALSE` | Network statistics |
 | `showLegend` | `Bool` | `FALSE` | Legend |
 | `labelSize` | `Number` | `0.8` | Label Size |

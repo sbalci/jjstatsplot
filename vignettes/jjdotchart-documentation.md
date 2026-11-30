@@ -10,12 +10,12 @@
   - `jamovi/jjdotchart.a.yaml` - Options & Schema Definition
   - `jamovi/jjdotchart.r.yaml` - Results Layout & Tables
   - `R/jjdotchart.b.R` - Backend Implementation
-- **Summary**: Cleveland dot chart for cross-sectional multi-unit benchmarking. Collapses finite complete observations within each level of `Groups` to a single within-group location summary, orders the $k$ groups ascending by summary value with within-group confidence intervals and a dashed red Reference Value line, and runs an unweighted one-sample test of those $k$ group summaries ($n = k$ groups with equal weight $1/k$, or $n = k_s$ per panel when `Split By` is active) against `Reference Value`. Parametric mode plots group arithmetic means (Student-$t$ CIs) and runs a one-sample $t$-test with Hedges' $g$; Nonparametric mode plots group medians ($B = 2000$ percentile bootstrap CIs) and runs a continuity-corrected Wilcoxon signed-rank test with delta-method Fisher-$z$ rank-biserial correlation; Robust mode plots 20% trimmed means (Yuen Winsorized-$t$ CIs) and runs Wilcox's bootstrapped trimmed-mean test ($B = 200$, Phipson-Smyth bounded $p$-values); Bayesian mode plots 1024-grid Sheather-Jones kernel MAP modes ($B = 500$ percentile bootstrap CIs) and runs a Gaussian Cauchy-JZS Bayes factor test ($r = 0.707$, where $\log_e(\text{BF}_{01}) > 0$ favors the null hypothesis).
+- **Summary**: Cleveland dot chart for cross-sectional multi-unit benchmarking. Collapses finite complete observations within each level of `Groups` to a single within-group location summary, orders the $k$ groups ascending by summary value with within-group confidence intervals and a dashed red Reference Value line, and runs an unweighted one-sample test of those $k$ group summaries ($n = k$ groups with equal weight $1/k$, or $n = k_s$ per panel when `Split By` is active) against `Reference Value` (an optional inverse-variance weighted comparison is shown in `weightsensitivity` when `showWeightedTable` is on). Parametric mode plots group arithmetic means (Student-$t$ CIs) and runs a one-sample $t$-test with Hedges' $g$; Nonparametric mode plots group medians (percentile bootstrap CIs, $B$ = `ciresamples`, default 2000) and runs a continuity-corrected Wilcoxon signed-rank test with delta-method Fisher-$z$ rank-biserial correlation; Robust mode plots trimmed means (trim = `trimprop`, default 20%; Yuen Winsorized-$t$ CIs) and runs Wilcox's bootstrapped trimmed-mean test ($B$ = `nboot`, default 200; Phipson-Smyth bounded $p$-values); Bayesian mode plots 1024-grid Sheather-Jones kernel MAP modes (percentile bootstrap CIs, $B$ = `mapresamples`, default 500) and runs a Gaussian Cauchy-JZS Bayes factor test ($r$ = `bfprior`, default 0.707, where $\log_e(\text{BF}_{01}) > 0$ favors the null hypothesis).
 
 ## 1a. Changelog
 
 - **Date**: 2026-11-15
-- **Summary**: Synchronized table and plot group CIs across all four statistical modes, decoupled `Split By` missingness from unstratified outputs, added per-stratum validation, wired dynamic summary column headers, cleared stale rows across stateful filter transitions, and documented all 19 `.a.yaml` options including `seed`.
+- **Summary**: Synchronized table and plot group CIs across all four statistical modes, decoupled `Split By` missingness from unstratified outputs, added per-stratum validation, wired dynamic summary column headers, cleared stale rows across stateful filter transitions, and documented the `.a.yaml` options including `seed`.
 
 ## 2. Options Reference (`.a.yaml`)
 
@@ -29,8 +29,14 @@
 | `typestatistics` | `List` | `parametric` | Statistical Test (`parametric`, `nonparametric`, `robust`, `bayes`) |
 | `conflevel` | `Number` | `0.95` | Confidence Level (`0.50` to `0.999`) |
 | `k` | `Integer` | `2` | Decimal Places (plot annotation, `0` to `5`) |
+| `trimprop` | `Number` | `0.2` | Trimming proportion |
+| `bfprior` | `Number` | `0.707` | Cauchy prior scale |
+| `nboot` | `Integer` | `200` | Trimmed-mean test resamples |
+| `ciresamples` | `Integer` | `2000` | Median interval resamples |
+| `mapresamples` | `Integer` | `500` | MAP interval resamples |
 | `resultssubtitle` | `Bool` | `TRUE` | Statistical results in plot |
 | `showSummaryTable` | `Bool` | `TRUE` | Group summary table |
+| `showWeightedTable` | `Bool` | `FALSE` | Weighted sensitivity table |
 | `centralityplotting` | `Bool` | `FALSE` | Also mark the center of the plotted points (solid blue line) |
 | `centralitytype` | `List` | `parametric` | Central Tendency Measure (`parametric`, `nonparametric`, `robust`, `bayes`) |
 | `originaltheme` | `Bool` | `FALSE` | Original ggstatsplot theme |
@@ -48,6 +54,7 @@
 | `todo` | `Html` | `To Do` | Welcome guidance when `dep` or `group` is unselected |
 | `notices` | `Html` | `Notices` | Theme-safe `ERROR` / `WARNING` / `INFO` clinical and statistical diagnostics |
 | `summary` | `Table` | `Group Summaries (one row per plotted point)` (or unstratified title when `grvar` is set) | Per-group `N obs`, dynamically titled summary (`Mean`, `Median`, `Trimmed mean (20%)`, `MAP estimate`), raw `SD`, `Lower`, `Upper`, and `vs Reference` |
+| `weightsensitivity` | `Table` | `Benchmarking Sensitivity Check (Weighting Comparison)` |  |
 | `plot2` | `Image` | ``${dep} by {group}, split by {grvar}`` | Multi-panel stratified dot chart (`visible: (grvar)`) |
 | `plot` | `Image` | ``${dep} by {group}`` | Unstratified Cleveland dot chart |
 

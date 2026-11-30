@@ -4,7 +4,7 @@
 
 - **Function**: `hullplot`
 - **Title**: Hull Plot
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/hullplot.u.yaml` - User Interface Definition
   - `jamovi/hullplot.a.yaml` - Options & Schema Definition
@@ -40,9 +40,10 @@
 | `hull_expand` | `Number` | `0.05` | Hull Boundary Expansion |
 | `show_statistics` | `Bool` | `FALSE` | Group statistics |
 | `outlier_detection` | `Bool` | `FALSE` | Outlier detection |
-| `confidence_ellipses` | `Bool` | `FALSE` | Add confidence ellipses |
+| `confidence_ellipses` | `Bool` | `FALSE` | 95% data ellipses |
 | `show_summary` | `Bool` | `FALSE` | Natural language summary |
 | `show_assumptions` | `Bool` | `FALSE` | Assumptions & guidelines |
+| `show_interpretation` | `Bool` | `FALSE` | Interpretation guide |
 
 ## 3. Results Definition (`.r.yaml`)
 
@@ -50,11 +51,12 @@
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `Instructions` |  |
 | `plot` | `Image` | `Hull Plot` |  |
-| `statistics` | `Html` | `Group Statistics` |  |
+| `statistics` | `Table` | `Group Statistics` |  |
 | `outliers` | `Html` | `Outlier Analysis` |  |
 | `interpretation` | `Html` | `Interpretation Guide` |  |
 | `summary` | `Html` | `Natural Language Summary` |  |
 | `assumptions` | `Html` | `Assumptions & Guidelines` |  |
+| `notices` | `Html` | `Important Information` |  |
 
 ## 4. Architecture & Data Flow Diagram
 

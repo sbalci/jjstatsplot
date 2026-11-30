@@ -26,6 +26,7 @@
 | `group` | `Variable` | `NULL` | Grouping Variable: (Optional) |
 | `grvar` | `Variable` | `NULL` | Split By (Optional) |
 | `typestatistics` | `List` | `parametric` | Type of Statistic |
+| `seed` | `Integer` | `20250101` | Random seed |
 | `originaltheme` | `Bool` | `FALSE` | Add GGStatsPlot layer |
 | `counts` | `Variable` | `NULL` | Counts Variable (Optional) |
 | `ratio` | `String` | `` | Expected Proportions (Optional) |
@@ -39,6 +40,8 @@
 | `clinicalpreset` | `List` | `custom` | Clinical Analysis Preset |
 | `showexplanations` | `Bool` | `FALSE` | Clinical explanations |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results |
+| `showAbout` | `Bool` | `FALSE` | About this analysis |
+| `showReport` | `Bool` | `FALSE` | Copy-ready report |
 | `showSummary` | `Bool` | `FALSE` | Analysis summary |
 | `showAssumptions` | `Bool` | `FALSE` | Assumptions & warnings |
 | `showInterpretation` | `Bool` | `FALSE` | Interpretation guide |

@@ -14,17 +14,18 @@
 
 | UI Control | Type | Label | Binds to Option | Defaults & Constraints | Visibility/Enable Rules |
 |------------|------|-------|-----------------|------------------------|-------------------------|
-| xvar | VariablesListBox | X-axis Variable (Time/Sequence) | xvar | maxItemCount: 1, suggested: [continuous, ordinal] | Always visible |
+| xvar | VariablesListBox | X-axis Variable (Time/Sequence) | xvar | maxItemCount: 1, suggested: [continuous, ordinal], permitted: [numeric, factor] (R `Date`/`POSIXct` values supported in the backend when called from R; jamovi text date columns arrive as categories, are spaced equally and get a one-way ANOVA instead of a trend; the slope for a `Date` X is per day, per second for `POSIXct`) | Always visible |
 | yvar | VariablesListBox | Y-axis Variable (Outcome) | yvar | maxItemCount: 1, suggested: [continuous] | Always visible |
 | groupby | VariablesListBox | Group By (Optional) | groupby | maxItemCount: 1, suggested: [nominal, ordinal] | Always visible |
 | points | CheckBox | Show Individual Data Points | points | default: true | Always visible |
 | smooth | CheckBox | Smooth Trend Lines | smooth | default: false | Always visible |
 | confidence | CheckBox | Show Confidence Intervals | confidence | default: false | Always visible |
 | trendline | CheckBox | Add Linear Trend Analysis | trendline | default: false | Always visible |
-| refline | TextBox | Reference Value | refline | format: number | Always visible |
-| reflineLabel | TextBox | Reference Label | reflineLabel | format: string, default: "Reference" | Always visible |
-| theme | ComboBox | Plot Theme | theme | options: [default, publication, minimal, classic], default: default | Always visible |
-| colorPalette | ComboBox | Color Scheme | colorPalette | options: [clinical, default, colorblind, viridis], default: default | Always visible |
+| showRefline | CheckBox | Reference line | showRefline | default: false | Always visible |
+| refline | TextBox | Reference value | refline | format: number, default: 0, min: -999999, max: 999999 | enable: (showRefline) |
+| reflineLabel | TextBox | Reference label | reflineLabel | format: string, default: "Reference" | enable: (showRefline) |
+| theme | ComboBox | Plot theme | theme | options: [jamovi, minimal, classic, publication], default: jamovi | Always visible |
+| colorPalette | ComboBox | Color scheme | colorPalette | options: [default, colorblind, viridis, clinical], default: default | Always visible |
 | title | TextBox | Chart Title | title | format: string | Always visible |
 | xlabel | TextBox | X-axis Label | xlabel | format: string | Always visible |
 | ylabel | TextBox | Y-axis Label | ylabel | format: string | Always visible |
@@ -42,13 +43,14 @@
 | **trendline** | Bool | false | Add trend line analysis | Triggers correlation analysis, linear regression, adds trend lines |
 | **points** | Bool | true | Show individual data points | Adds/removes point markers on lines |
 | **smooth** | Bool | false | Apply smoothing to lines | Uses loess smoothing for curved lines |
-| **refline** | Number | None | Reference line value | Adds horizontal reference line at specified value |
+| **showRefline** | Bool | false | Show the reference line | Gates `refline` / `reflineLabel` |
+| **refline** | Number | 0 | Reference line value | Adds horizontal reference line at specified value when `showRefline` is true |
 | **reflineLabel** | String | "Reference" | Label for reference line | Text annotation for reference line |
-| **colorPalette** | List | "default" | Color scheme selection | Determines plot color palette |
-| **theme** | List | "default" | Overall visual theme | Controls plot appearance (grid, background, fonts) |
-| **xlabel** | String | None | Custom X-axis label | Overrides default variable name |
-| **ylabel** | String | None | Custom Y-axis label | Overrides default variable name |
-| **title** | String | None | Custom plot title | Overrides auto-generated title |
+| **colorPalette** | List | "default" | Color scheme (`default`, `colorblind` Okabe-Ito, `viridis`, `clinical` Tableau 10) | Determines plot color palette |
+| **theme** | List | "jamovi" | Overall visual theme (`jamovi`, `minimal`, `classic`, `publication`) | Controls plot appearance (grid, background, fonts) |
+| **xlabel** | String | '' | Custom X-axis label | Overrides default variable name |
+| **ylabel** | String | '' | Custom Y-axis label | Overrides default variable name |
+| **title** | String | '' | Custom plot title | Overrides auto-generated title |
 | **width** | Integer | 800 | Plot width in pixels | Controls image dimensions |
 | **height** | Integer | 600 | Plot height in pixels | Controls image dimensions |
 
@@ -68,12 +70,12 @@
 
 **self$options$trendline**
 - **Code Locations**: `.run()`, `.calculateCorrelation()`, `.addTrendlines()`, `.populateAssumptions()`
-- **Logic Summary**: Triggers correlation analysis (Pearson, Spearman, R²), adds regression lines to plot
+- **Logic Summary**: Triggers trend statistics (Pearson r with Fisher-z CI, R², regression slope, copy-ready summary, Spearman rho; per-group trends when `groupby` is set; one-way ANOVA for a categorical X), adds regression lines to plot
 - **Result Population**: Populates correlation table, assumptions HTML, adds trend overlays to plot
 
 **self$options$confidence**
 - **Code Locations**: `.addGroupingAndLines()`, `.plot()`
-- **Logic Summary**: Adds confidence interval bands using geom_smooth(se=TRUE)
+- **Logic Summary**: Numeric/date X: 95% CI band of the LOESS (`smooth`) or linear fit via `geom_smooth(se = TRUE)`. Categorical X with repeated observations (and `smooth = FALSE`): pointwise mean ± 95% t-CI ribbon. Otherwise no band is drawn and an INFO notice explains why
 - **Result Population**: Visual effect on plot only
 
 **self$options$refline & self$options$reflineLabel**
@@ -90,19 +92,21 @@
 
 | Output ID | Type | Title | Visibility | Schema/Details |
 |-----------|------|-------|------------|----------------|
-| **todo** | Html | Instructions | Always visible | Welcome message, warnings, guidance |
-| **summary** | Table | Data Summary | Always visible | Columns: statistic (text), value (text) |
-| **correlation** | Table | Correlation Analysis | Visible when `trendline=true` | Columns: measure (text), value (number), interpretation (text) |
-| **assumptions** | Html | Statistical Assumptions & Guidelines | Visible when `trendline=true` | HTML content with statistical test results |
-| **plot** | Image | Line Chart: {yvar} by {xvar} | Always visible | 800x600 default, renderFun=".plot" |
+| **todo** | Html | Instructions | `visible: false` in schema; shown by the backend for welcome/warnings | Welcome message, warnings, guidance |
+| **naturalSummary** | Html | Summary | When `xvar` and `yvar` are set | Plain-language summary |
+| **summary** | Table | Data Summary | When `xvar` and `yvar` are set | Columns: statistic (text), value (text) |
+| **correlation** | Table | Correlation Analysis | When `xvar`, `yvar` set and `trendline=true` | Columns: measure (text), value, ci_lower, ci_upper, pvalue (number), interpretation (text) |
+| **assumptions** | Html | Statistical Assumptions & Guidelines | When `xvar`, `yvar` set and `trendline=true` | HTML content with statistical test results |
+| **plot** | Image | Line Chart: {yvar} by {xvar} | When `xvar` and `yvar` are set | 800x600 default, renderFun=".plot", `requiresData: true` |
 
 ### Population Entry Points:
 
-- **todo**: `.showWelcomeMessage()`, `.checkDataQuality()`, `.generateNaturalSummary()`
-- **summary**: `.run()` via summary table population
-- **correlation**: `.run()` when trendline=true, populated with correlation statistics
+- **todo**: `.showWelcomeMessage()`, `.checkDataQuality()`
+- **naturalSummary**: `.generateNaturalSummary()`
+- **summary**: rows scaffolded in `.init()`, filled by `.populateSummary()`
+- **correlation**: four fixed rows scaffolded in `.init()`, filled by `.populateCorrelation()` when trendline=true
 - **assumptions**: `.populateAssumptions()` with linearity and normality checks
-- **plot**: `.plot()` function generates ggplot2 object
+- **plot**: `.plot()` re-reads `self$data` (`requiresData: true`) and builds the ggplot2 object; no data rows are stored in the image state
 
 ## 6. Data Flow Diagram (UI → Options → Backend → Results)
 
@@ -129,7 +133,7 @@ flowchart TD
   end
 
   subgraph B[R/linechart.b.R]
-    B1{{.validateParameters}}
+    B1{{.checkDataQuality}}
     B2{{.cleanData}}
     B3{{.calculateSummary}}
     B4{{.calculateCorrelation}}
@@ -225,10 +229,10 @@ flowchart TD
 | **xvar** | Recalculates all statistics, redraws plot | Non-ordered factors may produce unexpected sequences | Use time/sequence variables |
 | **yvar** | Recalculates all statistics, redraws plot | Must be numeric; factors will cause errors | Use continuous outcomes |
 | **groupby** | Creates multiple lines, affects color palette | Too many groups (>8) creates cluttered plot | Limit to 2-4 groups |
-| **trendline** | Triggers correlation analysis, adds computational overhead | Only works with numeric X variables | Enable for dose-response or time trends |
+| **trendline** | Triggers correlation analysis, adds computational overhead | Correlation/slope need a numeric or date X; a categorical X gets a one-way ANOVA instead | Enable for dose-response or time trends |
 | **confidence** | Adds confidence bands, slight performance impact | May obscure data points | Enable for small samples |
-| **refline** | Adds reference line, no recalculation | Must be within Y-axis range to be visible | Use clinical thresholds |
-| **theme** | Visual change only, instant update | Some themes may not print well | Use "default" for screen, "publication" for papers |
+| **refline** | Adds reference line (only when `showRefline` is on), no recalculation | Must be within Y-axis range to be visible | Use clinical thresholds |
+| **theme** | Visual change only, instant update | Some themes may not print well | Use "jamovi" for screen, "publication" for papers |
 
 ## 9. Example Usage
 
@@ -244,6 +248,7 @@ yvar: hemoglobin_level
 groupby: treatment_group
 confidence: true
 trendline: true
+showRefline: true
 refline: 12.0
 reflineLabel: "Normal Range Lower Limit"
 theme: publication
@@ -253,8 +258,8 @@ title: "Hemoglobin Levels Over Time by Treatment"
 
 ### Expected Outputs:
 - **Summary Table**: N=120, 6 time points, mean hemoglobin trends
-- **Correlation Table**: Pearson r=0.42, p<0.05, positive trend
-- **Assumptions Panel**: Linearity satisfied, residuals normal
+- **Correlation Table**: Pearson r with 95% CI and p-value, R-squared, slope, copy-ready sentence, Spearman rho (illustrative values depend on the data)
+- **Assumptions Panel**: Linearity and normality guidance for the trend statistics
 - **Plot**: Publication-ready line chart with confidence bands and trend lines
 
 ## 10. Appendix (Schemas & Snippets)
@@ -265,7 +270,7 @@ columns:
   - name: statistic
     title: Statistic
     type: text
-    values: ["N (observations)", "Time points", "Mean (Y)", "SD (Y)", "Range (Y)"]
+    values: ["Number of Observations", "Number of X-axis Points", "Number of Groups", "Group Names" (grouped only), "Y Mean", "Y Median", "Y Standard Deviation", "Y Range"]
   - name: value
     title: Value
     type: text
@@ -278,11 +283,19 @@ columns:
   - name: measure
     title: Measure
     type: text
-    values: ["Pearson Correlation", "Spearman Correlation", "R-squared", "Slope", "p-value"]
+    values: ["Pearson Correlation", "R-squared (Effect Size)", "Regression Slope", "Copy-Ready Summary", "Spearman Correlation (Rank-based)", plus ANOVA / per-group / validity rows when applicable]
   - name: value
     title: Value
     type: number
-    format: rounded to 3 decimal places
+  - name: ci_lower
+    title: Lower
+    type: number
+  - name: ci_upper
+    title: Upper
+    type: number
+  - name: pvalue
+    title: p
+    type: number
   - name: interpretation
     title: Interpretation
     type: text
@@ -304,14 +317,11 @@ if (!is.null(self$options$groupby)) {
 **Result Population Pattern:**
 ```r
 # Populate summary table
-table$addRow(rowKey = 1, values = list(
-    statistic = "N (observations)",
-    value = as.character(nrow(data))
-))
+summaryTable$addRow(rowKey = "n_obs", values = list(
+    statistic = .("Number of Observations")))   # in .init(); value filled later
 
-# Set plot
-image <- self$results$plot
-image$setState(plot_object)
+# Plot: requiresData: true, so the state is only a readiness flag
+self$results$plot$setState(list(ready = TRUE))
 ```
 
 **Visibility Control:**

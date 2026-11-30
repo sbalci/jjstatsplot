@@ -4,7 +4,7 @@
 
 - **Function**: `jjbetweenstats`
 - **Title**: Box-Violin Plots to Compare Between Groups
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjbetweenstats.u.yaml` - User Interface Definition
   - `jamovi/jjbetweenstats.a.yaml` - Options & Schema Definition
@@ -124,7 +124,7 @@ sequenceDiagram
   User->>UI: Selects dep, group (and optional grvar / options)
   UI->>Backend: Dispatches .init() + .run()
   Backend->>Backend: Scopes data hash to active columns & isolates finite rows per dep
-  Backend->>Backend: Runs per-group Levene, Shapiro-Wilk & within-group IQR checks
+  Backend->>Backend: Runs a median-centred (Brown-Forsythe) Levene test across groups, per-group Shapiro-Wilk & within-group IQR checks
   Backend->>Engine: Computes & memoizes statsExpressions tibbles
   Backend->>Results: Emits STRONG_WARNING notice (if violated), diagnostics & auto-filled report
   Results->>Backend: Triggers renderFun (.plot, .plot2, .plotGGPubr, .plotGGPubr2)

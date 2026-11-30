@@ -3,7 +3,7 @@
 ## Feature-to-Code Mapping
 
 - **Analysis Function**: `jjbetweenstats`
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 
 | Feature / Option | UI Binding (`.u.yaml`) | Backend Handler (`R/jjbetweenstats.b.R`) | Target Result Item (`.r.yaml`) |
 | :--- | :--- | :--- | :--- |

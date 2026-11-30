@@ -27,7 +27,9 @@
 | `grvar` | `Variable` | `NULL` | Split By (Optional) |
 | `counts` | `Variable` | `NULL` | Counts (Optional) |
 | `typestatistics` | `List` | `parametric` | Type of Statistic |
+| `seed` | `Integer` | `20250101` | Random seed |
 | `originaltheme` | `Bool` | `FALSE` | Add GGStatsPlot layer |
+| `palette` | `List` | `Dark2` | Color palette (`Dark2`, `Set2`, `Paired`, `gdoc`) |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results in subtitle |
 | `paired` | `Bool` | `FALSE` | Paired/Repeated measures |
 | `label` | `List` | `percentage` | Label Display |
@@ -42,7 +44,7 @@
 | `showSummary` | `Bool` | `TRUE` | Analysis summary |
 | `showAssumptions` | `Bool` | `TRUE` | Assumptions & warnings |
 | `showInterpretation` | `Bool` | `FALSE` | Interpretation guide |
-| `addGGPubrBalloon` | `Bool` | `FALSE` | Add balloon plot (ggpubr) |
+| `addGGPubrBalloon` | `Bool` | `FALSE` | Balloon plot (ggpubr) |
 | `ggpubrBalloonPalette` | `List` | `jco` | Balloon Plot Palette |
 
 ## 3. Results Definition (`.r.yaml`)

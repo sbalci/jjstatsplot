@@ -4,7 +4,7 @@
 
 - **Function**: `jjwithinstats`
 - **Title**: Box-Violin Plots to Compare Within Groups
-- **Module**: `JJStatsPlotT`
+- **Module**: `JJStatsPlot`
 - **Files**:
   - `jamovi/jjwithinstats.u.yaml` - User Interface Definition
   - `jamovi/jjwithinstats.a.yaml` - Options & Schema Definition
@@ -30,32 +30,39 @@
 | `centralitypath` | `Bool` | `FALSE` | Centrality path |
 | `centralityplotting` | `Bool` | `FALSE` | Average values |
 | `centralitytype` | `List` | `parametric` | Centrality Type |
-| `clinicalpreset` | `List` | `custom` | Clinical Analysis Preset |
+| `clinicalpreset` | `List` | `custom` | Clinical guidance preset |
 | `typestatistics` | `List` | `parametric` | Statistical Test Type |
-| `pairwisecomparisons` | `Bool` | `FALSE` | Compare each time point pair |
+| `seed` | `Integer` | `20250101` | Random seed |
+| `pairwisecomparisons` | `Bool` | `FALSE` | Pairwise comparisons |
 | `pairwisedisplay` | `List` | `significant` | Pairwise Display |
 | `padjustmethod` | `List` | `holm` | Adjustment Method |
+| `pairedEffects` | `Bool` | `FALSE` | Paired changes table |
+| `pairedEstimator` | `List` | `mean` | Change estimate (`mean`, `median`, `hodges_lehmann`) |
+| `pairedCIMethod` | `List` | `standard` | Change confidence intervals (`standard`, `bootstrap`) |
+| `pairedBootstrap` | `Integer` | `2000` | Bootstrap samples |
+| `pairedUnits` | `String` | `''` | Measurement units |
+| `pairedTimeRatios` | `Bool` | `FALSE` | Geometric mean of paired time ratios |
 | `effsizetype` | `List` | `biased` | Effect Size Needed for Parametric Tests |
 | `violin` | `Bool` | `TRUE` | Violin plot |
 | `boxplot` | `Bool` | `TRUE` | Box plot |
 | `point` | `Bool` | `TRUE` | Points |
 | `mytitle` | `String` | `Within Group Comparison` | Title |
-| `xtitle` | `String` | `` | X-Title |
-| `ytitle` | `String` | `` | Y-Title |
-| `originaltheme` | `Bool` | `FALSE` | Add GGStatsPlot layer |
+| `xtitle` | `String` | `` | X-axis label |
+| `ytitle` | `String` | `` | Y-axis label |
+| `originaltheme` | `Bool` | `FALSE` | ggstatsplot theme |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results |
 | `bfmessage` | `Bool` | `FALSE` | Bayes factor message |
 | `conflevel` | `Number` | `0.95` | Confidence Level |
 | `k` | `Integer` | `2` | Decimal Places |
 | `plotwidth` | `Integer` | `650` | Plot Width |
 | `plotheight` | `Integer` | `450` | Plot Height |
-| `addGGPubrPlot` | `Bool` | `FALSE` | Add ggpubr plot variant |
+| `addGGPubrPlot` | `Bool` | `FALSE` | Publication plot (ggpubr) |
 | `ggpubrPlotType` | `List` | `boxplot` | ggpubr Plot Type |
 | `ggpubrPalette` | `List` | `jco` | ggpubr Color Palette |
-| `ggpubrAddStats` | `Bool` | `FALSE` | Add statistical comparisons (ggpubr) |
-| `ggpubrShowLines` | `Bool` | `FALSE` | Connecting lines (paired plot) |
-| `ggpubrAddPoints` | `Bool` | `FALSE` | Add individual points |
-| `showExplanations` | `Bool` | `TRUE` | Explanations |
+| `ggpubrAddStats` | `Bool` | `FALSE` | Statistical comparisons |
+| `ggpubrShowLines` | `Bool` | `TRUE` | Connecting lines (paired plot) |
+| `ggpubrAddPoints` | `Bool` | `FALSE` | Individual points |
+| `showExplanations` | `Bool` | `FALSE` | Explanations |
 
 ## 3. Results Definition (`.r.yaml`)
 
@@ -66,6 +73,7 @@
 | `interpretation` | `Html` | `Clinical Interpretation` |  |
 | `explanations` | `Html` | `Explanations` |  |
 | `plot` | `Image` | `Violin Plots` |  |
+| `pairedChanges` | `Table` | `Paired Changes` |  |
 | `summary` | `Html` | `Analysis Summary` |  |
 | `ggpubrPlot` | `Image` | `Publication-Ready Within-Subjects Plot (ggpubr)` |  |
 

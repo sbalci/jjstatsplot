@@ -48,6 +48,8 @@ jjridges(
 | `"ridgeline"` | Basic ridgeline |
 | `"density_ridges"` | Density ridges (the usual choice) |
 | `"density_ridges_gradient"` | Density ridges with a fill gradient |
+| `"histogram_ridges"` | Histogram-style ridges (uses `binwidth`) |
+| `"violin_ridges"` | Violin-style ridges |
 
 ```{r}
 jjridges(
@@ -100,9 +102,14 @@ jjridges(
 
 ## Statistics
 
-`show_stats = TRUE` adds a group-comparison test. Pick the test with `test_type`,
-the multiplicity correction with `p_adjust_method`, and the effect size with
-`effsize_type`.
+`show_stats = TRUE` adds a Statistical Tests table of **pairwise** two-group
+comparisons (every pair of ridges; no omnibus ANOVA/Kruskal-Wallis is computed).
+Pick the test with `test_type` (`parametric` = Welch t-test, `nonparametric` =
+Wilcoxon rank-sum, `robust` = Yuen trimmed-means test, `bayes` = Bayes factor
+t-test), the multiplicity correction with `p_adjust_method`, and the effect size
+with `effsize_type` (`d`, `g`, `eta`, `omega` for mean-based tests;
+`cliff_delta`, `hodges_lehmann` for the rank-based test). `seed` fixes any
+resampling.
 
 ```{r}
 jjridges(
@@ -110,15 +117,16 @@ jjridges(
   x_var           = "biomarker_expression",
   y_var           = "disease_stage",
   show_stats      = TRUE,
-  test_type       = "kruskal",
+  test_type       = "nonparametric",
   p_adjust_method = "holm",
-  effsize_type    = "eta"
+  effsize_type    = "cliff_delta"
 )
 ```
 
-A ridgeline plot compares *distributions*; a single omnibus p-value does not
-describe which pair differs, so read it alongside the pairwise output rather than
-as a conclusion on its own.
+A ridgeline plot compares *distributions*; read the pairwise p-values (adjusted
+for multiplicity when there are three or more groups) together with the effect
+sizes and the plot itself. A non-significant pair is not evidence that the two
+distributions are the same. All tests treat the observations as independent. Do not test long-format repeated measures (the same subjects measured at several time points) here; use `jjwithinstats` (wide format) or `advancedraincloud` with a longitudinal ID instead.
 
 ## Splitting and colouring
 
@@ -166,10 +174,11 @@ eight observations should not be read the same way as one built from four hundre
 `data`, `x_var`, `y_var`, `fill_var`, `facet_var`, `plot_type`, `scale`,
 `bandwidth`, `bandwidth_value`, `binwidth`, `add_boxplot`, `add_points`,
 `point_alpha`, `add_quantiles`, `quantiles`, `add_mean`, `add_median`,
-`show_stats`, `test_type`, `p_adjust_method`, `effsize_type`, `alpha`,
+`show_stats`, `test_type`, `p_adjust_method`, `effsize_type`, `seed`, `alpha`,
 `color_palette`, `custom_colors`, `gradient_low`, `gradient_high`, `fill_ridges`,
 `reverse_order`, `show_fill_legend`, `show_facet_legend`, `theme_style`,
 `grid_lines`, `expand_panels`, `legend_position`, `plot_title`, `plot_subtitle`,
 `plot_caption`, `x_label`, `y_label`, `add_sample_size`, `add_density_values`,
-`custom_annotations`, `width`, `height`, `dpi`, `clinicalPreset`,
+`custom_annotations`, `width`, `height`, `clinicalPreset`,
+`showClinicalSummary`, `showReportSummary`, `showInterpretation`,
 `showAboutPanel`, `showAssumptions`.
