@@ -1,9 +1,9 @@
-# Ridge Plot
+# Advanced Ridge Plot
 
-'Create advanced ridgeline plots. Visualize distributions across groups
+Create advanced ridgeline plots. Visualize distributions across groups
 with multiple style options, annotations, statistical overlays, and
 publication-ready formatting. Supports both basic and complex ridge
-plots with inside plots, double ridgelines, and color gradients.'
+plots with inside plots, double ridgelines, and color gradients.
 
 ## Usage
 
@@ -30,6 +30,7 @@ jjridges(
   test_type = "parametric",
   p_adjust_method = "none",
   effsize_type = "d",
+  seed = 20250101,
   alpha = 0.8,
   color_palette = "clinical_colorblind",
   custom_colors = "#3498db,#e74c3c,#2ecc71,#f39c12",
@@ -53,8 +54,10 @@ jjridges(
   custom_annotations = "",
   width = 800,
   height = 600,
-  dpi = 300,
   clinicalPreset = "custom",
+  showClinicalSummary = FALSE,
+  showReportSummary = FALSE,
+  showInterpretation = FALSE,
   showAboutPanel = FALSE,
   showAssumptions = FALSE
 )
@@ -90,9 +93,11 @@ jjridges(
 
 - plot_type:
 
-  Type of ridge plot. 'density_ridges' for smooth curves,
-  'density_ridges_gradient' adds color gradients, 'histogram_ridges' for
-  discrete bins, 'violin_ridges' for violin-style plots.
+  Type of ridge plot. 'ridgeline' for classic closed-baseline
+  ridgelines, 'density_ridges' for smooth open-bottom curves,
+  'density_ridges_gradient' for continuous X-value color gradients,
+  'histogram_ridges' for discrete bins, and 'violin_ridges' for
+  symmetric mirrored violin-style plots.
 
 - scale:
 
@@ -115,7 +120,8 @@ jjridges(
 - add_boxplot:
 
   Add boxplot elements inside each ridge for enhanced visualization of
-  quartiles and outliers.
+  medians and quartiles (outlier dots are omitted to keep ridges
+  uncluttered; enable add_points to display individual observations).
 
 - add_points:
 
@@ -160,8 +166,15 @@ jjridges(
 
   Type of effect size to calculate and display. For skewed data (like
   lymph node counts), consider using nonparametric effect sizes: Cliff's
-  Delta shows probability that one group has higher values,
-  Hodges-Lehmann shift shows typical difference in units.
+  Delta measures ordinal dominance P(X1 \> X2) - P(X1 \< X2) ranging
+  from -1 to +1, and Hodges-Lehmann shift estimates the median pairwise
+  difference in outcome units.
+
+- seed:
+
+  Random seed for the bootstrap confidence interval of Cliff's delta.
+  The statistical tests table names the seed whenever it was used. The
+  default reproduces the previous fixed behavior.
 
 - alpha:
 
@@ -242,7 +255,8 @@ jjridges(
 
 - add_density_values:
 
-  Display density values at peaks.
+  Display the X-axis location (mode) at each ridge's density peak,
+  computed with the active bandwidth setting.
 
 - custom_annotations:
 
@@ -256,17 +270,33 @@ jjridges(
 
   Height of the plot in pixels.
 
-- dpi:
-
-  Resolution for plot export.
-
 - clinicalPreset:
 
-  Clinical analysis preset for ridge plots. Biomarker Distribution:
-  nonparametric tests with Cliff's delta. Treatment Response: violin
-  plots with Bonferroni correction. Age by Stage: parametric tests with
-  Cohen's d. Tumor Size: Hodges-Lehmann shift. Lab Values: robust tests
-  with Hedges' g. Survival Time: median with quartiles.
+  Presets fill default-valued settings for R callers; use clinicalPreset
+  = "custom" for manual settings. In jamovi, editing a preset-owned
+  control automatically selects Custom. Clinical analysis preset for
+  ridge plots. Biomarker Distribution: nonparametric tests with Cliff's
+  delta and FDR correction. Treatment Response: violin plots with
+  nonparametric tests, Cliff's delta, and Bonferroni correction. Age by
+  Stage: parametric tests with Cohen's d and Holm correction. Tumor
+  Size: nonparametric tests with Hodges-Lehmann shift and Holm
+  correction. Lab Values: robust tests with Hedges' g and FDR
+  correction. Survival Time: descriptive median and quartiles only
+  (ridge plots cannot account for right-censoring; use Kaplan-Meier /
+  log-rank for censored survival inference).
+
+- showClinicalSummary:
+
+  Display the optional descriptive clinical summary and reading guide.
+
+- showReportSummary:
+
+  Display the optional copy-ready report based on the current data and
+  tests.
+
+- showInterpretation:
+
+  Display the optional guide to reading the selected ridge plot.
 
 - showAboutPanel:
 

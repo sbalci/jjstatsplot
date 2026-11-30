@@ -1,11 +1,15 @@
 # Horizontal Box-Violin Comparison
 
-Compares a continuous variable across groups and draws the comparison
-horizontally - values on the x axis, group labels down the y axis - with
-an optional vertical reference line. Wraps ggstatsplot::ggbetweenstats
-and ggstatsplot::grouped_ggbetweenstats, so the figure is a box-violin
-plot with the individual observations shown, and the test is a
-between-groups comparison using every observation.
+Compares a continuous variable across independent groups and draws the
+comparison horizontally - values along the x axis and group labels down
+the y axis - with violins, boxplots, individual observations, and an
+optional vertical reference threshold line. Wraps ggstatsplot
+between-group comparisons using Welch's t-test or Welch's ANOVA
+(parametric), Mann-Whitney U or Kruskal-Wallis (nonparametric), Yuen or
+Wilcox 20 percent trimmed-mean tests (robust), and Jeffreys-Zellner-Siow
+Bayes factors (Bayesian). For a Cleveland dot chart with one summary
+point per group tested against a reference value, use Dot Chart (Summary
+vs Reference Value) instead.
 
 ## Usage
 
@@ -17,12 +21,15 @@ jjdotplotstats(
   grvar = NULL,
   typestatistics = "parametric",
   effsizetype = "biased",
+  pairwisedisplay = "significant",
+  padjustmethod = "holm",
   centralityplotting = FALSE,
   centralitytype = "parametric",
   mytitle = "",
   xtitle = "",
   ytitle = "",
   originaltheme = FALSE,
+  colorpalette = "jamovi",
   resultssubtitle = FALSE,
   testvalue = 0,
   bfmessage = FALSE,
@@ -31,6 +38,8 @@ jjdotplotstats(
   testvalueline = FALSE,
   centralityparameter = "mean",
   centralityk = 2,
+  seed = 42,
+  showexplanation = FALSE,
   plotwidth = 650,
   plotheight = 450
 )
@@ -59,19 +68,58 @@ jjdotplotstats(
 
 - typestatistics:
 
-  Choose the appropriate statistical test: Parametric (t-test) assumes
-  normal distribution and equal variances; Nonparametric
-  (Mann-Whitney U) makes no distribution assumptions; Robust uses
-  trimmed means to handle outliers; Bayesian provides evidence strength
-  via Bayes factors.
+  Choose the between-group statistical family: Parametric runs Welch's
+  unequal-variance two-sample t-test (2 groups) or Welch's one-way ANOVA
+  (3+ groups), assuming approximate within-group normality and
+  independent observations without requiring equal variances across
+  groups; Nonparametric runs the Mann-Whitney U test (2 groups) or
+  Kruskal-Wallis test (3+ groups) on ranks; Robust compares 20 percent
+  trimmed means via Yuen's test (2 groups) or Wilcox's heteroscedastic
+  t1way test (3+ groups); Bayesian computes Jeffreys-Zellner-Siow Bayes
+  factors and posterior effect estimates.
 
 - effsizetype:
 
-  Effect size quantifies practical significance: Cohen's d shows
-  standardized difference between groups (small=0.2, medium=0.5,
-  large=0.8); Hedge's g corrects for small samples; Eta/Omega-squared
-  show proportion of variance explained (small=0.01, medium=0.06,
-  large=0.14).
+  Effect size quantifies practical significance. Which statistic you get
+  depends on how many groups are compared, because the underlying
+  statistics package uses one vocabulary for a two-group test and
+  another for a three-or-more-group one. 'biased' and 'eta' both give
+  Cohen's d with two groups and partial eta-squared with three or more;
+  'unbiased' and 'omega' both give Hedges' g with two groups and partial
+  omega-squared with three or more. Rules of thumb: d and g small=0.2,
+  medium=0.5, large=0.8; eta-squared and omega-squared small=0.01,
+  medium=0.06, large=0.14. Two limits: it applies to the parametric test
+  only - the nonparametric, robust and Bayesian tests each report one
+  fixed effect size of their own - and it reaches the single figure
+  only, since the Split By panels always use the statistics package
+  default. The analysis says so when either limit applies.
+
+- pairwisedisplay:
+
+  Which post-hoc comparisons between individual pairs of groups are
+  drawn as brackets on comparisons of three or more groups (two-group
+  comparisons have only one pair, already tested in the subtitle).
+  Parametric comparisons use the Games-Howell studentized-range
+  procedure under Holm (default), or pairwise Welch unequal-variance
+  t-tests with Benjamini-Hochberg, Bonferroni, or no multiplicity
+  adjustment when those options are chosen; nonparametric comparisons
+  use Dunn's test; robust comparisons use Yuen's trimmed-mean linear
+  contrasts; and Bayesian comparisons display unadjusted natural-log JZS
+  Bayes factors across all pairs.
+
+- padjustmethod:
+
+  Multiplicity adjustment for post-hoc pairwise p values when three or
+  more groups are compared. For nonparametric (Dunn) and robust (Yuen)
+  comparisons, Holm, Benjamini-Hochberg, or Bonferroni adjustment is
+  applied directly. For parametric comparisons, 'holm' (default) uses
+  the single-step Games-Howell studentized-range procedure for
+  family-wise error control without double-adjusting, 'fdr' and
+  'bonferroni' apply Benjamini-Hochberg false-discovery-rate or
+  Bonferroni adjustment to pairwise Welch unequal-variance t-tests, and
+  'none' reports unadjusted pairwise Welch t-test p values with a
+  multiplicity warning. Bayesian pairwise comparisons report Bayes
+  factors rather than p values and are unaffected.
 
 - centralityplotting:
 
@@ -105,6 +153,12 @@ jjdotplotstats(
   Use the original ggstatsplot theme instead of jamovi's default theme.
   The original theme may be more suitable for publications.
 
+- colorpalette:
+
+  Discrete color palette for group violins and points. 'jamovi' follows
+  the user's global jamovi plot palette; 'okabeito', 'viridis', and
+  'dark2' provide explicit color-blind-safe overrides.
+
 - resultssubtitle:
 
   Display statistical test results (p-value, effect size, confidence
@@ -120,9 +174,17 @@ jjdotplotstats(
 
 - bfmessage:
 
-  Display Bayes Factor interpretation (evidence strength) when using
-  Bayesian analysis. BF \> 3 indicates moderate evidence, BF \> 10
-  strong evidence.
+  Add a caption reporting the natural logarithm of the JZS Bayes factor
+  for the null over the alternative hypothesis, log_e(BF_01), with
+  Cauchy prior scale r = 0.707 alongside a two-group parametric test. On
+  the log_e(BF_01) scale, 0 indicates equal support (BF_01 = 1),
+  negative values favor a group difference (below -1.10 moderate
+  evidence, BF_10 \> 3; below -2.30 strong evidence, BF_10 \> 10), and
+  positive values favor the null hypothesis of no difference (above
+  +1.10 moderate; above +2.30 strong; Jeffreys, 1961; Lee & Wagenmakers,
+  2014). Applies only when Statistical Test Type is parametric,
+  Statistical results in plot is enabled, and exactly two groups are
+  compared.
 
 - conflevel:
 
@@ -145,8 +207,13 @@ jjdotplotstats(
 
 - centralityparameter:
 
-  Which central tendency measure to show as a vertical line on the plot.
-  Mean is sensitive to outliers; median is more robust for skewed data.
+  Whether a central tendency line is drawn. Only 'none' has an effect of
+  its own: it suppresses the line. 'mean' and 'median' both simply allow
+  the line, and which statistic it marks is decided by 'Central Tendency
+  Measure' (centralitytype), not here - selecting 'mean' while
+  centralitytype is 'nonparametric' still draws the median, and the
+  analysis says so. Retained with all three levels so existing scripts
+  keep running.
 
 - centralityk:
 
@@ -154,6 +221,23 @@ jjdotplotstats(
   separate precision for the centrality labels; they follow 'Statistical
   Precision (Decimal Places)'. Retained so existing scripts keep
   running, and removed from the user interface.
+
+- seed:
+
+  Random seed controlling bootstrap resampling for nonparametric (3+
+  groups) and robust effect-size confidence intervals, Markov chain
+  Monte Carlo posterior sampling for Bayesian tests and Bayes factor
+  captions, and horizontal point jittering. Fixing the seed ensures that
+  re-rendering on the same data reproduces identical intervals and point
+  positions; frequentist parametric test statistics and closed-form
+  confidence intervals do not depend on the seed unless Bayes factor
+  caption is enabled.
+
+- showexplanation:
+
+  Show a panel that states the assumptions behind the test that was run,
+  reports the result as a sentence in plain language, and gives a
+  copy-ready methods line for a report.
 
 - plotwidth:
 
@@ -169,22 +253,10 @@ jjdotplotstats(
 
 A results object containing:
 
-|                   |     |     |     |     |          |
-|-------------------|-----|-----|-----|-----|----------|
-| `results$todo`    |     |     |     |     | a html   |
-| `results$notices` |     |     |     |     | a html   |
-| `results$plot2`   |     |     |     |     | an image |
-| `results$plot`    |     |     |     |     | an image |
-
-## Details
-
-This analysis was previously titled "Dot Chart", which described neither
-the figure nor the statistic: it draws violins and boxplots, not a dot
-chart, and it is a between-groups test rather than a one-sample one. For
-a genuine Cleveland dot chart - one summary point per label, tested
-against a reference value - use "Dot Chart (Summary vs Reference
-Value)", which wraps ggstatsplot::ggdotplotstats.
-
-Prefer this over "Box-Violin Plots to Compare Between Groups" when the
-group labels are long or numerous, since the horizontal layout gives
-them room, or when a clinical threshold line is useful.
+|                       |     |     |     |     |          |
+|-----------------------|-----|-----|-----|-----|----------|
+| `results$todo`        |     |     |     |     | a html   |
+| `results$notices`     |     |     |     |     | a html   |
+| `results$explanation` |     |     |     |     | a html   |
+| `results$plot2`       |     |     |     |     | an image |
+| `results$plot`        |     |     |     |     | an image |

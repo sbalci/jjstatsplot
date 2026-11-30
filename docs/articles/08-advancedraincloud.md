@@ -19,62 +19,47 @@ question.
 
 ## Step 1: The Analysis in jamovi
 
-1.  Load the `advancedraincloud_data.omv` dataset into jamovi.
-2.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Advanced** -\> **Raincloud Plot**.
+1.  Load the `histopathology` dataset into jamovi.
+2.  From the main analysis ribbon, click **JJStatsPlot -\> Categorical
+    vs Continuous -\> Advanced Raincloud Plot**.
+3.  In the analysis panel:
+    - Move `MeasurementA` to **Y-Axis Variable (Continuous)**.
+    - Move `Group` to **X-Axis Variable (Groups)**.
 
-------------------------------------------------------------------------
+## Step 2: Equivalent R Code
 
-\[Screenshot of the jamovi analysis ribbon showing the path to the
-Raincloud Plot.\] \*\*\*
-
-3.  In the analysis window:
-    - Move the `score` variable to the **Dependent Variable** box.
-    - Move the `group` variable to the **Grouping Variable** box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-## Step 2: The Output Plot
-
-jamovi will generate the following raincloud plot:
-
-``` r
-
-# Load raincloud data
-data("advancedraincloud_data", package = "ClinicoPath")
-
-# Ensure the grouping variable is a factor
-advancedraincloud_data$group <- factor(advancedraincloud_data$group)
-
-advancedraincloud(
-  data = advancedraincloud_data,
-  y_var = "score",
-  x_var = "group",
-  plot_title = "Score Distribution by Group with Raincloud Plot"
-)
-```
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+`histopathology``$``Group`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``histopathology``$``Group``)`\
+\
+[`advancedraincloud`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  y_var ``=`` ``"MeasurementA"``,`\
+`  x_var ``=`` ``"Group"``,`\
+`  plot_title ``=`` ``"Measurement A Distribution by Study Group"`\
+`)`
 
 ## Step 3: Interpreting the Plot
 
 The raincloud plot has three components:
 
-1.  **The “Cloud” (Violin Plot)**: The shaded area on the left shows the
-    distribution of the data. The wider the cloud, the more data points
+1.  **The “Cloud” (half-violin)**: The shaded density shows the
+    distribution of the data (by default on the left; see **Raincloud
+    Position**, `rain_side`). The wider the cloud, the more data points
     there are at that score.
-2.  **The “Rain” (Data Points)**: The individual dots on the right are
-    the actual data points for each patient. This helps you to see the
+2.  **The “Rain” (Data Points)**: The individual jittered dots are the
+    actual data points for each patient. This helps you to see the
     spread of the data and identify any potential outliers.
-3.  **The “Box” (Box Plot)**: The box plot below the violin provides a
-    summary of the data. The line in the middle of the box is the
-    median, the box represents the interquartile range, and the whiskers
-    show the range of the data.
+3.  **The “Box” (Box Plot)**: The narrow box plot summarizes the data.
+    The line in the middle of the box is the median, the box represents
+    the interquartile range, and the whiskers extend to the most extreme
+    values within 1.5 × IQR of the box (points beyond are potential
+    outliers).
 
-From this plot, we can see that the treatment group appears to have
-higher scores than the control group. The distribution of the treatment
-group is shifted to the right.
+Compare the clouds and boxes: if one group’s distribution sits higher
+than the other’s, that is a visual impression only. The plot alone does
+not tell you whether the difference is larger than chance; enable
+**Group comparisons** (`show_comparisons`) or run a formal test.
 
 ## Advanced Feature: Longitudinal Connections
 
@@ -84,13 +69,27 @@ patients at two different time points, you can connect the dots to see
 the individual change for each patient.
 
 To do this, you would need your data in a long format with a patient ID
-variable. You would then assign the ID variable to the `ID` box in the
-analysis window and turn on the `Show Longitudinal` option.
+variable. Assign the ID variable to **Longitudinal ID (Optional)**
+(`id_var`) and turn on **Longitudinal connections**
+(`show_longitudinal`):
 
-------------------------------------------------------------------------
+\
+`# long_df: one row per patient per time point (columns: patient, time, score)`\
+[`advancedraincloud`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md)`(`\
+`  data ``=`` ``long_df``,`\
+`  y_var ``=`` ``"score"``,`\
+`  x_var ``=`` ``"time"``,`\
+`  id_var ``=`` ``"patient"``,`\
+`  show_longitudinal ``=`` ``TRUE`\
+`)`
 
-\[Image of a raincloud plot with longitudinal connections, showing lines
-connecting the dots between two time points.\] \*\*\*
+If you also request change scores (`show_change_scores`, with
+`baseline_group`), change from baseline is computed per patient against
+the follow-up level(s) that come **after** the baseline in the
+factor-level order of the time variable. Make sure the time levels are
+in chronological order: alphabetical ordering such as “Screening,
+Week12, Week4” would pick the wrong follow-up. The app names the
+follow-up level it used and warns when the ordering is not numeric.
 
 ## Step 4: Reporting the Results
 
@@ -99,8 +98,12 @@ visual findings and supplement them with the appropriate statistical
 test (e.g., a t-test or ANOVA).
 
 > A raincloud plot was used to visualize the distribution of scores in
-> the control and treatment groups. The plot revealed that the treatment
-> group had a higher median score and a distribution shifted towards
-> higher values compared to the control group. A two-sample t-test
-> confirmed that this difference was statistically significant (*t*(98)
-> = -5.4, *p* \< 0.001).
+> the control and treatment groups. \[Describe the visual finding,
+> e.g. the treatment group had a higher median score and a distribution
+> shifted towards higher values.\] A Welch two-sample t-test \[gave /
+> did not give\] evidence of a difference in means (*t*(\[df\]) =
+> \[value\], *p* = \[value\]; mean difference \[value\], 95% CI \[lower,
+> upper\]).
+
+A non-significant test should be reported as “no evidence of a
+difference”, not as evidence that the groups are the same.

@@ -20,7 +20,7 @@ linechart(
   refline = 0,
   reflineLabel = "Reference",
   colorPalette = "default",
-  theme = "default",
+  theme = "jamovi",
   xlabel = "",
   ylabel = "",
   title = "",
@@ -86,7 +86,8 @@ linechart(
 
 - theme:
 
-  Overall theme/appearance of the plot.
+  Overall theme/appearance of the plot. Defaults to jamovi's active
+  theme.
 
 - xlabel:
 

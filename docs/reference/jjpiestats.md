@@ -1,8 +1,8 @@
 # Pie Charts
 
-'Wrapper Function for ggstatsplot::ggpiestats and
+Wrapper Function for ggstatsplot::ggpiestats and
 ggstatsplot::grouped_ggpiestats to generate Pie Charts with statistical
-analysis.'
+analysis.
 
 ## Usage
 
@@ -13,6 +13,7 @@ jjpiestats(
   group = NULL,
   grvar = NULL,
   typestatistics = "parametric",
+  seed = 20250101,
   originaltheme = FALSE,
   counts = NULL,
   ratio = "",
@@ -26,6 +27,8 @@ jjpiestats(
   clinicalpreset = "custom",
   showexplanations = FALSE,
   resultssubtitle = FALSE,
+  showAbout = FALSE,
+  showReport = FALSE,
   showSummary = FALSE,
   showAssumptions = FALSE,
   showInterpretation = FALSE,
@@ -60,10 +63,21 @@ jjpiestats(
 
 - typestatistics:
 
-  Type of statistical test for categorical association analysis.
-  'parametric' uses Pearson's Chi-square test, 'nonparametric' uses
-  contingency table tests, 'robust' uses robust association measures,
-  'bayes' provides Bayesian analysis with Bayes factors.
+  Type of statistical test for categorical association analysis. For
+  categorical count data, 'parametric', 'nonparametric', and 'robust'
+  all compute frequentist Pearson's chi-squared tests (with Fisher's
+  exact test automatically substituted on sparse unpaired 2x2 tables
+  when statistical results are shown), while 'bayes' provides Bayesian
+  contingency table and proportion analysis with Bayes factors.
+
+- seed:
+
+  Random seed for the statistics computed by posterior sampling (the
+  Bayesian contingency test, and the Bayes factor caption of a
+  frequentist test). The plot caption names the seed whenever it
+  affected the numbers shown. Earlier versions did not seed these
+  statistics, so their results are not reproduced exactly; with a fixed
+  seed the same analysis now gives the same numbers on every run.
 
 - originaltheme:
 
@@ -109,8 +123,8 @@ jjpiestats(
 
 - bfmessage:
 
-  Display Bayes Factor in favor of the null hypothesis. Only relevant
-  for parametric test.
+  Display Bayes Factor in favor of the null hypothesis in the plot
+  caption during frequentist analyses.
 
 - messages:
 
@@ -119,8 +133,9 @@ jjpiestats(
 
 - clinicalpreset:
 
-  Predefined configurations for common clinical scenarios. Automatically
-  sets appropriate statistical methods and parameters.
+  Predefined configurations for common clinical scenarios. In jamovi,
+  choosing a preset sets the related options in the panel, which can
+  then be changed individually. From R, set those options directly.
 
 - showexplanations:
 
@@ -133,6 +148,16 @@ jjpiestats(
   chart. Shows test statistics, p-values, effect sizes, and confidence
   intervals for categorical association tests. Provides detailed
   statistical summary.
+
+- showAbout:
+
+  Display the optional analysis guide. Also enabled by Clinical
+  explanations.
+
+- showReport:
+
+  Display the optional report template. Also enabled by Clinical
+  explanations.
 
 - showSummary:
 
@@ -175,3 +200,36 @@ A results object containing:
 | `results$plot2`          |     |     |     |     | an image       |
 | `results$plot1`          |     |     |     |     | an image       |
 | `results$donutPlot`      |     |     |     |     | an image       |
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Load bundled dataset
+data(histopathology)
+
+# Basic pie chart
+jjpiestats(
+  data = histopathology,
+  dep = "Grade_Level",
+  typestatistics = "parametric"
+)
+
+# Pie chart with grouping
+jjpiestats(
+  data = histopathology,
+  dep = "LVI",
+  group = "Group",
+  resultssubtitle = TRUE
+)
+
+# Grouped pie charts by split variable
+jjpiestats(
+  data = histopathology,
+  dep = "LVI",
+  group = "Group",
+  grvar = "Sex",
+  typestatistics = "nonparametric"
+)
+} # }
+```

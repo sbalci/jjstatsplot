@@ -79,11 +79,15 @@ emphasis on individual values, making them ideal for:
 
 #### Central Tendency Measures
 
-Lollipop charts can incorporate reference lines for:
+[`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)
+can draw one reference line, the overall **mean** (`showMean = TRUE`):
 
 - **Mean**: $`\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}`$
-- **Median**: The middle value when data is ordered
-- **Mode**: The most frequently occurring value (for discrete data)
+
+When a category has several rows, `aggregation` decides what each
+lollipop shows (`"mean"` by default, or `"median"`, `"sum"`, or `"none"`
+for one lollipop per row). Stems start at `baseline` (default 0), and
+`conditionalColor = TRUE` colours points above/below `colorThreshold`.
 
 #### Variability Measures
 
@@ -100,16 +104,19 @@ Lollipop charts are particularly effective for displaying **ranked
 data**:
 
 - **Ascending Order**: Lowest to highest values
-- **Descending Order**: Highest to lowest values  
+- **Descending Order**: Highest to lowest values\
 - **Alphabetical Order**: Categorical ordering
-- **Clinical Significance**: Custom ordering based on clinical
-  importance
+- **Original Order**: Data order (`sortBy = "original"`); for a
+  clinically meaningful custom order, set the factor levels before the
+  analysis
 
 ### Comparative Analysis
 
 #### Between-Group Comparisons
 
-When comparing categories, consider:
+[`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)
+is descriptive and runs no hypothesis tests. When comparing categories,
+consider (with a separate analysis):
 
 - **Effect Size**: Clinical significance of differences
 - **Confidence Intervals**: Uncertainty around individual estimates
@@ -133,18 +140,17 @@ The
 function creates comprehensive lollipop charts with extensive
 customization options:
 
-``` r
-
-lollipop(
-  data = your_data,
-  dep = "continuous_variable",      # Y-axis values
-  group = "categorical_variable",   # X-axis categories
-  sortBy = "original",              # Sorting method
-  orientation = "vertical",         # Chart orientation
-  colorScheme = "default",          # Color palette
-  theme = "default"                 # Overall appearance
-)
-```
+\
+[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``your_data``,`\
+`  dep ``=`` ``"continuous_variable"``,      ``# Y-axis values`\
+`  group ``=`` ``"categorical_variable"``,   ``# X-axis categories`\
+`  highlight ``=`` ``NULL``,                  ``# required argument; NULL = no highlight`\
+`  sortBy ``=`` ``"original"``,              ``# Sorting method`\
+`  orientation ``=`` ``"vertical"``,         ``# Chart orientation`\
+`  colorScheme ``=`` ``"default"``,          ``# Color palette`\
+`  theme ``=`` ``"default"``                 ``# Overall appearance`\
+`)`
 
 ### Essential Parameters
 
@@ -154,6 +160,11 @@ lollipop(
   scores, measurements)
 - **`group`**: The categorical grouping variable (patients, treatments,
   departments)
+- **`highlight`**: A level of `group` to emphasise; it is a required
+  argument of the R function (pass `NULL` for none) and takes effect
+  only with `useHighlight = TRUE`
+- **`aggregation`**: How several rows per category are summarised
+  (`"mean"` default, `"median"`, `"sum"`, `"none"`)
 
 #### Sorting Options
 
@@ -171,107 +182,100 @@ lollipop(
 
 ### Dataset 1: Patient Biomarker Analysis
 
-``` r
-
-# Load patient biomarker data
-# In practice, load your data using: load("path/to/your/data.RData")
-
-# Create sample biomarker data
-set.seed(123)
-biomarker_data <- data.frame(
-  patient_id = paste0("P", sprintf("%03d", 1:20)),
-  biomarker_level = round(c(
-    rnorm(12, mean = 35, sd = 8),    # Normal range patients
-    rnorm(5, mean = 65, sd = 12),    # Elevated patients
-    rnorm(3, mean = 95, sd = 15)     # High-risk patients
-  ), 1),
-  risk_category = c(
-    rep("Low", 12),
-    rep("Medium", 5),
-    rep("High", 3)
-  ),
-  age = round(rnorm(20, mean = 62, sd = 12)),
-  gender = sample(c("Male", "Female"), 20, replace = TRUE)
-)
-
-# Ensure realistic ranges
-biomarker_data$biomarker_level <- pmax(pmin(biomarker_data$biomarker_level, 150), 5)
-
-# Display data summary
-cat("=== PATIENT BIOMARKER DATA SUMMARY ===\n")
-cat("Number of patients:", nrow(biomarker_data), "\n")
-cat("Biomarker range:", round(min(biomarker_data$biomarker_level), 1), "-", 
-    round(max(biomarker_data$biomarker_level), 1), "ng/mL\n")
-cat("Risk categories:\n")
-table(biomarker_data$risk_category)
-```
+\
+`# Load patient biomarker data`\
+`# In practice, load your data using: load("path/to/your/data.RData")`\
+\
+`# Create sample biomarker data`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123``)`\
+`biomarker_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"P"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``20``)``)``,`\
+`  biomarker_level ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(`\
+`    `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``12``, mean ``=`` ``35``, sd ``=`` ``8``)``,    ``# Normal range patients`\
+`    `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``5``, mean ``=`` ``65``, sd ``=`` ``12``)``,    ``# Elevated patients`\
+`    `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``3``, mean ``=`` ``95``, sd ``=`` ``15``)``     ``# High-risk patients`\
+`  ``)``, ``1``)``,`\
+`  risk_category ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
+`    `[`rep`](https://rdrr.io/r/base/rep.html)`(``"Low"``, ``12``)``,`\
+`    `[`rep`](https://rdrr.io/r/base/rep.html)`(``"Medium"``, ``5``)``,`\
+`    `[`rep`](https://rdrr.io/r/base/rep.html)`(``"High"``, ``3``)`\
+`  ``)``,`\
+`  age ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``20``, mean ``=`` ``62``, sd ``=`` ``12``)``)``,`\
+`  gender ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Male"``, ``"Female"``)``, ``20``, replace ``=`` ``TRUE``)`\
+`)`\
+\
+`# Ensure realistic ranges`\
+`biomarker_data``$``biomarker_level`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(`[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``biomarker_data``$``biomarker_level``, ``150``)``, ``5``)`\
+\
+`# Display data summary`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== PATIENT BIOMARKER DATA SUMMARY ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Number of patients:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``biomarker_data``)``, ``"\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Biomarker range:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(``biomarker_data``$``biomarker_level``)``, ``1``)``, ``"-"``, `\
+`    `[`round`](https://rdrr.io/r/base/Round.html)`(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``biomarker_data``$``biomarker_level``)``, ``1``)``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Risk categories:\n"``)`\
+[`table`](https://rdrr.io/r/base/table.html)`(``biomarker_data``$``risk_category``)`
 
 ### Dataset 2: Treatment Response Comparison
 
-``` r
-
-# Create treatment response data
-set.seed(456)
-treatment_data <- data.frame(
-  treatment = c("Chemotherapy_A", "Chemotherapy_B", "Immunotherapy_C", 
-                "Targeted_Therapy_D", "Combination_E", "Radiation_F"),
-  response_score = round(c(45, 52, 78, 68, 82, 38), 1),
-  efficacy = c("Low", "Medium", "High", "High", "High", "Low"),
-  cost_thousands = c(25, 30, 85, 120, 150, 15),
-  side_effects = c("Moderate", "Mild", "Moderate", "Severe", "Severe", "Mild")
-)
-
-cat("=== TREATMENT RESPONSE DATA SUMMARY ===\n")
-cat("Number of treatments:", nrow(treatment_data), "\n")
-cat("Response range:", min(treatment_data$response_score), "-", 
-    max(treatment_data$response_score), "\n")
-cat("Efficacy distribution:\n")
-table(treatment_data$efficacy)
-```
+\
+`# Create treatment response data`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``456``)`\
+`treatment_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  treatment ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Chemotherapy_A"``, ``"Chemotherapy_B"``, ``"Immunotherapy_C"``, `\
+`                ``"Targeted_Therapy_D"``, ``"Combination_E"``, ``"Radiation_F"``)``,`\
+`  response_score ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``45``, ``52``, ``78``, ``68``, ``82``, ``38``)``, ``1``)``,`\
+`  efficacy ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Low"``, ``"Medium"``, ``"High"``, ``"High"``, ``"High"``, ``"Low"``)``,`\
+`  cost_thousands ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``25``, ``30``, ``85``, ``120``, ``150``, ``15``)``,`\
+`  side_effects ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Moderate"``, ``"Mild"``, ``"Moderate"``, ``"Severe"``, ``"Severe"``, ``"Mild"``)`\
+`)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== TREATMENT RESPONSE DATA SUMMARY ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Number of treatments:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``treatment_data``)``, ``"\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Response range:"``, `[`min`](https://rdrr.io/r/base/Extremes.html)`(``treatment_data``$``response_score``)``, ``"-"``, `\
+`    `[`max`](https://rdrr.io/r/base/Extremes.html)`(``treatment_data``$``response_score``)``, ``"\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Efficacy distribution:\n"``)`\
+[`table`](https://rdrr.io/r/base/table.html)`(``treatment_data``$``efficacy``)`
 
 ### Dataset 3: Patient Timeline Analysis
 
-``` r
-
-# Create patient timeline data
-set.seed(789)
-timeline_data <- data.frame(
-  patient_id = paste0("Patient_", LETTERS[1:12]),
-  days_to_event = round(c(45, 120, 78, 200, 156, 89, 67, 134, 178, 92, 145, 103)),
-  event_type = c("Response", "Progression", "Response", "Stable", "Progression", 
-                 "Response", "Adverse_Event", "Stable", "Progression", "Response", 
-                 "Stable", "Response"),
-  treatment_arm = rep(c("Control", "Experimental"), 6),
-  disease_stage = c("II", "III", "I", "IV", "III", "II", "I", "III", "IV", "II", "III", "I")
-)
-
-cat("=== PATIENT TIMELINE DATA SUMMARY ===\n")
-cat("Number of patients:", nrow(timeline_data), "\n")
-cat("Days to event range:", min(timeline_data$days_to_event), "-", 
-    max(timeline_data$days_to_event), "days\n")
-cat("Event types:\n")
-table(timeline_data$event_type)
-```
+\
+`# Create patient timeline data`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``789``)`\
+`timeline_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"Patient_"``, ``LETTERS``[``1``:``12``]``)``,`\
+`  days_to_event ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``45``, ``120``, ``78``, ``200``, ``156``, ``89``, ``67``, ``134``, ``178``, ``92``, ``145``, ``103``)``)``,`\
+`  event_type ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Response"``, ``"Progression"``, ``"Response"``, ``"Stable"``, ``"Progression"``, `\
+`                 ``"Response"``, ``"Adverse_Event"``, ``"Stable"``, ``"Progression"``, ``"Response"``, `\
+`                 ``"Stable"``, ``"Response"``)``,`\
+`  treatment_arm ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"Experimental"``)``, ``6``)``,`\
+`  disease_stage ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"II"``, ``"III"``, ``"I"``, ``"IV"``, ``"III"``, ``"II"``, ``"I"``, ``"III"``, ``"IV"``, ``"II"``, ``"III"``, ``"I"``)`\
+`)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== PATIENT TIMELINE DATA SUMMARY ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Number of patients:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``timeline_data``)``, ``"\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Days to event range:"``, `[`min`](https://rdrr.io/r/base/Extremes.html)`(``timeline_data``$``days_to_event``)``, ``"-"``, `\
+`    `[`max`](https://rdrr.io/r/base/Extremes.html)`(``timeline_data``$``days_to_event``)``, ``"days\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Event types:\n"``)`\
+[`table`](https://rdrr.io/r/base/table.html)`(``timeline_data``$``event_type``)`
 
 ## Basic Lollipop Chart Examples
 
 ### Example 1: Patient Biomarker Levels
 
-``` r
-
-# Basic biomarker visualization
-biomarker_analysis <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  title = "Patient Biomarker Levels",
-  ylabel = "Biomarker Level (ng/mL)",
-  xlabel = "Patient ID"
-)
-
-# Display the chart
-print(biomarker_analysis)
-```
+\
+`# Basic biomarker visualization`\
+`biomarker_analysis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  title ``=`` ``"Patient Biomarker Levels"``,`\
+`  ylabel ``=`` ``"Biomarker Level (ng/mL)"``,`\
+`  xlabel ``=`` ``"Patient ID"`\
+`)`\
+\
+`# Display the chart`\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_analysis``)`
 
 #### Clinical Interpretation
 
@@ -279,54 +283,53 @@ print(biomarker_analysis)
   biomarker level
 - **Quick Identification**: Easily spot patients with elevated levels
   (\>60 ng/mL)
-- **Clinical Thresholds**: Can add reference lines for clinical decision
-  points
+- **Clinical Thresholds**: Use `conditionalColor`/`colorThreshold` to
+  colour values above a decision point, or `baseline` to start stems at
+  it
 - **Patient Communication**: Clear visualization for explaining results
   to patients
 
 ### Example 2: Treatment Response Comparison
 
-``` r
-
-# Treatment response comparison
-treatment_analysis <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  sortBy = "value_desc",
-  title = "Treatment Response Comparison",
-  ylabel = "Response Score (%)",
-  xlabel = "Treatment Type"
-)
-
-print(treatment_analysis)
-```
+\
+`# Treatment response comparison`\
+`treatment_analysis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Treatment Response Comparison"``,`\
+`  ylabel ``=`` ``"Response Score (%)"``,`\
+`  xlabel ``=`` ``"Treatment Type"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_analysis``)`
 
 #### Clinical Insights
 
 - **Ranking**: Treatments ordered by effectiveness (highest to lowest)
 - **Comparative Efficacy**: Clear visual comparison of response rates
 - **Treatment Selection**: Supports clinical decision-making
-- **Performance Gaps**: Identifies significant differences between
-  treatments
+- **Performance Gaps**: Shows the size of differences; whether they are
+  statistically significant needs a separate test (the chart runs none)
 
 ### Example 3: Patient Timeline Visualization
 
-``` r
-
-# Patient timeline analysis
-timeline_analysis <- lollipop(
-  data = timeline_data,
-  dep = "days_to_event",
-  group = "patient_id",
-  showMean = TRUE,
-  title = "Patient Timeline Analysis",
-  ylabel = "Days to Event",
-  xlabel = "Patient ID"
-)
-
-print(timeline_analysis)
-```
+\
+`# Patient timeline analysis`\
+`timeline_analysis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``timeline_data``,`\
+`  dep ``=`` ``"days_to_event"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  showMean ``=`` ``TRUE``,`\
+`  title ``=`` ``"Patient Timeline Analysis"``,`\
+`  ylabel ``=`` ``"Days to Event"``,`\
+`  xlabel ``=`` ``"Patient ID"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``timeline_analysis``)`
 
 #### Clinical Applications
 
@@ -336,115 +339,114 @@ print(timeline_analysis)
   follow-up
 - **Resource Allocation**: Plan clinical resources based on event timing
 
+> Patients without an event (e.g. “Stable”) contribute follow-up time,
+> not time to an event (censored observations). A per-patient lollipop
+> and its mean ignore censoring; use survival methods (Kaplan-Meier) to
+> summarise time to event.
+
 ## Advanced Customization Options
 
 ### Sorting and Orientation
 
 #### Sorting by Values (Ascending)
 
-``` r
-
-# Sort biomarkers from lowest to highest
-biomarker_sorted_asc <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  sortBy = "value_asc",
-  title = "Biomarker Levels - Sorted Ascending",
-  ylabel = "Biomarker Level (ng/mL)"
-)
-
-print(biomarker_sorted_asc)
-```
+\
+`# Sort biomarkers from lowest to highest`\
+`biomarker_sorted_asc`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  sortBy ``=`` ``"value_asc"``,`\
+`  title ``=`` ``"Biomarker Levels - Sorted Ascending"``,`\
+`  ylabel ``=`` ``"Biomarker Level (ng/mL)"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_sorted_asc``)`
 
 #### Sorting by Values (Descending)
 
-``` r
-
-# Sort treatments from highest to lowest response
-treatment_sorted_desc <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  sortBy = "value_desc",
-  title = "Treatment Response - Ranked by Effectiveness",
-  ylabel = "Response Score (%)"
-)
-
-print(treatment_sorted_desc)
-```
+\
+`# Sort treatments from highest to lowest response`\
+`treatment_sorted_desc`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Treatment Response - Ranked by Effectiveness"``,`\
+`  ylabel ``=`` ``"Response Score (%)"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_sorted_desc``)`
 
 #### Horizontal Orientation
 
-``` r
-
-# Horizontal layout for long treatment names
-treatment_horizontal <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  orientation = "horizontal",
-  sortBy = "value_desc",
-  title = "Treatment Response - Horizontal Layout",
-  xlabel = "Response Score (%)",
-  ylabel = "Treatment Type"
-)
-
-print(treatment_horizontal)
-```
+\
+`# Horizontal layout for long treatment names`\
+`treatment_horizontal`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  orientation ``=`` ``"horizontal"``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Treatment Response - Horizontal Layout"``,`\
+`  xlabel ``=`` ``"Response Score (%)"``,`\
+`  ylabel ``=`` ``"Treatment Type"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_horizontal``)`
 
 ### Color Schemes and Themes
 
 #### Clinical Color Scheme
 
-``` r
-
-# Professional clinical color scheme
-biomarker_clinical <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  colorScheme = "clinical",
-  theme = "publication",
-  title = "Biomarker Levels - Clinical Theme"
-)
-
-print(biomarker_clinical)
-```
+\
+`# Professional clinical color scheme`\
+`biomarker_clinical`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  colorScheme ``=`` ``"clinical"``,`\
+`  theme ``=`` ``"publication"``,`\
+`  title ``=`` ``"Biomarker Levels - Clinical Theme"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_clinical``)`
 
 #### Colorblind-Safe Palette
 
-``` r
-
-# Colorblind-safe visualization
-treatment_colorblind <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  colorScheme = "colorblind",
-  sortBy = "value_desc",
-  title = "Treatment Response - Colorblind Safe"
-)
-
-print(treatment_colorblind)
-```
+\
+`# Colorblind-safe visualization`\
+`treatment_colorblind`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  colorScheme ``=`` ``"colorblind"``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Treatment Response - Colorblind Safe"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_colorblind``)`
 
 #### Viridis Color Scheme
 
-``` r
-
-# Viridis color scheme for continuous feel
-timeline_viridis <- lollipop(
-  data = timeline_data,
-  dep = "days_to_event",
-  group = "patient_id",
-  colorScheme = "viridis",
-  theme = "minimal",
-  title = "Patient Timeline - Viridis Theme"
-)
-
-print(timeline_viridis)
-```
+\
+`# Viridis color scheme for continuous feel`\
+`timeline_viridis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``timeline_data``,`\
+`  dep ``=`` ``"days_to_event"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  colorScheme ``=`` ``"viridis"``,`\
+`  theme ``=`` ``"minimal"``,`\
+`  title ``=`` ``"Patient Timeline - Viridis Theme"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``timeline_viridis``)`
 
 ## Highlighting and Emphasis
 
@@ -452,141 +454,134 @@ print(timeline_viridis)
 
 #### Highlight High-Risk Patient
 
-``` r
-
-# Highlight a specific patient
-biomarker_highlight <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  highlight = "P003",  # Highlight patient P003
-  title = "Biomarker Levels - Patient P003 Highlighted",
-  ylabel = "Biomarker Level (ng/mL)"
-)
-
-print(biomarker_highlight)
-```
+\
+`# Highlight a specific patient`\
+`biomarker_highlight`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  useHighlight ``=`` ``TRUE``,`\
+`  highlight ``=`` ``"P003"``,  ``# Highlight patient P003`\
+`  title ``=`` ``"Biomarker Levels - Patient P003 Highlighted"``,`\
+`  ylabel ``=`` ``"Biomarker Level (ng/mL)"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_highlight``)`
 
 #### Highlight Best Treatment
 
-``` r
-
-# Highlight the most effective treatment
-treatment_highlight <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  highlight = "Combination_E",
-  sortBy = "value_desc",
-  title = "Treatment Response - Best Treatment Highlighted"
-)
-
-print(treatment_highlight)
-```
+\
+`# Highlight the most effective treatment`\
+`treatment_highlight`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  useHighlight ``=`` ``TRUE``,`\
+`  highlight ``=`` ``"Combination_E"``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Treatment Response - Best Treatment Highlighted"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_highlight``)`
 
 ### Value Labels and Reference Lines
 
 #### Display Value Labels
 
-``` r
-
-# Show exact values on lollipops
-biomarker_values <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  showValues = TRUE,
-  sortBy = "value_desc",
-  title = "Biomarker Levels with Value Labels"
-)
-
-print(biomarker_values)
-```
+\
+`# Show exact values on lollipops`\
+`biomarker_values`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  title ``=`` ``"Biomarker Levels with Value Labels"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_values``)`
 
 #### Add Mean Reference Line
 
-``` r
-
-# Add mean reference line
-treatment_mean <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  showMean = TRUE,
-  showValues = TRUE,
-  title = "Treatment Response with Mean Reference"
-)
-
-print(treatment_mean)
-```
+\
+`# Add mean reference line`\
+`treatment_mean`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  showMean ``=`` ``TRUE``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  title ``=`` ``"Treatment Response with Mean Reference"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``treatment_mean``)`
 
 ### Customizing Appearance
 
 #### Point Size and Line Width
 
-``` r
-
-# Customize point size and line width
-timeline_custom <- lollipop(
-  data = timeline_data,
-  dep = "days_to_event",
-  group = "patient_id",
-  pointSize = 5,
-  lineWidth = 2,
-  title = "Patient Timeline - Custom Appearance",
-  theme = "classic"
-)
-
-print(timeline_custom)
-```
+\
+`# Customize point size and line width`\
+`timeline_custom`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``timeline_data``,`\
+`  dep ``=`` ``"days_to_event"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  pointSize ``=`` ``5``,`\
+`  lineWidth ``=`` ``2``,`\
+`  title ``=`` ``"Patient Timeline - Custom Appearance"``,`\
+`  theme ``=`` ``"classic"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``timeline_custom``)`
 
 #### Plot Dimensions
 
-``` r
-
-# Custom plot dimensions
-biomarker_large <- lollipop(
-  data = biomarker_data,
-  dep = "biomarker_level",
-  group = "patient_id",
-  width = 1000,
-  height = 700,
-  title = "Biomarker Levels - Large Format"
-)
-
-print(biomarker_large)
-```
+\
+`# Custom plot dimensions`\
+`biomarker_large`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  dep ``=`` ``"biomarker_level"``,`\
+`  group ``=`` ``"patient_id"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  width ``=`` ``1000``,`\
+`  height ``=`` ``700``,`\
+`  title ``=`` ``"Biomarker Levels - Large Format"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``biomarker_large``)`
 
 ## Clinical Applications and Use Cases
 
 ### Use Case 1: Quality Metrics Dashboard
 
-``` r
-
-# Create quality metrics data
-quality_data <- data.frame(
-  metric = c("Patient_Satisfaction", "Wait_Time", "Accuracy", "Efficiency", 
-             "Safety_Score", "Readmission_Rate", "Mortality_Rate", "Infection_Rate"),
-  value = c(8.5, 6.2, 9.1, 7.8, 8.9, 5.2, 3.1, 4.3),
-  target = c(8.0, 7.0, 9.0, 8.0, 9.0, 5.0, 3.0, 4.0),
-  department = c("Nursing", "Admin", "Lab", "Surgery", "ICU", "Cardiology", "Oncology", "ICU")
-)
-
-# Quality metrics dashboard
-quality_dashboard <- lollipop(
-  data = quality_data,
-  dep = "value",
-  group = "metric",
-  sortBy = "value_desc",
-  showValues = TRUE,
-  title = "Hospital Quality Metrics Dashboard",
-  ylabel = "Score / Rate",
-  xlabel = "Quality Metric",
-  theme = "publication"
-)
-
-print(quality_dashboard)
-```
+\
+`# Create quality metrics data`\
+`quality_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  metric ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Patient_Satisfaction"``, ``"Wait_Time"``, ``"Accuracy"``, ``"Efficiency"``, `\
+`             ``"Safety_Score"``, ``"Readmission_Rate"``, ``"Mortality_Rate"``, ``"Infection_Rate"``)``,`\
+`  value ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8.5``, ``6.2``, ``9.1``, ``7.8``, ``8.9``, ``5.2``, ``3.1``, ``4.3``)``,`\
+`  target ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``8.0``, ``7.0``, ``9.0``, ``8.0``, ``9.0``, ``5.0``, ``3.0``, ``4.0``)``,`\
+`  department ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Nursing"``, ``"Admin"``, ``"Lab"``, ``"Surgery"``, ``"ICU"``, ``"Cardiology"``, ``"Oncology"``, ``"ICU"``)`\
+`)`\
+\
+`# Quality metrics dashboard`\
+`quality_dashboard`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``quality_data``,`\
+`  dep ``=`` ``"value"``,`\
+`  group ``=`` ``"metric"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  title ``=`` ``"Hospital Quality Metrics Dashboard"``,`\
+`  ylabel ``=`` ``"Score / Rate"``,`\
+`  xlabel ``=`` ``"Quality Metric"``,`\
+`  theme ``=`` ``"publication"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``quality_dashboard``)`
 
 #### Clinical Value
 
@@ -598,34 +593,33 @@ print(quality_dashboard)
 
 ### Use Case 2: Survey Response Analysis
 
-``` r
-
-# Create survey data
-survey_data <- data.frame(
-  question = paste0("Q", 1:10),
-  satisfaction_score = c(7.2, 8.1, 6.9, 8.7, 7.5, 8.3, 6.8, 7.9, 8.2, 7.1),
-  category = c("Service", "Care", "Environment", "Staff", "Communication", 
-               "Wait_Time", "Comfort", "Information", "Respect", "Overall"),
-  response_rate = c(89, 92, 87, 94, 91, 88, 85, 90, 93, 95)
-)
-
-# Survey response visualization
-survey_analysis <- lollipop(
-  data = survey_data,
-  dep = "satisfaction_score",
-  group = "category",
-  sortBy = "value_desc",
-  orientation = "horizontal",
-  showValues = TRUE,
-  showMean = TRUE,
-  title = "Patient Satisfaction Survey Results",
-  xlabel = "Satisfaction Score (1-10)",
-  ylabel = "Survey Category",
-  colorScheme = "clinical"
-)
-
-print(survey_analysis)
-```
+\
+`# Create survey data`\
+`survey_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  question ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"Q"``, ``1``:``10``)``,`\
+`  satisfaction_score ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``7.2``, ``8.1``, ``6.9``, ``8.7``, ``7.5``, ``8.3``, ``6.8``, ``7.9``, ``8.2``, ``7.1``)``,`\
+`  category ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Service"``, ``"Care"``, ``"Environment"``, ``"Staff"``, ``"Communication"``, `\
+`               ``"Wait_Time"``, ``"Comfort"``, ``"Information"``, ``"Respect"``, ``"Overall"``)``,`\
+`  response_rate ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``89``, ``92``, ``87``, ``94``, ``91``, ``88``, ``85``, ``90``, ``93``, ``95``)`\
+`)`\
+\
+`# Survey response visualization`\
+`survey_analysis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``survey_data``,`\
+`  dep ``=`` ``"satisfaction_score"``,`\
+`  group ``=`` ``"category"``,`\
+`  highlight ``=`` ``NULL``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  orientation ``=`` ``"horizontal"``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  showMean ``=`` ``TRUE``,`\
+`  title ``=`` ``"Patient Satisfaction Survey Results"``,`\
+`  xlabel ``=`` ``"Satisfaction Score (1-10)"``,`\
+`  ylabel ``=`` ``"Survey Category"``,`\
+`  colorScheme ``=`` ``"clinical"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``survey_analysis``)`
 
 #### Clinical Applications
 
@@ -637,33 +631,32 @@ print(survey_analysis)
 
 ### Use Case 3: Diagnostic Test Performance
 
-``` r
-
-# Create diagnostic test data
-diagnostic_data <- data.frame(
-  test = c("Test_A", "Test_B", "Test_C", "Test_D", "Test_E", "Test_F"),
-  sensitivity = c(0.89, 0.92, 0.78, 0.95, 0.83, 0.87),
-  specificity = c(0.85, 0.88, 0.92, 0.82, 0.89, 0.84),
-  accuracy = c(0.87, 0.90, 0.85, 0.88, 0.86, 0.85),
-  cost = c(50, 120, 200, 300, 80, 150)
-)
-
-# Diagnostic test sensitivity comparison
-diagnostic_sensitivity <- lollipop(
-  data = diagnostic_data,
-  dep = "sensitivity",
-  group = "test",
-  sortBy = "value_desc",
-  showValues = TRUE,
-  highlight = "Test_D",
-  title = "Diagnostic Test Sensitivity Comparison",
-  ylabel = "Sensitivity",
-  xlabel = "Diagnostic Test",
-  theme = "publication"
-)
-
-print(diagnostic_sensitivity)
-```
+\
+`# Create diagnostic test data`\
+`diagnostic_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  test ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Test_A"``, ``"Test_B"``, ``"Test_C"``, ``"Test_D"``, ``"Test_E"``, ``"Test_F"``)``,`\
+`  sensitivity ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.89``, ``0.92``, ``0.78``, ``0.95``, ``0.83``, ``0.87``)``,`\
+`  specificity ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.85``, ``0.88``, ``0.92``, ``0.82``, ``0.89``, ``0.84``)``,`\
+`  accuracy ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.87``, ``0.90``, ``0.85``, ``0.88``, ``0.86``, ``0.85``)``,`\
+`  cost ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``50``, ``120``, ``200``, ``300``, ``80``, ``150``)`\
+`)`\
+\
+`# Diagnostic test sensitivity comparison`\
+`diagnostic_sensitivity`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``diagnostic_data``,`\
+`  dep ``=`` ``"sensitivity"``,`\
+`  group ``=`` ``"test"``,`\
+`  useHighlight ``=`` ``TRUE``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  highlight ``=`` ``"Test_D"``,`\
+`  title ``=`` ``"Diagnostic Test Sensitivity Comparison"``,`\
+`  ylabel ``=`` ``"Sensitivity"``,`\
+`  xlabel ``=`` ``"Diagnostic Test"``,`\
+`  theme ``=`` ``"publication"`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``diagnostic_sensitivity``)`
 
 #### Clinical Decision Support
 
@@ -676,145 +669,136 @@ print(diagnostic_sensitivity)
 
 ### Descriptive Statistics
 
-``` r
-
-# Calculate descriptive statistics for biomarker data
-biomarker_stats <- biomarker_data %>%
-  summarise(
-    n = n(),
-    mean = round(mean(biomarker_level), 2),
-    median = round(median(biomarker_level), 2),
-    sd = round(sd(biomarker_level), 2),
-    min = round(min(biomarker_level), 2),
-    max = round(max(biomarker_level), 2),
-    q25 = round(quantile(biomarker_level, 0.25), 2),
-    q75 = round(quantile(biomarker_level, 0.75), 2)
-  )
-
-cat("=== BIOMARKER DESCRIPTIVE STATISTICS ===\n")
-cat("Sample size:", biomarker_stats$n, "\n")
-cat("Mean:", biomarker_stats$mean, "ng/mL\n")
-cat("Median:", biomarker_stats$median, "ng/mL\n")
-cat("Standard deviation:", biomarker_stats$sd, "ng/mL\n")
-cat("Range:", biomarker_stats$min, "-", biomarker_stats$max, "ng/mL\n")
-cat("Interquartile range:", biomarker_stats$q25, "-", biomarker_stats$q75, "ng/mL\n")
-```
+\
+`# Calculate descriptive statistics for biomarker data`\
+`biomarker_stats`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
+`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`    mean ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``biomarker_level``)``, ``2``)``,`\
+`    median ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`median`](https://rdrr.io/r/stats/median.html)`(``biomarker_level``)``, ``2``)``,`\
+`    sd ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`sd`](https://rdrr.io/r/stats/sd.html)`(``biomarker_level``)``, ``2``)``,`\
+`    min ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(``biomarker_level``)``, ``2``)``,`\
+`    max ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``biomarker_level``)``, ``2``)``,`\
+`    q25 ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``biomarker_level``, ``0.25``)``, ``2``)``,`\
+`    q75 ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``biomarker_level``, ``0.75``)``, ``2``)`\
+`  ``)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== BIOMARKER DESCRIPTIVE STATISTICS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Sample size:"``, ``biomarker_stats``$``n``, ``"\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Mean:"``, ``biomarker_stats``$``mean``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Median:"``, ``biomarker_stats``$``median``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Standard deviation:"``, ``biomarker_stats``$``sd``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Range:"``, ``biomarker_stats``$``min``, ``"-"``, ``biomarker_stats``$``max``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Interquartile range:"``, ``biomarker_stats``$``q25``, ``"-"``, ``biomarker_stats``$``q75``, ``"ng/mL\n"``)`
 
 ### Outlier Detection
 
-``` r
-
-# Identify outliers in biomarker data
-Q1 <- quantile(biomarker_data$biomarker_level, 0.25)
-Q3 <- quantile(biomarker_data$biomarker_level, 0.75)
-IQR <- Q3 - Q1
-
-lower_bound <- Q1 - 1.5 * IQR
-upper_bound <- Q3 + 1.5 * IQR
-
-outliers <- biomarker_data %>%
-  filter(biomarker_level < lower_bound | biomarker_level > upper_bound)
-
-cat("=== OUTLIER ANALYSIS ===\n")
-cat("Lower bound:", round(lower_bound, 2), "ng/mL\n")
-cat("Upper bound:", round(upper_bound, 2), "ng/mL\n")
-cat("Number of outliers:", nrow(outliers), "\n")
-
-if (nrow(outliers) > 0) {
-  cat("Outlier patients:\n")
-  print(outliers[, c("patient_id", "biomarker_level", "risk_category")])
-}
-```
+\
+`# Identify outliers in biomarker data`\
+`Q1`` ``<-`` `[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``biomarker_data``$``biomarker_level``, ``0.25``)`\
+`Q3`` ``<-`` `[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``biomarker_data``$``biomarker_level``, ``0.75``)`\
+`IQR`` ``<-`` ``Q3`` ``-`` ``Q1`\
+\
+`lower_bound`` ``<-`` ``Q1`` ``-`` ``1.5`` ``*`` ``IQR`\
+`upper_bound`` ``<-`` ``Q3`` ``+`` ``1.5`` ``*`` ``IQR`\
+\
+`outliers`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``biomarker_level`` ``<`` ``lower_bound`` ``|`` ``biomarker_level`` ``>`` ``upper_bound``)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== OUTLIER ANALYSIS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Lower bound:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(``lower_bound``, ``2``)``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Upper bound:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(``upper_bound``, ``2``)``, ``"ng/mL\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Number of outliers:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``outliers``)``, ``"\n"``)`\
+\
+`if`` ``(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``outliers``)`` ``>`` ``0``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Outlier patients:\n"``)`\
+`  `[`print`](https://rdrr.io/r/base/print.html)`(``outliers``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"patient_id"``, ``"biomarker_level"``, ``"risk_category"``)``]``)`\
+`}`
 
 ### Comparative Analysis
 
-``` r
-
-# Compare biomarker levels by risk category
-risk_comparison <- biomarker_data %>%
-  group_by(risk_category) %>%
-  summarise(
-    n = n(),
-    mean = round(mean(biomarker_level), 2),
-    median = round(median(biomarker_level), 2),
-    sd = round(sd(biomarker_level), 2),
-    .groups = 'drop'
-  )
-
-cat("=== BIOMARKER LEVELS BY RISK CATEGORY ===\n")
-print(risk_comparison)
-
-# Statistical test for differences
-if (requireNamespace("stats", quietly = TRUE)) {
-  kruskal_test <- kruskal.test(biomarker_level ~ risk_category, data = biomarker_data)
-  cat("\nKruskal-Wallis test for differences between risk categories:\n")
-  cat("Chi-square =", round(kruskal_test$statistic, 3), "\n")
-  cat("p-value =", round(kruskal_test$p.value, 6), "\n")
-  cat("Interpretation:", ifelse(kruskal_test$p.value < 0.05, 
-                              "Significant differences between groups", 
-                              "No significant differences between groups"), "\n")
-}
-```
+\
+`# Compare biomarker levels by risk category`\
+`risk_comparison`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``risk_category``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
+`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`    mean ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``biomarker_level``)``, ``2``)``,`\
+`    median ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`median`](https://rdrr.io/r/stats/median.html)`(``biomarker_level``)``, ``2``)``,`\
+`    sd ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`sd`](https://rdrr.io/r/stats/sd.html)`(``biomarker_level``)``, ``2``)``,`\
+`    .groups ``=`` ``'drop'`\
+`  ``)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== BIOMARKER LEVELS BY RISK CATEGORY ===\n"``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``risk_comparison``)`\
+\
+`# Statistical test for differences`\
+`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"stats"``, quietly ``=`` ``TRUE``)``)`` ``{`\
+`  ``kruskal_test`` ``<-`` `[`kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html)`(``biomarker_level`` ``~`` ``risk_category``, data ``=`` ``biomarker_data``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\nKruskal-Wallis test for differences between risk categories:\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Chi-square ="``, `[`round`](https://rdrr.io/r/base/Round.html)`(``kruskal_test``$``statistic``, ``3``)``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"p-value ="``, `[`round`](https://rdrr.io/r/base/Round.html)`(``kruskal_test``$``p.value``, ``6``)``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Interpretation:"``, `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``kruskal_test``$``p.value`` ``<`` ``0.05``, `\
+`                              ``"Significant differences between groups"``, `\
+`                              ``"No statistically significant difference detected (not evidence that the groups are equal)"``)``, ``"\n"``)`\
+`}`
 
 ## Advanced Features and Customization
 
 ### Comprehensive Feature Combination
 
-``` r
-
-# Create a comprehensive example with all features
-comprehensive_analysis <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment",
-  highlight = "Combination_E",
-  sortBy = "value_desc",
-  orientation = "horizontal",
-  showValues = TRUE,
-  showMean = TRUE,
-  colorScheme = "clinical",
-  theme = "publication",
-  pointSize = 4,
-  lineWidth = 1.5,
-  xlabel = "Response Score (%)",
-  ylabel = "Treatment Type",
-  title = "Comprehensive Treatment Response Analysis",
-  width = 1000,
-  height = 600
-)
-
-print(comprehensive_analysis)
-```
+\
+`# Create a comprehensive example with all features`\
+`comprehensive_analysis`` ``<-`` `[`lollipop`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)`(`\
+`  data ``=`` ``treatment_data``,`\
+`  dep ``=`` ``"response_score"``,`\
+`  group ``=`` ``"treatment"``,`\
+`  useHighlight ``=`` ``TRUE``,`\
+`  highlight ``=`` ``"Combination_E"``,`\
+`  sortBy ``=`` ``"value_desc"``,`\
+`  orientation ``=`` ``"horizontal"``,`\
+`  showValues ``=`` ``TRUE``,`\
+`  showMean ``=`` ``TRUE``,`\
+`  colorScheme ``=`` ``"clinical"``,`\
+`  theme ``=`` ``"publication"``,`\
+`  pointSize ``=`` ``4``,`\
+`  lineWidth ``=`` ``1.5``,`\
+`  xlabel ``=`` ``"Response Score (%)"``,`\
+`  ylabel ``=`` ``"Treatment Type"``,`\
+`  title ``=`` ``"Comprehensive Treatment Response Analysis"``,`\
+`  width ``=`` ``1000``,`\
+`  height ``=`` ``600`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``comprehensive_analysis``)`
 
 ### Multiple Dataset Comparison
 
-``` r
-
-# Compare different aspects of the same treatments
-cat("=== TREATMENT COMPARISON ACROSS MULTIPLE METRICS ===\n")
-
-# Response score analysis
-cat("\n1. Response Score Analysis:\n")
-response_analysis <- treatment_data %>%
-  select(treatment, response_score) %>%
-  arrange(desc(response_score))
-print(response_analysis)
-
-# Cost analysis
-cat("\n2. Cost Analysis:\n")
-cost_analysis <- treatment_data %>%
-  select(treatment, cost_thousands) %>%
-  arrange(cost_thousands)
-print(cost_analysis)
-
-# Cost-effectiveness ratio
-cat("\n3. Cost-Effectiveness Analysis:\n")
-cost_effectiveness <- treatment_data %>%
-  mutate(cost_per_response = round(cost_thousands / response_score * 100, 2)) %>%
-  select(treatment, response_score, cost_thousands, cost_per_response) %>%
-  arrange(cost_per_response)
-print(cost_effectiveness)
-```
+\
+`# Compare different aspects of the same treatments`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== TREATMENT COMPARISON ACROSS MULTIPLE METRICS ===\n"``)`\
+\
+`# Response score analysis`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n1. Response Score Analysis:\n"``)`\
+`response_analysis`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``response_score``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(`[`desc`](https://dplyr.tidyverse.org/reference/desc.html)`(``response_score``)``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``response_analysis``)`\
+\
+`# Cost analysis`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n2. Cost Analysis:\n"``)`\
+`cost_analysis`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``cost_thousands``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``cost_thousands``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``cost_analysis``)`\
+\
+`# Cost-effectiveness ratio`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n3. Cost-Effectiveness Analysis:\n"``)`\
+`cost_effectiveness`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``cost_per_response ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``cost_thousands`` ``/`` ``response_score`` ``*`` ``100``, ``2``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``response_score``, ``cost_thousands``, ``cost_per_response``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``cost_per_response``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``cost_effectiveness``)`
 
 ## Best Practices and Clinical Guidelines
 
@@ -822,115 +806,105 @@ print(cost_effectiveness)
 
 #### 1. Data Quality Assessment
 
-``` r
-
-# Check data quality before visualization
-check_data_quality <- function(data, dep_var, group_var) {
-  cat("=== DATA QUALITY ASSESSMENT ===\n")
-  
-  # Check for missing values
-  missing_dep <- sum(is.na(data[[dep_var]]))
-  missing_group <- sum(is.na(data[[group_var]]))
-  
-  cat("Missing values in dependent variable:", missing_dep, "\n")
-  cat("Missing values in grouping variable:", missing_group, "\n")
-  
-  # Check for duplicates
-  duplicates <- sum(duplicated(data[[group_var]]))
-  cat("Duplicate categories:", duplicates, "\n")
-  
-  # Check data types
-  cat("Dependent variable type:", class(data[[dep_var]]), "\n")
-  cat("Grouping variable type:", class(data[[group_var]]), "\n")
-  
-  # Check ranges
-  if (is.numeric(data[[dep_var]])) {
-    cat("Value range:", round(min(data[[dep_var]], na.rm = TRUE), 2), "-", 
-        round(max(data[[dep_var]], na.rm = TRUE), 2), "\n")
-  }
-  
-  # Check number of categories
-  n_categories <- length(unique(data[[group_var]]))
-  cat("Number of categories:", n_categories, "\n")
-  
-  if (n_categories > 50) {
-    cat("WARNING: Many categories (>50) may result in cluttered visualization\n")
-  }
-}
-
-# Check biomarker data quality
-check_data_quality(biomarker_data, "biomarker_level", "patient_id")
-```
+\
+`# Check data quality before visualization`\
+`check_data_quality`` ``<-`` ``function``(``data``, ``dep_var``, ``group_var``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== DATA QUALITY ASSESSMENT ===\n"``)`\
+`  `\
+`  ``# Check for missing values`\
+`  ``missing_dep`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``data``[[``dep_var``]``]``)``)`\
+`  ``missing_group`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``data``[[``group_var``]``]``)``)`\
+`  `\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Missing values in dependent variable:"``, ``missing_dep``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Missing values in grouping variable:"``, ``missing_group``, ``"\n"``)`\
+`  `\
+`  ``# Check for duplicates`\
+`  ``duplicates`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`duplicated`](https://rdrr.io/r/base/duplicated.html)`(``data``[[``group_var``]``]``)``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Duplicate categories:"``, ``duplicates``, ``"\n"``)`\
+`  `\
+`  ``# Check data types`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Dependent variable type:"``, `[`class`](https://rdrr.io/r/base/class.html)`(``data``[[``dep_var``]``]``)``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Grouping variable type:"``, `[`class`](https://rdrr.io/r/base/class.html)`(``data``[[``group_var``]``]``)``, ``"\n"``)`\
+`  `\
+`  ``# Check ranges`\
+`  ``if`` ``(`[`is.numeric`](https://rdrr.io/r/base/numeric.html)`(``data``[[``dep_var``]``]``)``)`` ``{`\
+`    `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Value range:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(``data``[[``dep_var``]``]``, na.rm ``=`` ``TRUE``)``, ``2``)``, ``"-"``, `\
+`        `[`round`](https://rdrr.io/r/base/Round.html)`(`[`max`](https://rdrr.io/r/base/Extremes.html)`(``data``[[``dep_var``]``]``, na.rm ``=`` ``TRUE``)``, ``2``)``, ``"\n"``)`\
+`  ``}`\
+`  `\
+`  ``# Check number of categories`\
+`  ``n_categories`` ``<-`` `[`length`](https://rdrr.io/r/base/length.html)`(`[`unique`](https://rdrr.io/r/base/unique.html)`(``data``[[``group_var``]``]``)``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Number of categories:"``, ``n_categories``, ``"\n"``)`\
+`  `\
+`  ``if`` ``(``n_categories`` ``>`` ``50``)`` ``{`\
+`    `[`cat`](https://rdrr.io/r/base/cat.html)`(``"WARNING: Many categories (>50) may result in cluttered visualization\n"``)`\
+`  ``}`\
+`}`\
+\
+`# Check biomarker data quality`\
+`check_data_quality``(``biomarker_data``, ``"biomarker_level"``, ``"patient_id"``)`
 
 #### 2. Clinical Reference Ranges
 
-``` r
-
-# Define clinical reference ranges
-clinical_ranges <- list(
-  biomarker = list(
-    normal = c(0, 40),
-    elevated = c(40, 70),
-    high = c(70, 150)
-  ),
-  response = list(
-    poor = c(0, 30),
-    moderate = c(30, 60),
-    good = c(60, 100)
-  )
-)
-
-# Function to categorize values
-categorize_biomarker <- function(value) {
-  if (value <= 40) return("Normal")
-  if (value <= 70) return("Elevated")
-  return("High")
-}
-
-# Apply clinical categorization
-biomarker_data$clinical_category <- sapply(biomarker_data$biomarker_level, categorize_biomarker)
-
-cat("=== CLINICAL CATEGORIZATION ===\n")
-table(biomarker_data$clinical_category)
-```
+\
+`# Define clinical reference ranges`\
+`clinical_ranges`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  biomarker ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    normal ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``40``)``,`\
+`    elevated ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``40``, ``70``)``,`\
+`    high ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``70``, ``150``)`\
+`  ``)``,`\
+`  response ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    poor ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``30``)``,`\
+`    moderate ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``30``, ``60``)``,`\
+`    good ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``60``, ``100``)`\
+`  ``)`\
+`)`\
+\
+`# Function to categorize values`\
+`categorize_biomarker`` ``<-`` ``function``(``value``)`` ``{`\
+`  ``if`` ``(``value`` ``<=`` ``40``)`` `[`return`](https://rdrr.io/r/base/function.html)`(``"Normal"``)`\
+`  ``if`` ``(``value`` ``<=`` ``70``)`` `[`return`](https://rdrr.io/r/base/function.html)`(``"Elevated"``)`\
+`  `[`return`](https://rdrr.io/r/base/function.html)`(``"High"``)`\
+`}`\
+\
+`# Apply clinical categorization`\
+`biomarker_data``$``clinical_category`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``biomarker_data``$``biomarker_level``, ``categorize_biomarker``)`\
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== CLINICAL CATEGORIZATION ===\n"``)`\
+[`table`](https://rdrr.io/r/base/table.html)`(``biomarker_data``$``clinical_category``)`
 
 ### Visualization Best Practices
 
 #### 1. Color Usage Guidelines
 
-``` r
-
-cat("=== COLOR USAGE GUIDELINES ===\n")
-cat("1. Use colorblind-safe palettes for publications\n")
-cat("2. Limit to 6-8 colors maximum for clarity\n")
-cat("3. Use highlighting sparingly for emphasis\n")
-cat("4. Consider cultural color associations (red = danger, green = safe)\n")
-cat("5. Maintain consistency across related charts\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COLOR USAGE GUIDELINES ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Use colorblind-safe palettes for publications\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Limit to 6-8 colors maximum for clarity\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Use highlighting sparingly for emphasis\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Consider cultural color associations (red = danger, green = safe)\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Maintain consistency across related charts\n"``)`
 
 #### 2. Chart Layout Recommendations
 
-``` r
-
-cat("=== CHART LAYOUT RECOMMENDATIONS ===\n")
-cat("1. Use horizontal orientation for long category names\n")
-cat("2. Sort by value for ranking displays\n")
-cat("3. Include value labels for precise communication\n")
-cat("4. Add reference lines for clinical thresholds\n")
-cat("5. Use appropriate aspect ratios (width:height)\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== CHART LAYOUT RECOMMENDATIONS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Use horizontal orientation for long category names\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Sort by value for ranking displays\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Include value labels for precise communication\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Add reference lines for clinical thresholds\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Use appropriate aspect ratios (width:height)\n"``)`
 
 #### 3. Statistical Annotation
 
-``` r
-
-cat("=== STATISTICAL ANNOTATION GUIDELINES ===\n")
-cat("1. Include sample sizes when relevant\n")
-cat("2. Add confidence intervals for estimates\n")
-cat("3. Note statistical significance levels\n")
-cat("4. Provide effect size measures\n")
-cat("5. Include relevant clinical thresholds\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== STATISTICAL ANNOTATION GUIDELINES ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Include sample sizes when relevant\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Add confidence intervals for estimates\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Note statistical significance levels\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Provide effect size measures\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Include relevant clinical thresholds\n"``)`
 
 ## Clinical Interpretation and Communication
 
@@ -938,74 +912,64 @@ cat("5. Include relevant clinical thresholds\n")
 
 #### 1. Visual Pattern Recognition
 
-``` r
-
-cat("=== VISUAL PATTERN RECOGNITION ===\n")
-cat("1. Outliers: Points far from the group\n")
-cat("2. Clusters: Groups of similar values\n")
-cat("3. Trends: Gradual increases or decreases\n")
-cat("4. Gaps: Missing values or ranges\n")
-cat("5. Skewness: Asymmetric distributions\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== VISUAL PATTERN RECOGNITION ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Outliers: Points far from the group\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Clusters: Groups of similar values\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Trends: Gradual increases or decreases\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Gaps: Missing values or ranges\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Skewness: Asymmetric distributions\n"``)`
 
 #### 2. Clinical Significance Assessment
 
-``` r
-
-# Assess clinical significance of biomarker levels
-assess_clinical_significance <- function(data, threshold = 60) {
-  high_risk <- sum(data$biomarker_level > threshold)
-  total <- nrow(data)
-  percentage <- round(high_risk / total * 100, 1)
-  
-  cat("=== CLINICAL SIGNIFICANCE ASSESSMENT ===\n")
-  cat("Patients above threshold (", threshold, " ng/mL):", high_risk, "/", total, " (", percentage, "%)\n")
-  cat("Clinical interpretation:", 
-      if (percentage > 30) "High proportion of at-risk patients" 
-      else if (percentage > 10) "Moderate proportion of at-risk patients"
-      else "Low proportion of at-risk patients", "\n")
-}
-
-assess_clinical_significance(biomarker_data)
-```
+\
+`# Assess clinical significance of biomarker levels`\
+`assess_clinical_significance`` ``<-`` ``function``(``data``, ``threshold`` ``=`` ``60``)`` ``{`\
+`  ``high_risk`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``data``$``biomarker_level`` ``>`` ``threshold``)`\
+`  ``total`` ``<-`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data``)`\
+`  ``percentage`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(``high_risk`` ``/`` ``total`` ``*`` ``100``, ``1``)`\
+`  `\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== CLINICAL SIGNIFICANCE ASSESSMENT ===\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Patients above threshold ("``, ``threshold``, ``" ng/mL):"``, ``high_risk``, ``"/"``, ``total``, ``" ("``, ``percentage``, ``"%)\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Clinical interpretation:"``, `\
+`      ``if`` ``(``percentage`` ``>`` ``30``)`` ``"High proportion of at-risk patients"`` `\
+`      ``else`` ``if`` ``(``percentage`` ``>`` ``10``)`` ``"Moderate proportion of at-risk patients"`\
+`      ``else`` ``"Low proportion of at-risk patients"``, ``"\n"``)`\
+`}`\
+\
+`assess_clinical_significance``(``biomarker_data``)`
 
 ### Communication Strategies
 
 #### 1. For Clinical Colleagues
 
-``` r
-
-cat("=== COMMUNICATION FOR CLINICAL COLLEAGUES ===\n")
-cat("1. Focus on clinical significance over statistical significance\n")
-cat("2. Use familiar clinical terminology and units\n")
-cat("3. Highlight actionable findings\n")
-cat("4. Provide clear recommendations\n")
-cat("5. Include confidence intervals and limitations\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COMMUNICATION FOR CLINICAL COLLEAGUES ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Focus on clinical significance over statistical significance\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Use familiar clinical terminology and units\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Highlight actionable findings\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Provide clear recommendations\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Include confidence intervals and limitations\n"``)`
 
 #### 2. For Patients and Families
 
-``` r
-
-cat("=== COMMUNICATION FOR PATIENTS AND FAMILIES ===\n")
-cat("1. Use simple, non-technical language\n")
-cat("2. Focus on individual patient results\n")
-cat("3. Explain what normal ranges mean\n")
-cat("4. Provide reassurance and context\n")
-cat("5. Offer clear next steps\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COMMUNICATION FOR PATIENTS AND FAMILIES ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Use simple, non-technical language\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Focus on individual patient results\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Explain what normal ranges mean\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Provide reassurance and context\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Offer clear next steps\n"``)`
 
 #### 3. For Administrators and Stakeholders
 
-``` r
-
-cat("=== COMMUNICATION FOR ADMINISTRATORS ===\n")
-cat("1. Emphasize quality metrics and outcomes\n")
-cat("2. Include cost-effectiveness considerations\n")
-cat("3. Provide benchmarking data\n")
-cat("4. Highlight improvement opportunities\n")
-cat("5. Quantify potential impacts\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COMMUNICATION FOR ADMINISTRATORS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Emphasize quality metrics and outcomes\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Include cost-effectiveness considerations\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Provide benchmarking data\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Highlight improvement opportunities\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Quantify potential impacts\n"``)`
 
 ## Troubleshooting and Common Issues
 
@@ -1013,41 +977,35 @@ cat("5. Quantify potential impacts\n")
 
 #### 1. Data-Related Errors
 
-``` r
-
-cat("=== COMMON DATA-RELATED ERRORS ===\n")
-cat("1. 'Variable not found': Check variable names and spelling\n")
-cat("2. 'Dependent variable must be numeric': Ensure numeric data type\n")
-cat("3. 'At least 2 observations required': Check for sufficient data\n")
-cat("4. 'No complete cases found': Address missing values\n")
-cat("5. 'Grouping variable must have at least 2 categories': Check group variable\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COMMON DATA-RELATED ERRORS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. 'Variable not found': Check variable names and spelling\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. 'Dependent variable must be numeric': Ensure numeric data type\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. 'At least 2 observations required': Check for sufficient data\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. 'No complete cases found': Address missing values\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. 'Grouping variable must have at least 2 categories': Check group variable\n"``)`
 
 #### 2. Visualization Issues
 
-``` r
-
-cat("=== COMMON VISUALIZATION ISSUES ===\n")
-cat("1. Overlapping labels: Use horizontal orientation or smaller font\n")
-cat("2. Too many categories: Consider grouping or filtering\n")
-cat("3. Unclear patterns: Try different sorting or highlighting\n")
-cat("4. Poor color contrast: Use colorblind-safe palettes\n")
-cat("5. Inappropriate scale: Check for outliers or transform data\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== COMMON VISUALIZATION ISSUES ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Overlapping labels: Use horizontal orientation or smaller font\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Too many categories: Consider grouping or filtering\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Unclear patterns: Try different sorting or highlighting\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Poor color contrast: Use colorblind-safe palettes\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Inappropriate scale: Check for outliers or transform data\n"``)`
 
 ### Performance Optimization
 
 #### 1. Large Dataset Handling
 
-``` r
-
-cat("=== PERFORMANCE OPTIMIZATION TIPS ===\n")
-cat("1. Filter data before visualization for large datasets\n")
-cat("2. Use sampling for exploratory analysis\n")
-cat("3. Consider aggregation for many categories\n")
-cat("4. Optimize plot dimensions for intended use\n")
-cat("5. Use appropriate file formats for different purposes\n")
-```
+\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== PERFORMANCE OPTIMIZATION TIPS ===\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"1. Filter data before visualization for large datasets\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"2. Use sampling for exploratory analysis\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"3. Consider aggregation for many categories\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"4. Optimize plot dimensions for intended use\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"5. Use appropriate file formats for different purposes\n"``)`
 
 ## Summary and Conclusions
 

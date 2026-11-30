@@ -1,6 +1,6 @@
-# Violin Plots to Compare Between Groups
+# Box-Violin Plots to Compare Between Groups
 
-Violin Plots to Compare Between Groups
+Box-Violin Plots to Compare Between Groups
 
 ## Value
 
@@ -55,7 +55,8 @@ Inherited methods
 
 ### `jjbetweenstatsClass$asSource()`
 
-Generate R source code for Between-Groups Statistics analysis
+Generate R source code for Between-Groups Statistics analysis with safe
+quoting for non-syntactic, spaced, or Unicode variable names.
 
 #### Usage
 
@@ -63,7 +64,7 @@ Generate R source code for Between-Groups Statistics analysis
 
 #### Returns
 
-Character string with R syntax for reproducible analysis
+Character string with parseable R syntax for reproducible analysis
 
 ------------------------------------------------------------------------
 

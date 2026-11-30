@@ -31,7 +31,8 @@ hullplot(
   outlier_detection = FALSE,
   confidence_ellipses = FALSE,
   show_summary = FALSE,
-  show_assumptions = FALSE
+  show_assumptions = FALSE,
+  show_interpretation = FALSE
 )
 ```
 
@@ -65,11 +66,15 @@ hullplot(
 
 - hull_concavity:
 
-  Controls the concavity of hull polygons. Lower values follow the point
-  cloud more closely; higher values approach the convex hull. The
-  permitted range is 0-2 and the default of 2 matches ggforce; a true
-  convex hull needs a much larger value than this range allows. Ignored
-  when V8/concaveman are unavailable.
+  Controls the concavity of hull polygons. A value of 1 gives the most
+  concave hull, which follows the point cloud closely; the hull
+  approaches the convex hull as the value grows. The default of 2
+  matches ggforce. ggforce documents the scale from 1 (very concave)
+  upwards, so values below 1 are not permitted, and the upper bound of
+  20 is close enough to a convex hull for practical purposes. ggforce
+  0.5.0 and later compute the hull with their own implementation of the
+  concaveman algorithm, so neither the concaveman package nor V8 is
+  needed.
 
 - hull_alpha:
 
@@ -111,9 +116,11 @@ hullplot(
 
 - hull_expand:
 
-  Padding added around each hull, as a fraction of the plot area (0 =
-  hull touches the outermost points, 1 = the whole panel). Ignored when
-  V8/concaveman are unavailable and convex hulls are drawn.
+  Padding added around each hull, as a fraction of the panel width (0 =
+  no padding, 1 = one full panel width; values between 0.02 and 0.15 are
+  typical). Corners are rounded with radius equal to the expansion
+  margin so sharp concave vertices do not protrude past the hull
+  boundary.
 
 - show_statistics:
 
@@ -128,7 +135,13 @@ hullplot(
 
 - confidence_ellipses:
 
-  If TRUE, adds confidence ellipses in addition to hull polygons.
+  If TRUE, adds model-based 95 percent data ellipses, assuming a
+  multivariate t distribution. These describe data dispersion, not
+  uncertainty in group means. Spelled out rather than written with a
+  per-cent sign: jmvtools writes the sign into the .h.R roxygen as an
+  escaped backslash-per-cent, roxygen2 escapes the backslash again, and
+  the resulting live per-cent sign starts an Rd comment that silently
+  eats the rest of that line of help text.
 
 - show_summary:
 
@@ -140,16 +153,63 @@ hullplot(
   If TRUE, displays data requirements, assumptions, and usage
   guidelines.
 
+- show_interpretation:
+
+  If TRUE, displays guidance on reading hull plots and their
+  applications.
+
 ## Value
 
 A results object containing:
 
 |                          |     |     |     |     |          |
 |--------------------------|-----|-----|-----|-----|----------|
+| `results$notices`        |     |     |     |     | a html   |
 | `results$todo`           |     |     |     |     | a html   |
 | `results$plot`           |     |     |     |     | an image |
-| `results$statistics`     |     |     |     |     | a html   |
+| `results$statistics`     |     |     |     |     | a table  |
 | `results$outliers`       |     |     |     |     | a html   |
 | `results$interpretation` |     |     |     |     | a html   |
 | `results$summary`        |     |     |     |     | a html   |
 | `results$assumptions`    |     |     |     |     | a html   |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$statistics$asDF`
+
+`as.data.frame(results$statistics)`
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Basic hull plot: two continuous axes plus a grouping variable.
+data(hullplot_clinical_data)
+hullplot(
+    data = hullplot_clinical_data,
+    x_var = "biomarker_x",
+    y_var = "biomarker_y",
+    group_var = "disease_subtype"
+)
+
+# Color points by a second categorical variable and size them by a
+# continuous one, with optional explanatory panels enabled.
+# hull_concavity ranges from 1 (most concave) upwards toward a convex hull.
+hullplot(
+    data = hullplot_clinical_data,
+    x_var = "biomarker_x",
+    y_var = "biomarker_y",
+    group_var = "disease_subtype",
+    color_var = "treatment_response",
+    size_var = "severity_score",
+    hull_concavity = 2,
+    color_palette = "clinical",
+    plot_theme = "clinical",
+    show_statistics = TRUE,
+    outlier_detection = TRUE,
+    show_summary = TRUE
+)
+} # }
+```

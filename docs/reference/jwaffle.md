@@ -1,11 +1,11 @@
 # Waffle Charts
 
-'Creates waffle charts to visualize categorical distributions and
+Creates waffle charts to visualize categorical distributions and
 proportions using colored squares. Ideal for showing parts-of-whole
 relationships in clinical data such as disease subtypes, treatment
 outcomes, or risk category distributions. Each square represents a
 proportion of the total sample, making it easy to see relative
-frequencies across categories.'
+frequencies across categories.
 
 ## Usage
 
@@ -15,10 +15,10 @@ jwaffle(
   counts = NULL,
   groups = NULL,
   facet = NULL,
-  rows = 5,
+  rows = 10,
   flip = FALSE,
   color_palette = "default",
-  show_legend = FALSE,
+  show_legend = TRUE,
   mytitle = "",
   legendtitle = "",
   showSummaries = FALSE,
@@ -34,16 +34,20 @@ jwaffle(
 
 - counts:
 
-  Optional numeric weight variable if cases have different weights.
-  Leave empty to count each row equally (recommended for most clinical
-  data). Only needed if your data is pre-aggregated or weighted.
+  Optional numeric frequency weight variable if cases have different
+  weights. Leave empty to count each row equally (recommended for most
+  clinical data). Only needed if your data is pre-aggregated or
+  weighted. Sample-size notices treat the sum of counts as a case count
+  (frequency weights), not normalized weights summing to 1.
 
 - groups:
 
   The categorical grouping variable for the waffle squares. Each
-  category will be displayed as proportional colored squares in a 10x10
-  grid. Examples: Tumor grade (G1/G2/G3), Treatment outcome
-  (Complete/Partial/No response), Risk categories (Low/Medium/High).
+  category is displayed as proportional colored squares in a 100-square
+  grid (default 10x10). Examples: Tumor grade (G1/G2/G3), Treatment
+  outcome (Complete/Partial/No response), Risk categories
+  (Low/Medium/High). In R, pre-convert haven_labelled vectors with
+  haven::as_factor() to preserve value labels.
 
 - facet:
 
@@ -54,7 +58,8 @@ jwaffle(
 
 - rows:
 
-  Number of rows in the waffle chart
+  Number of rows in the 100-square waffle chart grid (default: 10 for a
+  10x10 grid; 1 to 50).
 
 - flip:
 
@@ -66,7 +71,8 @@ jwaffle(
 
 - show_legend:
 
-  Whether to display the legend
+  Whether to display the legend (enabled by default so categories are
+  identifiable).
 
 - mytitle:
 

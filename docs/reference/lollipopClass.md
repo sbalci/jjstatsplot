@@ -125,29 +125,34 @@ The objects of this class are cloneable with this method.
 
 ``` r
 if (FALSE) { # \dontrun{
-# Basic lollipop chart
+data(histopathology)
+
+# Mean age by tumor grade level
 result <- lollipop(
-  data = patient_data,
-  dep = "biomarker_level",
-  group = "patient_id"
+  data = histopathology,
+  dep = "Age",
+  group = "Grade_Level",
+  highlight = NULL
 )
 
-# Horizontal lollipop with sorting
+# Horizontal chart, largest value at the top, values labelled
 result <- lollipop(
-  data = treatment_data,
-  dep = "response_score",
-  group = "treatment_type",
+  data = histopathology,
+  dep = "OverallTime",
+  group = "Sex",
   sortBy = "value_desc",
   orientation = "horizontal",
-  showValues = TRUE
+  showValues = TRUE,
+  highlight = NULL
 )
 
-# Clinical timeline with highlighting
+# Highlight one group, with a reference line at the mean
 result <- lollipop(
-  data = timeline_data,
-  dep = "days_to_event",
-  group = "patient_id",
-  highlight = "high_risk_patient",
+  data = histopathology,
+  dep = "MeasurementA",
+  group = "Group",
+  useHighlight = TRUE,
+  highlight = "Treatment",
   showMean = TRUE
 )
 } # }

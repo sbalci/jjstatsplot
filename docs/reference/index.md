@@ -6,6 +6,8 @@
   : Advanced Raincloud Plot
 - [`advancedraincloudClass`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloudClass.md)
   : Advanced Raincloud Plot with Longitudinal Support
+- [`histopathology`](https://www.serdarbalci.com/jjstatsplot/reference/histopathology.md)
+  : histopathology
 - [`hullplot()`](https://www.serdarbalci.com/jjstatsplot/reference/hullplot.md)
   : Hull Plot
 - [`hullplotClass`](https://www.serdarbalci.com/jjstatsplot/reference/hullplotClass.md)
@@ -21,7 +23,7 @@
 - [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
   : Box-Violin Plots to Compare Between Groups
 - [`jjbetweenstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstatsClass.md)
-  : Violin Plots to Compare Between Groups
+  : Box-Violin Plots to Compare Between Groups
 - [`jjcorrmat()`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)
   : Correlation Matrix
 - [`jjcorrmatClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmatClass.md)
@@ -43,7 +45,7 @@
 - [`jjpiestatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestatsClass.md)
   : Pie Charts
 - [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md)
-  : Ridge Plot
+  : Advanced Ridge Plot
 - [`jjridgesClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjridgesClass.md)
   : Advanced Ridge Plot
 - [`jjscatterstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)
@@ -60,7 +62,7 @@
 - [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
   : Box-Violin Plots to Compare Within Groups
 - [`jjwithinstatsClass`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstatsClass.md)
-  : Violin Plots to Compare Within Group (Repeated Measures)
+  : Box-Violin Plots to Compare Within Groups
 - [`jwaffle()`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md)
   : Waffle Charts
 - [`jwaffleClass`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffleClass.md)
@@ -80,4 +82,4 @@
 - [`statsplot2()`](https://www.serdarbalci.com/jjstatsplot/reference/statsplot2.md)
   : Automatic Plot Selection
 - [`statsplot2Class`](https://www.serdarbalci.com/jjstatsplot/reference/statsplot2Class.md)
-  : Plots and Graphs Based on Variable Types
+  : Automatic Plot Selection

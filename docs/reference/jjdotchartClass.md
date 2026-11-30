@@ -16,6 +16,8 @@ internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
+- [`jjdotchartClass$init()`](#method-jjdotchartClass-init)
+
 - [`jjdotchartClass$clone()`](#method-jjdotchartClass-clone)
 
 Inherited methods
@@ -38,7 +40,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -49,6 +50,22 @@ Inherited methods
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `jjdotchartBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `jjdotchartClass$init()`
+
+Initialize analysis options and guard non-finite reference values.
+
+#### Usage
+
+    jjdotchartClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Logical; whether to catch initialization exceptions.
 
 ------------------------------------------------------------------------
 

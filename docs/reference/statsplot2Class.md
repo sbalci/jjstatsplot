@@ -1,6 +1,6 @@
-# Plots and Graphs Based on Variable Types
+# Automatic Plot Selection
 
-Plots and Graphs Based on Variable Types
+Automatic Plot Selection
 
 ## Value
 

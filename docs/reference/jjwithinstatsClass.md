@@ -1,4 +1,4 @@
-# Violin Plots to Compare Within Group (Repeated Measures)
+# Box-Violin Plots to Compare Within Groups
 
 Creates violin plots for within-subjects (repeated measures) analysis
 using ggstatsplot::ggwithinstats. Compares 2-4 measurements from the
@@ -15,32 +15,39 @@ clinical interpretation
 
 **Data Requirements:**
 
-- Wide format required (one row per subject)
+- Wide format required (one row per independent subject/case; do not
+  stack multiple cores, lesions, or readers per subject)
 
 - Each column represents a different time point or condition
 
-- Complete data required for paired analysis (listwise deletion)
+- Complete finite data required across selected measurements (listwise
+  deletion)
 
 - Minimum 3 subjects with complete data across all measurements
 
 **Statistical Tests:**
 
-- Parametric: Repeated measures ANOVA (assumes normality)
+- Parametric: Paired t-test (2 measurements) or Greenhouse-Geisser
+  repeated-measures ANOVA (3-4 measurements)
 
-- Nonparametric: Friedman test (no distribution assumptions)
+- Nonparametric: Wilcoxon signed-rank test (2 measurements) or Friedman
+  test with Durbin-Conover post-hoc (3-4 measurements)
 
-- Robust: Uses trimmed means (resistant to outliers)
+- Robust: 20%-trimmed means (Yuen's paired test or Wilcox
+  heteroscedastic repeated-measures ANOVA)
 
-- Bayesian: Provides evidence strength via Bayes Factors
+- Bayesian: Default Cauchy-prior Bayes factor (prior scale 0.707)
 
-**Clinical Presets:**
+**Clinical Guidance Presets (Advisory Only):**
 
-- Biomarker: Optimized for laboratory biomarker tracking (nonparametric)
+- Biomarker: Checklist guidance for skewed biomarker tracking (suggests
+  Nonparametric)
 
-- Treatment: Optimized for treatment response monitoring (parametric
-  with pairwise)
+- Treatment: Checklist guidance for multi-visit response monitoring
+  (suggests Pairwise comparisons)
 
-- Laboratory: Optimized for clinical lab values (robust)
+- Laboratory: Checklist guidance for outlier-prone lab values (suggests
+  Robust)
 
 ## Performance Optimization
 

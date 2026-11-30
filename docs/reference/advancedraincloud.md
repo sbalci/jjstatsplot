@@ -30,10 +30,12 @@ advancedraincloud(
   plot_title = "Advanced Raincloud Plot",
   x_label = "",
   y_label = "",
-  show_statistics = TRUE,
+  show_statistics = FALSE,
   show_comparisons = FALSE,
-  show_interpretation = TRUE,
+  show_interpretation = FALSE,
+  show_clinical_cutoff = FALSE,
   clinical_cutoff = 0,
+  show_reference_range = FALSE,
   reference_range_min = 0,
   reference_range_max = 0,
   show_mcid = FALSE,
@@ -43,7 +45,7 @@ advancedraincloud(
   show_change_scores = FALSE,
   baseline_group = "",
   responder_threshold = 20,
-  show_sample_size = TRUE,
+  show_sample_size = FALSE,
   show_missing_info = FALSE,
   trial_arms = "",
   time_labels = "",
@@ -152,9 +154,17 @@ advancedraincloud(
 
   If TRUE, displays interpretation and feature guide.
 
+- show_clinical_cutoff:
+
+  Display horizontal line for clinical threshold or decision boundary.
+
 - clinical_cutoff:
 
   Add horizontal line for clinical threshold or decision boundary.
+
+- show_reference_range:
+
+  Display shaded area for normal reference range.
 
 - reference_range_min:
 
@@ -254,15 +264,29 @@ advancedraincloud(
 
 A results object containing:
 
-|                           |     |     |     |     |          |
-|---------------------------|-----|-----|-----|-----|----------|
-| `results$todo`            |     |     |     |     | a html   |
-| `results$analysisNotes`   |     |     |     |     | a html   |
-| `results$plot`            |     |     |     |     | an image |
-| `results$statistics`      |     |     |     |     | a html   |
-| `results$comparisons`     |     |     |     |     | a html   |
-| `results$interpretation`  |     |     |     |     | a html   |
-| `results$effect_sizes`    |     |     |     |     | a html   |
-| `results$change_analysis` |     |     |     |     | a html   |
-| `results$clinical_report` |     |     |     |     | a html   |
-| `results$methods_text`    |     |     |     |     | a html   |
+|                              |     |     |     |     |          |
+|------------------------------|-----|-----|-----|-----|----------|
+| `results$todo`               |     |     |     |     | a html   |
+| `results$analysisNotes`      |     |     |     |     | a html   |
+| `results$plot`               |     |     |     |     | an image |
+| `results$summaryTable`       |     |     |     |     | a table  |
+| `results$comparisonTable`    |     |     |     |     | a table  |
+| `results$effectSizeTable`    |     |     |     |     | a table  |
+| `results$changeSummaryTable` |     |     |     |     | a table  |
+| `results$responseTable`      |     |     |     |     | a table  |
+| `results$missingDataTable`   |     |     |     |     | a table  |
+| `results$statistics`         |     |     |     |     | a html   |
+| `results$comparisons`        |     |     |     |     | a html   |
+| `results$interpretation`     |     |     |     |     | a html   |
+| `results$effect_sizes`       |     |     |     |     | a html   |
+| `results$change_analysis`    |     |     |     |     | a html   |
+| `results$clinical_report`    |     |     |     |     | a html   |
+| `results$methods_text`       |     |     |     |     | a html   |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$summaryTable$asDF`
+
+`as.data.frame(results$summaryTable)`

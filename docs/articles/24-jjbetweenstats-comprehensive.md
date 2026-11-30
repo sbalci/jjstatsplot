@@ -2,38 +2,32 @@
 
 ## Introduction to jjbetweenstats
 
-The `jjbetweenstats` function is a high-performance wrapper around the
-`ggstatsplot` package, optimized for creating publication-ready violin
-plots that compare continuous variables between independent groups. This
-function has been significantly enhanced with performance optimizations,
-caching mechanisms, and improved user feedback.
+The `jjbetweenstats` function is a wrapper around
+[`ggstatsplot::ggbetweenstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)
+that creates publication-ready box-violin plots comparing a continuous
+variable between independent groups (jamovi menu: JJStatsPlot \>
+Categorical vs Continuous \> Box-Violin Plots to Compare Between
+Groups).
 
 ### Key Features
 
-- **High Performance**: Optimized data processing with intelligent
-  caching
-- **Comprehensive Statistical Testing**: Parametric, non-parametric,
-  robust, and Bayesian methods
-- **Multiple Variable Support**: Efficient handling of multiple
-  dependent variables
-- **Grouped Analysis**: Advanced grouping capabilities with grvar
-  parameter
-- **Customizable Visualizations**: Flexible violin, box, and point plot
-  combinations
+- **Statistical Testing**: Parametric (Welch’s t-test / Welch’s ANOVA by
+  default; Student/Fisher with `varequal = TRUE`), non-parametric
+  (Mann-Whitney U / Kruskal-Wallis), robust (Yuen’s trimmed-means test /
+  heteroscedastic trimmed-means ANOVA) and Bayesian (Bayes factor)
+  methods
+- **Multiple Variable Support**: Each dependent variable is analysed
+  separately; `multiEndpointCorrection` adjusts p-values across
+  endpoints in the copy-ready report (plot subtitles keep per-endpoint
+  p-values)
+- **Grouped Analysis**: Separate panels per level of `grvar`
+- **Pairwise Comparisons**: Optional post-hoc tests (Games-Howell, Dunn,
+  Yuen, or Bayesian t-tests depending on `typestatistics`) with p-value
+  adjustment
 - **Professional Output**: Publication-ready plots with statistical
-  annotations
-- **Real-time Progress**: Checkpoint functionality for user feedback
-  during analysis
-
-### Performance Optimizations
-
-#### New in This Version
-
-- **Data Caching**: Eliminates redundant data processing
-- **Options Caching**: Prevents repeated formula construction
-- **Checkpoint Integration**: Real-time progress feedback
-- **Memory Efficiency**: Optimized for large datasets
-- **Code Simplification**: Reduced code duplication by 60%
+  annotations; optional ggpubr alternative plot (`addGGPubrPlot`)
+- **Reproducibility**: `seed` fixes the random seed used for
+  Bayesian/resampled results
 
 ### When to Use jjbetweenstats
 
@@ -52,16 +46,14 @@ Use `jjbetweenstats` when you need to:
 
 Let’s start with a basic example using clinical laboratory data:
 
-``` r
-
-# Basic violin plot comparing hemoglobin levels across treatment groups
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = hemoglobin,
-  group = treatment_group,
-  grvar = NULL
-)
-```
+\
+`# Basic violin plot comparing hemoglobin levels across treatment groups`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` ``hemoglobin``,`\
+`  group ``=`` ``treatment_group``,`\
+`  grvar ``=`` ``NULL`\
+`)`
 
 This creates a violin plot showing the distribution of hemoglobin levels
 across different treatment groups, complete with appropriate statistical
@@ -69,18 +61,17 @@ testing and effect size calculations.
 
 ### Multiple Dependent Variables
 
-The optimized function efficiently handles multiple dependent variables:
+Multiple dependent variables are analysed one at a time, each with its
+own plot:
 
-``` r
-
-# Analyze multiple lab parameters simultaneously
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = c(hemoglobin, white_blood_cells, platelet_count),
-  group = treatment_group,
-  grvar = NULL
-)
-```
+\
+`# Analyze multiple lab parameters simultaneously`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``hemoglobin``, ``white_blood_cells``, ``platelet_count``)``,`\
+`  group ``=`` ``treatment_group``,`\
+`  grvar ``=`` ``NULL`\
+`)`
 
 ## Advanced Statistical Options
 
@@ -90,82 +81,70 @@ The function supports four different statistical approaches:
 
 #### Parametric Analysis (Default)
 
-``` r
-
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = protein_a_expression,
-  group = tissue_type,
-  typestatistics = "parametric"
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` ``protein_a_expression``,`\
+`  group ``=`` ``tissue_type``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`
 
 #### Non-parametric Analysis
 
-``` r
-
-jjbetweenstats(
-  data = pharmacokinetics_data,
-  dep = peak_concentration,
-  group = dose_level,
-  typestatistics = "nonparametric"
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``pharmacokinetics_data``,`\
+`  dep ``=`` ``peak_concentration``,`\
+`  group ``=`` ``dose_level``,`\
+`  typestatistics ``=`` ``"nonparametric"`\
+`)`
 
 #### Robust Analysis
 
-``` r
-
-jjbetweenstats(
-  data = psychological_assessment_data,
-  dep = quality_of_life,
-  group = intervention_group,
-  typestatistics = "robust"
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``psychological_assessment_data``,`\
+`  dep ``=`` ``quality_of_life``,`\
+`  group ``=`` ``intervention_group``,`\
+`  typestatistics ``=`` ``"robust"`\
+`)`
 
 #### Bayesian Analysis
 
-``` r
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``exercise_physiology_data``,`\
+`  dep ``=`` ``vo2_max``,`\
+`  group ``=`` ``training_regimen``,`\
+`  typestatistics ``=`` ``"bayes"`\
+`)`
 
-jjbetweenstats(
-  data = exercise_physiology_data,
-  dep = vo2_max,
-  group = training_regimen,
-  typestatistics = "bayes"
-)
-```
-
-## Grouped Analysis with Performance Benefits
+## Grouped Analysis
 
 ### Using the grvar Parameter
 
-The optimized `grvar` parameter allows for sophisticated grouped
-analyses:
+The `grvar` parameter draws a separate panel for each level of a
+splitting variable:
 
-``` r
-
-# Analyze hemoglobin by treatment group, split by disease severity
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = hemoglobin,
-  group = treatment_group,
-  grvar = disease_severity
-)
-```
+\
+`# Analyze hemoglobin by treatment group, split by disease severity`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` ``hemoglobin``,`\
+`  group ``=`` ``treatment_group``,`\
+`  grvar ``=`` ``disease_severity`\
+`)`
 
 ### Complex Multi-level Grouping
 
-``` r
-
-# Biomarker expression by tissue type, grouped by tumor grade
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = protein_a_expression,
-  group = tissue_type,
-  grvar = tumor_grade
-)
-```
+\
+`# Biomarker expression by tissue type, grouped by tumor grade`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` ``protein_a_expression``,`\
+`  group ``=`` ``tissue_type``,`\
+`  grvar ``=`` ``tumor_grade`\
+`)`
 
 ## Pairwise Comparisons and Effect Sizes
 
@@ -174,104 +153,81 @@ jjbetweenstats(
 When comparing multiple groups, pairwise comparisons provide detailed
 insights:
 
-``` r
-
-jjbetweenstats(
-  data = pharmacokinetics_data,
-  dep = peak_concentration,
-  group = dose_level,
-  pairwisecomparisons = TRUE,
-  padjustmethod = "holm"
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``pharmacokinetics_data``,`\
+`  dep ``=`` ``peak_concentration``,`\
+`  group ``=`` ``dose_level``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"holm"`\
+`)`
 
 ### Effect Size Options
 
-Different effect size measures for various research contexts:
+`effsizetype` selects the parametric effect size: `"biased"` = Cohen’s d
+(2 groups) / partial eta-squared (3+ groups); `"unbiased"` = Hedges’ g /
+partial omega-squared; `"eta"` and `"omega"` name the ANOVA effect sizes
+directly. Non-parametric tests report rank-biserial correlation (2
+groups) or epsilon-squared (3+ groups); robust tests report the
+explanatory measure of effect size (xi).
 
-``` r
+\
+`# Cohen's d / partial eta-squared (biased)`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` ``creatinine``,`\
+`  group ``=`` ``treatment_group``,`\
+`  effsizetype ``=`` ``"biased"`\
+`)`
 
-# Cohen's d (biased) for clinical trials
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = creatinine,
-  group = treatment_group,
-  effsizetype = "biased"
-)
-```
-
-``` r
-
-# Hedge's g (unbiased) for smaller samples
-jjbetweenstats(
-  data = psychological_assessment_data,
-  dep = depression_score,
-  group = intervention_group,
-  effsizetype = "unbiased"
-)
-```
+\
+`# Hedges' g / partial omega-squared (unbiased; less biased in small samples)`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``psychological_assessment_data``,`\
+`  dep ``=`` ``depression_score``,`\
+`  group ``=`` ``intervention_group``,`\
+`  effsizetype ``=`` ``"unbiased"`\
+`)`
 
 ## Visualization Customization
 
 ### Plot Type Combinations
 
-Customize the visualization components:
+The main plot always combines violins, box plots and raw points (there
+are no options to switch these layers off). For a box-only or
+violin-only figure, add the optional ggpubr plot:
 
-``` r
-
-# Violin plots only
-jjbetweenstats(
-  data = exercise_physiology_data,
-  dep = muscle_mass,
-  group = training_regimen
-)
-```
-
-``` r
-
-# Box plots only
-jjbetweenstats(
-  data = exercise_physiology_data,
-  dep = muscle_mass,
-  group = training_regimen
-)
-```
-
-``` r
-
-# Combined visualization
-jjbetweenstats(
-  data = exercise_physiology_data,
-  dep = muscle_mass,
-  group = training_regimen
-)
-```
+\
+`# Default box-violin-point plot plus a ggpubr box plot`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``exercise_physiology_data``,`\
+`  dep ``=`` ``muscle_mass``,`\
+`  group ``=`` ``training_regimen``,`\
+`  addGGPubrPlot ``=`` ``TRUE``,`\
+`  ggpubrPlotType ``=`` ``"boxplot"``  ``# or "violin", "boxviolin"`\
+`)`
 
 ### Centrality Measures
 
 Display central tendency measures:
 
-``` r
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` ``albumin``,`\
+`  group ``=`` ``treatment_group``,`\
+`  centralityplotting ``=`` ``TRUE``,`\
+`  centralitytype ``=`` ``"parametric"``  ``# Shows means`\
+`)`
 
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = albumin,
-  group = treatment_group,
-  centralityplotting = TRUE,
-  centralitytype = "parametric"  # Shows means
-)
-```
-
-``` r
-
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = gene_expression_score,
-  group = tissue_type,
-  centralityplotting = TRUE,
-  centralitytype = "nonparametric"  # Shows medians
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` ``gene_expression_score``,`\
+`  group ``=`` ``tissue_type``,`\
+`  centralityplotting ``=`` ``TRUE``,`\
+`  centralitytype ``=`` ``"nonparametric"``  ``# Shows medians`\
+`)`
 
 ## Real-World Clinical Applications
 
@@ -279,145 +235,115 @@ jjbetweenstats(
 
 Comprehensive analysis of treatment effectiveness:
 
-``` r
-
-# Multi-parameter clinical trial analysis
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = c(hemoglobin, white_blood_cells, creatinine),
-  group = treatment_group,
-  grvar = disease_severity,
-  typestatistics = "nonparametric",
-  pairwisecomparisons = TRUE,
-  padjustmethod = "BH",
-  centralityplotting = TRUE
-)
-```
+\
+`# Multi-parameter clinical trial analysis`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``hemoglobin``, ``white_blood_cells``, ``creatinine``)``,`\
+`  group ``=`` ``treatment_group``,`\
+`  grvar ``=`` ``disease_severity``,`\
+`  typestatistics ``=`` ``"nonparametric"``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"BH"``,`\
+`  centralityplotting ``=`` ``TRUE`\
+`)`
 
 ### Biomarker Discovery Study
 
 Analyzing biomarker expression patterns:
 
-``` r
-
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = c(protein_a_expression, protein_b_expression, gene_expression_score),
-  group = tissue_type,
-  grvar = patient_sex,
-  typestatistics = "robust",
-  effsizetype = "omega",
-  pairwisecomparisons = TRUE
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``protein_a_expression``, ``protein_b_expression``, ``gene_expression_score``)``,`\
+`  group ``=`` ``tissue_type``,`\
+`  grvar ``=`` ``patient_sex``,`\
+`  typestatistics ``=`` ``"robust"``,`\
+`  effsizetype ``=`` ``"omega"``,`\
+`  pairwisecomparisons ``=`` ``TRUE`\
+`)`
 
 ### Pharmacokinetic Study
 
 Dose-response relationship analysis:
 
-``` r
-
-jjbetweenstats(
-  data = pharmacokinetics_data,
-  dep = peak_concentration,
-  group = dose_level,
-  grvar = formulation,
-  typestatistics = "parametric",
-  pairwisecomparisons = TRUE,
-  pairwisedisplay = "everything",
-  centralityplotting = TRUE
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``pharmacokinetics_data``,`\
+`  dep ``=`` ``peak_concentration``,`\
+`  group ``=`` ``dose_level``,`\
+`  grvar ``=`` ``formulation``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  pairwisedisplay ``=`` ``"everything"``,`\
+`  centralityplotting ``=`` ``TRUE`\
+`)`
 
 ### Psychological Intervention Study
 
 Mental health outcome analysis:
 
-``` r
-
-jjbetweenstats(
-  data = psychological_assessment_data,
-  dep = c(depression_score, anxiety_score, quality_of_life),
-  group = intervention_group,
-  grvar = baseline_severity,
-  typestatistics = "robust",
-  pairwisecomparisons = TRUE,
-  padjustmethod = "BH"
-)
-```
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``psychological_assessment_data``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``depression_score``, ``anxiety_score``, ``quality_of_life``)``,`\
+`  group ``=`` ``intervention_group``,`\
+`  grvar ``=`` ``baseline_severity``,`\
+`  typestatistics ``=`` ``"robust"``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"BH"`\
+`)`
 
 ### Exercise Physiology Research
 
 Athletic performance comparison:
 
-``` r
-
-# jjbetweenstats(
-#   data = exercise_physiology_data,
-#   dep = c(vo2_max, muscle_mass, lactate_threshold),
-#   group = training_regimen,
-#   grvar = experience_level,
-#   typestatistics = "parametric",
-#   effsizetype = "biased",
-#   centralityplotting = TRUE
-# )
-```
+\
+`# jjbetweenstats(`\
+`#   data = exercise_physiology_data,`\
+`#   dep = c(vo2_max, muscle_mass, lactate_threshold),`\
+`#   group = training_regimen,`\
+`#   grvar = experience_level,`\
+`#   typestatistics = "parametric",`\
+`#   effsizetype = "biased",`\
+`#   centralityplotting = TRUE`\
+`# )`
 
 ## Working with Histopathology Data
 
 Using the classic histopathology dataset:
 
-``` r
+\
+`# Age distribution by sex`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``Age``,`\
+`  group ``=`` ``Sex``,`\
+`  typestatistics ``=`` ``"nonparametric"`\
+`)`
 
-# Age distribution by sex
-jjbetweenstats(
-  data = histopathology,
-  dep = Age,
-  group = Sex,
-  typestatistics = "nonparametric"
-)
-```
+\
+`# Multiple measurements analysis`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``Age``, ``MeasurementA``)``,`\
+`  group ``=`` ``Group``,`\
+`  typestatistics ``=`` ``"robust"`\
+`)`
 
-``` r
+## Larger Datasets
 
-# Multiple measurements analysis
-jjbetweenstats(
-  data = histopathology,
-  dep = c(Age, Grade),
-  group = Group,
-  typestatistics = "robust"
-)
-```
-
-## Performance Benchmarking
-
-### Large Dataset Handling
-
-The optimized function efficiently handles large datasets:
-
-``` r
-
-# Create larger dataset for demonstration
-large_clinical_data <- do.call(rbind, replicate(10, clinical_lab_data, simplify = FALSE))
-large_clinical_data$patient_id <- 1:nrow(large_clinical_data)
-
-# Performance optimizations make this efficient
-jjbetweenstats(
-  data = large_clinical_data,
-  dep = c(hemoglobin, white_blood_cells, platelet_count),
-  group = treatment_group,
-  grvar = disease_severity
-)
-```
-
-### Caching Benefits
-
-The function’s caching system provides significant performance
-improvements:
-
-- **Data Processing Cache**: Eliminates redundant data conversions
-- **Options Cache**: Prevents repeated formula construction
-- **Memory Efficiency**: Reduces memory footprint for large analyses
+\
+`# Create larger dataset for demonstration`\
+`large_clinical_data`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``rbind``, `[`replicate`](https://rdrr.io/r/base/lapply.html)`(``10``, ``clinical_lab_data``, simplify ``=`` ``FALSE``)``)`\
+`large_clinical_data``$``patient_id`` ``<-`` ``1``:`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``large_clinical_data``)`\
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``large_clinical_data``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``hemoglobin``, ``white_blood_cells``, ``platelet_count``)``,`\
+`  group ``=`` ``treatment_group``,`\
+`  grvar ``=`` ``disease_severity`\
+`)`
 
 ## Advanced Configuration Options
 
@@ -425,85 +351,81 @@ improvements:
 
 Choose appropriate correction methods:
 
-``` r
+\
+`# Conservative Bonferroni correction`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``pharmacokinetics_data``,`\
+`  dep ``=`` ``clearance_rate``,`\
+`  group ``=`` ``dose_level``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"bonferroni"`\
+`)`
 
-# Conservative Bonferroni correction
-jjbetweenstats(
-  data = pharmacokinetics_data,
-  dep = clearance_rate,
-  group = dose_level,
-  pairwisecomparisons = TRUE,
-  padjustmethod = "bonferroni"
-)
-```
-
-``` r
-
-# False Discovery Rate control
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = protein_a_expression,
-  group = tissue_type,
-  pairwisecomparisons = TRUE,
-  padjustmethod = "BH"
-)
-```
+\
+`# False Discovery Rate control`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` ``protein_a_expression``,`\
+`  group ``=`` ``tissue_type``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"BH"`\
+`)`
 
 ### Customizing Display Options
 
-``` r
+\
+`# Show all pairwise comparisons`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``clinical_lab_data``,`\
+`  dep ``=`` ``bilirubin``,`\
+`  group ``=`` ``treatment_group``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  pairwisedisplay ``=`` ``"everything"`\
+`)`
 
-# Show all pairwise comparisons
-jjbetweenstats(
-  data = clinical_lab_data,
-  dep = bilirubin,
-  group = treatment_group,
-  pairwisecomparisons = TRUE,
-  pairwisedisplay = "everything"
-)
-```
-
-``` r
-
-# Remove statistical subtitle for cleaner plots
-jjbetweenstats(
-  data = exercise_physiology_data,
-  dep = flexibility_score,
-  group = sport_type,
-  resultssubtitle = FALSE
-)
-```
+\
+`# Remove statistical subtitle for cleaner plots`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``exercise_physiology_data``,`\
+`  dep ``=`` ``flexibility_score``,`\
+`  group ``=`` ``sport_type``,`\
+`  resultssubtitle ``=`` ``FALSE`\
+`)`
 
 ## Troubleshooting and Best Practices
 
 ### Handling Missing Data
 
-The function automatically handles missing data through
-[`jmvcore::naOmit()`](https://rdrr.io/pkg/jmvcore/man/naOmit.html):
+Rows with missing or non-finite values in the analysed variables are
+excluded separately for each dependent variable, and a notice reports
+how many rows were dropped:
 
-``` r
-
-# Create data with missing values for demonstration
-demo_data <- clinical_lab_data
-demo_data$hemoglobin[1:10] <- NA
-
-jjbetweenstats(
-  data = demo_data,
-  dep = hemoglobin,
-  group = treatment_group
-)
-```
+\
+`# Create data with missing values for demonstration`\
+`demo_data`` ``<-`` ``clinical_lab_data`\
+`demo_data``$``hemoglobin``[``1``:``10``]`` ``<-`` ``NA`\
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``demo_data``,`\
+`  dep ``=`` ``hemoglobin``,`\
+`  group ``=`` ``treatment_group`\
+`)`
 
 ### Optimal Statistical Method Selection
 
 #### Guidelines for Method Selection:
 
-1.  **Parametric**: Use when data is approximately normal and variances
-    are equal
-2.  **Non-parametric**: Default choice for non-normal data or small
-    samples
-3.  **Robust**: Good compromise when data has outliers
-4.  **Bayesian**: When you want to incorporate prior knowledge
+1.  **Parametric** (default): compares means; reasonable when group
+    distributions are roughly symmetric or samples are moderately large.
+    The default Welch test does not assume equal variances
+    (`varequal = TRUE` switches to Student’s t / Fisher’s ANOVA)
+2.  **Non-parametric**: rank-based (Mann-Whitney U / Kruskal-Wallis);
+    useful for skewed or ordinal outcomes, but it does not test equality
+    of means
+3.  **Robust**: trimmed-means tests (20% trimming); less influenced by
+    outliers and heavy tails
+4.  **Bayesian**: reports Bayes factors using ggstatsplot’s default
+    (JZS/Cauchy) priors; user-specified priors are not supported
 
 ### Performance Tips
 
@@ -511,7 +433,6 @@ jjbetweenstats(
 
 - Use single dependent variables when possible
 - Consider data sampling for exploratory analysis
-- Utilize the caching system by avoiding parameter changes
 
 #### For Multiple Comparisons:
 
@@ -523,31 +444,27 @@ jjbetweenstats(
 
 #### Issue 1: Too Many Groups
 
-``` r
-
-# When you have many groups, consider grouping or filtering
-filtered_data <- clinical_lab_data %>%
-  filter(treatment_group %in% c("Control", "Drug A"))
-
-jjbetweenstats(
-  data = filtered_data,
-  dep = hemoglobin,
-  group = treatment_group
-)
-```
+\
+`# When you have many groups, consider grouping or filtering`\
+`filtered_data`` ``<-`` ``clinical_lab_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``treatment_group`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"Drug A"``)``)`\
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``filtered_data``,`\
+`  dep ``=`` ``hemoglobin``,`\
+`  group ``=`` ``treatment_group`\
+`)`
 
 #### Issue 2: Extreme Outliers
 
-``` r
-
-# Use robust methods for data with extreme outliers
-jjbetweenstats(
-  data = biomarker_expression_data,
-  dep = protein_a_expression,
-  group = tissue_type,
-  typestatistics = "robust"
-)
-```
+\
+`# Use robust methods for data with extreme outliers`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``biomarker_expression_data``,`\
+`  dep ``=`` ``protein_a_expression``,`\
+`  group ``=`` ``tissue_type``,`\
+`  typestatistics ``=`` ``"robust"`\
+`)`
 
 ## Interpretation Guidelines
 
@@ -572,86 +489,76 @@ When reporting results from jjbetweenstats:
 
 - Effect sizes help determine clinical relevance
 - Consider confidence intervals for precision
-- Large effect sizes may be clinically meaningful even with
-  non-significant p-values
+- A large effect estimate with a non-significant p-value usually means
+  the estimate is imprecise (wide CI); it is neither evidence of no
+  difference nor proof of a difference
 - Small effect sizes may not be clinically relevant despite statistical
   significance
+- A non-significant result does not show that the groups are equivalent;
+  equivalence needs a dedicated test (e.g. TOST)
 
 ## Advanced Examples
 
 ### Multi-stage Analysis Workflow
 
-``` r
-
-# Step 1: Overall group comparison
-overall_analysis <- jjbetweenstats(
-  data = psychological_assessment_data,
-  dep = depression_score,
-  group = intervention_group,
-  typestatistics = "nonparametric"
-)
-
-# Step 2: Subgroup analysis by baseline severity
-subgroup_analysis <- jjbetweenstats(
-  data = psychological_assessment_data,
-  dep = depression_score,
-  group = intervention_group,
-  grvar = baseline_severity,
-  typestatistics = "nonparametric"
-)
-```
+\
+`# Step 1: Overall group comparison`\
+`overall_analysis`` ``<-`` `[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``psychological_assessment_data``,`\
+`  dep ``=`` ``depression_score``,`\
+`  group ``=`` ``intervention_group``,`\
+`  typestatistics ``=`` ``"nonparametric"`\
+`)`\
+\
+`# Step 2: Subgroup analysis by baseline severity`\
+`subgroup_analysis`` ``<-`` `[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``psychological_assessment_data``,`\
+`  dep ``=`` ``depression_score``,`\
+`  group ``=`` ``intervention_group``,`\
+`  grvar ``=`` ``baseline_severity``,`\
+`  typestatistics ``=`` ``"nonparametric"`\
+`)`
 
 ### Comparative Methods Analysis
 
-``` r
+\
+`# Compare the same data with different statistical methods`\
+`methods`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"parametric"``, ``"nonparametric"``, ``"robust"``, ``"bayes"``)`\
+\
+`for`` ``(``method`` ``in`` ``methods``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n"``, ``method``, ``"analysis:\n"``)`\
+`  `[`print`](https://rdrr.io/r/base/print.html)`(`[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`    data ``=`` ``clinical_lab_data``[``1``:``100``, ``]``,  ``# Subset for demonstration`\
+`    dep ``=`` ``hemoglobin``,`\
+`    group ``=`` ``treatment_group``,`\
+`    typestatistics ``=`` ``method`\
+`  ``)``)`\
+`}`
 
-# Compare the same data with different statistical methods
-methods <- c("parametric", "nonparametric", "robust", "bayes")
-
-for (method in methods) {
-  cat("\n", method, "analysis:\n")
-  print(jjbetweenstats(
-    data = clinical_lab_data[1:100, ],  # Subset for demonstration
-    dep = hemoglobin,
-    group = treatment_group,
-    typestatistics = method
-  ))
-}
-```
-
-## Integration with Other ClinicoPath Functions
+## Integration with Other jjstatsplot Functions
 
 ### Complementary Analyses
 
-``` r
-
-# Use jjbetweenstats for continuous variables
-jjbetweenstats(
-  data = histopathology,
-  dep = Age,
-  group = Group
-)
-
-# Use jjbarstats for categorical variables
-# jjbarstats(
-#   data = histopathology,
-#   dep = Sex,
-#   group = Group
-# )
-```
+\
+`# Use jjbetweenstats for continuous variables`\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``Age``,`\
+`  group ``=`` ``Group`\
+`)`\
+\
+`# Use jjbarstats for categorical variables`\
+`# jjbarstats(`\
+`#   data = histopathology,`\
+`#   dep = Sex,`\
+`#   group = Group`\
+`# )`
 
 ## Conclusion
 
-The optimized `jjbetweenstats` function provides a powerful,
-high-performance solution for comparing continuous variables between
-groups in clinical and research settings. Key improvements include:
-
-### Performance Enhancements
-
-- **60% reduction in code duplication**
-- **Intelligent caching system**
-- **Real-time progress feedback**
-- **Optimized memory usage**
+The `jjbetweenstats` function provides a solution for comparing
+continuous variables between independent groups in clinical and research
+settings.
 
 ### Research Applications
 
@@ -669,10 +576,9 @@ groups in clinical and research settings. Key improvements include:
 - Flexible multiple comparison corrections
 - Publication-ready visualizations
 
-The function’s combination of statistical power, performance
-optimization, and visual appeal makes it an excellent choice for both
-exploratory and confirmatory analyses in healthcare and life sciences
-research.
+The function’s combination of statistical annotation and visual appeal
+makes it an excellent choice for both exploratory and confirmatory
+analyses in healthcare and life sciences research.
 
 ### Further Resources
 
@@ -680,12 +586,9 @@ research.
   documentation](https://indrajeetpatil.github.io/ggstatsplot/)
 - [Statistical methods for continuous
   data](https://www.statmethods.net/)
-- [ClinicoPath package
-  documentation](https://clinicopath.github.io/ClinicoPath/)
+- [jjstatsplot documentation](https://www.serdarbalci.com/jjstatsplot/)
 
 ### Session Information
 
-``` r
-
-sessionInfo()
-```
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`

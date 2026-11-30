@@ -1,198 +1,120 @@
-# jamovi User Guide for ClinicoPath
+# jamovi User Guide for jjstatsplot
 
-## A Clinician’s Guide to Statistical Analysis in jamovi
+## A Clinician’s Guide to Statistical Visualization in jamovi
 
-This guide provides a comprehensive introduction to performing
-statistical analysis in jamovi using the **ClinicoPath** module. jamovi
-is a free and open-source statistical spreadsheet that provides a
-user-friendly, point-and-click interface for complex analyses. This
-makes it ideal for pathologists, clinicians, and researchers who need to
-analyze data without learning how to code.
+This guide introduces statistical visualization in jamovi using
+**jjstatsplot** (a module in the ClinicoPath project). jamovi provides a
+point-and-click spreadsheet interface that updates statistical figures
+and diagnostic notices in real time as you adjust options.
 
-### Installation
+### Installation in jamovi
 
-#### Installing the ClinicoPath Module in jamovi
-
-1.  **Open jamovi**.
-2.  Click the **Modules** button (a large `+` sign) in the top-right of
-    the menu bar.
-3.  Select **jamovi library** from the dropdown menu.
-4.  In the search box, type `ClinicoPath`.
-5.  Click the **Install** button next to the ClinicoPath module.
-6.  jamovi will install the module and all its dependencies. Once
-    installed, you will see the module’s name appear in the main
+1.  Open **jamovi** (\>= 2.7.27).
+2.  Click the **Modules** button (`+`) in the top-right corner of the
+    ribbon.
+3.  Select **jamovi library**.
+4.  Search for **jjstatsplot** and click **Install**.
+5.  Once installed, the **JJStatsPlot** icon appears in the main
     analysis ribbon.
 
-------------------------------------------------------------------------
+### Complete Clinical Walkthrough
 
-\[Screenshot of the jamovi library showing the ClinicoPath module and
-the “Install” button.\] \*\*\*
+#### Clinical Scenario
 
-### A Complete Analysis Workflow: A Clinical Example
+Using the bundled `histopathology` dataset (also available as an example
+`.omv` workbook `histopathologyGraphsPlots.omv` inside the module),
+suppose we want to ask:
 
-To illustrate how to use the ClinicoPath module, we will walk through a
-complete analysis of a clinical research question.
+> **Does patient age differ across tumor grade levels (`Grade_Level`:
+> low, moderate, high)?**
 
-#### The Clinical Scenario
+#### Step 1: Open the Example Dataset in jamovi
 
-A researcher is analyzing a dataset of patients who have undergone
-mammography screening. They want to answer the following question:
+1.  Open the menu (☰) in the top-left corner and choose **Open -\> Data
+    Library -\> jjstatsplot**.
+2.  Open **histopathology including analysis** (the
+    `histopathologyGraphsPlots.omv` workbook; or load your own `.csv`,
+    `.xlsx`, or `.omv` file).
+3.  Verify that continuous variables (`Age`, `OverallTime`,
+    `MeasurementA`) have the **Continuous** (ruler) measure type and
+    categorical variables (`Group`, `Grade_Level`, `Sex`, `LVI`) have
+    the **Nominal** or **Ordinal** measure type.
 
-> **Is there a statistically significant difference in age between
-> patients with a positive cancer diagnosis and those with a negative
-> diagnosis?**
+#### Step 2: Run a Between-Groups Box-Violin Comparison
 
-We will use the `breast_cancer_data` dataset included with the
-ClinicoPath module to answer this question.
+1.  On the main ribbon, click **JJStatsPlot -\> Categorical vs
+    Continuous -\> Box-Violin Plots to Compare Between Groups**.
+2.  Drag `Age` into **Dependent Variables**.
+3.  Drag `Grade_Level` into **Grouping Variable**.
+4.  Under **Statistical Analysis**, select the test paradigm:
+    - **Parametric** (Welch’s one-way ANOVA by default, or Fisher’s
+      ANOVA if equal variances are assumed)
+    - **Nonparametric** (Kruskal-Wallis test with Dunn pairwise
+      comparisons)
+    - **Robust** (trimmed-means ANOVA with Yuen pairwise comparisons)
+    - **Bayesian** (Bayesian one-way ANOVA with Bayes factor and
+      Bayesian $`R^2`$)
+5.  Under **Pairwise Comparisons**, enable pairwise comparisons to
+    display multiplicity-adjusted post-hoc brackets between groups.
 
-#### Step 1: Load the Data
+#### Equivalent R Call (Syntax Mode)
 
-First, we need to load the `breast_cancer_data` dataset. This dataset is
-included with the ClinicoPath module, so you can easily open it in
-jamovi.
+You can inspect or reproduce the exact jamovi call by turning on
+**Syntax Mode** in jamovi’s top-right menu (`⋮ -> Syntax mode`):
 
-1.  In the top-left menu (the “hamburger” menu ☰), click **File** -\>
-    **Open**.
-2.  In the file browser, navigate to the `ClinicoPath` module’s data
-    folder. The location of this folder varies depending on your
-    operating system. A shortcut is to click on the **Examples** dataset
-    that comes with jamovi, and then navigate from there.
-3.  Select the `breast_cancer_data.omv` file.
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+\
+[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``"Age"``,`\
+`  group ``=`` ``"Grade_Level"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  pairwisecomparisons ``=`` ``TRUE``,`\
+`  padjustmethod ``=`` ``"holm"``,`\
+`  resultssubtitle ``=`` ``TRUE``,`\
+`  mytitle ``=`` ``"Patient Age Across Tumor Grade Levels"``,`\
+`  xtitle ``=`` ``"Tumor Grade"``,`\
+`  ytitle ``=`` ``"Age (years)"`\
+`)`
 
-------------------------------------------------------------------------
+#### Step 3: Interpreting Output & Notices
 
-\[Screenshot of the jamovi interface with the `breast_cancer_data`
-dataset loaded.\] \*\*\*
+- **Plot Elements**: The violin shows the kernel density distribution,
+  the embedded boxplot summarizes the median and interquartile range
+  (IQR), raw jittered points show individual observations, and, when
+  **Centrality markers** is enabled, a marker displays the group mean
+  (or median/trimmed mean/MAP estimate depending on the centrality
+  type).
+- **Subtitle Statistics**: When **Statistical results**
+  (`resultssubtitle`, under Annotations and Guides) is enabled, the
+  subtitle reports the omnibus test statistic, degrees of freedom, exact
+  $`p`$-value, effect size ($`\hat{\omega}_p^2`$ / $`\hat{\eta}_p^2`$ /
+  $`\hat{\varepsilon}^2`$ / $`\hat{\xi}`$ / $`R^2_{\text{Bayes}}`$) with
+  its confidence or credible interval, and complete-case sample size. A
+  non-significant omnibus test does not show that the groups are equal;
+  it means the data did not provide enough evidence of a difference.
+- **Reproducibility Caption**: Whenever resampling or Bayesian
+  estimation affects displayed numbers, the plot caption prints
+  `Random seed: <N>` so colleagues can reproduce identical intervals.
+- **Notices Panel**: Any missing-data exclusions, small group sizes, or
+  statistical assumption caveats are reported directly in the notices
+  panel above or below the plot.
 
-#### Step 2: Perform the Analysis with a Box-Violin Plot
+#### Step 4: Exporting Publication-Ready Figures
 
-The best way to visualize the difference in a continuous variable (like
-`age`) between two categorical groups (like `cancer_status`) is with a
-box-violin plot.
-
-1.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Categorical vs Continuous** -\> **Box-Violin Plots (Between
-    Groups)**.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the jamovi analysis ribbon showing the path to the
-Box-Violin Plots.\] \*\*\*
-
-2.  In the analysis window, you will see a panel where you can assign
-    variables.
-    - Move the `age` variable to the **Dependent Variable** box.
-    - Move the `cancer_status` variable to the **Grouping Variable**
-      box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-3.  jamovi will automatically generate the plot and the statistical
-    analysis.
-
-#### Step 3: The Output Plot
-
-Here is the plot generated by jamovi:
-
-``` r
-
-# Load the data
-data("breast_cancer_data", package = "ClinicoPath")
-
-# Create the plot
-jjbetweenstats(
-  data = breast_cancer_data,
-  dep = "age",
-  group = "cancer_status",
-  typestatistics = "parametric",            # Statistical test type
-  pairwisecomparisons = TRUE,    # Post-hoc comparisons
-  mytitle = "Age Distribution by Cancer Status",
-  xtitle = "Cancer Status",
-  ytitle = "Age (years)"
-)
-```
-
-#### Step 4: Interpreting the Plot and Statistics
-
-Now, let's interpret the output.
-
-- **The Plot**: The plot shows the distribution of age for both groups
-  (`Negative` and `Positive` cancer status).
-  - The **violin** part (the colored, shaded area) shows the density of
-    the data. We can see that the `Positive` group has a wider
-    distribution of ages.
-  - The **box** part (inside the violin) shows the summary statistics.
-    The thick line is the median age. The box itself represents the
-    interquartile range (the middle 50% of patients).
-  - Visually, it appears that the median age of the `Positive` group is
-    higher than the `Negative` group.
-- **The Statistics**: The `jjbetweenstats` function automatically
-  performs a t-test to compare the means of the two groups. The results
-  are displayed on the plot itself.
-  - **t-test**: The plot shows the results of the t-test: *t*(198) =
-    -2.9, *p* = 0.004.
-  - **p-value**: The p-value is 0.004. Since this is less than the
-    standard cutoff of 0.05, we can conclude that there is a
-    **statistically significant** difference in age between the two
-    groups.
-  - **Effect Size**: The plot also shows Cohen's *d*, which is a measure
-    of effect size. Here, *d* = 0.41, which is typically considered a
-    **small to medium** effect.
-
-#### Step 5: Reporting the Results
-
-When publishing these findings, you should report the descriptive
-statistics (mean and standard deviation for each group) and the results
-of the t-test. Here is an example of how to write this up:
-
-> A two-sample t-test was conducted to compare the age of patients with
-> positive and negative cancer diagnoses. There was a statistically
-> significant difference in age between the two groups (*t*(198) = -2.9,
-> *p* = 0.004). The mean age of patients with a positive diagnosis (M =
-> 55.4, SD = 12.5) was significantly higher than the mean age of
-> patients with a negative diagnosis (M = 50.2, SD = 11.8). The effect
-> size was small to medium (Cohen's d = 0.41).
-
-### Other Common Analyses
-
-The ClinicoPath module provides a wide range of other analyses. The
-general workflow is the same for all of them:
-
-1.  Select the analysis from the ribbon.
-2.  Assign the variables.
-3.  Customize the options (e.g., change the type of statistical test,
-    modify the plot appearance).
-4.  Interpret the output.
-
-### Troubleshooting
-
-#### “No data to plot” Error
-
-- **Check**: Ensure variables are selected correctly.
-- **Missing data**: Variables with all missing values can't be plotted.
-- **Variable type**: Ensure variable types match analysis requirements
-  (e.g., don't use a categorical variable as a dependent variable in a
-  continuous analysis).
-
-#### Statistical Test Failures
-
-- **Sample size**: Some tests require a minimum number of data points in
-  each group.
-- **Assumptions**: Some statistical tests have assumptions (e.g.,
-  normality). If the assumptions are not met, the test may fail or the
-  results may be invalid. The ClinicoPath module often provides
-  non-parametric alternatives for these situations.
+1.  Right-click any plot in the jamovi Results pane and choose **Image
+    -\> Export…**.
+2.  Choose **SVG** or **PDF** for vector publication figures, or **PNG**
+    at 300+ DPI for slides and manuscripts.
+3.  Adjust plot width and height inside the analysis **Plot Dimensions**
+    options if labels need more room.
 
 ### Getting Help
 
-- **ggstatsplot documentation**: The ClinicoPath module is built on the
-  excellent `ggstatsplot` R package. You can find detailed documentation
-  at <https://indrajeetpatil.github.io/ggstatsplot/>.
-- **jamovi community**: The jamovi forum is a great place to ask
-  questions: <https://forum.jamovi.org>.
-- **GitHub issues**: If you find a bug or have a feature request, you
-  can open an issue on the ClinicoPath GitHub page:
-  <https://github.com/sbalci/ClinicoPathJamoviModule/issues>.
+- **Module website**: <https://www.serdarbalci.com/jjstatsplot/>
+- **Upstream `ggstatsplot` docs**:
+  <https://www.indrapatil.com/ggstatsplot/>
+- **jamovi community forum**: <https://forum.jamovi.org>
+- **Bug reports & feature requests**:
+  <https://github.com/sbalci/ClinicoPathJamoviModule/issues>

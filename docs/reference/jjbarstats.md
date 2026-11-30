@@ -1,7 +1,10 @@
 # Bar Charts
 
-'Wrapper Function for ggstatsplot::ggbarstats and
-ggstatsplot::grouped_ggbarstats to generate Bar Charts.'
+Bar charts of one or more categorical outcomes by a grouping variable,
+with the test in the subtitle: Pearson's chi-squared, Fisher's exact
+test on a sparse 2x2 table, McNemar's test for paired data, or a
+Bayesian contingency analysis. Wraps ggstatsplot::ggbarstats and
+ggstatsplot::grouped_ggbarstats.
 
 ## Usage
 
@@ -12,14 +15,11 @@ jjbarstats(
   group = NULL,
   grvar = NULL,
   counts = NULL,
-  excl = FALSE,
   typestatistics = "parametric",
-  pairwisecomparisons = FALSE,
-  pairwisedisplay = "significant",
-  padjustmethod = "holm",
+  seed = 20250101,
   originaltheme = FALSE,
+  palette = "Dark2",
   resultssubtitle = FALSE,
-  messages = FALSE,
   paired = FALSE,
   label = "percentage",
   digits = 2,
@@ -46,54 +46,50 @@ jjbarstats(
 
 - dep:
 
-  .
+  One or more categorical outcome variables; each gets its own chart.
 
 - group:
 
-  .
+  Categorical grouping variable shown on the x axis.
 
 - grvar:
 
-  .
+  Optional categorical variable; the chart is repeated for each of its
+  levels.
 
 - counts:
 
   A variable in data containing counts, or NULL if each row represents a
   single observation.
 
-- excl:
-
-  .
-
 - typestatistics:
 
-  .
+  Frequentist (Pearson's chi-squared; Fisher's exact test on a sparse
+  2x2 table; McNemar's test when paired) or Bayesian contingency
+  analysis.
 
-- pairwisecomparisons:
+- seed:
 
-  .
-
-- pairwisedisplay:
-
-  .
-
-- padjustmethod:
-
-  .
+  Random seed for the statistics computed by posterior sampling (the
+  Bayesian contingency test, and the Bayes factor caption of a
+  frequentist test). The plot caption names the seed whenever it
+  affected the numbers shown. Earlier versions did not seed these
+  statistics, so their results are not reproduced exactly; with a fixed
+  seed the same analysis now gives the same numbers on every run.
 
 - originaltheme:
 
-  .
+  Use the ggstatsplot theme instead of the jamovi theme.
+
+- palette:
+
+  Palette for the bar segments: an RColorBrewer palette, or gdoc, the
+  ggstatsplot default.
 
 - resultssubtitle:
 
   Display statistical test results in plot subtitle. Disabling improves
   performance significantly.
-
-- messages:
-
-  Display statistical messages in console. Disabling improves
-  performance.
 
 - paired:
 
@@ -137,8 +133,10 @@ jjbarstats(
 
 - clinicalpreset:
 
-  Predefined configurations for common clinical scenarios. Automatically
-  sets appropriate statistical methods and parameters.
+  Tailors the interpretation guide and the prevalence check to a common
+  clinical scenario. In the jamovi interface choosing a preset also
+  switches on the statistics subtitle (and, for risk factor analysis,
+  the proportion tests); the R function leaves those options as given.
 
 - showexplanations:
 
@@ -185,3 +183,16 @@ A results object containing:
 | `results$plot2`          |     |     |     |     | an image       |
 | `results$plot`           |     |     |     |     | an image       |
 | `results$balloonPlot`    |     |     |     |     | an image       |
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# jjbarstats(
+#     data = jjbarstats_test,
+#     dep = "response",
+#     group = "treatment",
+#     resultssubtitle = TRUE
+# )
+} # }
+```

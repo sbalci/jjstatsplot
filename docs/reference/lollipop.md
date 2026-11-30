@@ -14,7 +14,7 @@ lollipop(
   group,
   useHighlight = FALSE,
   highlight,
-  aggregation = "none",
+  aggregation = "mean",
   sortBy = "original",
   orientation = "vertical",
   showValues = FALSE,
@@ -78,7 +78,8 @@ lollipop(
 
 - showMean:
 
-  Whether to display a reference line at the mean value.
+  Whether to display a reference line at the mean of the plotted values
+  (group summaries when aggregation is selected).
 
 - colorScheme:
 

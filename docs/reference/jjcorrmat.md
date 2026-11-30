@@ -1,8 +1,9 @@
 # Correlation Matrix
 
-Wrapper Function for ggstatsplot::ggcorrmat and
-ggstatsplot::grouped_ggcorrmat to generate correlation matrix
-visualizations with significance testing.
+Correlation matrix analysis and visualization supporting zero-order and
+partial Pearson, Spearman, 20 percent Winsorized Pearson, and Bayesian
+correlations, with optional subgroup stratification and multiplicity
+adjustment.
 
 ## Usage
 
@@ -12,6 +13,7 @@ jjcorrmat(
   dep,
   grvar = NULL,
   typestatistics = "parametric",
+  bayesseed = 20250101,
   matrixtype = "upper",
   matrixmethod = "square",
   siglevel = 0.05,
@@ -23,6 +25,7 @@ jjcorrmat(
   lowcolor = "#E69F00",
   midcolor = "white",
   highcolor = "#009E73",
+  originaltheme = FALSE,
   title = "",
   subtitle = "",
   caption = "",
@@ -56,6 +59,13 @@ jjcorrmat(
   observations in each tail are pulled in rather than removed), 'bayes'
   reports the median posterior estimate and BF10.
 
+- bayesseed:
+
+  Seed for the Bayesian sampler. The Bayes factor and the median
+  posterior estimate come from an MCMC draw, so a fixed seed keeps the
+  table, the plot and repeat runs identical. Change it to confirm the
+  result is stable across draws.
+
 - matrixtype:
 
   Display upper triangular, lower triangular or full matrix.
@@ -70,7 +80,9 @@ jjcorrmat(
 
 - conflevel:
 
-  Confidence level for confidence intervals.
+  Level for the interval estimate. For the parametric, nonparametric and
+  robust methods this is a confidence interval; for the Bayesian method
+  it is a credible interval drawn from the posterior.
 
 - padjustmethod:
 
@@ -104,6 +116,10 @@ jjcorrmat(
 - highcolor:
 
   Color for high (positive) correlation values.
+
+- originaltheme:
+
+  Use the original ggstatsplot theme rather than jamovi's default.
 
 - title:
 
@@ -153,3 +169,43 @@ example:
 `results$table$asDF`
 
 `as.data.frame(results$table)`
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Load example data
+data("mtcars")
+
+# Basic Pearson correlation matrix with Holm multiplicity adjustment
+jjcorrmat(
+  data = mtcars,
+  dep = c("mpg", "hp", "wt", "qsec"),
+  typestatistics = "parametric"
+)
+
+# Partial Spearman correlation matrix with circle display
+jjcorrmat(
+  data = mtcars,
+  dep = c("mpg", "hp", "wt", "qsec", "disp"),
+  typestatistics = "nonparametric",
+  partial = TRUE,
+  matrixtype = "lower",
+  matrixmethod = "circle",
+  padjustmethod = "bonferroni",
+  k = 3,
+  title = "Motor Trend Partial Correlations"
+)
+
+# Grouped 20 percent Winsorized robust correlation matrix
+mtcars_g <- mtcars
+mtcars_g$cyl <- factor(mtcars_g$cyl)
+jjcorrmat(
+  data = mtcars_g,
+  dep = c("mpg", "hp", "wt", "qsec"),
+  grvar = "cyl",
+  typestatistics = "robust",
+  siglevel = 0.01
+)
+} # }
+```

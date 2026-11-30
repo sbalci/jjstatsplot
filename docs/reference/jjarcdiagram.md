@@ -1,7 +1,7 @@
 # Arc Diagram
 
-'Creates arc diagrams for network visualization using the arcdiagram
-package.'
+Creates arc diagrams for network visualization using the vendored
+arcdiagram renderer and igraph centrality engine.
 
 ## Usage
 
@@ -68,9 +68,10 @@ jjarcdiagram(
   fold-change, or interaction score • Patient networks: Similarity score
   (e.g., Jaccard index, cosine similarity) • Disease co-occurrence:
   Number of co-occurrences or relative risk • Protein interactions:
-  Binding affinity (Kd) or confidence score • Treatment pathways:
-  Transition probability (0-1) Leave empty for unweighted networks (all
-  edges treated equally).
+  Interaction confidence score (for dissociation constants Kd, where
+  lower values mean tighter binding, use Distance mode or transform to
+  1/Kd) • Treatment pathways: Transition probability (0-1) Leave empty
+  for unweighted networks (all edges treated equally).
 
 - group:
 
@@ -94,8 +95,9 @@ jjarcdiagram(
 - nodeSize:
 
   Method for determining node sizes. 'Fixed' uses constant size, 'By
-  Degree' scales nodes proportionally to their connectivity (number of
-  connections).
+  degree' scales nodes logarithmically with their connectivity (weighted
+  strength in Strength mode, or unweighted connection count in Distance
+  mode).
 
 - nodeSizeValue:
 
@@ -105,13 +107,13 @@ jjarcdiagram(
 - sortNodes:
 
   Order in which nodes are arranged along the baseline. 'None' preserves
-  original order, 'By Name' sorts alphabetically, 'By Group' clusters by
-  categories, 'By Degree' orders by connectivity.
+  original order, 'By name' sorts alphabetically, 'By group' clusters by
+  categories, 'By degree' orders by connectivity.
 
 - sortDecreasing:
 
   When sorting nodes, whether to use descending order. Only applies when
-  Sort Nodes is not 'None'.
+  Node order is not 'None'.
 
 - horizontal:
 
@@ -122,7 +124,7 @@ jjarcdiagram(
 - arcWidth:
 
   Method for determining arc line widths. 'Fixed' uses constant width,
-  'By Weight' scales arc thickness proportionally to edge weights.
+  'By weight' scales arc thickness proportionally to edge weights.
 
 - arcWidthValue:
 
@@ -131,8 +133,8 @@ jjarcdiagram(
 
 - arcTransparency:
 
-  Transparency level of arc lines. 0 = fully transparent (invisible), 1
-  = fully opaque. Lower values reduce visual clutter in dense networks.
+  Opacity (alpha) of arc lines. 0 = fully transparent (invisible), 1 =
+  fully opaque. Lower values reduce visual clutter in dense networks.
 
 - directed:
 
@@ -142,30 +144,32 @@ jjarcdiagram(
 
 - aggregateEdges:
 
-  "RECOMMENDED: Combine multiple edges between the same nodes by summing
-  weights. Why it matters: Ensures network density \<= 1.0 (without
-  aggregation, density can exceed 1.0) Prevents inflated centrality
-  measures Provides accurate statistical summaries Example: If Gene
-  A→Gene B appears 3 times with weights (2, 3, 5), aggregation creates a
-  single edge with weight 10. When to disable: Only if you specifically
-  need to preserve parallel edges for specialized analyses."
+  RECOMMENDED: Combine multiple edges between the same nodes (summing
+  weights in Strength mode; taking minimum distance in Distance mode;
+  deduplicating in unweighted networks). Why it matters: Prevents
+  inflated degree, strength and centrality measures (density is
+  unaffected either way: it is computed on distinct node pairs) Provides
+  accurate statistical summaries Example: If Gene A-\>Gene B appears 3
+  times with strengths (2, 3, 5), aggregation creates a single edge with
+  strength 10. When to disable: Only if you specifically need to
+  preserve parallel edges for specialized analyses.
 
 - weightMode:
 
-  "How edge weights should be interpreted for centrality calculations.
+  How edge weights should be interpreted for centrality calculations.
   STRENGTH mode (default): Higher values = stronger connections Use for:
   Correlations, interaction scores, similarity indices Examples: r=0.8
   (strong), binding affinity score=90 DISTANCE mode: Higher values =
   longer paths/weaker connections Use for: Costs, physical distances,
   dissimilarity measures Examples: Euclidean distance, cost metrics Most
-  clinical/biological networks use STRENGTH mode."
+  clinical/biological networks use STRENGTH mode.
 
 - arcColorMode:
 
   How to color arcs when nodes are grouped. 'Source' colors arcs by
-  source node's group, 'Target' by target node's group, 'Gradient'
-  creates a gradient from source to target colors. Only applies when
-  Color Nodes by Group is enabled.
+  source node's group, 'Target' by target node's group, 'Blended' uses
+  the RGB midpoint between source and target group colors. Only applies
+  when Node color by group is enabled.
 
 - colorByGroup:
 

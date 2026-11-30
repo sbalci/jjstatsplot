@@ -4,7 +4,7 @@
 
 The
 [`jjarcdiagram()`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)
-function in ClinicoPath provides elegant network visualization using arc
+function in jjstatsplot provides elegant network visualization using arc
 diagrams. Arc diagrams are particularly effective for displaying
 hierarchical relationships, sequential connections, and network
 structures with minimal visual clutter.
@@ -17,28 +17,29 @@ structures with minimal visual clutter.
 - **Dynamic Sizing**: Nodes sized by degree centrality or fixed values
 - **Group Coloring**: Automatic color assignment based on categorical
   variables
-- **Weight Visualization**: Arc thickness proportional to connection
-  strength
-- **Network Analytics**: Built-in calculation of network metrics and
-  centrality measures
-- **Interactive Customization**: Extensive styling and layout options
+- **Weight Visualization**: With `arcWidth = "weight"`, arc widths are
+  linearly rescaled from the edge weights into a fixed width range (not
+  strictly proportional); in distance mode the rescaling uses 1/weight,
+  so shorter distances draw thicker arcs
+- **Network Analytics**: Optional network statistics (density,
+  connectivity, degree/strength and betweenness centrality)
+- **Customization**: Styling and layout options
 
 This vignette demonstrates all features of the jjarcdiagram function
 using various real-world network datasets.
 
 ## Loading Required Libraries and Data
 
-``` r
-
-library(jjstatsplot)
-
-# Load the original arc diagram dataset
-data("arcDiagram")
-
-# Preview the data structure
-str(arcDiagram)
-head(arcDiagram)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+\
+`# Example datasets used in this vignette ship with the ClinicoPath umbrella package`\
+`# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot.`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"arcDiagram"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview the data structure`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``arcDiagram``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``arcDiagram``)`
 
 ## Data Requirements
 
@@ -59,483 +60,455 @@ connections:
 
 - Each row represents one edge/connection
 - Source and target can be any identifiers (names, IDs, etc.)
-- Weights should be positive numeric values
+- Weights should be non-negative numeric values; zero-weight edges are
+  drawn but excluded from shortest-path betweenness
+- Self-loops (source = target) are removed before plotting and
+  statistics
 - Groups can be any categorical variable
 
 ## Basic Arc Diagram
 
 ### Simple Network Visualization
 
-``` r
-
-# Basic arc diagram without weights or groups
-jjarcdiagram(
-  data = arcDiagram,
-  source = "source",
-  target = "target",
-  showNodes = TRUE,
-  horizontal = TRUE,
-  plotTitle = "Basic Network Structure",
-  group = NULL,
-  weight = NULL
-)
-```
+\
+`# Basic arc diagram without weights or groups`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``arcDiagram``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  showNodes ``=`` ``TRUE``,`\
+`  horizontal ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Basic Network Structure"``,`\
+`  group ``=`` ``NULL``,`\
+`  weight ``=`` ``NULL`\
+`)`
 
 ### Network with Edge Weights
 
-``` r
-
-# Arc diagram with edge weights
-jjarcdiagram(
-  data = arcDiagram,
-  source = "source",
-  target = "target",
-  weight = "weight",
-  arcWidth = "weight",
-  showNodes = TRUE,
-  plotTitle = "Weighted Network Connections",
-  group = NULL
-)
-```
+\
+`# Arc diagram with edge weights`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``arcDiagram``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  showNodes ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Weighted Network Connections"``,`\
+`  group ``=`` ``NULL`\
+`)`
 
 ### Network with Group Colors
 
-``` r
-
-# Arc diagram with group-based coloring
-jjarcdiagram(
-  data = arcDiagram,
-  source = "source",
-  target = "target",
-  weight = "weight",
-  group = "group",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  showStats = TRUE,
-  plotTitle = "Network with Group-Based Coloring"
-)
-```
+\
+`# Arc diagram with group-based coloring`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``arcDiagram``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"group"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Network with Group-Based Coloring"`\
+`)`
 
 ## Advanced Network Datasets
 
 ### Social Network Analysis
 
-``` r
-
-# Load social network test data
-data("jjarcdiagram_social_network")
-
-# Preview the social network data
-str(social_network_data)
-head(social_network_data)
-
-# Create social network visualization
-jjarcdiagram(
-  data = social_network_data,
-  source = "source",
-  target = "target", 
-  weight = "weight",
-  group = "group",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  showStats = TRUE,
-  plotTitle = "Social Network Analysis - Relationship Strength"
-)
-```
+\
+`# Load social network test data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_social_network"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview the social network data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``social_network_data``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``social_network_data``)`\
+\
+`# Create social network visualization`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``social_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``, `\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"group"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Social Network Analysis - Relationship Strength"`\
+`)`
 
 ### Academic Collaboration Network
 
-``` r
-
-# Load academic collaboration data
-data("jjarcdiagram_academic_network")
-
-# Preview the academic network data
-str(academic_network_data)
-head(academic_network_data)
-
-# Create academic collaboration visualization
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications",
-  group = "department",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  arcWidth = "weight",
-  sortNodes = "group",
-  showStats = TRUE,
-  plotTitle = "Academic Collaboration Network by Department"
-)
-```
+\
+`# Load academic collaboration data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_academic_network"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview the academic network data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``academic_network_data``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``academic_network_data``)`\
+\
+`# Create academic collaboration visualization`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``,`\
+`  group ``=`` ``"department"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  sortNodes ``=`` ``"group"``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Academic Collaboration Network by Department"`\
+`)`
 
 ### Organizational Hierarchy
 
-``` r
-
-# Load organizational hierarchy data
-data("jjarcdiagram_org_hierarchy")
-
-# Preview the organizational data
-str(org_hierarchy_data)
-head(org_hierarchy_data)
-
-# Create organizational hierarchy visualization
-jjarcdiagram(
-  data = org_hierarchy_data,
-  source = "employee",
-  target = "reports_to",
-  weight = "relationship_strength",
-  group = "department",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  directed = TRUE,
-  sortNodes = "group",
-  nodeSize = "degree",
-  horizontal = FALSE,
-  showStats = TRUE,
-  plotTitle = "Organizational Reporting Structure"
-)
-```
+\
+`# Load organizational hierarchy data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_org_hierarchy"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview the organizational data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``org_hierarchy_data``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``org_hierarchy_data``)`\
+\
+`# Create organizational hierarchy visualization`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``org_hierarchy_data``,`\
+`  source ``=`` ``"employee"``,`\
+`  target ``=`` ``"reports_to"``,`\
+`  weight ``=`` ``"relationship_strength"``,`\
+`  group ``=`` ``"department"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  directed ``=`` ``TRUE``,`\
+`  sortNodes ``=`` ``"group"``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  horizontal ``=`` ``FALSE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Organizational Reporting Structure"`\
+`)`
 
 ### Gene Regulatory Network
 
-``` r
-
-# Load gene regulatory network data
-data("jjarcdiagram_gene_network")
-
-# Preview the gene network data
-str(gene_network_data)
-head(gene_network_data)
-
-# Create gene regulatory network visualization
-jjarcdiagram(
-  data = gene_network_data,
-  source = "regulator",
-  target = "target",
-  weight = "regulation_score",
-  group = "pathway",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  arcWidth = "weight",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  showStats = TRUE,
-  plotTitle = "Gene Regulatory Network by Pathway"
-)
-```
+\
+`# Load gene regulatory network data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_gene_network"``, package ``=`` ``"ClinicoPath"``)`\
+`# The object is named jjarcdiagram_gene_network; keep a short alias`\
+`gene_network_data`` ``<-`` ``jjarcdiagram_gene_network`\
+\
+`# Preview the gene network data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``gene_network_data``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``gene_network_data``)`\
+\
+`# Create gene regulatory network visualization`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``gene_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"pathway"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Gene Regulatory Network by Pathway"`\
+`)`
 
 ### Supply Chain Network
 
-``` r
-
-# Load supply chain data
-data("jjarcdiagram_supply_chain")
-
-# Preview the supply chain data
-str(supply_chain_data)
-head(supply_chain_data)
-
-# Create supply chain visualization
-jjarcdiagram(
-  data = supply_chain_data,
-  source = "supplier",
-  target = "customer",
-  weight = "volume",
-  group = "industry",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  arcWidth = "weight",
-  sortNodes = "group",
-  horizontal = TRUE,
-  showStats = TRUE,
-  plotTitle = "Supply Chain Network by Industry"
-)
-```
+\
+`# Load supply chain data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_supply_chain"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview the supply chain data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``supply_chain_data``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``supply_chain_data``)`\
+\
+`# Create supply chain visualization`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``supply_chain_data``,`\
+`  source ``=`` ``"supplier"``,`\
+`  target ``=`` ``"customer"``,`\
+`  weight ``=`` ``"volume"``,`\
+`  group ``=`` ``"industry"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  sortNodes ``=`` ``"group"``,`\
+`  horizontal ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Supply Chain Network by Industry"`\
+`)`
 
 ## Layout and Styling Options
 
 ### Horizontal vs Vertical Layouts
 
-``` r
-
-# Horizontal layout
-jjarcdiagram(
-  data = simple_weighted_network,
-  source = "from_node",
-  target = "to_node",
-  weight = "connection_weight",
-  horizontal = TRUE,
-  showNodes = TRUE,
-  plotTitle = "Horizontal Arc Diagram"
-)
-
-# Vertical layout
-jjarcdiagram(
-  data = simple_weighted_network,
-  source = "from_node",
-  target = "to_node",
-  weight = "connection_weight",
-  horizontal = FALSE,
-  showNodes = TRUE,
-  plotTitle = "Vertical Arc Diagram"
-)
-```
+\
+`# Load the simple weighted network (object: simple_weighted_network)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_simple_weighted"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Horizontal layout`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``simple_weighted_network``,`\
+`  source ``=`` ``"from_node"``,`\
+`  target ``=`` ``"to_node"``,`\
+`  weight ``=`` ``"connection_weight"``,`\
+`  horizontal ``=`` ``TRUE``,`\
+`  showNodes ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Horizontal Arc Diagram"`\
+`)`\
+\
+`# Vertical layout`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``simple_weighted_network``,`\
+`  source ``=`` ``"from_node"``,`\
+`  target ``=`` ``"to_node"``,`\
+`  weight ``=`` ``"connection_weight"``,`\
+`  horizontal ``=`` ``FALSE``,`\
+`  showNodes ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Vertical Arc Diagram"`\
+`)`
 
 ### Node Sizing Options
 
-``` r
-
-# Fixed node size
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications",
-  group = "department",
-  nodeSize = "fixed",
-  nodeSizeValue = 3,
-  colorByGroup = TRUE,
-  plotTitle = "Fixed Node Sizes"
-)
-
-# Degree-based node sizing
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications",
-  group = "department",
-  nodeSize = "degree",
-  colorByGroup = TRUE,
-  plotTitle = "Degree-Based Node Sizing"
-)
-```
+\
+`# Fixed node size`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``,`\
+`  group ``=`` ``"department"``,`\
+`  nodeSize ``=`` ``"fixed"``,`\
+`  nodeSizeValue ``=`` ``3``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Fixed Node Sizes"`\
+`)`\
+\
+`# Degree-based node sizing`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``,`\
+`  group ``=`` ``"department"``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Degree-Based Node Sizing"`\
+`)`
 
 ### Arc Width Customization
 
-``` r
-
-# Fixed arc width
-jjarcdiagram(
-  data = supply_chain_data,
-  source = "supplier",
-  target = "customer",
-  weight = "volume",
-  arcWidth = "fixed",
-  arcWidthValue = 2,
-  plotTitle = "Fixed Arc Width"
-)
-
-# Weight-proportional arc width
-jjarcdiagram(
-  data = supply_chain_data,
-  source = "supplier",
-  target = "customer",
-  weight = "volume",
-  arcWidth = "weight",
-  arcWidthValue = 3,
-  plotTitle = "Weight-Proportional Arc Width"
-)
-```
+\
+`# Fixed arc width`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``supply_chain_data``,`\
+`  source ``=`` ``"supplier"``,`\
+`  target ``=`` ``"customer"``,`\
+`  weight ``=`` ``"volume"``,`\
+`  arcWidth ``=`` ``"fixed"``,`\
+`  arcWidthValue ``=`` ``2``,`\
+`  plotTitle ``=`` ``"Fixed Arc Width"`\
+`)`\
+\
+`# Weight-scaled arc width (linearly rescaled, not proportional)`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``supply_chain_data``,`\
+`  source ``=`` ``"supplier"``,`\
+`  target ``=`` ``"customer"``,`\
+`  weight ``=`` ``"volume"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  arcWidthValue ``=`` ``3``,`\
+`  plotTitle ``=`` ``"Weight-Proportional Arc Width"`\
+`)`
 
 ### Arc Transparency Effects
 
-``` r
-
-# Test different transparency levels
-transparency_levels <- c(0.2, 0.5, 0.8)
-
-for(alpha in transparency_levels) {
-  cat("\n=== Arc Transparency:", alpha, "===\n")
-  result <- jjarcdiagram(
-    data = social_network_data,
-    source = "source",
-    target = "target",
-    weight = "weight",
-    group = "group",
-    arcTransparency = alpha,
-    colorByGroup = TRUE,
-    plotTitle = paste("Arc Transparency =", alpha)
-  )
-}
-```
+\
+`# Test different transparency levels`\
+`transparency_levels`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.2``, ``0.5``, ``0.8``)`\
+\
+`for``(``alpha`` ``in`` ``transparency_levels``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n=== Arc Transparency:"``, ``alpha``, ``"===\n"``)`\
+`  ``result`` ``<-`` `[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`    data ``=`` ``social_network_data``,`\
+`    source ``=`` ``"source"``,`\
+`    target ``=`` ``"target"``,`\
+`    weight ``=`` ``"weight"``,`\
+`    group ``=`` ``"group"``,`\
+`    arcTransparency ``=`` ``alpha``,`\
+`    colorByGroup ``=`` ``TRUE``,`\
+`    plotTitle ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``"Arc Transparency ="``, ``alpha``)`\
+`  ``)`\
+`}`
 
 ## Node Sorting and Ordering
 
 ### Sorting by Different Criteria
 
-``` r
-
-# Sort by node names
-jjarcdiagram(
-  data = gene_network_data,
-  source = "regulator",
-  target = "target",
-  weight = "regulation_score",
-  group = "pathway",
-  sortNodes = "name",
-  colorByGroup = TRUE,
-  plotTitle = "Sorted by Node Names"
-)
-
-# Sort by degree centrality
-jjarcdiagram(
-  data = gene_network_data,
-  source = "regulator",
-  target = "target",
-  weight = "regulation_score",
-  group = "pathway",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  colorByGroup = TRUE,
-  plotTitle = "Sorted by Degree (Descending)"
-)
-
-# Sort by groups
-jjarcdiagram(
-  data = gene_network_data,
-  source = "regulator",
-  target = "target",
-  weight = "regulation_score",
-  group = "pathway",
-  sortNodes = "group",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  plotTitle = "Sorted by Groups"
-)
-```
+\
+`# Sort by node names`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``gene_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"pathway"``,`\
+`  sortNodes ``=`` ``"name"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Sorted by Node Names"`\
+`)`\
+\
+`# Sort by degree centrality`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``gene_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"pathway"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Sorted by Degree (Descending)"`\
+`)`\
+\
+`# Sort by groups`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``gene_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"pathway"``,`\
+`  sortNodes ``=`` ``"group"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Sorted by Groups"`\
+`)`
 
 ## Network Direction Options
 
 ### Directed vs Undirected Networks
 
-``` r
-
-# Directed network (default for hierarchical data)
-jjarcdiagram(
-  data = org_hierarchy_data,
-  source = "employee",
-  target = "reports_to",
-  weight = "relationship_strength",
-  group = "department",
-  directed = TRUE,
-  colorByGroup = TRUE,
-  plotTitle = "Directed Network (Organizational Hierarchy)"
-)
-
-# Undirected network (treat connections as bidirectional)
-jjarcdiagram(
-  data = org_hierarchy_data,
-  source = "employee",
-  target = "reports_to",
-  weight = "relationship_strength",
-  group = "department",
-  directed = FALSE,
-  colorByGroup = TRUE,
-  plotTitle = "Undirected Network (Mutual Relationships)"
-)
-```
+\
+`# Directed network (directed = FALSE is the default; set TRUE for hierarchical data)`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``org_hierarchy_data``,`\
+`  source ``=`` ``"employee"``,`\
+`  target ``=`` ``"reports_to"``,`\
+`  weight ``=`` ``"relationship_strength"``,`\
+`  group ``=`` ``"department"``,`\
+`  directed ``=`` ``TRUE``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Directed Network (Organizational Hierarchy)"`\
+`)`\
+\
+`# Undirected network (treat connections as bidirectional)`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``org_hierarchy_data``,`\
+`  source ``=`` ``"employee"``,`\
+`  target ``=`` ``"reports_to"``,`\
+`  weight ``=`` ``"relationship_strength"``,`\
+`  group ``=`` ``"department"``,`\
+`  directed ``=`` ``FALSE``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Undirected Network (Mutual Relationships)"`\
+`)`
 
 ## Edge Case Scenarios
 
 ### Minimal Networks
 
-``` r
-
-# Load minimal test data
-data("jjarcdiagram_minimal_network")
-
-# Visualize minimal network
-jjarcdiagram(
-  data = minimal_network_data,
-  source = "from",
-  target = "to",
-  weight = "strength",
-  group = "category",
-  colorByGroup = TRUE,
-  showStats = TRUE,
-  plotTitle = "Minimal Network (3 nodes)"
-)
-```
+\
+`# Load minimal test data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_minimal_network"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Visualize minimal network`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``minimal_network_data``,`\
+`  source ``=`` ``"from"``,`\
+`  target ``=`` ``"to"``,`\
+`  weight ``=`` ``"strength"``,`\
+`  group ``=`` ``"category"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Minimal Network (3 nodes)"`\
+`)`
 
 ### Networks with Self-loops
 
-``` r
-
-# Load self-loop test data
-data("jjarcdiagram_selfloop_network")
-
-# Visualize network with self-loops
-jjarcdiagram(
-  data = selfloop_network_data,
-  source = "node1",
-  target = "node2",
-  weight = "weight",
-  group = "type",
-  colorByGroup = TRUE,
-  showNodes = TRUE,
-  showStats = TRUE,
-  plotTitle = "Network with Self-loops"
-)
-```
+\
+`# Load self-loop test data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_selfloop_network"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Visualize network with self-loops (self-loops are removed and reported in a notice)`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``selfloop_network_data``,`\
+`  source ``=`` ``"node1"``,`\
+`  target ``=`` ``"node2"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"type"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showNodes ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Network with Self-loops"`\
+`)`
 
 ### Large Networks
 
-``` r
-
-# Load large network test data
-data("jjarcdiagram_large_network")
-
-# Preview large network
-cat("Large network size:", nrow(large_network_data), "edges\n")
-cat("Unique nodes:", length(unique(c(large_network_data$source, large_network_data$target))), "\n")
-
-# Visualize large network
-jjarcdiagram(
-  data = large_network_data,
-  source = "source",
-  target = "target",
-  weight = "weight",
-  group = "cluster",
-  colorByGroup = TRUE,
-  nodeSize = "degree",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  arcWidth = "weight",
-  showStats = TRUE,
-  plotTitle = "Large Network (50+ nodes)"
-)
-```
+\
+`# Load large network test data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjarcdiagram_large_network"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Preview large network`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Large network size:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``large_network_data``)``, ``"edges\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Unique nodes:"``, `[`length`](https://rdrr.io/r/base/length.html)`(`[`unique`](https://rdrr.io/r/base/unique.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``large_network_data``$``source``, ``large_network_data``$``target``)``)``)``, ``"\n"``)`\
+\
+`# Visualize large network`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``large_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"cluster"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Large Network (50+ nodes)"`\
+`)`
 
 ## Network Analytics and Statistics
 
 ### Network Metrics Interpretation
 
-``` r
-
-# Generate comprehensive network statistics
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications",
-  group = "department",
-  colorByGroup = TRUE,
-  showStats = TRUE,
-  nodeSize = "degree",
-  sortNodes = "degree",
-  plotTitle = "Academic Network with Comprehensive Statistics"
-)
-```
+\
+`# Generate comprehensive network statistics`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``,`\
+`  group ``=`` ``"department"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  plotTitle ``=`` ``"Academic Network with Comprehensive Statistics"`\
+`)`
 
 ### Understanding Network Metrics
 
@@ -544,150 +517,142 @@ The network statistics provide valuable insights:
 - **Network Density**: Ratio of actual to possible connections (0-1
   scale)
 - **Connectivity**: Whether all nodes can reach each other
-- **Degree Centrality**: Number of connections per node
+- **Degree / Strength Centrality**: Number of connections per node; when
+  edges are weighted the app reports strength (sum of edge weights;
+  summed distances in distance mode)
 - **Betweenness Centrality**: Nodes that act as bridges between others
 
 ## Customization and Styling
 
 ### Custom Colors and Labels
 
-``` r
-
-# Custom plot with enhanced labeling
-jjarcdiagram(
-  data = social_network_data,
-  source = "source",
-  target = "target",
-  weight = "weight",
-  group = "group",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  labelSize = 1.2,
-  nodeSize = "degree",
-  nodeSizeValue = 2.5,
-  arcWidth = "weight",
-  arcTransparency = 0.7,
-  plotTitle = "Customized Social Network Visualization",
-  showStats = TRUE
-)
-```
+\
+`# Custom plot with enhanced labeling`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``social_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"group"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  labelSize ``=`` ``1.2``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  nodeSizeValue ``=`` ``2.5``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  arcTransparency ``=`` ``0.7``,`\
+`  plotTitle ``=`` ``"Customized Social Network Visualization"``,`\
+`  showStats ``=`` ``TRUE`\
+`)`
 
 ### Multiple Group Variables
 
-``` r
-
-# Compare different grouping strategies
-# grouping_vars <- c("group", "interaction_type")
- 
-# for(var in grouping_vars) {
-#   cat("\n=== Grouping by", var, "===\n")
-#   result <- jjarcdiagram(
-#     data = social_network_data,
-#     source = "source",
-#     target = "target",
-#     weight = "weight",
-#     group = var,
-#     colorByGroup = TRUE,
-#     showLegend = TRUE,
-#     plotTitle = paste("Grouped by", var)
-#   )
-# }
-```
+\
+`# Compare different grouping strategies`\
+`# grouping_vars <- c("group", "interaction_type")`\
+` `\
+`# for(var in grouping_vars) {`\
+`#   cat("\n=== Grouping by", var, "===\n")`\
+`#   result <- jjarcdiagram(`\
+`#     data = social_network_data,`\
+`#     source = "source",`\
+`#     target = "target",`\
+`#     weight = "weight",`\
+`#     group = var,`\
+`#     colorByGroup = TRUE,`\
+`#     showLegend = TRUE,`\
+`#     plotTitle = paste("Grouped by", var)`\
+`#   )`\
+`# }`
 
 ## Clinical and Research Applications
 
 ### Biological Networks
 
-``` r
-
-# Gene regulation network analysis
-jjarcdiagram(
-  data = gene_network_data,
-  source = "regulator",
-  target = "target",
-  weight = "regulation_score",
-  group = "effect_type",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  sortNodes = "degree",
-  showStats = TRUE,
-  plotTitle = "Gene Regulatory Network by Effect Type"
-)
-```
+\
+`# Gene regulation network analysis`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``gene_network_data``,`\
+`  source ``=`` ``"source"``,`\
+`  target ``=`` ``"target"``,`\
+`  weight ``=`` ``"weight"``,`\
+`  group ``=`` ``"edge_type"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Gene Regulatory Network by Edge Type"`\
+`)`
 
 ### Organizational Analysis
 
-``` r
-
-# Department-level analysis
-jjarcdiagram(
-  data = org_hierarchy_data,
-  source = "employee",
-  target = "reports_to",
-  weight = "relationship_strength",
-  group = "level",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  directed = TRUE,
-  sortNodes = "group",
-  horizontal = FALSE,
-  showStats = TRUE,
-  plotTitle = "Organizational Structure by Hierarchy Level"
-)
-```
+\
+`# Department-level analysis`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``org_hierarchy_data``,`\
+`  source ``=`` ``"employee"``,`\
+`  target ``=`` ``"reports_to"``,`\
+`  weight ``=`` ``"relationship_strength"``,`\
+`  group ``=`` ``"level"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  directed ``=`` ``TRUE``,`\
+`  sortNodes ``=`` ``"group"``,`\
+`  horizontal ``=`` ``FALSE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Organizational Structure by Hierarchy Level"`\
+`)`
 
 ### Collaboration Networks
 
-``` r
-
-# Research collaboration analysis
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "collaboration_years",
-  group = "department",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  nodeSize = "degree",
-  arcWidth = "weight",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  showStats = TRUE,
-  plotTitle = "Long-term Research Collaborations"
-)
-```
+\
+`# Research collaboration analysis`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"collaboration_years"``,`\
+`  group ``=`` ``"department"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Long-term Research Collaborations"`\
+`)`
 
 ## Performance and Scalability
 
 ### Handling Different Network Sizes
 
-``` r
-
-# Compare performance with different network sizes
-network_sizes <- list(
-  "Small" = minimal_network_data,
-  "Medium" = social_network_data,
-  "Large" = large_network_data
-)
-
-for(size_name in names(network_sizes)) {
-  data_set <- network_sizes[[size_name]]
-  n_nodes <- length(unique(c(data_set[[1]], data_set[[2]])))
-  n_edges <- nrow(data_set)
-  
-  cat("\n=== Network Size:", size_name, "===\n")
-  cat("Nodes:", n_nodes, ", Edges:", n_edges, "\n")
-}
-```
+\
+`# Compare performance with different network sizes`\
+`network_sizes`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  ``"Small"`` ``=`` ``minimal_network_data``,`\
+`  ``"Medium"`` ``=`` ``social_network_data``,`\
+`  ``"Large"`` ``=`` ``large_network_data`\
+`)`\
+\
+`for``(``size_name`` ``in`` `[`names`](https://rdrr.io/r/base/names.html)`(``network_sizes``)``)`` ``{`\
+`  ``data_set`` ``<-`` ``network_sizes``[[``size_name``]``]`\
+`  ``n_nodes`` ``<-`` `[`length`](https://rdrr.io/r/base/length.html)`(`[`unique`](https://rdrr.io/r/base/unique.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``data_set``[[``1``]``]``, ``data_set``[[``2``]``]``)``)``)`\
+`  ``n_edges`` ``<-`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data_set``)`\
+`  `\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n=== Network Size:"``, ``size_name``, ``"===\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Nodes:"``, ``n_nodes``, ``", Edges:"``, ``n_edges``, ``"\n"``)`\
+`}`
 
 ## Best Practices and Recommendations
 
 ### Data Preparation Guidelines
 
 1.  **Data Quality**: Ensure clean source and target identifiers
-2.  **Weight Scaling**: Normalize weights for better visualization
+2.  **Weight Meaning**: Use `weightMode = "distance"` when larger
+    weights mean longer paths (e.g. distances); the default `"strength"`
+    treats larger weights as stronger ties
 3.  **Group Selection**: Choose meaningful categorical variables
 4.  **Edge Validation**: Remove duplicate or invalid connections
 
@@ -713,56 +678,52 @@ for(size_name in names(network_sizes)) {
 
 ### Network Comparison
 
-``` r
-
-# Compare networks with different parameters
-comparison_data <- academic_network_data
-
-# Network sorted by names
-jjarcdiagram(
-  data = comparison_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications",
-  group = "department",
-  sortNodes = "name",
-  colorByGroup = TRUE,
-  plotTitle = "Academic Network - Alphabetical Order"
-)
-
-# Network sorted by centrality
-jjarcdiagram(
-  data = comparison_data,
-  source = "author1",
-  target = "author2",
-  weight = "publications", 
-  group = "department",
-  sortNodes = "degree",
-  sortDecreasing = TRUE,
-  colorByGroup = TRUE,
-  plotTitle = "Academic Network - Centrality Order"
-)
-```
+\
+`# Compare networks with different parameters`\
+`comparison_data`` ``<-`` ``academic_network_data`\
+\
+`# Network sorted by names`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``comparison_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``,`\
+`  group ``=`` ``"department"``,`\
+`  sortNodes ``=`` ``"name"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Academic Network - Alphabetical Order"`\
+`)`\
+\
+`# Network sorted by centrality`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``comparison_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"publications"``, `\
+`  group ``=`` ``"department"``,`\
+`  sortNodes ``=`` ``"degree"``,`\
+`  sortDecreasing ``=`` ``TRUE``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Academic Network - Centrality Order"`\
+`)`
 
 ### Dynamic Network Properties
 
-``` r
-
-# Analyze temporal aspects using collaboration years
-jjarcdiagram(
-  data = academic_network_data,
-  source = "author1",
-  target = "author2",
-  weight = "collaboration_years",
-  group = "department",
-  colorByGroup = TRUE,
-  showLegend = TRUE,
-  arcWidth = "weight",
-  nodeSize = "degree",
-  showStats = TRUE,
-  plotTitle = "Collaboration Duration Network"
-)
-```
+\
+`# Analyze temporal aspects using collaboration years`\
+[`jjarcdiagram`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)`(`\
+`  data ``=`` ``academic_network_data``,`\
+`  source ``=`` ``"author1"``,`\
+`  target ``=`` ``"author2"``,`\
+`  weight ``=`` ``"collaboration_years"``,`\
+`  group ``=`` ``"department"``,`\
+`  colorByGroup ``=`` ``TRUE``,`\
+`  showLegend ``=`` ``TRUE``,`\
+`  arcWidth ``=`` ``"weight"``,`\
+`  nodeSize ``=`` ``"degree"``,`\
+`  showStats ``=`` ``TRUE``,`\
+`  plotTitle ``=`` ``"Collaboration Duration Network"`\
+`)`
 
 ## Conclusion
 
@@ -777,7 +738,8 @@ visualization that is particularly well-suited for:
   plots
 - **Scalability**: Handles networks from 3 to 100+ nodes effectively
 - **Flexibility**: Supports various network types and data formats
-- **Analytics**: Built-in network metrics and centrality measures
+- **Analytics**: Optional network metrics and centrality measures
+  (descriptive; they do not establish causation or biological pathways)
 - **Customization**: Extensive styling and layout options
 
 ### Ideal Use Cases:
@@ -796,5 +758,5 @@ visualization that is particularly well-suited for:
 - Networks where edge overlap is problematic in traditional layouts
 
 For additional resources and advanced network analysis techniques, see
-the ClinicoPath documentation and other visualization vignettes in this
-package.
+<https://www.serdarbalci.com/jjstatsplot/> and the other vignettes in
+this package.

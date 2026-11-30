@@ -1,7 +1,7 @@
 # Segmented Total Bar Charts
 
 Create segmented total bar charts (100 percent stacked bars) that show
-proportional breakdowns within categories. Perfect for displaying
+proportional breakdowns within categories. Designed for displaying
 composition data where each bar represents 100 percent and segments show
 relative proportions.
 
@@ -43,8 +43,11 @@ jjsegmentedtotalbar(
   flerlage_box_color = "lightgrey",
   y_is_count = FALSE,
   show_statistical_tests = FALSE,
+  fisher_exact = FALSE,
   confidence_level = 0.95,
   exclude_missing = TRUE,
+  showInterpretation = FALSE,
+  showSummary = FALSE,
   showExplanations = FALSE
 )
 ```
@@ -190,6 +193,11 @@ jjsegmentedtotalbar(
 
   Whether to perform chi-square tests for proportion differences.
 
+- fisher_exact:
+
+  Whether to perform an exact Fisher contingency test (recommended when
+  expected cell counts are below 5).
+
 - confidence_level:
 
   Confidence level for statistical tests (0.80-0.99).
@@ -198,9 +206,18 @@ jjsegmentedtotalbar(
 
   Whether to exclude rows with missing values in key variables.
 
+- showInterpretation:
+
+  Show plain-language chart interpretation panel.
+
+- showSummary:
+
+  Show natural-language clinical summary and copy-ready manuscript
+  sentence.
+
 - showExplanations:
 
-  Show explanations of the statistical results
+  Show explanations of the statistical results.
 
 ## Value
 
@@ -209,6 +226,7 @@ A results object containing:
 |                             |     |     |     |     |          |
 |-----------------------------|-----|-----|-----|-----|----------|
 | `results$instructions`      |     |     |     |     | a html   |
+| `results$warnings`          |     |     |     |     | a html   |
 | `results$plot`              |     |     |     |     | an image |
 | `results$summary`           |     |     |     |     | a table  |
 | `results$composition_table` |     |     |     |     | a table  |
@@ -217,7 +235,6 @@ A results object containing:
 | `results$clinical_summary`  |     |     |     |     | a html   |
 | `results$statistical_tests` |     |     |     |     | a table  |
 | `results$preset_guidance`   |     |     |     |     | a html   |
-| `results$warnings`          |     |     |     |     | a html   |
 | `results$explanations`      |     |     |     |     | a html   |
 
 Tables can be converted to data frames with `asDF` or
@@ -227,3 +244,34 @@ example:
 `results$summary$asDF`
 
 `as.data.frame(results$summary)`
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Basic 100 percent stacked bar chart of clinical response counts
+response_df <- data.frame(
+    treatment = rep(c("Control", "Drug A", "Drug B"), each = 3),
+    response = rep(c("Complete", "Partial", "No Response"), times = 3),
+    patients = c(8, 17, 25, 22, 18, 10, 28, 15, 7)
+)
+jjsegmentedtotalbar(
+    data = response_df,
+    x_var = "treatment",
+    y_var = "patients",
+    fill_var = "response",
+    show_plot = TRUE,
+    show_percentages = TRUE
+)
+
+# Count-affirmed contingency chi-square test on the same counts
+jjsegmentedtotalbar(
+    data = response_df,
+    x_var = "treatment",
+    y_var = "patients",
+    fill_var = "response",
+    y_is_count = TRUE,
+    show_statistical_tests = TRUE
+)
+} # }
+```

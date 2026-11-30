@@ -16,17 +16,20 @@ summary, and optional methodology explanation
 
 - Categorical grouping variable (factor, character, or logical)
 
-- Minimum 30 cases recommended for stable proportions
+- Minimum 30 cases is a common rule of thumb for stable proportions
 
-- 2-10 categories optimal for visual clarity (\>10 categories may be
+- 2-5 categories optimal for visual clarity (\>10 categories may be
   cluttered)
 
-- Haven labelled data automatically converted to factors
+- In jamovi / `jwaffleClass`, `haven_labelled` vectors are automatically
+  converted to factors; R wrapper callers should pre-convert with
+  [`haven::as_factor()`](https://forcats.tidyverse.org/reference/as_factor.html)
+  so value labels are preserved before `jmvcore` factor coercion
 
 **How Waffle Charts Work:** A waffle chart uses a grid of colored
-squares (typically 10x10 = 100 squares) where each square represents a
-fixed proportion of the total sample. This makes percentages immediately
-intuitive - each square ~= 1% of the sample.
+squares (default 10x10 = 100 squares) where each square represents 1% of
+the total sample (apportioned via the Hamilton largest-remainder method
+so squares always sum to 100 per panel).
 
 **Clinical Applications:**
 
@@ -48,7 +51,8 @@ intuitive - each square ~= 1% of the sample.
 
 - Each square = 1% makes percentages immediately clear
 
-- Handles many categories better than bar charts
+- Works best with 2-5 categories; prefer a horizontal bar chart when
+  there are many categories or precise comparison is required
 
 - Effective for presentations and publications
 
@@ -56,16 +60,18 @@ intuitive - each square ~= 1% of the sample.
 
 **Statistical Considerations:**
 
-- Most effective with n\>=30; smaller samples may show unstable
-  proportions
+- Rule of thumb: most effective with n\>=30; smaller samples show
+  unstable proportions, and at n\<100 each case spans multiple squares
 
-- Works best when no single category dominates (\>80%)
+- Works best when no single category overwhelms the display (\>80%)
 
-- Each square represents approximately 1% of the sample
+- Each square represents 1% of the panel total (exact Hamilton
+  apportionment)
 
 - Categories with \<5 cases may be statistically unreliable
 
-- Chi-square tests can evaluate proportion differences between groups
+- Chi-square or Fisher exact tests can evaluate proportion differences
+  between groups
 
 ## Performance Optimization
 
@@ -98,8 +104,9 @@ The function performs comprehensive data quality checks:
 
 ## References
 
-Wilke, C. O. (2019). waffle: Create Waffle Chart Visualizations in R. R
-package version 1.0.1.
+Rudis, B., & Gandy, D. (2023). waffle: Create Waffle Chart
+Visualizations. R package version 1.0.2.
+https://doi.org/10.32614/CRAN.package.waffle
 
 ## See also
 

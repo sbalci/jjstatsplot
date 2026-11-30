@@ -1,9 +1,8 @@
 # Box-Violin Plots to Compare Within Groups
 
-Wrapper Function for ggstatsplot::ggwithinstats and
-ggstatsplot::grouped_ggwithinstats to generate violin plots for repeated
-measurements and within-subjects analysis with statistical annotations
-and significance testing.
+Wrapper Function for ggstatsplot::ggwithinstats to generate violin plots
+for repeated measurements and within-subjects analysis with statistical
+annotations and significance testing.
 
 ## Usage
 
@@ -20,9 +19,16 @@ jjwithinstats(
   centralitytype = "parametric",
   clinicalpreset = "custom",
   typestatistics = "parametric",
+  seed = 20250101,
   pairwisecomparisons = FALSE,
   pairwisedisplay = "significant",
   padjustmethod = "holm",
+  pairedEffects = FALSE,
+  pairedEstimator = "mean",
+  pairedCIMethod = "standard",
+  pairedBootstrap = 2000,
+  pairedUnits = "",
+  pairedTimeRatios = FALSE,
   effsizetype = "biased",
   violin = TRUE,
   boxplot = TRUE,
@@ -41,9 +47,9 @@ jjwithinstats(
   ggpubrPlotType = "boxplot",
   ggpubrPalette = "jco",
   ggpubrAddStats = FALSE,
-  ggpubrShowLines = FALSE,
+  ggpubrShowLines = TRUE,
   ggpubrAddPoints = FALSE,
-  showExplanations = TRUE
+  showExplanations = FALSE
 )
 ```
 
@@ -89,15 +95,25 @@ jjwithinstats(
 
 - clinicalpreset:
 
-  Choose a preset optimized for common clinical scenarios, or select
-  Custom for manual configuration.
+  Display scenario-specific methodological checklist notes in Messages
+  without overriding Statistical test type, or select Custom for no
+  preset guidance.
 
 - typestatistics:
 
   Parametric: Assumes normal distribution, most powerful when
-  appropriate. Nonparametric: No distribution assumptions, robust for
-  skewed biomarker data. Robust: Uses trimmed means, reduces outlier
-  influence. Bayesian: Provides evidence strength rather than p-values.
+  appropriate. Nonparametric: Rank-based tests; the two-measurement
+  location-shift interpretation assumes symmetric paired differences.
+  Robust: Uses trimmed means, reduces outlier influence. Bayesian:
+  Provides evidence strength rather than p-values.
+
+- seed:
+
+  Random seed for the statistics computed by resampling or posterior
+  sampling (robust tests, Bayesian estimates, and some nonparametric
+  effect-size intervals). The plot caption names the seed whenever it
+  affected the numbers shown. The default reproduces the previous fixed
+  behavior.
 
 - pairwisecomparisons:
 
@@ -112,6 +128,48 @@ jjwithinstats(
 - padjustmethod:
 
   .
+
+- pairedEffects:
+
+  Report changes as the later selected measurement minus the earlier
+  one. Each row must be an independent case; do not stack multiple
+  readers of the same cases. Uses the same complete cases across all
+  selected measurements as the plots. Confidence intervals are
+  pointwise.
+
+- pairedEstimator:
+
+  Mean or median of the within-case differences, or their Hodges-Lehmann
+  pseudomedian (median Walsh average). The pseudomedian is not generally
+  the median difference; its location-shift interpretation requires
+  symmetric differences.
+
+- pairedCIMethod:
+
+  Estimator-specific intervals use a paired t interval for the mean and
+  the normal-approximation signed-rank interval for Hodges-Lehmann; the
+  median uses the paired percentile bootstrap. Bootstrap resamples
+  complete independent case rows; percentile intervals can under-cover
+  in very small samples. Constant resampling distributions do not
+  produce a confidence interval. All intervals use Confidence level.
+
+- pairedBootstrap:
+
+  Number of case-row resamples for paired change intervals. Uses Random
+  seed without changing the caller's random-number stream.
+
+- pairedUnits:
+
+  Units shared by the selected measurements, for example seconds.
+
+- pairedTimeRatios:
+
+  For strictly positive measurements, report exp(mean(log(later) -
+  log(earlier))), with an interval on the log scale transformed back.
+  This is the geometric mean of within-case ratios, not the ratio of
+  arithmetic means. A value below 1 means the later measurement is
+  shorter. Ratios are withheld for a contrast containing nonpositive
+  times.
 
 - effsizetype:
 
@@ -151,8 +209,9 @@ jjwithinstats(
 
 - bfmessage:
 
-  Whether to display Bayes Factor in the subtitle when using Bayesian
-  analysis.
+  Display a Bayes factor caption (evidence in favor of the null
+  hypothesis, Cauchy prior scale 0.707) under the plot when Statistical
+  results is enabled with Parametric tests.
 
 - conflevel:
 
@@ -184,7 +243,7 @@ jjwithinstats(
 
   Color palette for the ggpubr plot. Applies to the boxplot, violin and
   paired plot types; the line plot draws a single mean trajectory, so a
-  categorical palette has nothing to colour there.
+  categorical palette has nothing to color there.
 
 - ggpubrAddStats:
 
@@ -213,5 +272,14 @@ A results object containing:
 | `results$interpretation` |     |     |     |     | a html   |
 | `results$explanations`   |     |     |     |     | a html   |
 | `results$plot`           |     |     |     |     | an image |
+| `results$pairedChanges`  |     |     |     |     | a table  |
 | `results$summary`        |     |     |     |     | a html   |
 | `results$ggpubrPlot`     |     |     |     |     | an image |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$pairedChanges$asDF`
+
+`as.data.frame(results$pairedChanges)`

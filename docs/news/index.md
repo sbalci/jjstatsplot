@@ -1,5 +1,713 @@
 # Changelog
 
+## jjstatsplot 1.1.7 (2026-11-30)
+
+Independent pre-release re-audit of all 19 analyses for the jamovi
+library submission. Each analysis was re-checked against independent
+oracles (base R, `WRS2`, `metafor`, `BayesFactor`, `car`, `effectsize`,
+`DescTools`, hand calculation), and every fix below carries a regression
+test that fails on 1.1.6.
+
+### Results that were wrong and are now corrected
+
+- **`jjbarstats` (paired McNemar):** with differently labelled variables
+  (for example `No/Yes` before and `Positive/Negative` after), the two
+  variables were paired by level position, and the test could be wrong
+  (chi-squared = 2, p = 0.157 where the correct McNemar test gives
+  chi-squared = 4, p = 0.046). Paired data now have to carry the same
+  categories in both variables. Otherwise the analysis stops with an
+  explicit message, as `jjpiestats` already did.
+- **`jjbarstats`, `jjpiestats` (expected proportions):** user-entered
+  proportions are matched to categories in factor-level order. A text
+  variable sorts alphabetically, so `0.5, 0.3, 0.2` could be paired with
+  the wrong categories (p = 2e-13 instead of 0.40) without warning. A
+  notice now names the pairing (for example “Low = 0.5, Mid = 0.3, High
+  = 0.2”).
+- **`statsplot2`:** when a Subject ID was supplied and repeated under
+  the default Independent design, the ID was ignored and paired data
+  were analysed with an independent Welch test, reported as successful.
+  This combination now stops and tells you to choose the Repeated
+  design.
+- **`advancedraincloud` (change from baseline):** the follow-up level is
+  the last level after baseline in factor order. With alphabetical
+  levels (`Screening, Week12, Week4`) the change was silently computed
+  against Week4. The output now names the follow-up level and its n, and
+  warns when the time-point levels are not in numeric order.
+- **`jjbetweenstats` (Bayesian, 3 or more groups):** the plot showed no
+  Bayes-factor subtitle at all, in single and split-by plots, while the
+  summary pointed to it. The subtitle is now built directly from
+  [`BayesFactor::anovaBF`](https://rdrr.io/pkg/BayesFactor/man/anovaBF.html).
+  The Methods text now says the reported credible interval is
+  equal-tailed (ETI), not HDI.
+- **`jjwithinstats` (constant paired differences):** when every subject
+  changed by exactly the same amount, the robust test printed t = -Inf,
+  and the nonparametric effect size printed r = +1.00 although every
+  value increased (an upstream `effectsize` sign error). All test types
+  now stand down with the existing explanatory notice.
+- **`jjdotchart` (2 groups):** the one-sample test on two group
+  summaries printed t(1) with Hedges’ g = 0.00 \[0.00, 0.00\]; the
+  small-sample correction is exactly zero at df = 1. It now stands down
+  with the reason. When the rank-biserial r is 1.00, its confidence
+  interval no longer excludes the estimate.
+- **`jjarcdiagram`:** hub ties were detected with an absolute tolerance,
+  so with small weights (for example dissociation constants in molar)
+  every node was reported as a tied “most connected hub” with
+  strength 0. Ties are now relative to the data scale and small
+  strengths are shown with significant digits.
+
+### Clearer or more accurate reporting
+
+- **`jjbetweenstats`, `jjdotplotstats`:** verdict sentences print p to 3
+  decimals when p \>= 0.01, so p = 0.0548 no longer reads “p = 0.05, not
+  significant”. The ggpubr companion panels in `jjbetweenstats` and
+  `jjwithinstats` write `p < 0.001`, like the rest of the module. The
+  note on the normal-approximation Wilcoxon p-value now says it can
+  differ several-fold from the exact test in small or completely
+  separated samples.
+- **`jjpiestats`:** choosing “Nonparametric” or “Robust” runs the same
+  contingency test as “Parametric” (there is no rank-based or robust
+  test for counts). A notice now says which test was run.
+- **`jjscatterstats`, `jjcorrmat`:** Spearman p-values for untied data
+  are described accurately: R’s AS 89 algorithm is exact for n \< 10 and
+  an Edgeworth-series approximation for 10 \<= n \< 1290. The earlier
+  text called them exact up to n = 1290.
+- **`raincloud`, `advancedraincloud`:** when the outcome takes a single
+  value, the statistics say that no test was run, instead of showing p =
+  1.000 and a “not significant” sentence.
+- **`hullplot`:** the “Key Findings” panel printed blank group names;
+  the discrimination-index note now says it uses the pooled within-group
+  SD.
+- **`linechart`:** with a `Date` x-axis the slope is per day (per second
+  for date-time), and the table now says so instead of “per unit”.
+- **`jjsegmentedtotalbar`:** the Set1, Dark2 and Paired palettes no
+  longer draw every segment beyond the palette size in the same grey;
+  extra colours are interpolated.
+
+### Documentation
+
+- README, all vignettes and the developer documentation were checked
+  against the current options. Every R example now uses only arguments
+  and values that exist. Removed features that were documented but never
+  existed (for example pairwise comparisons in `jjbarstats`), updated
+  the renamed `jjhistostats` options, and corrected statistical wording.
+  The robust correlation is a 20% Winsorized Pearson correlation, not a
+  percentage-bend correlation; non-significant results are not evidence
+  of no difference; effect-size bands are conventions.
+
+### Known limitations (unchanged in this release)
+
+- `raincloud` and `jjridges` treat every row as an independent
+  observation. Use `jjwithinstats` or `advancedraincloud` for repeated
+  measures.
+- In `jjbetweenstats` and `jjdotplotstats`, the parametric post-hoc test
+  for 3 or more groups is always Games-Howell, whatever adjustment
+  method is chosen; the plot labels it.
+- `linechart` treats a jamovi text column holding dates as categories
+  (equally spaced, compared by ANOVA rather than as a trend). Convert it
+  to a date or numeric variable for a trend analysis.
+- `jjscatterstats` (Bonett-Wright) and `jjcorrmat` (Fieller) use
+  different approximations for the Spearman confidence interval, so the
+  same pair of variables can get slightly different intervals.
+
+## jjstatsplot 1.1.6 (2026-11-29)
+
+Comprehensive pre-release audit and maintenance release addressing
+statistical accuracy, numerical stability, clinical reporting, plot
+export reliability, saved-file size, table stability, option naming,
+translation strings, documentation, and package metadata:
+
+### Critical statistical, mathematical & clinical fixes (19-analysis pre-release audit)
+
+- **`jjhistostats`**: Replaced unstable directional Bayes-factor
+  numerical integration with exact closed-form JZS g-mixture log-space
+  quadrature (eliminating sign-flip cancellation at large opposite-tail
+  $`|t|`$), restricted the two-sided BF caption to two-sided tests,
+  patched zero-rounded p-values on one-sided tests, guarded all-missing
+  grouping columns in diagnostic plots, fixed multi-variable grouped
+  plot height, and ensured non-pathology presets do not retain manual
+  bin widths.
+- **`jjbetweenstats`**: Fixed the failing Bayes-factor caption for
+  one-way ANOVA on `statsExpressions 2.1.1` (the Bayesian-only 3+-group
+  subtitle was fixed in 1.1.7) via a direct
+  [`BayesFactor::anovaBF`](https://rdrr.io/pkg/BayesFactor/man/anovaBF.html) +
+  Gelman Bayesian $`R^2`$ fallback reading log-BFs without overflow;
+  enabled 3+-group parametric BF captions; clamped 3+-group robust
+  $`\hat{\xi}`$ and its confidence interval to `[0, 1]`; fixed
+  Games-Howell secondary axis notation (`p_GH-adj.`) and unadjusted
+  (`none`) axis labels; gated 2-group variance-assumption notes and
+  mixed 2-/3+-group summaries accurately.
+- **`jjwithinstats`**: Hardened paired-effect skewness and
+  constant-difference checks with relative floating-point tolerance;
+  gated Bayes-factor stand-down and $`\eta^2`$/$`\omega^2`$ notices to
+  parametric tests; validated missing variable names before subsetting;
+  prevented spurious BF/seed captions on zero-change pairs; fixed ggpubr
+  paired line plots, validation, title, and responsive plot sizing.
+- **`jjdotplotstats`**: Eliminated
+  [`exp()`](https://rdrr.io/r/base/Log.html) overflow to `NA` on large
+  Bayesian ANOVA Bayes factors by reading `@bayesFactor$bf[1]` directly
+  in log space; fixed Kruskal-Wallis BCa bootstrap to stratify resamples
+  by group and guard negative bias-correction bounds; honored the jamovi
+  color palette when Original Theme is off; fixed 2D multi-panel canvas
+  sizing.
+- **`jjdotchart`**: Fixed an erroneous Jacobian factor (`1 / (1 - r^2)`)
+  in the nonparametric rank-biserial confidence interval formula (which
+  inflated CIs near $`|r| \to 1`$); formatted tiny p-values in
+  scientific notation with `<` threshold handling; guarded `h < 2`
+  trimmed-mean CIs; added log-scale
+  [`BayesFactor::ttestBF`](https://rdrr.io/pkg/BayesFactor/man/ttestBF.html)
+  overflow protection; clarified inverse-variance vs equal-weight
+  summaries and 2D grouped canvas sizing.
+- **`jjscatterstats`**: Synchronized per-stratum random seeds and factor
+  ordering between single and grouped robust/Bayesian panels; extended
+  exact log-space permutation p-values for tied perfect Spearman
+  correlations to any sample size; aligned Bayesian clinical summaries
+  with both $`\log_e(\mathrm{BF}_{01})`$ and HDI exclusion of zero;
+  guarded zero-variance Winsorized collapse; respected user-chosen
+  confidence levels in significance wording and fixed grouped loess
+  overlays.
+- **`jjcorrmat`**: Added seeded percentile bootstrap confidence
+  intervals for robust (20% Winsorized Pearson) correlations in both
+  zero-order and partial modes; computed exact permutation Spearman
+  p-values for tied perfect correlations and marked boundary $`|r| = 1`$
+  intervals as `NA`; fixed false pairwise missing-data warnings and
+  minimum pairwise `effective_n` reporting; corrected the Bayesian prior
+  description (`shifted Beta(1.414, 1.414), rscale = 0.707`); aligned
+  strict `p < siglevel` cross-out boundary; guarded Winsorized collapse
+  and per-group partial fallback tracking.
+- **`jjbarstats` & `jjpiestats`**: Preserved `theme_pie()` blank
+  grids/axes under jamovi themes in `jjpiestats`; aligned test-name
+  labels with Fisher exact swaps across all panels; allowed valid 2x2
+  paired tables with a zero row or column (union of levels = 2); fixed
+  double-operator `p_Fisher = < 0.001` formatting; prioritized Bayesian
+  mode over McNemar 2x2 rejection; extended discrete palettes cleanly
+  beyond 8–9 categories; expanded clinical interpretation guides to
+  branch cleanly across Bayesian, McNemar (Cohen’s $`g`$), 1-way
+  (Pearson’s $`C`$), and 2-way (Cramér’s $`V`$) analyses; aligned
+  `jjpiestats` `biomarker` preset to parametric.
+- **`statsplot2`**: Fixed grouped dispatch so
+  `repeated_continuous_continuous` and `repeated_continuous_factor` no
+  longer draw invalid violin plots; improved long-format repeated
+  categorical reshaping (ignoring `NA` subject IDs, checking variation
+  across all timepoints, supporting 2+ timepoints in alluvial plots);
+  swapped dependent/group roles cleanly in
+  `independent_continuous_factor` summaries; prevented seed captions on
+  non-statistical fallback plots; checked contingency expected counts
+  across split strata.
+- **`raincloud`**: Upgraded variance homogeneity diagnostics from
+  normality-sensitive Bartlett’s test to median-centered Brown-Forsythe
+  / Levene’s test (routing zero-variance groups safely under `auto`);
+  interpolated `ggprism` palettes cleanly when group count exceeds
+  palette size; rendered distinct outlined outlier markers aligned to
+  dodge positions; disclosed Samuelson’s inequality ($`n \le 10`$) for
+  Z-score outlier detection; made report phrasing locale-independent.
+- **`advancedraincloud`**: Fixed
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  column-name shadowing; fixed 2-level change-score follow-up selection
+  regardless of alphabetical factor order; used exact `log(y)` when all
+  values are strictly positive (applying a `+0.01` offset only when
+  zeros are present, consistently across plot, change scores, cutoffs,
+  reference range, and Methods text); fixed MCID bands to
+  $`\pm \text{MCID}`$ and log-scale CV lower bounds; aligned `ggrain`
+  flanking boxplot positioning, legend labels, and fallback longitudinal
+  lines.
+- **`jjridges`**: Wired `showAboutPanel` and `showAssumptions`
+  visibility properly; bounded per-ridge mean/median indicators to
+  individual ridge baselines; interpolated Brewer palettes for many
+  groups; wrapped pairwise tests in
+  [`tryCatch()`](https://rdrr.io/r/base/conditions.html) and sanitized
+  non-finite Hodges-Lehmann confidence bounds; guarded
+  [`bw.SJ()`](https://rdrr.io/r/stats/bandwidth.html) fallback
+  reporting.
+- **`hullplot`**: Fixed
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  column-name shadowing; prevented jamovi discrete scales from
+  overriding custom `color_palette` in jamovi theme mode; gated
+  confidence ellipses on both $`n \ge 4`$ and non-singular 2D
+  covariance; fixed `discrim_index` to df-weighted pooled within-group
+  SD excluding $`n < 2`$ groups; added backend option-range validation
+  and excessive hull-expansion notice.
+- **`jjsegmentedtotalbar`**: Fixed horizontal faceted
+  `scales = "free_y"` and axis-title restoration under `bbc_style`;
+  ranked `Most Variable Segment` by across-category percentage SD
+  (preventing CV saturation on rare segments); reported all tied maximal
+  Haberman standardized residuals with Bonferroni threshold checks;
+  fixed Fisher’s exact cell formatting and added CMH failure /
+  opposing-OR heterogeneity warnings.
+- **`jwaffle`**: Normalized empty string option values cleanly; required
+  at least two positive-count categories; evaluated sample-size and
+  rare-category notices per facet panel; preserved factor-level order in
+  summaries; wrapped multi-panel facets into balanced 2D grids; bounded
+  `rows` to `<= 50` and prevented duplicated legacy warning output.
+- **`linechart`**: Added `Date`/`POSIXt` X-axis support (for R date
+  columns; a jamovi text column of dates is treated as categorical)
+  across cleaning, trendlines, correlations, and reference lines;
+  rejected duplicate variable roles; fitted group-interaction models
+  when `groupby` is active; rendered pointwise mean ± 95% $`t`$-CI
+  ribbons for repeated categorical X values
+  (`confidence = TRUE, smooth = FALSE`); guarded sparse/categorical
+  smoothers with clean fallbacks and added pooled-slope caveats.
+- **`lollipop`**: Added finite validation for `baseline` and
+  `colorThreshold`; scaled tie and threshold tolerances to data
+  magnitude (preventing false ties on small-scale biomarkers); gated
+  log-scale outlier suggestions on strictly positive data; fixed
+  `aggregation = "sum"` spread and mean-line disclosures; stabilized
+  sorting of duplicate groups when `aggregation = "none"`; honored
+  jamovi’s host `ggtheme` under `theme = "default"`.
+- **`jjarcdiagram`**: Fixed a predecessor-DAG cycle bug in
+  `.exactWeightedBetweenness()` by skipping settled nodes and tightening
+  relative tolerance (`1e-14`), aligning the extreme dynamic-range
+  warning to `> 1e12`; guarded all-missing `group` columns from crashing
+  [`legend()`](https://rdrr.io/r/graphics/legend.html); excluded removed
+  self-loops before node-group majority voting; clarified Distance-mode
+  summed-distance vs unweighted-connection hub reporting; reversed
+  vertical layout ordering to read top-to-bottom and expanded margins
+  dynamically for long labels.
+
+### Prior 1.1.6 architecture, stability & metadata updates
+
+- **Statistical corrections**: Use the tied margins for exact
+  small-sample perfect Spearman p-values; keep unestimable correlation
+  cells missing; make weighted network betweenness independent of
+  distance units.
+
+- **Column-name safety and missing data**: Use fixed isolated donut
+  aesthetics and collision-free working columns. Exclude genuine missing
+  factor codes while preserving literal `NA` labels and factor metadata.
+
+- **Validation and controls**: Reject configured fatal inputs, preserve
+  restart conditions, and make manual edits leave clinical presets.
+  Methods and log-scale guidance now describe the operations actually
+  performed.
+
+- **Results presentation**: Advanced raincloud computed results use six
+  native numeric tables. Hull, pie and ridge educational/report panels
+  have explicit opt-in controls; targeted help and ridge translation
+  strings are corrected.
+
+- **Restart handling**: Preserve jamovi restart signals in ridge
+  statistics, arc diagrams, and pie renderers instead of displaying them
+  as calculation errors.
+
+- **Bar charts, histograms, pie charts, and correlation matrices**:
+  Bound main, split, and optional image dimensions to 4096 pixels per
+  side, including large variable selections; missing or unused split
+  levels no longer inflate the requested canvas.
+
+- **Raincloud**: Give a clear error when the dependent variable is
+  reused for grouping, faceting, or color. Reuse among the categorical
+  roles remains supported.
+
+- **Scatter plot**: Use consistent American spelling in the
+  invalid-color warning.
+
+- **`jjdotchart`, `jjdotplotstats`**: Plots now export cleanly without
+  running the analysis first by reading their validated render inputs
+  (including statistical subtitles and Bayes-factor captions) from
+  `image$state`.
+
+- **`jjridges`, `linechart`, `advancedraincloud`, `raincloud`,
+  `hullplot`**: Switched all five plots to jamovi’s data-driven render
+  route (`requiresData: true`), removing the serialised `ggplot` object
+  from `jjridges` plot state and raw data rows from `linechart`,
+  `advancedraincloud`, `raincloud`, and `hullplot` plot state so saved
+  `.omv` files stay compact and remain compatible across `ggplot2`
+  upgrades.
+
+- **`jjhistostats` (breaking option rename for saved `.omv` files)**:
+  Renamed the three dotted options `test.value`, `conf.level`, and
+  `bf.message` to `testValue`, `confLevel`, and `bfMessage`, removing
+  the JavaScript bracket-lookup workarounds and enabling UI gating on
+  Bayes prior scale (`bfprior`).
+
+- **`linechart`**: Fixed the visibility expression error
+  (`xvar && yvar`), and scaffolded the four fixed correlation summary
+  rows (Pearson Correlation, R-squared, Regression Slope, Copy-Ready
+  Summary) during `.init()` to avoid table reflow on update.
+
+- **`lollipop`**: Marked optional `highlight` with `allowNone: true` so
+  the jamovi UI leaves it unselected until highlighting is enabled,
+  added explicit `clearWith` dependencies to the Data Summary table so
+  visual tweaks no longer blank it, and replaced failure-path output
+  hiding and swallowed errors with
+  [`jmvcore::reject()`](https://rdrr.io/pkg/jmvcore/man/reject.html).
+
+- **Translations & UI polish**: Replaced spliced translation fragments
+  in `jjarcdiagram` and `jjpiestats` with complete sentences; aligned
+  `jjscatterstats` variable box labels to Title Case; grouped
+  `raincloud` statistical controls inside their section headers; cleaned
+  `jjridges` description formatting and bandwidth label.
+
+- **`jjridges`**: An invalid selection (no data, one group, a
+  non-numeric X, an out-of-range scale) now puts the analysis in
+  jamovi’s error state with its message, instead of completing with an
+  error notice and hidden outputs. Notice titles are now translatable.
+
+- **`advancedraincloud`**: When the raincloud layer cannot be drawn, or
+  the trial-arm or time-point labels do not match the number of groups,
+  the plot now says so in its caption; these fallbacks were previously
+  silent.
+
+- **`jwaffle`**: A validation error is shown once, as the analysis
+  error, rather than also being repeated in the instructions panel.
+
+- **`jjbarstats`, `jjsegmentedtotalbar`**: Three error messages are now
+  translatable.
+
+- **`statsplot2`**: Changing an option while a plot is being built now
+  restarts the analysis with the new settings, instead of possibly
+  finishing with a simpler fallback plot of the old ones. Two
+  unreachable “package not installed” checks were removed; the packages
+  are always installed with the module, and a missing one is still
+  reported up front.
+
+- **Dependencies & citations**: Require `ggstatsplot (>= 1.0.0)` for its
+  explicit subject-ID and palette APIs, with its effective prerequisite
+  `R (>= 4.3.0)`. Dropped the redundant `gastonstat/arcdiagram` entry
+  from `Remotes:` (arcdiagram helpers are vendored), and added a URL to
+  the `jeffreys1961` reference.
+
+- **Citation metadata**: Identify jjstatsplot in the citation title,
+  repository, website, and description. The umbrella ClinicoPath project
+  and its archive identifiers remain credited as a separate reference.
+
+This release also makes resampled and Bayesian results reproducible and
+shows the seed behind them on the plot. Hull Plot no longer depends on
+two optional libraries, and several option controls that never switched
+on or off now work.
+
+### Changed – results that may differ from an earlier run
+
+- **`jjbarstats`, `jjpiestats`: Bayesian results are now reproducible.**
+  These two analyses had no random seed. A Bayesian contingency test, or
+  the Bayes-factor caption of a frequentist test, could give slightly
+  different numbers each time the same analysis ran. Both now use a
+  fixed seed (default 20250101). An earlier run will not be matched
+  exactly, but results no longer change between identical runs.
+
+- **`hullplot`: concave hulls no longer depend on V8 and concaveman.**
+  On most installations these libraries loaded and concave hulls were
+  already drawn, so those plots do not change. Where they failed to
+  load, the plot quietly fell back to convex hulls, said so only in an
+  INFO notice and the caption, and ignored the Hull Concavity and Hull
+  Boundary Expansion settings. Hulls are now computed by ggforce itself
+  (version 0.5.0 or later), so that fallback is gone.
+
+### Added – a Random seed option, and the seed on the plot
+
+- **New “Random seed” option** (default 20250101) in `jjbarstats`,
+  `jjbetweenstats`, `jjhistostats`, `jjpiestats`, `jjridges`,
+  `jjscatterstats` and `jjwithinstats`. `jjbetweenstats`,
+  `jjhistostats`, `jjridges`, `jjscatterstats` and `jjwithinstats`
+  already used this seed internally, so their default results are
+  unchanged. Try a different seed to check that a borderline interval or
+  Bayes factor does not depend on one particular resample.
+
+- **The plot caption reads “Random seed: N” whenever the seed affected
+  the numbers shown.** That covers robust and Bayesian tests, the
+  nonparametric effect-size interval for three or more independent
+  groups, and the Bayes-factor caption of a parametric test. When both
+  appear, the seed line sits under the Bayes-factor caption. The same
+  line now appears in `jjdotplotstats`, `statsplot2`, and in `jjcorrmat`
+  with robust or Bayesian correlations (on the plot and under the
+  table). In `jjdotchart` it appears on every chart and under the
+  summary table for consistency (Parametric uses Student-$`t`$
+  intervals, Robust uses Yuen trimmed-mean intervals, and Nonparametric
+  / Bayesian use seeded resampling).
+
+### Fixed – option controls that did not respond
+
+- **`jjarcdiagram`:** “Descending order” could not be ticked. It now
+  works whenever a node order is chosen.
+- **`jjsegmentedtotalbar`:** “Value labels” for the Flerlage chart could
+  not be ticked, and the other Flerlage controls (label size, label
+  colour, background transparency and colour) never greyed out. They are
+  now active only for the Flerlage chart.
+- **`jjridges`:** Bandwidth method, Custom bandwidth, Histogram bin
+  width, Ridge transparency, Custom colors and the gradient colours were
+  always active. Each is now active only when it applies (for example,
+  bin width only for Histogram Ridges).
+- **`jjhistostats`:** the Confidence level box broke every
+  enable/disable rule and automatic adjustment that came after it in the
+  panel. It is fixed, so Test direction, Trim proportion, the ggpubr
+  sub-options and the bin-width and digits limits behave as intended.
+  “Plot subtitle” is greyed out while Statistical results is on.
+  Choosing a bin fill colour suggests a matching centrality-line colour
+  again.
+- **`jjsegmentedtotalbar`:** the detailed statistics table always lists
+  its seven rows. If a run stops early, the old values are cleared
+  rather than left from the previous run.
+
+### Documentation and packaging
+
+- **`hullplot`:** the Hull Boundary Expansion help now warns that values
+  below about 0.01 can trim hulls. ggforce rounds hull corners with a
+  fixed 2.5 mm radius, so points on the edge can fall outside the
+  outline.
+- The citation file now gives the licence as GPL-2.0-or-later. The
+  module has a new icon, and V8 and concaveman are no longer installed
+  with it. Reference lists and the README were also updated.
+
+### Text and repository
+
+- **American spelling throughout** (analyzed, color, center, behavior,
+  labeled, favor).
+- **Repository:** a personal settings file is no longer tracked.
+
+## jjstatsplot 1.0.81 (2026-09-09)
+
+This release follows a review of most analyses. Several fixes change
+numbers, labels or warnings you may already be quoting, so read
+**Changed** before re-running a saved project. Some analyses also have
+new defaults (theme, palette, aggregation), so saved charts may look
+different.
+
+### Changed – results that may differ in saved analyses
+
+- **`jjridges`: parametric tests no longer switch quietly to Wilcoxon.**
+  When a normality or variance check failed, a comparison was silently
+  re-run as a Wilcoxon test. Welch’s t is now always reported, and one
+  notice lists the comparisons that failed a check. p-values and
+  intervals change for those comparisons. Two groups that are each
+  constant but differ now get a Wilcoxon result instead of an empty row.
+- **`jjpiestats`: paired data with fewer than 25 discordant pairs now
+  shows an exact p-value.** McNemar’s chi-square is unreliable with few
+  discordant pairs, so the subtitle now shows the exact binomial test on
+  those pairs. Example: 206 pairs with 6 discordant gave p = 0.10 before
+  and gives exact p = 0.22 now. A strong warning explains the switch.
+- **`jjpiestats`: option changes now reach the charts.** An internal
+  cache had kept the first run’s decimal places and test type. The pie
+  colours really use Dark2 now; before, the setting was ignored and
+  charts fell back to the gdoc palette.
+- **`jjbarstats`: paired requests no longer fall back silently.** A
+  McNemar request on a table that is not 2x2, or with fewer than 10
+  pairs, used to run an unpaired chi-squared without saying so. It now
+  stops with an error. Zero discordant pairs is also an error (report
+  the agreement instead). Fewer than 25 discordant pairs gives a strong
+  warning. The test is labelled as McNemar *without* continuity
+  correction, which is why it does not match base R’s default (0.26 vs
+  0.11 on the example data).
+- **`jjbarstats`: Cramér’s V cut-offs are scaled to the table size.**
+  For a 3x3 table they are 0.07, 0.21 and 0.35, so V = 0.19 now reads
+  close to “medium”, not “small”. New default colour palette Dark2
+  (choose gdoc for the old look).
+- **`jjsegmentedtotalbar`: the chi-square test no longer applies Yates’
+  correction**, so p-values for 2x2 tables change. Empty rows and
+  columns are dropped. Standardized residuals are now signed (they were
+  shown as absolute values). With a facet variable the counts are
+  pooled, and the note says so.
+- **`statsplot2`: a robust or nonparametric choice now applies to the
+  split-by panels.** They were silently parametric. Split violin panels
+  use Holm adjustment instead of Bonferroni, like the unsplit figure. A
+  categorical outcome with a continuous “group” now gets a between-group
+  comparison, instead of a test of each category’s mean against 0.
+  Long-format repeated continuous data now need a Subject ID, so saved
+  analyses without one stop with an error.
+- **`jjwithinstats`: the publication (ggpubr) plot now shows the same
+  paired test as the main plot.** It printed a between-subjects p-value
+  that ignored the pairing: “Anova, p = 0.13” under a main panel
+  reporting p = 1.6e-05. “Robust” also fell back to a paired t-test
+  there (p = 0.35 beside Yuen’s p = 0.025).
+- **`jjscatterstats`: the extra panels now run the test you chose.**
+  “Robust” used to fall back to Spearman and “Bayesian” to Pearson (for
+  example, robust rho 0.627 is now Winsorized r 0.589). A shape variable
+  with more than 6 levels used to drop points silently (7 levels drew
+  103 of 120 points). The shape mapping is now skipped with a warning.
+  New analyses show the statistical results in the subtitle by default.
+  Plots follow jamovi’s theme instead of a fixed black-and-white one.
+- **`raincloud`: the “Modified Z-Score” outlier method now uses the
+  unscaled MAD, as the method requires.** The old formula scaled it
+  twice, so a point was flagged only beyond about 7.7 raw MADs from the
+  median. The cut-off is now about 5.2, so more outliers are flagged.
+  Skewness and kurtosis now use the population SD (about 8% and 11%
+  higher at n = 20), and a constant group shows an empty cell instead of
+  0 or 3.
+- **`advancedraincloud`:** the Hedges’ g interval is slightly narrower
+  (its standard error now gets the same small-sample correction as g),
+  and Glass’s delta uses a delta-method standard error. Repeated subject
+  IDs now block the independent-group tests and point you to
+  `jjwithinstats`. Subjects with a zero baseline leave the responder
+  denominator (“x / n evaluable”).
+- **`lollipop`: new analyses average repeated rows per group** (Data
+  aggregation now defaults to Mean). A horizontal “Descending” sort puts
+  the largest value at the top (it was upside down). The highest and
+  lowest group are read from the plotted values, not always from group
+  means. The “consider log transformation” advice now uses Tukey’s
+  far-out rule; before, it fired for any large, clean sample (n above
+  about 130).
+- **`jwaffle`: with a Counts variable, sample size and rare-category
+  notices count cases, not rows.** A 1,000-patient study used to read
+  “n=3”. Ties for the largest category are named.
+- **`jjarcdiagram`:** network density can no longer exceed 1. In
+  distance mode, the node with the largest summed distance is called the
+  most peripheral, not “the most highly connected hub”.
+- **`hullplot`:** the group-separation sentence now judges the closest
+  pair of groups, measured on each axis’s own scale. Before, it averaged
+  all pairs, so two overlapping groups next to a distant third were
+  called “well-separated”.
+- **`jjhistostats`:** the histogram follows jamovi’s plot theme by
+  default. Tick the new “Original ggstatsplot theme” for the old look.
+  Infinite values are treated as missing.
+
+### Added
+
+- **`jjhistostats`:** “Test direction” (two-sided by default), “Trim
+  proportion” for the robust test (default 0.2) and “Bayes prior scale”
+  (default 0.707). The defaults match the values used before. New
+  warnings: a parametric test on a variable that fails Shapiro-Wilk, and
+  how many rows were dropped for missing values (for example “n = 83 of
+  120”).
+- **`jjdotplotstats`:** “Pairwise Comparisons” and “Multiple Comparison
+  Adjustment” are now visible options. The defaults, significant pairs
+  and Holm, are what was already drawn. New “Random seed” (default 42):
+  the robust and nonparametric effect-size intervals used to change
+  between runs. New “Assumptions and interpretation” panel.
+- **`statsplot2`:** “Subject ID (Repeated Continuous Outcomes)”, “Treat
+  all numeric variables as continuous” and an opt-in “Result sentence”.
+  The explanation panel is now opt-in (it was always shown). The
+  existing “Random seed” now also fixes robust and Bayesian statistics.
+- **`jjcorrmat`:** Bayesian correlations show their interval under
+  “Credible interval” columns. A “Bayesian seed” option is added, and
+  its default matches the seed used before. A strong warning appears
+  when no p-value adjustment is chosen (15 variables mean 105 tests).
+- **`jjdotchart`:** a “Random seed” option, whose default matches the
+  seed used before. Warnings for groups with fewer than 3 observations
+  or sizes differing 10-fold, and a warning when the Wilcoxon p-value is
+  a normal approximation (at 10 groups: 0.0528 reported, 0.0488 exact).
+- **`linechart`:** the correlation table gains 95% confidence intervals
+  and p-values. The ANOVA row shows its degrees of freedom. A
+  constant-variance check is added to the assumptions.
+- **`advancedraincloud`:** “Show Clinical Cutoff” and “Show Reference
+  Range” checkboxes. A cutoff at zero can now be drawn.
+- **`jjcorrmat`, `statsplot2`:** an “Original ggstatsplot theme”
+  checkbox.
+
+### Removed – options that did nothing
+
+- **`jjbarstats`:** the pairwise comparison options never ran a test,
+  yet the text claimed “pairwise comparisons with holm correction”. The
+  per-bar p-values were never adjusted: Holm, none and Bonferroni all
+  printed 0.03, 0.03 and 2.4e-04, where Holm should give 0.052, 0.052
+  and 7e-04. The text now says they are unadjusted. “Exclude missing” is
+  also gone, because both settings already dropped incomplete rows. Test
+  type is now Frequentist or Bayesian; the old Nonparametric and Robust
+  choices ran the same chi-squared, so results do not change.
+- **`jjdotchart`:** “Bayes factor interpretation” had an effect only
+  under the parametric test, where it was greyed out, and there it
+  replaced the caption naming the reference line. Saved analyses with it
+  ticked now show that caption again. Choose Statistical Test = Bayesian
+  for a Bayes factor.
+- **`jjridges`:** “Plot DPI” had no effect. Set the resolution when
+  saving the image.
+
+### Fixed
+
+- **`jjbarstats`, `jjridges`:** clinical presets now tick the checkboxes
+  they change. Before, a preset could change the test behind your
+  p-values while the controls stayed unticked.
+- **`jjbarstats`, `jjarcdiagram`, `hullplot`:** plots and panels refresh
+  when their inputs change. Before, the balloon plot or results from an
+  earlier variable choice could stay on screen.
+- **`jjridges`:** the summary and test tables no longer gain a full set
+  of extra rows on every re-run. “Legend position: none” is respected.
+- **`jjarcdiagram`:** a warning for disconnected networks, and for
+  undirected data that contain both A-\>B and B-\>A rows.
+- **`jjbetweenstats`:** “Bayes factor message” now works for a
+  parametric two-group comparison, and says when no Bayes factor exists.
+  Editing a cell in the spreadsheet now refreshes the results. New
+  notes: the pairwise brackets always use Games-Howell, even with “Equal
+  variances” ticked, and the nonparametric p-value is a normal
+  approximation (0.0045 vs the exact 0.0040 at n = 25/40).
+- **`jjdotplotstats`:** “Bayes factor caption” now draws for a
+  parametric two-group comparison instead of nothing. Choosing no
+  pairwise adjustment shows a warning (4 groups mean 6 comparisons,
+  about a 26% chance of at least one false positive).
+- **`jjwithinstats`:** “Explanations” is off by default. The explanation
+  text names the test actually run, and a failed data preparation no
+  longer reports “Ready for analysis”.
+- **`jjscatterstats`, `jjdotplotstats`:** plot titles show variable
+  names instead of the literal text “{group}”. The `jjscatterstats`
+  ggpubr panels use the Title and axis labels you set.
+- **`linechart`:** the “Clinical (Colorblind Safe)” palette was renamed
+  “Clinical (tab10)”, because it puts red next to green. Colorblind safe
+  (Okabe-Ito) is the colour-blind safe choice.
+- **`hullplot`:** the concavity range is now 1-20. It was 0-2, so hulls
+  could not approach a convex outline, and values below 1 acted like 1.
+  “Add confidence ellipses” is renamed “95% data ellipses”, because they
+  show spread, not uncertainty of the means. Errors and warnings appear
+  above the plot.
+- **`jjpiestats`, `jjbarstats`:** summaries and reports name the test
+  actually shown (McNemar, Fisher or Pearson). `jjpiestats` no longer
+  says that all assumptions “appear to be met”; it says no issue was
+  detected by its limited checks.
+
+### Documentation
+
+- Help pages added for ten datasets that already shipped with the
+  module, including the `histopathology` and `hullplot_*` sets. Many
+  option labels were reworded to say what they do.
+- R console only: the unused exports `bootstrapIDI`,
+  `clinicopath_startup_message` and `raw_to_prob` were removed.
+
+## jjstatsplot 1.0.6.03 (2026-08-22)
+
+This release corrects interpretation text that misstated what a
+significance test and a normality test can tell you, and stops
+third-party package notices appearing in the results pane.
+
+### Fixed – statements that were not true
+
+- **`jjhistostats`: a non-significant normality test no longer
+  establishes normality.** The interpretation panel read *“Normal
+  distribution allows use of parametric statistics”* whenever the
+  Shapiro-Wilk test failed to reject. Failing to reject is absence of
+  evidence against normality, not evidence of it – and at small n the
+  test has little power to detect a departure. The panel now reports
+  that no departure was detected, says parametric methods are reasonable
+  on that basis, and states explicitly that this does not establish the
+  distribution is normal, particularly at small n or when the test could
+  not be run. The symmetry line carries the matching caveat that
+  symmetry alone does not rule out bimodality or heavy tails.
+
+- **`jjpiestats`: the description of what a significance test does is
+  corrected.** The guidance stated that statistical tests determine
+  whether observed differences are “likely due to chance”, which inverts
+  what the test computes.
+
+- **`linechart`: statistical significance is no longer presented as
+  clinical importance.** A clause asserting clinical relevance was
+  appended whenever p \< 0.05, and any R-squared at or above 0.5 was
+  labelled “clinically meaningful”. Both now describe the measured
+  quantity and leave the judgement of importance, which depends on the
+  outcome and not on the statistic, to the reader.
+
+- **`jjbarstats`, `jjbetweenstats`, `jjcorrmat`, `jjsegmentedtotalbar`,
+  `statsplot2`:** non-significant results are no longer reported as
+  showing no difference or no association, and effect-size adjectives no
+  longer carry an implied clinical verdict.
+
+### Changed – results no longer give clinical advice
+
+- Text ruling on clinical relevance or recommending action has been
+  replaced by description of what was computed. Guidance about running
+  the analysis – sample size, which test applies, assumption checks – is
+  unchanged and remains.
+
+### Fixed – output hygiene
+
+- **R package chatter no longer appears in Analysis Notes.** jamovi
+  surfaces [`message()`](https://rdrr.io/r/base/message.html) and
+  [`warning()`](https://rdrr.io/r/base/warning.html) conditions to the
+  user, so notices from plotting and statistics packages leaked into
+  results. Third-party calls are now wrapped so package chatter and
+  deprecation notices are suppressed, while substantive warnings still
+  reach you.
+
+- **A malformed reference no longer prevents results from rendering.** A
+  citation with an empty publication year caused a serialization failure
+  that produced no output at all, with an error mentioning `serialize`
+  rather than anything about the analysis. All references now carry a
+  year.
+
 ## jjstatsplot 1.0.52 (2026-08-13)
 
 A pre-release. The version carries a two-digit patch, so the release
@@ -68,8 +776,8 @@ project.
   convention. Negative and zero weights previously aborted the analysis
   with a raw C-level igraph error and are now rejected with an
   explanation.
-- **Numbers were printed at full precision throughout the module.**
-  `@import jmvcore` places jmvcore’s own
+- **Numbers were printed at full precision throughout the
+  module.**`@import jmvcore` places jmvcore’s own
   [`format()`](https://rdrr.io/r/base/format.html) - a string-template
   helper that ignores `digits`, `big.mark` and friends - ahead of
   [`base::format()`](https://rdrr.io/r/base/format.html) for the whole
@@ -90,8 +798,8 @@ project.
 
 ### Fixed
 
-- **Line Chart crashed on infinite values.**
-  [`complete.cases()`](https://rdrr.io/r/stats/complete.cases.html)
+- **Line Chart crashed on infinite
+  values.**[`complete.cases()`](https://rdrr.io/r/stats/complete.cases.html)
   keeps `Inf`, which reached `var(y) == 0`, where `NaN == 0` is `NA` and
   `if (NA)` aborted the run with “missing value where TRUE/FALSE
   needed”. Non-finite rows are now excluded and the exclusion disclosed.
@@ -112,8 +820,8 @@ project.
 - **Generated syntax was invalid for awkward column names.** Pie Charts
   emitted `dep = Tumor Grade ("high")` unquoted; variable names are now
   escaped.
-- **Two shipped datasets could not be loaded by name.**
-  `statsplot2_repeated.rda` held an object called
+- **Two shipped datasets could not be loaded by
+  name.**`statsplot2_repeated.rda` held an object called
   `repeated_measures_data` and `statsplot2_clinical.rda` held
   `clinical_trial_data`, so `data(statsplot2_repeated)` succeeded and
   the object still did not exist. Fixed, along with 29 others across the
@@ -121,7 +829,7 @@ project.
 
 ### Documentation
 
-Vignettes are **pkgdown articles only** — `vignettes/` is in
+Vignettes are **pkgdown articles only** – `vignettes/` is in
 `.Rbuildignore`, so they are not built by `R CMD build`. The
 `%\Vignette*` directives and `vignette:` front-matter blocks have been
 removed from 17 files accordingly; four of them declared a
@@ -133,13 +841,13 @@ removed from 17 files accordingly; four of them declared a
 - **`jjridges` documentation rewritten from scratch.** It had been
   written against the option names of `jjridgestats` (`dep`, `group`,
   `plotStyle`, `scaling`, `colorscheme`, `mytitle`), none of which exist
-  in `jjridges` — every example on the page failed. The replacement
+  in `jjridges` – every example on the page failed. The replacement
   documents the real API, including the `x_var` (continuous) / `y_var`
   (grouping) split that is the reverse of what a box plot uses.
 - **Upstream ggstatsplot argument names removed from 14 articles.**
   Examples used `type`, `title`, `subtitle`, `xlab`, `ylab`,
-  `pairwise.comparisons`, `conf.level`, `x`, `y`, `id` and `paired` —
-  the names of the *wrapped* functions, not of these wrappers — so
+  `pairwise.comparisons`, `conf.level`, `x`, `y`, `id` and `paired` –
+  the names of the *wrapped* functions, not of these wrappers – so
   copying them into R failed. They now use `typestatistics`, `mytitle`,
   `xtitle`, `ytitle`, `pairwisecomparisons`, `conflevel`, `dep`/`group`
   and `dep1`/`dep2`. The mapping was applied per function:
@@ -149,18 +857,18 @@ removed from 17 files accordingly; four of them declared a
   rather than renamed.
 - The Line Chart article uses `showRefline = TRUE` in every
   reference-line example.
-- Articles for analyses still in development — `bbcplots`,
+- Articles for analyses still in development – `bbcplots`,
   `advancedbarplot`, `economistplots`, `jsjplot`, `jjtreemap`,
-  `basegraphics` — each carry a notice saying so.
+  `basegraphics` – each carry a notice saying so.
 
 #### Articles removed or relocated
 
 | Article | Action |
 |----|----|
-| `jjridgestats` | **Removed** — superseded by [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md). Not drop-in replacements. |
+| `jjridgestats` | **Removed** – superseded by [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md). Not drop-in replacements. |
 | `jjriverplot` | **Moved to ClinicoPathDescriptives**, where the analysis lives as `riverplot()` (13 of 14 documented arguments match). |
 | `advancedtree` | **Moved to meddecide**, where the analysis lives as `treeadvanced()`. The article documents more options than are implemented; the notice lists which. |
-| `jjsankeyfier`, `jjstreamgraph` | **Removed** — no analysis of either name exists in any module. |
+| `jjsankeyfier`, `jjstreamgraph` | **Removed** – no analysis of either name exists in any module. |
 
 - `31-jjscatterstats-comprehensive.Rmd` was a single line of escaped
   text (literal `\n` and `\"` throughout) and could not render at all.
@@ -173,9 +881,9 @@ removed from 17 files accordingly; four of them declared a
   expression routing: the expression was handed back as a raw (truthy)
   string, so an empty aesthetics plot sat under every analysis. Now
   `(colorvar || sizevar || shapevar || alphavar || labelvar)`. A sweep
-  of all 19 shipped analyses found one more instance —
+  of all 19 shipped analyses found one more instance –
   `enable: (!resultssubtitle)` in `jjhistostats.u.yaml`, which left that
-  box permanently enabled — also fixed.
+  box permanently enabled – also fixed.
 - Five analyses have no dedicated vignette yet: `hullplot`,
   `jjdotchart`, `jjsegmentedtotalbar`, `raincloud` and `statsplot2`.
   Their option lists are documented in the new What’s New vignette.
@@ -185,20 +893,20 @@ removed from 17 files accordingly; four of them declared a
 ### Note
 
 - **No shipped analysis changed in this release.** Between 1.0.2 and
-  1.0.4 every file belonging to the eighteen analyses distributed here —
+  1.0.4 every file belonging to the eighteen analyses distributed here –
   the ggstatsplot wrappers and the related plotting analyses
   (`advancedraincloud`, `hullplot`, `jjarcdiagram`, `jjbarstats`,
   `jjbetweenstats`, `jjcorrmat`, `jjdotplotstats`, `jjhistostats`,
   `jjpiestats`, `jjridges`, `jjscatterstats`, `jjsegmentedtotalbar`,
   `jjwithinstats`, `jwaffle`, `linechart`, `lollipop`, `raincloud`,
-  `statsplot2`) — was touched only by the version string. No backend
+  `statsplot2`) – was touched only by the version string. No backend
   (`.b.R`) file, no option (`.a.yaml`), results (`.r.yaml`) or interface
   (`.u.yaml`) definition was modified. Nothing a user can observe in the
   jamovi GUI or from the R wrappers differs from 1.0.2; no statistical
   method, default, plot or output was altered.
 - The pre-release review pass carried out over this window covered the
   diagnostic-decision family (`meddecide`) and the oncology-pathology
-  family (`OncoPath`) — comparison of diagnostic tests, interrater
+  family (`OncoPath`) – comparison of diagnostic tests, interrater
   agreement, swimmer plots, IHC heterogeneity and diagnostic
   meta-analysis. **None of those analyses is shipped by this module**,
   so none of the fixes or the accompanying breaking option changes
@@ -218,7 +926,7 @@ removed from 17 files accordingly; four of them declared a
   been chosen. This is one instance of a defect confirmed across the
   umbrella package (26 `visible:`/`enable:` expressions in 17 `.r.yaml`
   files); it is tracked and not yet fixed here. Interface (`.u.yaml`)
-  conditions are unaffected — those are evaluated by the jamovi
+  conditions are unaffected – those are evaluated by the jamovi
   frontend, which handles `!` correctly.
 - **`jamovi/0000.yaml` advertises five analyses this module does not
   contain.** `basegraphics`, `jjcoefstats`, `jjpubr`, `jjsyndromicplot`
@@ -250,7 +958,7 @@ removed from 17 files accordingly; four of them declared a
   definition, which compiles to a bare parameter in the generated
   wrapper. Calling the analysis from R without one failed with
   `argument "X" is missing, with no default` before the analysis could
-  report its own message — including for plainly optional inputs such as
+  report its own message – including for plainly optional inputs such as
   `jjhistostats(grvar =)`, the “Split By” grouping variable. These now
   default to `NULL`: `advancedraincloud` (`x_var`, `y_var`),
   `jjarcdiagram` (`source`, `target`), `jjbarstats` (`dep`, `group`),
@@ -266,7 +974,7 @@ removed from 17 files accordingly; four of them declared a
   survival-family and diagnostic-decision analyses (`jsurvival`,
   `meddecide`) and a package-wide
   [`format()`](https://rdrr.io/r/base/format.html) namespace fix in the
-  umbrella package. **No analysis shipped here was changed** — none of
+  umbrella package. **No analysis shipped here was changed** – none of
   the affected files is distributed to this module.
 
 ### Added
@@ -274,7 +982,7 @@ removed from 17 files accordingly; four of them declared a
 - **Automated GitHub release (`.github/workflows/release.yaml`).** A
   push to the default branch touching `DESCRIPTION` or
   `jamovi/0000.yaml` cross-checks the two version strings, refuses to
-  proceed if they disagree, and — if the tag does not already exist —
+  proceed if they disagree, and – if the tag does not already exist –
   tags `v<version>` and publishes a release whose notes are the matching
   section of this file.
 
@@ -282,8 +990,8 @@ removed from 17 files accordingly; four of them declared a
 
 ### Bug Fixes
 
-- **Fixed a crash on labelled (SPSS/Stata) data.**
-  [`haven::as_factor()`](https://forcats.tidyverse.org/reference/as_factor.html)
+- **Fixed a crash on labelled (SPSS/Stata)
+  data.**[`haven::as_factor()`](https://forcats.tidyverse.org/reference/as_factor.html)
   is used by `jjwithinstats` and `jwaffle`, but `haven` was missing from
   the package `Imports`. Because jamovi installs only a package’s
   `Imports`, those analyses crashed on labelled data on a clean install.
@@ -313,7 +1021,7 @@ minimum jamovi version to 2.7.27.
   - **Arc Diagram** (`jjarcdiagram`)
   - **Bar Charts** (`jjbarstats`)
   - **Pie Charts** (`jjpiestats`)
-  - **Advanced Ridge Plot** (`jjridges`) — replaces the previous
+  - **Advanced Ridge Plot** (`jjridges`) – replaces the previous
     free-form `Notices` (`Html`, always-visible) output
   - **Waffle Charts** (`jwaffle`)
   - **Lollipop Chart** (`lollipop`)
@@ -339,7 +1047,7 @@ minimum jamovi version to 2.7.27.
     interpretation.
   - Guidance and diagnostics are now rendered from `.run()` into
     always-visible elements (via `setContent()`), so they reliably
-    appear and update when options change — fixing content that
+    appear and update when options change – fixing content that
     previously vanished on option-only changes because it was emitted
     only from the memoized `.prepareData()` path.
 
@@ -364,18 +1072,18 @@ minimum jamovi version to 2.7.27.
   sparse), self-loop detection and removal, and edge-aggregation
   reporting.
 - **Housekeeping across modules**: descriptive text and option titles
-  were rewritten to avoid the literal `%` character (e.g. “100%” → “100
-  percent”, “Winsorize (5/95%)” → “Winsorize (5/95 percent)”, “Show CV%
-  Bands” → “Show CV percent Bands”) for compatibility with the
-  notices/preformatted output.
+  were rewritten to avoid the literal `%` character (e.g. “100%” -\>
+  “100 percent”, “Winsorize (5/95%)” -\> “Winsorize (5/95 percent)”,
+  “Show CV% Bands” -\> “Show CV percent Bands”) for compatibility with
+  the notices/preformatted output.
 
 ### Security & Robustness
 
 - **HTML escaping**:
   [`htmltools::htmlEscape()`](https://rstudio.github.io/htmltools/reference/htmlEscape.html)
   is now applied to all user-supplied values interpolated into HTML
-  output — variable names, group and factor labels, baseline-group
-  names, and network node names — across `hullplot`, `jjarcdiagram`,
+  output – variable names, group and factor labels, baseline-group
+  names, and network node names – across `hullplot`, `jjarcdiagram`,
   `jjbarstats`, `jjbetweenstats`, `jjpiestats`, and others, preventing
   HTML/script injection via malicious column names or factor levels.
 - **Safe formula construction**: `jjbarstats` builds its counts formula
@@ -387,8 +1095,7 @@ minimum jamovi version to 2.7.27.
   guards for empty datasets, missing/not-found variables, and
   no-complete-cases conditions across `hullplot`, `jjarcdiagram`,
   `jjbarstats`, and others.
-- **Shared helpers** added to `R/utils.R`:
-  [`.escapeVariableNames()`](https://www.serdarbalci.com/jjstatsplot/reference/dot-escapeVariableNames.md),
+- **Shared helpers** added to `R/utils.R`: `.escapeVariableNames()`,
   `.asSurvivalFormula()` (extends the jmvcore 2.7.27 `asFormula`
   allow-list), `.buildSurvivalFormula()`, and the `%notin%` / `%!in%`
   operators.
@@ -397,7 +1104,7 @@ minimum jamovi version to 2.7.27.
 
 - **Line Chart** (`linechart`): added the missing `naturalSummary`
   results element that the backend calls via `setContent()`, which
-  previously caused an error (community contribution — PR
+  previously caused an error (community contribution – PR
   [\#12](https://github.com/sbalci/ClinicoPathJamoviModule/issues/12) by
   G Chia).
 - **Between-Group Comparisons** (`jjbetweenstats`): fixed
@@ -408,7 +1115,7 @@ minimum jamovi version to 2.7.27.
 - **Histogram** (`jjhistostats`): fixed the conditional visibility of
   the grouped ggpubr plot (`ggpubrPlot2`) to use `!is.null(grvar)`;
   renamed the ggpubr output titles to remove parentheses (e.g. “Density
-  Plot (ggpubr)” → “Density Plot ggpubr”).
+  Plot (ggpubr)” -\> “Density Plot ggpubr”).
 - **Scatter Plot** (`jjscatterstats`): adjusted the grouped-plot
   (`plot2`) visibility condition.
 

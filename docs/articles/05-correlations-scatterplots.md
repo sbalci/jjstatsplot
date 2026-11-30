@@ -1,92 +1,67 @@
 # Exploring Relationships with Scatter Plots
 
-This guide demonstrates how to explore the relationship between two
-continuous variables using a scatter plot.
+This guide demonstrates how to examine bivariate continuous associations
+using `jjscatterstats`.
 
-## The Clinical Scenario
+## Clinical Scenario
 
-A pathologist is studying malignant melanoma and wants to know if there
-is a relationship between the patient's age and the thickness of the
-tumor. The research question is:
+Using the bundled `histopathology` dataset, we examine the correlation
+between two continuous measurements (`MeasurementA` and `MeasurementB`),
+both overall and stratified by study group (`Group`).
 
-> **Is there a statistically significant correlation between patient age
-> and tumor thickness in melanoma?**
+## Step 1: Analysis in jamovi
 
-We will use the `melanoma` dataset, which is included in the `boot`
-package and re-exported by `ClinicoPath`, to investigate this question.
+1.  Load `histopathology` into jamovi.
+2.  From the ribbon, select **JJStatsPlot -\> Continuous vs Continuous
+    -\> Scatter Plot**.
+3.  Assign `MeasurementA` to **X-Axis** (`dep`) and `MeasurementB` to
+    **Y-Axis** (`group`).
+4.  Optionally assign `Group` to **Split By (Optional)** (`grvar`) to
+    evaluate the association separately within each subgroup.
 
-## Step 1: The Analysis in jamovi
+## Step 2: Equivalent R Code
 
-1.  Load the `melanoma` dataset into jamovi.
-2.  From the main analysis ribbon, click on **JJStatsPlot** -\>
-    **Continuous vs Continuous** -\> **Scatter Plot**.
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+\
+`# Overall Pearson correlation with marginal histograms`\
+[`jjscatterstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``"MeasurementA"``,`\
+`  group ``=`` ``"MeasurementB"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  conflevel ``=`` ``0.95``,`\
+`  marginal ``=`` ``TRUE``,`\
+`  resultssubtitle ``=`` ``TRUE``,`\
+`  mytitle ``=`` ``"Measurement A vs Measurement B"``,`\
+`  xtitle ``=`` ``"Measurement A"``,`\
+`  ytitle ``=`` ``"Measurement B"`\
+`)`\
+\
+`# Grouped robust (20% Winsorized) correlation by study group`\
+[`jjscatterstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``"MeasurementA"``,`\
+`  group ``=`` ``"MeasurementB"``,`\
+`  grvar ``=`` ``"Group"``,`\
+`  typestatistics ``=`` ``"robust"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`
 
-------------------------------------------------------------------------
+## Interpreting the Statistical Paradigm
 
-\[Screenshot of the jamovi analysis ribbon showing the path to the
-Scatter Plot.\] \*\*\*
+- **Parametric**: Pearson product-moment correlation $`r`$ with
+  Fisher-$`z`$ confidence interval and OLS regression line.
+- **Nonparametric**: Spearman rank correlation $`\rho`$ (including exact
+  log-space permutation $`p`$-values for tied perfect correlations).
+- **Robust**: 20% Winsorized Pearson correlation, resistant to marginal
+  outliers, with seeded bootstrap confidence intervals synchronized
+  across single and grouped panels.
+- **Bayesian**: Bayesian Pearson correlation reporting
+  $`\log_e(\mathrm{BF}_{01})`$, posterior median $`\hat{\rho}`$, and
+  highest density credible interval (HDI).
 
-3.  In the analysis window:
-    - Move the `age` variable to the **X-axis** box.
-    - Move the `thickness` variable to the **Y-axis** box.
-
-------------------------------------------------------------------------
-
-\[Screenshot of the analysis window showing the variables being
-assigned.\] \*\*\*
-
-## Step 2: The Output Plot
-
-jamovi will generate the following scatter plot, which shows the
-relationship between age and tumor thickness.
-
-``` r
-
-# Load the data
-data("melanoma", package = "boot")
-
-# Create the plot
-jjscatterstats(
-  data = melanoma,
-  dep = "age",
-  group = "thickness",
-  typestatistics = "parametric", # Use Pearson correlation
-  mytitle = "Correlation between Age and Tumor Thickness in Melanoma",
-  xtitle = "Age (years)",
-  ytitle = "Tumor Thickness (mm)"
-)
-```
-
-## Step 3: Interpreting the Plot and Statistics
-
-- **The Plot**: Each point on the plot represents a single patient. The
-  plot shows that there is a lot of variability in tumor thickness at
-  all ages. The blue line is the **regression line**, which is the line
-  of best fit that summarizes the relationship between the two
-  variables. The line is slightly upward-sloping, which suggests a weak
-  positive correlation.
-
-- **The Statistics**: The `jjscatterstats` function performs a
-  correlation test to see if the relationship is statistically
-  significant.
-
-  - **Correlation test**: The plot shows the results of the Pearson
-    correlation test: *r* = 0.13, *p* = 0.06.
-  - **Correlation coefficient (r)**: The value of *r* is 0.13, which
-    indicates a very weak positive correlation. An *r* value close to 0
-    means there is little to no linear relationship.
-  - **p-value**: The p-value is 0.06. This is slightly above the
-    standard cutoff of 0.05. Therefore, we cannot conclude that there is
-    a statistically significant linear relationship between age and
-    tumor thickness in this dataset.
-
-## Step 4: Reporting the Results
-
-Here is an example of how to report these findings:
-
-> A Pearson correlation was run to determine the relationship between
-> patient age and tumor thickness in 205 patients with malignant
-> melanoma. There was a very weak, non-significant positive correlation
-> between the two variables (*r* = 0.13, *p* = 0.06). This suggests that
-> there is no statistically significant linear relationship between age
-> and tumor thickness in this patient cohort.
+A non-significant correlation does not show that the variables are
+unrelated (the relationship may be weak, non-monotonic, or the sample
+too small), and a correlation in observational data does not establish
+causation.

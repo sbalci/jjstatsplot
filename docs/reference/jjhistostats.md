@@ -1,7 +1,8 @@
 # Histogram
 
-'Wrapper Function for ggstatsplot::gghistostats and
-ggstatsplot::grouped_gghistostats to generate Histogram.'
+Wrapper function for ggstatsplot::gghistostats and
+ggstatsplot::grouped_gghistostats to generate statistical histograms
+with optional clinical interpretation and ggpubr diagnostic plots.
 
 ## Usage
 
@@ -11,6 +12,7 @@ jjhistostats(
   dep,
   grvar = NULL,
   typestatistics = "parametric",
+  seed = 20250101,
   centralityline = FALSE,
   changebinwidth = FALSE,
   binwidth = 1.1,
@@ -18,9 +20,12 @@ jjhistostats(
   showInterpretation = FALSE,
   clinicalPreset = "custom",
   enableOneSampleTest = FALSE,
-  test.value = 0,
-  conf.level = 0.95,
-  bf.message = FALSE,
+  testValue = 0,
+  alternative = "two.sided",
+  trimlevel = 0.2,
+  bfprior = 0.707,
+  confLevel = 0.95,
+  bfMessage = FALSE,
   digits = 2,
   xlab = "",
   title = "",
@@ -42,7 +47,8 @@ jjhistostats(
   addDistributionDiagnostics = FALSE,
   ggpubrDensityColor = "#0073C2FF",
   ggpubrShowQQ = FALSE,
-  ggpubrShowECDF = FALSE
+  ggpubrShowECDF = FALSE,
+  originaltheme = FALSE
 )
 ```
 
@@ -68,9 +74,18 @@ jjhistostats(
   comparing the variable against the Test Value. 'parametric' is a
   one-sample t-test, 'nonparametric' a Wilcoxon signed-rank test,
   'robust' a bootstrap-t test on a trimmed mean, and 'bayes' a Bayesian
-  one-sample t-test. This option does NOT perform a normality test - no
-  Shapiro-Wilk, Anderson-Darling or similar statistic is computed or
-  displayed anywhere in this analysis.
+  one-sample t-test. This option does NOT perform a normality test - it
+  selects the location test shown in the subtitle (a separate
+  Shapiro-Wilk normality check is reported in clinical warnings for
+  parametric tests and when Clinical interpretation is enabled).
+
+- seed:
+
+  Random seed for statistics computed by resampling or posterior
+  sampling (robust bootstrap-t tests, Bayesian posterior estimates, and
+  parametric Bayes factor captions). The plot caption names the seed
+  whenever it affected the numbers shown. The default reproduces the
+  previous fixed behavior.
 
 - centralityline:
 
@@ -85,12 +100,14 @@ jjhistostats(
 - binwidth:
 
   Manual bin width for histogram. Only used when changebinwidth is TRUE.
-  Smaller values create more bins, larger values create fewer bins.
+  When left automatic, the width is (max(x) - min(x)) / sqrt(N). Smaller
+  values create more bins, larger values create fewer bins.
 
 - resultssubtitle:
 
   Whether to display statistical test results as subtitle in the plot,
-  including normality test results and descriptive statistics.
+  including the selected one-sample location test and descriptive
+  statistics.
 
 - showInterpretation:
 
@@ -103,9 +120,11 @@ jjhistostats(
 
 - clinicalPreset:
 
-  Predefined configurations optimized for common clinical data types.
-  Automatically sets appropriate statistical methods and visualization
-  options.
+  Presets fill default-valued settings for R callers; use clinicalPreset
+  = "custom" for manual settings. In jamovi, editing a preset-owned
+  control automatically selects Custom. Predefined configurations
+  optimized for common clinical data types. Automatically sets
+  appropriate statistical methods and visualization options.
 
 - enableOneSampleTest:
 
@@ -117,7 +136,7 @@ jjhistostats(
   comparison for clinical data. To suppress the test entirely, turn off
   'Statistical Results'.
 
-- test.value:
+- testValue:
 
   Value to compare the sample against in one-sample test. Only used when
   enableOneSampleTest is TRUE. Note: Testing against 0 is rarely
@@ -125,17 +144,43 @@ jjhistostats(
   clinically relevant threshold (e.g., reference range limit, treatment
   cutoff, or population norm) for meaningful hypothesis testing.
 
-- conf.level:
+- alternative:
+
+  Direction of the one-sample test. 'two.sided' asks whether the center
+  differs from the test value in either direction; 'greater' and 'less'
+  are one-sided. Two-sided is the conventional default and the
+  conservative choice - only pick a one-sided test if the direction was
+  specified before seeing the data.
+
+- trimlevel:
+
+  Proportion trimmed from EACH tail for the robust test and the robust
+  centrality measure. The default of 0.2 discards the highest and lowest
+  20 percent of observations. Only used when 'Type of statistic' is
+  Robust, or when the centrality measure is Robust.
+
+- bfprior:
+
+  Scale of the Cauchy prior on effect size for the Bayesian test (the
+  'r' scale). The default 0.707 is JASP/BayesFactor's medium prior. A
+  Bayes factor cannot be interpreted or reproduced without knowing this
+  value, so it is reported alongside the result. Larger values place
+  more prior mass on large effects, which lowers the Bayes factor for
+  small observed effects.
+
+- confLevel:
 
   Confidence level for the interval reported in the plot subtitle,
   between 0.5 and 0.999. The old bounds allowed 1, at which the entire
   statistical subtitle disappeared with no message, and 0, which printed
   a zero-width "0 percent CI".
 
-- bf.message:
+- bfMessage:
 
-  Whether to display Bayes Factor in the subtitle when using Bayesian
-  analysis.
+  Whether to display a Bayes factor caption beneath the plot when using
+  parametric analysis with statistical results enabled. In Bayesian
+  mode, the Bayes factor is always displayed in the subtitle regardless
+  of this setting.
 
 - digits:
 
@@ -151,7 +196,9 @@ jjhistostats(
 
 - subtitle:
 
-  Subtitle for the plot (overrides statistical results if provided).
+  Custom subtitle for the plot. Only shown when Statistical results
+  (resultssubtitle) is switched off; otherwise statistical results
+  occupy the subtitle.
 
 - caption:
 
@@ -228,6 +275,10 @@ jjhistostats(
 
   Show empirical cumulative distribution function plot.
 
+- originaltheme:
+
+  Use the original ggstatsplot theme rather than jamovi's default.
+
 ## Value
 
 A results object containing:
@@ -243,3 +294,38 @@ A results object containing:
 | `results$densityPlot`    |     |     |     |     | an image |
 | `results$qqPlot`         |     |     |     |     | an image |
 | `results$ecdfPlot`       |     |     |     |     | an image |
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Load bundled dataset
+data(histopathology)
+
+# Basic histogram with parametric one-sample test
+jjhistostats(
+  data = histopathology,
+  dep = "Age",
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
+)
+
+# Multiple histograms with centrality line
+jjhistostats(
+  data = histopathology,
+  dep = c("Age", "OverallTime", "MeasurementA"),
+  centralityline = TRUE,
+  resultssubtitle = TRUE
+)
+
+# Grouped histogram by study group
+jjhistostats(
+  data = histopathology,
+  dep = "Age",
+  grvar = "Group",
+  typestatistics = "nonparametric",
+  changebinwidth = TRUE,
+  binwidth = 5.0
+)
+} # }
+```

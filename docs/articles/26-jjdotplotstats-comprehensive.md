@@ -4,23 +4,30 @@
 
 The `jjdotplotstats` function provides a powerful interface for creating
 statistical dot plots that compare continuous variables across different
-groups. This function is a wrapper around
-[`ggstatsplot::ggdotplotstats`](https://www.indrapatil.com/ggstatsplot/reference/ggdotplotstats.html)
-and
-[`ggstatsplot::grouped_ggdotplotstats`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggdotplotstats.html),
-offering both single and grouped dot plot visualizations with
-comprehensive statistical analysis.
+groups. Despite its name, it does not call
+[`ggstatsplot::ggdotplotstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggdotplotstats.html):
+it wraps ggstatsplot’s between-group comparison (`ggbetweenstats`) and
+draws it horizontally (values on the x axis, groups down the y axis)
+with violins, boxplots and individual observations (jamovi menu:
+JJStatsPlot \> Categorical vs Continuous \> Horizontal Box-Violin
+Comparison). For a Cleveland dot chart with one summary point per group
+tested against a reference value, use
+[`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md)
+instead.
 
 ## Key Features
 
-- **Multiple statistical methods**: Parametric (t-tests), nonparametric
-  (Mann-Whitney U), robust, and Bayesian
-- **Grouped analysis**: Create separate dot plots for different
-  subgroups
-- **Performance optimized**: Uses internal caching to eliminate
-  redundant computations
-- **Effect size calculations**: Multiple effect size options (Cohen’s d,
-  Hedge’s g, eta-squared, omega-squared)
+- **Multiple statistical methods**: Parametric (Welch’s t-test / Welch’s
+  ANOVA), nonparametric (Mann-Whitney U / Kruskal-Wallis), robust (Yuen
+  / 20% trimmed-means ANOVA), and Bayesian (Bayes factors)
+- **Grouped analysis**: Create separate plots for different subgroups
+  (`grvar`)
+- **Pairwise comparisons** for 3+ groups (`pairwisedisplay`,
+  `padjustmethod`)
+- **Optional reference line** (`testvalueline`, `testvalue`): draws a
+  threshold only; no test against it is performed
+- **Effect size calculations**: Cohen’s d / Hedges’ g (2 groups),
+  eta-squared / omega-squared (3+ groups)
 - **Centrality measures**: Optional display of mean, median, or robust
   centrality measures
 - **Comprehensive customization**: Titles, labels, themes, and
@@ -28,53 +35,59 @@ comprehensive statistical analysis.
 
 ## Installation and Setup
 
-``` r
-
-# Install ClinicoPath if not already installed
-library(jjstatsplot)
-
-library(jjstatsplot)
-library(ggplot2)
-```
+\
+`# install.packages("remotes"); remotes::install_github("sbalci/jjstatsplot")`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`
 
 ## Quick Start
 
 ### Basic Dot Plot
 
-``` r
-
-# Load test data
-data(jjdotplotstats_test_data)
-
-# Basic dot plot comparing CRP levels across disease severity
-result <- jjdotplotstats(
-  data = jjdotplotstats_test_data,
-  dep = "crp_level",
-  group = "disease_severity",
-  typestatistics = "parametric"
-)
-
-# View the plot
-result$plot
-```
+\
+`# Simulated example data used throughout this vignette`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``2026``)`\
+`n`` ``<-`` ``240`\
+`jjdotplotstats_test_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  disease_severity ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Healthy"``, ``"Mild"``, ``"Moderate"``, ``"Severe"``)``, ``n``, replace ``=`` ``TRUE``)``,`\
+`                            levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Healthy"``, ``"Mild"``, ``"Moderate"``, ``"Severe"``)``)``,`\
+`  treatment_center ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`paste`](https://rdrr.io/r/base/paste.html)`(``"Center"``, ``LETTERS``[``1``:``4``]``)``, ``n``, replace ``=`` ``TRUE``)``)``,`\
+`  gender ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Male"``, ``"Female"``)``, ``n``, replace ``=`` ``TRUE``)``)``,`\
+`  comorbidity_status ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"None"``, ``"Present"``)``, ``n``, replace ``=`` ``TRUE``)``)``,`\
+`  treatment_response ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Responder"``, ``"Non-responder"``, ``"N/A"``)``, ``n``, replace ``=`` ``TRUE``)``)`\
+`)`\
+`sev`` ``<-`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``jjdotplotstats_test_data``$``disease_severity``)`\
+`jjdotplotstats_test_data``$``crp_level`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rlnorm`](https://rdrr.io/r/stats/Lognormal.html)`(``n``, meanlog ``=`` ``0.5`` ``+`` ``0.6`` ``*`` ``sev``, sdlog ``=`` ``0.6``)``, ``1``)`\
+`jjdotplotstats_test_data``$``esr_level`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``10`` ``+`` ``8`` ``*`` ``sev``, ``6``)``, ``0``)`\
+`jjdotplotstats_test_data``$``platelet_count`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``250`` ``+`` ``20`` ``*`` ``sev``, ``50``)``, ``0``)`\
+`jjdotplotstats_test_data``$``hemoglobin_level`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``14.5`` ``-`` ``0.6`` ``*`` ``sev``, ``1.2``)``, ``1``)`\
+\
+`# Basic dot plot comparing CRP levels across disease severity`\
+`result`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  data ``=`` ``jjdotplotstats_test_data``,`\
+`  dep ``=`` ``"crp_level"``,`\
+`  group ``=`` ``"disease_severity"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# View the plot`\
+`result``$``plot`
 
 ### Grouped Dot Plot
 
-``` r
-
-# Grouped dot plot by treatment center
-result_grouped <- jjdotplotstats(
-  data = jjdotplotstats_test_data,
-  dep = "esr_level",
-  group = "disease_severity",
-  grvar = "treatment_center",
-  typestatistics = "nonparametric",
-  centralityplotting = TRUE
-)
-
-# View the grouped plot
-result_grouped$plot2
-```
+\
+`# Grouped dot plot by treatment center`\
+`result_grouped`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  data ``=`` ``jjdotplotstats_test_data``,`\
+`  dep ``=`` ``"esr_level"``,`\
+`  group ``=`` ``"disease_severity"``,`\
+`  grvar ``=`` ``"treatment_center"``,`\
+`  typestatistics ``=`` ``"nonparametric"``,`\
+`  centralityplotting ``=`` ``TRUE`\
+`)`\
+\
+`# View the grouped plot`\
+`result_grouped``$``plot2`
 
 ## Function Parameters
 
@@ -91,31 +104,38 @@ result_grouped$plot2
 
 The `typestatistics` parameter supports four different approaches:
 
-1.  **“parametric”** (default): Independent t-tests or one-way ANOVA
-    - Assumes normality and equal variances
-    - Most powerful when assumptions are met
-    - Effect sizes: Cohen’s d or Hedge’s g
+1.  **“parametric”** (default): Welch’s t-test (2 groups) or Welch’s
+    one-way ANOVA (3+ groups)
+    - Compares means; does not assume equal variances
+    - Effect sizes: Cohen’s d / Hedges’ g (2 groups) or eta-squared /
+      omega-squared (3+ groups)
 2.  **“nonparametric”**: Mann-Whitney U test or Kruskal-Wallis test
-    - Distribution-free method
-    - Robust to outliers and non-normality
-    - Based on rank comparisons
-3.  **“robust”**: Robust statistical tests
-    - Robust to outliers and violations of normality
-    - Uses trimmed means and robust estimators
-    - Good compromise between parametric and nonparametric
-4.  **“bayes”**: Bayesian statistical analysis
-    - Provides Bayes factors for evidence assessment
-    - Incorporates prior beliefs
-    - Gives probabilistic interpretation of results
+    - Rank-based; no normality assumption
+    - Less sensitive to outliers
+    - Effect sizes: rank-biserial correlation (2 groups) or
+      epsilon-squared (3+ groups)
+3.  **“robust”**: Yuen’s trimmed-means test (2 groups) or
+    heteroscedastic one-way ANOVA on 20% trimmed means (3+ groups)
+    - Less influenced by outliers and heavy tails
+    - Effect size: explanatory measure of effect size (xi)
+4.  **“bayes”**: Bayesian t-test / ANOVA
+    - Reports Bayes factors (BF01 = evidence for the null relative to
+      the alternative; BF10 = 1/BF01)
+    - Uses ggstatsplot’s default JZS (Cauchy) prior; user priors are not
+      supported
 
 ### Effect Size Options
 
 The `effsizetype` parameter controls effect size calculations:
 
-- **“biased”**: Cohen’s d (default)
-- **“unbiased”**: Hedge’s g (small sample correction)
-- **“eta”**: Eta-squared (proportion of variance explained)
-- **“omega”**: Omega-squared (less biased than eta-squared)
+- **“biased”** (default): Cohen’s d with 2 groups, eta-squared with 3+
+  groups
+- **“unbiased”**: Hedges’ g with 2 groups (small-sample correction),
+  omega-squared with 3+ groups
+- **“eta”**: Eta-squared with 3+ groups (Cohen’s d with 2 groups)
+- **“omega”**: Omega-squared with 3+ groups (Hedges’ g with 2 groups)
+
+These apply to the parametric test only.
 
 ### Centrality Measures
 
@@ -125,134 +145,92 @@ controls the measure displayed:
 - **“parametric”**: Mean
 - **“nonparametric”**: Median
 - **“robust”**: Trimmed mean
-- **“bayes”**: MAP (Maximum A Posteriori) estimator
-
-## Performance Optimizations
-
-### Version History
-
-The function has been significantly optimized for performance:
-
-**Previous Issues:** - Redundant data processing in `.plot()` and
-`.plot2()` methods - No caching infrastructure - Repeated variable
-conversion and formula construction - Duplicated options processing
-
-**Current Optimizations:** - **Data Caching**: Uses `.prepareData()`
-method to cache processed data - **Options Caching**: Uses
-`.prepareOptions()` method to cache option processing - **Eliminated
-Redundancy**: Both plot methods now use cached results - **Better
-Progress Feedback**: Clear user messaging during processing -
-**Efficient Variable Conversion**: Numeric conversion done once and
-cached
-
-### Performance Benefits
-
-``` r
-
-# Performance comparison (conceptual)
-# Before optimization: 
-# - Data processed twice (once for each plot)
-# - Variable conversion repeated
-# - Options processing duplicated
-
-# After optimization:
-# - Data processed once and cached
-# - Variable conversion done once
-# - Significant speedup for large datasets
-```
+- **“bayes”**: MAP (Maximum A Posteriori) estimate
 
 ## Advanced Usage Examples
 
 ### Multiple Statistical Methods Comparison
 
-``` r
-
-# Compare different statistical methods
-methods <- c("parametric", "nonparametric", "robust", "bayes")
-
-results <- list()
-for (method in methods) {
-  results[[method]] <- jjdotplotstats(
-    data = jjdotplotstats_test_data,
-    dep = "crp_level",
-    group = "disease_severity",
-    typestatistics = method
-  )
-}
-
-# Each result contains the dot plot with method-specific statistics
-# results$parametric$plot
-# results$nonparametric$plot
-# etc.
-```
+\
+`# Compare different statistical methods`\
+`methods`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"parametric"``, ``"nonparametric"``, ``"robust"``, ``"bayes"``)`\
+\
+`results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`for`` ``(``method`` ``in`` ``methods``)`` ``{`\
+`  ``results``[[``method``]``]`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`    data ``=`` ``jjdotplotstats_test_data``,`\
+`    dep ``=`` ``"crp_level"``,`\
+`    group ``=`` ``"disease_severity"``,`\
+`    typestatistics ``=`` ``method`\
+`  ``)`\
+`}`\
+\
+`# Each result contains the dot plot with method-specific statistics`\
+`# results$parametric$plot`\
+`# results$nonparametric$plot`\
+`# etc.`
 
 ### Clinical Biomarker Analysis
 
-``` r
-
-# Comprehensive biomarker analysis
-biomarkers <- c("crp_level", "esr_level", "platelet_count", "hemoglobin_level")
-
-# Analyze each biomarker across disease severity groups
-biomarker_results <- list()
-
-for (biomarker in biomarkers) {
-  biomarker_results[[biomarker]] <- jjdotplotstats(
-    data = jjdotplotstats_test_data,
-    dep = biomarker,
-    group = "disease_severity",
-    typestatistics = "parametric",
-    effsizetype = "unbiased",
-    centralityplotting = TRUE,
-    centralitytype = "parametric",
-    mytitle = paste("Distribution of", biomarker, "by Disease Severity"),
-    xtitle = biomarker,
-    ytitle = "Disease Severity"
-  )
-}
-```
+\
+`# Comprehensive biomarker analysis`\
+`biomarkers`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"crp_level"``, ``"esr_level"``, ``"platelet_count"``, ``"hemoglobin_level"``)`\
+\
+`# Analyze each biomarker across disease severity groups`\
+`biomarker_results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+\
+`for`` ``(``biomarker`` ``in`` ``biomarkers``)`` ``{`\
+`  ``biomarker_results``[[``biomarker``]``]`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`    data ``=`` ``jjdotplotstats_test_data``,`\
+`    dep ``=`` ``biomarker``,`\
+`    group ``=`` ``"disease_severity"``,`\
+`    typestatistics ``=`` ``"parametric"``,`\
+`    effsizetype ``=`` ``"unbiased"``,`\
+`    centralityplotting ``=`` ``TRUE``,`\
+`    centralitytype ``=`` ``"parametric"``,`\
+`    mytitle ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``"Distribution of"``, ``biomarker``, ``"by Disease Severity"``)``,`\
+`    xtitle ``=`` ``biomarker``,`\
+`    ytitle ``=`` ``"Disease Severity"`\
+`  ``)`\
+`}`
 
 ### Gender-Stratified Analysis
 
-``` r
-
-# Analyze hemoglobin levels by disease severity, stratified by gender
-hgb_gender_analysis <- jjdotplotstats(
-  data = jjdotplotstats_test_data,
-  dep = "hemoglobin_level",
-  group = "disease_severity",
-  grvar = "gender",
-  typestatistics = "parametric",
-  effsizetype = "unbiased",
-  centralityplotting = TRUE,
-  mytitle = "Hemoglobin Levels by Disease Severity and Gender",
-  xtitle = "Hemoglobin Level (g/dL)",
-  ytitle = "Disease Severity"
-)
-```
+\
+`# Analyze hemoglobin levels by disease severity, stratified by gender`\
+`hgb_gender_analysis`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  data ``=`` ``jjdotplotstats_test_data``,`\
+`  dep ``=`` ``"hemoglobin_level"``,`\
+`  group ``=`` ``"disease_severity"``,`\
+`  grvar ``=`` ``"gender"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  effsizetype ``=`` ``"unbiased"``,`\
+`  centralityplotting ``=`` ``TRUE``,`\
+`  mytitle ``=`` ``"Hemoglobin Levels by Disease Severity and Gender"``,`\
+`  xtitle ``=`` ``"Hemoglobin Level (g/dL)"``,`\
+`  ytitle ``=`` ``"Disease Severity"`\
+`)`
 
 ### Treatment Response Analysis
 
-``` r
-
-# Analyze biomarker levels by treatment response
-# (excluding healthy patients who don't have treatment)
-treated_patients <- subset(jjdotplotstats_test_data, 
-                          treatment_response != "N/A")
-
-response_analysis <- jjdotplotstats(
-  data = treated_patients,
-  dep = "crp_level",
-  group = "treatment_response",
-  grvar = "comorbidity_status",
-  typestatistics = "nonparametric",
-  centralityplotting = TRUE,
-  centralitytype = "nonparametric",
-  mytitle = "CRP Levels by Treatment Response and Comorbidity Status",
-  xtitle = "CRP Level (mg/L)",
-  ytitle = "Treatment Response"
-)
-```
+\
+`# Analyze biomarker levels by treatment response`\
+`# (excluding healthy patients who don't have treatment)`\
+`treated_patients`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``jjdotplotstats_test_data``, `\
+`                          ``treatment_response`` ``!=`` ``"N/A"``)`\
+\
+`response_analysis`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  data ``=`` ``treated_patients``,`\
+`  dep ``=`` ``"crp_level"``,`\
+`  group ``=`` ``"treatment_response"``,`\
+`  grvar ``=`` ``"comorbidity_status"``,`\
+`  typestatistics ``=`` ``"nonparametric"``,`\
+`  centralityplotting ``=`` ``TRUE``,`\
+`  centralitytype ``=`` ``"nonparametric"``,`\
+`  mytitle ``=`` ``"CRP Levels by Treatment Response and Comorbidity Status"``,`\
+`  xtitle ``=`` ``"CRP Level (mg/L)"``,`\
+`  ytitle ``=`` ``"Treatment Response"`\
+`)`
 
 ## Data Requirements
 
@@ -266,24 +244,23 @@ The input data should be a data frame with:
   groups
 - **Optional grouping variable**: Additional factor for stratified
   analysis
-- **Complete cases**: Missing values are automatically excluded
+- **Complete cases**: Rows with missing values in the analysed variables
+  are excluded
 
 ### Example Data Structure
 
-``` r
-
-# Structure of test data
-str(jjdotplotstats_test_data)
-
-# Key variables:
-# - crp_level: C-reactive protein levels (mg/L)
-# - esr_level: Erythrocyte sedimentation rate (mm/hr)  
-# - platelet_count: Platelet count (×10³/μL)
-# - hemoglobin_level: Hemoglobin levels (g/dL)
-# - disease_severity: Ordered factor (Healthy, Mild, Moderate, Severe)
-# - treatment_center: Factor (Center A, B, C, D)
-# - gender: Factor (Male, Female)
-```
+\
+`# Structure of the simulated data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``jjdotplotstats_test_data``)`\
+\
+`# Key variables:`\
+`# - crp_level: C-reactive protein levels (mg/L)`\
+`# - esr_level: Erythrocyte sedimentation rate (mm/hr)  `\
+`# - platelet_count: Platelet count (×10³/μL)`\
+`# - hemoglobin_level: Hemoglobin levels (g/dL)`\
+`# - disease_severity: Ordered factor (Healthy, Mild, Moderate, Severe)`\
+`# - treatment_center: Factor (Center A, B, C, D)`\
+`# - gender: Factor (Male, Female)`
 
 ## Best Practices
 
@@ -304,46 +281,49 @@ str(jjdotplotstats_test_data)
 
 ### Statistical Method Selection
 
-- **Use parametric** when data is approximately normal with equal
-  variances
-- **Use nonparametric** for ordinal data, non-normal distributions, or
-  small samples
-- **Use robust** when there are outliers but parametric interpretation
-  is desired
-- **Use Bayesian** when you want to quantify evidence and incorporate
-  prior knowledge
+- **Use parametric** when group distributions are roughly symmetric (the
+  Welch test does not need equal variances)
+- **Use nonparametric** for ordinal or skewed data (it compares ranks,
+  not means)
+- **Use robust** when there are outliers but a mean-like (trimmed-mean)
+  comparison is desired
+- **Use Bayesian** when you want to quantify relative evidence for the
+  null versus the alternative
 
 ### Effect Size Interpretation
 
-- **Cohen’s d / Hedge’s g**:
+Cohen’s benchmarks below are conventions, not facts; judge clinical
+relevance on the original scale.
+
+- **Cohen’s d / Hedges’ g**:
   - 0.2: Small effect
-  - 0.5: Medium effect  
+  - 0.5: Medium effect\
   - 0.8: Large effect
 - **Eta-squared / Omega-squared**:
   - 0.01: Small effect (1% variance explained)
   - 0.06: Medium effect (6% variance explained)
   - 0.14: Large effect (14% variance explained)
 
+A non-significant p-value does not show that groups are equivalent.
+
 ### Customization Tips
 
-``` r
-
-# Highly customized dot plot
-custom_plot <- jjdotplotstats(
-  data = jjdotplotstats_test_data,
-  dep = "crp_level",
-  group = "disease_severity",
-  typestatistics = "parametric",
-  effsizetype = "unbiased",
-  centralityplotting = TRUE,
-  centralitytype = "parametric",
-  mytitle = "C-Reactive Protein Levels Across Disease Severity Groups",
-  xtitle = "CRP Level (mg/L)",
-  ytitle = "Disease Severity",
-  originaltheme = FALSE,  # Use jamovi theme
-  resultssubtitle = TRUE  # Show statistical results
-)
-```
+\
+`# Highly customized dot plot`\
+`custom_plot`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  data ``=`` ``jjdotplotstats_test_data``,`\
+`  dep ``=`` ``"crp_level"``,`\
+`  group ``=`` ``"disease_severity"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  effsizetype ``=`` ``"unbiased"``,`\
+`  centralityplotting ``=`` ``TRUE``,`\
+`  centralitytype ``=`` ``"parametric"``,`\
+`  mytitle ``=`` ``"C-Reactive Protein Levels Across Disease Severity Groups"``,`\
+`  xtitle ``=`` ``"CRP Level (mg/L)"``,`\
+`  ytitle ``=`` ``"Disease Severity"``,`\
+`  originaltheme ``=`` ``FALSE``,  ``# Use jamovi theme`\
+`  resultssubtitle ``=`` ``TRUE``  ``# Show statistical results`\
+`)`
 
 ## Troubleshooting
 
@@ -358,27 +338,25 @@ custom_plot <- jjdotplotstats(
     - Check that variables exist in your dataset
     - Ensure proper variable types (numeric for dep, factor for group)
 3.  **Slow performance**
-    - The optimized version should be much faster
+    - Bayesian tests are slower
     - For very large datasets, consider sampling
     - Check for memory constraints
 
 ### Error Handling
 
-``` r
-
-# Example error handling
-tryCatch({
-  result <- jjdotplotstats(
-    data = my_data,
-    dep = "continuous_var",
-    group = "group_var",
-    typestatistics = "parametric"
-  )
-}, error = function(e) {
-  message("Error in dot plot analysis: ", e$message)
-  message("Check your data structure and variable types")
-})
-```
+\
+`# Example error handling`\
+[`tryCatch`](https://rdrr.io/r/base/conditions.html)`(``{`\
+`  ``result`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`    data ``=`` ``my_data``,`\
+`    dep ``=`` ``"continuous_var"``,`\
+`    group ``=`` ``"group_var"``,`\
+`    typestatistics ``=`` ``"parametric"`\
+`  ``)`\
+`}``, error ``=`` ``function``(``e``)`` ``{`\
+`  `[`message`](https://rdrr.io/r/base/message.html)`(``"Error in dot plot analysis: "``, ``e``$``message``)`\
+`  `[`message`](https://rdrr.io/r/base/message.html)`(``"Check your data structure and variable types"``)`\
+`}``)`
 
 ## Technical Details
 
@@ -386,24 +364,9 @@ tryCatch({
 
 The `jjdotplotstats` function is built on:
 
-- **ggstatsplot::ggdotplotstats**: For single dot plots
-- **ggstatsplot::grouped_ggdotplotstats**: For grouped analyses
+- **ggstatsplot::ggbetweenstats**: Statistical engine for the group
+  comparison, drawn horizontally
 - **jmvcore**: For data handling and option processing
-
-### Caching Implementation
-
-``` r
-
-# Internal caching structure (conceptual)
-# private$.processedData: Cached cleaned data with converted variables
-# private$.processedOptions: Cached option processing and titles
-# 
-# Benefits:
-# - Eliminates redundant jmvcore::naOmit() calls
-# - Avoids repeated variable conversion
-# - Shares processed data between plot methods
-# - Reduces option processing overhead
-```
 
 ## Clinical Applications
 
@@ -413,7 +376,9 @@ Dot plots are particularly useful for:
 
 - **Diagnostic biomarker evaluation**: Comparing levels across disease
   groups
-- **Treatment monitoring**: Assessing biomarker changes over time
+- **Treatment monitoring**: Comparing independent groups (for repeated
+  measurements on the same patients use
+  [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md))
 - **Cohort comparisons**: Analyzing differences between study
   populations
 - **Quality control**: Identifying outliers and batch effects
@@ -429,9 +394,8 @@ Dot plots are particularly useful for:
 
 ## Conclusion
 
-The optimized `jjdotplotstats` function provides:
+The `jjdotplotstats` function provides:
 
-- **High performance**: Significant speed improvements through caching
 - **Statistical rigor**: Multiple statistical methods with effect sizes
 - **Flexibility**: Extensive customization and grouping options
 - **Clinical relevance**: Designed for biomarker and clinical research
@@ -444,21 +408,19 @@ across groups.
 
 ## Session Information
 
-``` r
-
-sessionInfo()
-```
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
     ## R version 4.6.0 (2026-04-24)
     ## Platform: aarch64-apple-darwin23
-    ## Running under: macOS Tahoe 26.5.2
+    ## Running under: macOS 27.2.1
     ## 
     ## Matrix products: default
     ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
     ## LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
     ## 
     ## locale:
-    ## [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+    ## [1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
     ## 
     ## time zone: Europe/Istanbul
     ## tzcode source: internal
@@ -468,8 +430,8 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.60         cachem_1.1.0      knitr_1.51        htmltools_0.5.9  
-    ##  [9] rmarkdown_2.31    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
+    ##  [5] xfun_0.61         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+    ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
     ## [13] pkgdown_2.2.1     textshaping_1.0.5 jquerylib_0.1.4   systemfonts_1.3.2
     ## [17] compiler_4.6.0    tools_4.6.0       ragg_1.5.2        bslib_0.12.0     
     ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.2.0        jsonlite_2.0.0   

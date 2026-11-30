@@ -12,33 +12,29 @@ offering single and grouped pie chart visualizations with advanced
 statistical testing.
 
 **⚠️ Important Note on Pie Chart Usage**: While this function provides
-optimized pie chart functionality, the visualization community strongly
-recommends considering alternatives like bar charts for most
-applications. This vignette explains both the optimized functionality
-and the limitations of pie charts.
+pie chart functionality, the visualization community strongly recommends
+considering alternatives like bar charts for most applications. This
+vignette explains both the functionality and the limitations of pie
+charts.
 
 ## Key Features
 
-- **Statistical analysis**: Chi-square tests, Fisher’s exact tests,
-  Bayesian analysis
+- **Statistical analysis**: Pearson’s chi-squared goodness-of-fit (one
+  variable) or test of independence (with `group`), Fisher’s exact test
+  substituted on sparse unpaired 2x2 tables, McNemar’s test for paired
+  2x2 data (`paired = TRUE`), and Bayesian contingency-table analysis
 - **Multiple visualization modes**: Single pie charts, grouped analysis,
   split panels
-- **Flexible grouping**: Support for contingency table analysis
-- **Performance optimized**: Uses internal caching to eliminate
-  redundant computations
-- **Comprehensive testing**: Parametric, nonparametric, robust, and
-  Bayesian approaches
+- **Effect sizes**: Cramér’s V (test of independence), Cohen’s g
+  (McNemar), and Pearson’s C (goodness of fit)
+- **Reproducibility**: `seed` fixes the Bayesian results
 
 ## Installation and Setup
 
-``` r
-
-# Install ClinicoPath if not already installed
-library(jjstatsplot)
-
-library(jjstatsplot)
-library(ggplot2)
-```
+\
+`# install.packages("remotes"); remotes::install_github("sbalci/jjstatsplot")`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`
 
 ## ⚠️ Pie Chart Limitations and Visualization Best Practices
 
@@ -58,16 +54,14 @@ well-documented limitations of pie charts:
 
 #### 2. **Comparison Difficulties**
 
-``` r
-
-# Example demonstrating comparison difficulties
-# These values are hard to distinguish in pie charts:
-similar_values <- c(23, 25, 22, 30) # Very close values
-# But easy to compare in bar charts
-
-# Multiple pie charts are nearly impossible to compare
-# Bar charts allow direct comparison across groups
-```
+\
+`# Example demonstrating comparison difficulties`\
+`# These values are hard to distinguish in pie charts:`\
+`similar_values`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``23``, ``25``, ``22``, ``30``)`` ``# Very close values`\
+`# But easy to compare in bar charts`\
+\
+`# Multiple pie charts are nearly impossible to compare`\
+`# Bar charts allow direct comparison across groups`
 
 #### 3. **Accessibility Issues**
 
@@ -92,21 +86,19 @@ time point** (not comparing across groups)
 
 ### Recommended Alternatives
 
-``` r
-
-# Instead of pie charts, consider:
-
-# 1. Bar charts (jjbarstats function)
-jjbarstats(
-  data = your_data,
-  dep = "outcome_variable",
-  grvar = "grouping_variable"
-)
-
-# 2. Stacked bar charts
-# 3. Cleveland dot plots
-# 4. Horizontal bar charts for long category names
-```
+\
+`# Instead of pie charts, consider:`\
+\
+`# 1. Bar charts (jjbarstats function; requires a grouping variable)`\
+[`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`\
+`  data ``=`` ``your_data``,`\
+`  dep ``=`` ``"outcome_variable"``,`\
+`  group ``=`` ``"grouping_variable"`\
+`)`\
+\
+`# 2. Stacked bar charts`\
+`# 3. Cleveland dot plots`\
+`# 4. Horizontal bar charts for long category names`
 
 ## Function Parameters
 
@@ -120,228 +112,180 @@ jjbarstats(
 
 ### Statistical Methods
 
-The `typestatistics` parameter supports four approaches:
+The `typestatistics` parameter accepts four values, but for categorical
+counts only two analyses exist:
 
-1.  **“parametric”** (default): Pearson’s Chi-square test
-    - Tests independence in contingency tables
-    - Assumes expected cell counts \>= 5
-    - Most commonly used for categorical association
-2.  **“nonparametric”**: Contingency table tests
-    - Fisher’s exact test for small samples
-    - More appropriate when expected cell counts are low
-    - Exact p-values for categorical associations
-3.  **“robust”**: Robust association measures
-    - Less sensitive to outliers and violations
-    - Uses robust statistical measures
-    - Good when data quality is uncertain
-4.  **“bayes”**: Bayesian categorical analysis
-    - Provides Bayes factors for association evidence
-    - Quantifies strength of evidence for/against independence
-    - Incorporates prior beliefs about associations
-
-## Performance Optimizations
-
-### Version History
-
-The function has been significantly optimized:
-
-**Previous Issues:** - Redundant data processing across 4 plot methods
-(.plot1, .plot2, .plot4) - No caching infrastructure - Multiple
-jmvcore::naOmit() calls for same data - Complex conditional logic
-duplicated across methods
-
-**Current Optimizations:** - **Data Caching**: Uses `.prepareData()`
-method to cache processed data - **Options Caching**: Uses
-`.prepareOptions()` method to cache option processing - **Eliminated
-Redundancy**: All plot methods now use cached results - **Shared
-Processing**: Single data preparation for all visualization modes -
-**Better Progress Feedback**: Clear user messaging during processing
-
-### Performance Benefits
-
-The optimized version provides: - **Significant speedup** for grouped
-and split analyses - **Reduced memory usage** through single data
-processing - **Faster rendering** of multiple pie charts - **Improved
-user experience** with progress indicators
+1.  **“parametric”** (default), **“nonparametric”** and **“robust”**:
+    all compute the same frequentist test
+    - Pearson’s chi-squared goodness-of-fit test (dep only) or test of
+      independence (dep + `group`)
+    - Fisher’s exact test is substituted automatically on sparse
+      unpaired 2x2 tables when statistical results are shown
+    - With `paired = TRUE`: McNemar’s test (2x2 paired data)
+    - Chi-squared p-values rely on adequate expected cell counts
+      (conventionally \>= 5)
+2.  **“bayes”**: Bayesian contingency-table / proportion analysis
+    - Reports Bayes factors (BF01 = evidence for independence/equal
+      proportions relative to the alternative; BF10 = 1/BF01)
+    - Uses default priors; user-specified priors are not supported
 
 ## Quick Start Examples
 
 ### Basic Pie Chart
 
-``` r
-
-# Load test data
-data(jjpiestats_test_data)
-
-# Basic pie chart with statistical testing
-result <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# View the plot
-result$plot1
-```
+\
+`# Example data ship with the ClinicoPath umbrella package`\
+`# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"jjpiestats_test_data"``, package ``=`` ``"ClinicoPath"``)`\
+\
+`# Basic pie chart with statistical testing`\
+`result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# View the plot`\
+`result``$``plot1`
 
 ### Contingency Table Analysis
 
-``` r
-
-# Pie chart with grouping for association testing
-result_grouped <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  group = "treatment_arm",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# View the grouped analysis
-result_grouped$plot2
-```
+\
+`# Pie chart with grouping for association testing`\
+`result_grouped`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# View the grouped analysis`\
+`result_grouped``$``plot2`
 
 ### Split Panel Analysis
 
-``` r
-
-# Separate pie charts by hospital site
-result_split <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "disease_severity",
-  group = "gender",
-  grvar = "hospital_site",
-  typestatistics = "nonparametric"
-)
-
-# View the split panel plot
-result_split$plot4
-```
+\
+`# Separate pie charts by hospital site`\
+`result_split`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"disease_severity"``,`\
+`  group ``=`` ``"gender"``,`\
+`  grvar ``=`` ``"hospital_site"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# View the split panel plot`\
+`result_split``$``plot4`
 
 ## Advanced Usage Examples
 
 ### Clinical Trial Response Analysis
 
-``` r
-
-# Primary endpoint analysis
-primary_response <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# Response by treatment arm (association testing)
-response_by_treatment <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  group = "treatment_arm",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# Multi-site analysis
-response_by_site <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  group = "treatment_arm",
-  grvar = "hospital_site",
-  typestatistics = "nonparametric"
-)
-```
+\
+`# Primary endpoint analysis`\
+`primary_response`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# Response by treatment arm (association testing)`\
+`response_by_treatment`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# Multi-site analysis`\
+`response_by_site`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  grvar ``=`` ``"hospital_site"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`
 
 ### Safety Analysis
 
-``` r
-
-# Adverse event distribution
-adverse_events <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "adverse_event_grade",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# Safety by treatment group
-safety_by_treatment <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "adverse_event_grade",
-  group = "treatment_arm",
-  typestatistics = "parametric"
-)
-
-# Regional safety differences
-safety_by_region <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "adverse_event_grade",
-  grvar = "region",
-  typestatistics = "nonparametric"
-)
-```
+\
+`# Adverse event distribution`\
+`adverse_events`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"adverse_event_grade"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# Safety by treatment group`\
+`safety_by_treatment`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"adverse_event_grade"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# Regional safety differences`\
+`safety_by_region`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"adverse_event_grade"``,`\
+`  grvar ``=`` ``"region"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`
 
 ### Biomarker Analysis
 
-``` r
-
-# Biomarker prevalence
-biomarker_prevalence <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "biomarker_status",
-  typestatistics = "parametric",
-  resultssubtitle = TRUE
-)
-
-# Biomarker by demographic
-biomarker_by_gender <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "biomarker_status",
-  group = "gender",
-  typestatistics = "parametric"
-)
-
-# Response by biomarker status
-response_by_biomarker <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = "treatment_response",
-  group = "biomarker_status",
-  typestatistics = "parametric"
-)
-```
+\
+`# Biomarker prevalence`\
+`biomarker_prevalence`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"biomarker_status"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`\
+\
+`# Biomarker by demographic`\
+`biomarker_by_gender`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"biomarker_status"``,`\
+`  group ``=`` ``"gender"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# Response by biomarker status`\
+`response_by_biomarker`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  group ``=`` ``"biomarker_status"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`
 
 ### Statistical Method Comparison
 
-``` r
-
-# Compare different statistical approaches
-variable_of_interest <- "tumor_grade"
-grouping_variable <- "treatment_arm"
-
-# Parametric approach (Chi-square)
-param_result <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = variable_of_interest,
-  group = grouping_variable,
-  typestatistics = "parametric"
-)
-
-# Nonparametric approach (Fisher's exact)
-nonparam_result <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = variable_of_interest,
-  group = grouping_variable,
-  typestatistics = "nonparametric"
-)
-
-# Bayesian approach
-bayes_result <- jjpiestats(
-  data = jjpiestats_test_data,
-  dep = variable_of_interest,
-  group = grouping_variable,
-  typestatistics = "bayes"
-)
-```
+\
+`# Compare different statistical approaches`\
+`variable_of_interest`` ``<-`` ``"tumor_grade"`\
+`grouping_variable`` ``<-`` ``"treatment_arm"`\
+\
+`# Frequentist approach (Pearson's chi-squared; Fisher's exact on sparse 2x2 tables)`\
+`param_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``variable_of_interest``,`\
+`  group ``=`` ``grouping_variable``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# Bayesian approach`\
+`bayes_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``variable_of_interest``,`\
+`  group ``=`` ``grouping_variable``,`\
+`  typestatistics ``=`` ``"bayes"`\
+`)`
 
 ## Data Requirements
 
@@ -352,24 +296,19 @@ The input data should be a data frame with:
 - **Categorical variables**: Factor columns for pie chart analysis
 - **Proper factor levels**: Well-defined categories with meaningful
   names
-- **Reasonable sample size**: At least 20-30 observations per category
+- **Reasonable sample size**: enough observations that expected cell
+  counts are adequate for the chi-squared test
 - **Balanced groups**: Avoid extremely rare categories (\<5% of total)
 
 ### Example Data Structure
 
-``` r
-
-# Structure of test data
-str(jjpiestats_test_data)
-
-# Key variables for pie chart analysis:
-# - treatment_response: 4-level outcome (25%, 35%, 25%, 15%)
-# - disease_severity: 3-level ordered factor (40%, 45%, 15%)
-# - tumor_grade: 4-level pathological classification
-# - treatment_arm: 3-level balanced groups
-# - hospital_site: 5 different sites
-# - biomarker_status: Binary positive/negative (35%/65%)
-```
+\
+`# Structure of test data`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``jjpiestats_test_data``)`\
+\
+`# Key variables for pie chart analysis include treatment_response,`\
+`# disease_severity, tumor_grade, treatment_arm, hospital_site, gender,`\
+`# biomarker_status, adverse_event_grade and region (all factors)`
 
 ## Best Practices (Given Pie Chart Limitations)
 
@@ -386,32 +325,34 @@ str(jjpiestats_test_data)
 - **Sample size**: Ensure adequate power for detecting associations
 - **Expected cell counts**: Check assumptions for Chi-square tests
 - **Multiple testing**: Consider correction for multiple comparisons
-- **Effect size**: Report practical significance, not just p-values
+- **Effect size**: Report Cramér’s V (or Cohen’s g / Pearson’s C) with
+  its CI, not just p-values
+- **Interpretation**: A significant chi-squared test shows an
+  association, not causation; a non-significant one does not prove
+  independence
 
 ### Visualization Guidelines
 
-``` r
-
-# Recommended practices when using pie charts:
-
-# 1. Limit to 3-5 categories maximum
-jjpiestats(
-  data = subset(
-    jjpiestats_test_data,
-    disease_severity %in% c("Mild", "Moderate", "Severe")
-  ),
-  dep = "disease_severity"
-)
-
-# 2. Use when part-to-whole relationship is key
-# (Total adds to 100%)
-
-# 3. Ensure clear category differences
-# (Each slice should be >10% ideally)
-
-# 4. Consider accessibility
-# (Color patterns, not just colors)
-```
+\
+`# Recommended practices when using pie charts:`\
+\
+`# 1. Limit to 3-5 categories maximum`\
+[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` `[`subset`](https://rdrr.io/r/base/subset.html)`(`\
+`    ``jjpiestats_test_data``,`\
+`    ``disease_severity`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``"Mild"``, ``"Moderate"``, ``"Severe"``)`\
+`  ``)``,`\
+`  dep ``=`` ``"disease_severity"`\
+`)`\
+\
+`# 2. Use when part-to-whole relationship is key`\
+`# (Total adds to 100%)`\
+\
+`# 3. Ensure clear category differences`\
+`# (Each slice should be >10% ideally)`\
+\
+`# 4. Consider accessibility`\
+`# (Color patterns, not just colors)`
 
 ### When to Use Alternatives
 
@@ -419,17 +360,15 @@ Consider `jjbarstats` instead when: - Comparing values across categories
 is important - You have \>5 categories - Precise value reading is
 needed - Comparing multiple groups - Publishing in scientific journals
 
-``` r
-
-# Use bar charts for these scenarios:
-# - Multiple time points
-# - Precise comparisons needed
-# - >5 categories
-# - Scientific publications
-# - Accessibility requirements
-
-# The ClinicoPath module provides jjbarstats as the recommended alternative
-```
+\
+`# Use bar charts for these scenarios:`\
+`# - Multiple time points`\
+`# - Precise comparisons needed`\
+`# - >5 categories`\
+`# - Scientific publications`\
+`# - Accessibility requirements`\
+\
+`# jjstatsplot provides jjbarstats as the recommended alternative`
 
 ## Technical Details
 
@@ -438,51 +377,25 @@ needed - Comparing multiple groups - Publishing in scientific journals
 The `jjpiestats` function is built on:
 
 - **ggstatsplot::ggpiestats**: For single pie charts with statistical
-  testing
-- **ggstatsplot::grouped_ggpiestats**: For grouped/split analyses
+  testing (`plot1`, `plot2`)
+- **ggstatsplot::grouped_ggpiestats**: For split analyses (`plot4`, when
+  `grvar` is set)
 - **jmvcore**: For data handling and option processing
-
-### Caching Implementation
-
-``` r
-
-# Internal caching structure (conceptual)
-# private$.processedData: Cached cleaned data with factor levels
-# private$.processedOptions: Cached option processing
-#
-# Benefits:
-# - Eliminates redundant jmvcore::naOmit() calls
-# - Avoids repeated data processing across plot methods
-# - Shares processed data between single/grouped/split analyses
-# - Optimizes multi-group processing
-```
 
 ### Statistical Tests Performed
 
-``` r
-
-# Tests performed based on typestatistics:
-
-# Parametric:
-# - Pearson's Chi-square test
-# - Goodness of fit test (single variable)
-# - Test of independence (two variables)
-
-# Nonparametric:
-# - Fisher's exact test (small samples)
-# - McNemar's test (paired data, if applicable)
-# - Exact contingency table tests
-
-# Robust:
-# - Robust association measures
-# - Bootstrap confidence intervals
-# - Less sensitive to outliers
-
-# Bayesian:
-# - Bayes factors for independence
-# - Posterior probabilities
-# - Credible intervals
-```
+\
+`# Tests performed based on typestatistics:`\
+\
+`# Parametric, nonparametric and robust (identical for count data):`\
+`# - Pearson's chi-squared goodness-of-fit test (dep only)`\
+`# - Pearson's chi-squared test of independence (dep + group)`\
+`# - Fisher's exact test substituted on sparse unpaired 2x2 tables`\
+`# - McNemar's test when paired = TRUE`\
+\
+`# Bayesian:`\
+`# - Bayes factors for independence / equal proportions`\
+`# - Posterior estimates with credible intervals`
 
 ## Clinical Applications
 
@@ -498,25 +411,24 @@ Despite their limitations, pie charts are sometimes requested in:
 
 ### Recommended Workflow
 
-``` r
-
-# Step 1: Create pie chart if required
-pie_result <- jjpiestats(
-  data = clinical_data,
-  dep = "primary_outcome",
-  typestatistics = "parametric"
-)
-
-# Step 2: ALSO create bar chart alternative
-bar_result <- jjbarstats( # Recommended alternative
-  data = clinical_data,
-  dep = "primary_outcome",
-  typestatistics = "parametric"
-)
-
-# Step 3: Present both, emphasizing bar chart advantages
-# Step 4: Use statistical results from either (they're the same)
-```
+\
+`# Step 1: Create pie chart if required`\
+`pie_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``clinical_data``,`\
+`  dep ``=`` ``"primary_outcome"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# Step 2: ALSO create bar chart alternative (jjbarstats needs a grouping variable)`\
+`bar_result`` ``<-`` `[`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`` ``# Recommended alternative`\
+`  data ``=`` ``clinical_data``,`\
+`  dep ``=`` ``"primary_outcome"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  typestatistics ``=`` ``"parametric"`\
+`)`\
+\
+`# Step 3: Present both, emphasizing bar chart advantages`\
+`# Step 4: With the same dep/group pair, both report Pearson's chi-squared test of independence`
 
 ## Troubleshooting
 
@@ -536,49 +448,46 @@ bar_result <- jjbarstats( # Recommended alternative
     - Check for extremely small slices
 4.  **Statistical test warnings**
     - Check expected cell counts for Chi-square tests
-    - Use Fisher’s exact test for small samples
+    - Fisher’s exact test is used automatically only for sparse unpaired
+      2x2 tables
     - Consider category combination
 
 ### Error Handling
 
-``` r
-
-# Example error handling
-tryCatch(
-  {
-    result <- jjpiestats(
-      data = my_data,
-      dep = "categorical_var",
-      typestatistics = "parametric"
-    )
-  },
-  error = function(e) {
-    message("Error in pie chart analysis: ", e$message)
-    message("Consider these alternatives:")
-    message("1. Check factor levels in your data")
-    message("2. Combine rare categories")
-    message("3. Use bar charts instead (jjbarstats)")
-
-    # Diagnostic information
-    cat("Data structure:\n")
-    str(my_data)
-    cat("\nVariable summary:\n")
-    summary(my_data$categorical_var)
-  }
-)
-```
+\
+`# Example error handling`\
+[`tryCatch`](https://rdrr.io/r/base/conditions.html)`(`\
+`  ``{`\
+`    ``result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`      data ``=`` ``my_data``,`\
+`      dep ``=`` ``"categorical_var"``,`\
+`      typestatistics ``=`` ``"parametric"`\
+`    ``)`\
+`  ``}``,`\
+`  error ``=`` ``function``(``e``)`` ``{`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"Error in pie chart analysis: "``, ``e``$``message``)`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"Consider these alternatives:"``)`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"1. Check factor levels in your data"``)`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"2. Combine rare categories"``)`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"3. Use bar charts instead (jjbarstats)"``)`\
+\
+`    ``# Diagnostic information`\
+`    `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Data structure:\n"``)`\
+`    `[`str`](https://rdrr.io/r/utils/str.html)`(``my_data``)`\
+`    `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\nVariable summary:\n"``)`\
+`    `[`summary`](https://rdrr.io/r/base/summary.html)`(``my_data``$``categorical_var``)`\
+`  ``}`\
+`)`
 
 ## Recommendations and Conclusion
 
 ### Key Takeaways
 
-1.  **Performance**: The optimized `jjpiestats` provides significant
-    speed improvements through caching
-2.  **Functionality**: Comprehensive statistical testing with multiple
+1.  **Functionality**: Comprehensive statistical testing with multiple
     approaches
-3.  **Limitations**: Pie charts have well-documented visualization
+2.  **Limitations**: Pie charts have well-documented visualization
     problems
-4.  **Alternatives**: Consider `jjbarstats` for most categorical data
+3.  **Alternatives**: Consider `jjbarstats` for most categorical data
     visualization needs
 
 ### Decision Framework
@@ -594,33 +503,32 @@ Accessibility is important - ✅ Precise value reading needed
 
 ### Final Recommendation
 
-**While the `jjpiestats` function provides optimized, feature-rich pie
-chart functionality, we strongly recommend considering the `jjbarstats`
-function for most categorical data visualization needs.** The
-statistical analysis capabilities are identical, but bar charts provide
-superior readability, comparison ability, and accessibility.
+**While the `jjpiestats` function provides feature-rich pie chart
+functionality, we strongly recommend considering the `jjbarstats`
+function for most categorical data visualization needs.** For a
+dep-by-group association the statistical analysis is the same, but bar
+charts provide superior readability, comparison ability, and
+accessibility.
 
-The optimized `jjpiestats` function is best used when pie charts are
-specifically required by external stakeholders, while always providing
-bar chart alternatives when possible.
+The `jjpiestats` function is best used when pie charts are specifically
+required by external stakeholders, while always providing bar chart
+alternatives when possible.
 
 ## Session Information
 
-``` r
-
-sessionInfo()
-```
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
     ## R version 4.6.0 (2026-04-24)
     ## Platform: aarch64-apple-darwin23
-    ## Running under: macOS Tahoe 26.5.2
+    ## Running under: macOS 27.2.1
     ## 
     ## Matrix products: default
     ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
     ## LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
     ## 
     ## locale:
-    ## [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+    ## [1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
     ## 
     ## time zone: Europe/Istanbul
     ## tzcode source: internal
@@ -630,8 +538,8 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.60         cachem_1.1.0      knitr_1.51        htmltools_0.5.9  
-    ##  [9] rmarkdown_2.31    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
+    ##  [5] xfun_0.61         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+    ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
     ## [13] pkgdown_2.2.1     textshaping_1.0.5 jquerylib_0.1.4   systemfonts_1.3.2
     ## [17] compiler_4.6.0    tools_4.6.0       ragg_1.5.2        bslib_0.12.0     
     ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.2.0        jsonlite_2.0.0   
