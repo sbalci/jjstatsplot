@@ -43,3 +43,6 @@ docs/audit/
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
 .claude/settings.local.json
+
+# jamovi build output (library requirement: no build/, dist/ or *.jmo in git)
+dist/

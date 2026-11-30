@@ -458,7 +458,7 @@
         `publisher`="Journal of Open Source Software", 
         `volume`=4, 
         `issue`=40, 
-        `pages`=1541, 
+        `pages`="1541", 
         `doi`="10.21105/joss.01541", 
         `url`="https://doi.org/10.21105/joss.01541"), 
     `datawizard`=list(
@@ -469,7 +469,7 @@
         `publisher`="Journal of Open Source Software", 
         `volume`=7, 
         `issue`=78, 
-        `pages`=4684, 
+        `pages`="4684", 
         `doi`="10.21105/joss.04684", 
         `url`="https://doi.org/10.21105/joss.04684"), 
     `parameters`=list(
@@ -480,7 +480,7 @@
         `publisher`="Journal of Open Source Software", 
         `volume`=5, 
         `issue`=53, 
-        `pages`=2445, 
+        `pages`="2445", 
         `doi`="10.21105/joss.02445", 
         `url`="https://doi.org/10.21105/joss.02445"), 
     `welch1947`=list(
