@@ -363,6 +363,33 @@ datasets:
       - Arc diagram
       - Network
       - Teaching
+  - name: Automatic Plot Selection by data type and design
+    path: jjstatsplot_automatic_designs.omv
+    description: >-
+      Synthetic slide quality data. Compare a split scatter plot, a horizontal
+      rank comparison, independent rating frequencies and paired rating transitions.
+    tags:
+      - Automatic plot
+      - Study design
+      - Teaching
+  - name: Independent groups with skew and outliers
+    path: jjstatsplot_independent_methods.omv
+    description: >-
+      Synthetic specimen turnaround times. Compare Welch’s t-test, Mann–Whitney
+      and Yuen’s trimmed-mean test on the same rows.
+    tags:
+      - Independent groups
+      - Robust statistics
+      - Teaching
+  - name: Sparse categorical tables by laboratory site
+    path: jjstatsplot_sparse_tables.omv
+    description: >-
+      Synthetic repeat-stain counts. Compare pooled and site-specific bar and pie
+      charts, including a sparse table with Fisher’s exact test in the pie panel.
+    tags:
+      - Categorical
+      - Fisher exact test
+      - Teaching
 usesNative: true
 minApp: 2.7.27
 
