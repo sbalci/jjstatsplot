@@ -5,7 +5,7 @@
 The `jjdotplotstats` function provides a powerful interface for creating
 statistical dot plots that compare continuous variables across different
 groups. Despite its name, it does not call
-[`ggstatsplot::ggdotplotstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggdotplotstats.html):
+[`ggstatsplot::ggdotplotstats()`](https://rdrr.io/pkg/ggstatsplot/man/ggdotplotstats.html):
 it wraps ggstatsplot’s between-group comparison (`ggbetweenstats`) and
 draws it horizontally (values on the x axis, groups down the y axis)
 with violins, boxplots and individual observations (jamovi menu:
@@ -180,7 +180,7 @@ controls the measure displayed:
 `biomarker_results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
 \
 `for`` ``(``biomarker`` ``in`` ``biomarkers``)`` ``{`\
-`  ``biomarker_results``[[``biomarker``]``]`` ``<-`` `[`jjdotplotstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)`(`\
+`  ``biomarker_results``[[``biomarker``]``]`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjdotplotstats``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `    data ``=`` ``jjdotplotstats_test_data``,`\
 `    dep ``=`` ``biomarker``,`\
 `    group ``=`` ``"disease_severity"``,`\
@@ -191,7 +191,7 @@ controls the measure displayed:
 `    mytitle ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``"Distribution of"``, ``biomarker``, ``"by Disease Severity"``)``,`\
 `    xtitle ``=`` ``biomarker``,`\
 `    ytitle ``=`` ``"Disease Severity"`\
-`  ``)`\
+`  ``)``)`\
 `}`
 
 ### Gender-Stratified Analysis

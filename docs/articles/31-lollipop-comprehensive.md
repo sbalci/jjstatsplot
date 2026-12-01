@@ -129,7 +129,8 @@ Lollipop charts excel at highlighting **outliers**:
 
 - **Statistical Outliers**: Values \> Q3 + 1.5×IQR or \< Q1 - 1.5×IQR
 - **Clinical Outliers**: Values outside clinical reference ranges
-- **Extreme Values**: Observations requiring clinical attention
+- **Extreme values**: Observations to check against the data source and
+  study context
 
 ## Getting Started with Lollipop Charts
 
@@ -310,7 +311,8 @@ customization options:
 
 - **Ranking**: Treatments ordered by effectiveness (highest to lowest)
 - **Comparative Efficacy**: Clear visual comparison of response rates
-- **Treatment Selection**: Supports clinical decision-making
+- **Treatment summaries**: Show the observed values for the treatments
+  in the teaching data
 - **Performance Gaps**: Shows the size of differences; whether they are
   statistically significant needs a separate test (the chart runs none)
 
@@ -672,8 +674,8 @@ customization options:
 \
 `# Calculate descriptive statistics for biomarker data`\
 `biomarker_stats`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`  ``summarise``(`\
+`    n ``=`` ``n``(``)``,`\
 `    mean ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``biomarker_level``)``, ``2``)``,`\
 `    median ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`median`](https://rdrr.io/r/stats/median.html)`(``biomarker_level``)``, ``2``)``,`\
 `    sd ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`sd`](https://rdrr.io/r/stats/sd.html)`(``biomarker_level``)``, ``2``)``,`\
@@ -703,7 +705,7 @@ customization options:
 `upper_bound`` ``<-`` ``Q3`` ``+`` ``1.5`` ``*`` ``IQR`\
 \
 `outliers`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``biomarker_level`` ``<`` ``lower_bound`` ``|`` ``biomarker_level`` ``>`` ``upper_bound``)`\
+`  `[`filter`](https://rdrr.io/r/stats/filter.html)`(``biomarker_level`` ``<`` ``lower_bound`` ``|`` ``biomarker_level`` ``>`` ``upper_bound``)`\
 \
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"=== OUTLIER ANALYSIS ===\n"``)`\
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"Lower bound:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(``lower_bound``, ``2``)``, ``"ng/mL\n"``)`\
@@ -720,9 +722,9 @@ customization options:
 \
 `# Compare biomarker levels by risk category`\
 `risk_comparison`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``risk_category``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`  ``group_by``(``risk_category``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``summarise``(`\
+`    n ``=`` ``n``(``)``,`\
 `    mean ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``biomarker_level``)``, ``2``)``,`\
 `    median ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`median`](https://rdrr.io/r/stats/median.html)`(``biomarker_level``)``, ``2``)``,`\
 `    sd ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`sd`](https://rdrr.io/r/stats/sd.html)`(``biomarker_level``)``, ``2``)``,`\
@@ -772,7 +774,7 @@ customization options:
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``comprehensive_analysis``)`
 
-### Multiple Dataset Comparison
+### Descriptive Comparison of Multiple Metrics
 
 \
 `# Compare different aspects of the same treatments`\
@@ -781,24 +783,19 @@ customization options:
 `# Response score analysis`\
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"\n1. Response Score Analysis:\n"``)`\
 `response_analysis`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``response_score``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(`[`desc`](https://dplyr.tidyverse.org/reference/desc.html)`(``response_score``)``)`\
+`  ``dplyr``::``select``(``treatment``, ``response_score``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``arrange``(``desc``(``response_score``)``)`\
 [`print`](https://rdrr.io/r/base/print.html)`(``response_analysis``)`\
 \
 `# Cost analysis`\
 [`cat`](https://rdrr.io/r/base/cat.html)`(``"\n2. Cost Analysis:\n"``)`\
 `cost_analysis`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``cost_thousands``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``cost_thousands``)`\
+`  ``dplyr``::``select``(``treatment``, ``cost_thousands``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``arrange``(``cost_thousands``)`\
 [`print`](https://rdrr.io/r/base/print.html)`(``cost_analysis``)`\
 \
-`# Cost-effectiveness ratio`\
-[`cat`](https://rdrr.io/r/base/cat.html)`(``"\n3. Cost-Effectiveness Analysis:\n"``)`\
-`cost_effectiveness`` ``<-`` ``treatment_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``cost_per_response ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``cost_thousands`` ``/`` ``response_score`` ``*`` ``100``, ``2``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``treatment``, ``response_score``, ``cost_thousands``, ``cost_per_response``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``cost_per_response``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``cost_effectiveness``)`
+`# Compare the two measurements side by side.`\
+`dplyr``::``select``(``treatment_data``, ``treatment``, ``response_score``, ``cost_thousands``)`
 
 ## Best Practices and Clinical Guidelines
 
@@ -847,7 +844,7 @@ customization options:
 #### 2. Clinical Reference Ranges
 
 \
-`# Define clinical reference ranges`\
+`# Define illustrative cutoffs for this synthetic example`\
 `clinical_ranges`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `  biomarker ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `    normal ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``40``)``,`\
@@ -923,21 +920,21 @@ customization options:
 #### 2. Clinical Significance Assessment
 
 \
-`# Assess clinical significance of biomarker levels`\
-`assess_clinical_significance`` ``<-`` ``function``(``data``, ``threshold`` ``=`` ``60``)`` ``{`\
-`  ``high_risk`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``data``$``biomarker_level`` ``>`` ``threshold``)`\
+`# Count observations above an illustrative threshold.`\
+`summarise_threshold`` ``<-`` ``function``(``data``, ``threshold`` ``=`` ``60``)`` ``{`\
+`  ``above_threshold`` ``<-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``data``$``biomarker_level`` ``>`` ``threshold``)`\
 `  ``total`` ``<-`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data``)`\
-`  ``percentage`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(``high_risk`` ``/`` ``total`` ``*`` ``100``, ``1``)`\
+`  ``percentage`` ``<-`` `[`round`](https://rdrr.io/r/base/Round.html)`(``above_threshold`` ``/`` ``total`` ``*`` ``100``, ``1``)`\
 `  `\
 `  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== CLINICAL SIGNIFICANCE ASSESSMENT ===\n"``)`\
-`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Patients above threshold ("``, ``threshold``, ``" ng/mL):"``, ``high_risk``, ``"/"``, ``total``, ``" ("``, ``percentage``, ``"%)\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Patients above threshold ("``, ``threshold``, ``" ng/mL):"``, ``above_threshold``, ``"/"``, ``total``, ``" ("``, ``percentage``, ``"%)\n"``)`\
 `  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Clinical interpretation:"``, `\
 `      ``if`` ``(``percentage`` ``>`` ``30``)`` ``"High proportion of at-risk patients"`` `\
 `      ``else`` ``if`` ``(``percentage`` ``>`` ``10``)`` ``"Moderate proportion of at-risk patients"`\
 `      ``else`` ``"Low proportion of at-risk patients"``, ``"\n"``)`\
 `}`\
 \
-`assess_clinical_significance``(``biomarker_data``)`
+`summarise_threshold``(``biomarker_data``)`
 
 ### Communication Strategies
 

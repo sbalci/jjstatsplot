@@ -115,6 +115,15 @@ main analysis ribbon.</li>
 </ol>
 </div>
 <div class="section level3">
+<h3 id="practice-with-the-data-library">Practice with the Data Library<a class="anchor" aria-label="anchor" href="#practice-with-the-data-library"></a>
+</h3>
+<p>Choose <strong>Open → Data Library → jjstatsplot</strong>. Open a
+workbook and click a saved result to inspect the assigned variables and
+settings. Change one option at a time and use <strong>Save As</strong>
+to keep your own copy. <a href="https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md" class="external-link">Guided
+workbook index</a></p>
+</div>
+<div class="section level3">
 <h3 id="complete-clinical-walkthrough">Complete Clinical Walkthrough<a class="anchor" aria-label="anchor" href="#complete-clinical-walkthrough"></a>
 </h3>
 <div class="section level4">
@@ -122,8 +131,8 @@ main analysis ribbon.</li>
 </h4>
 <p>Using the bundled <code>histopathology</code> dataset (also available
 as an example <code>.omv</code> workbook
-<code>histopathologyGraphsPlots.omv</code> inside the module), suppose
-we want to ask:</p>
+<code>histopathologyGraphsPlots.omv</code> inside the module), we can
+practice answering this descriptive research question:</p>
 <blockquote>
 <p><strong>Does patient age differ across tumor grade levels
 (<code>Grade_Level</code>: low, moderate, high)?</strong></p>
@@ -164,11 +173,11 @@ paradigm:
 <strong>Parametric</strong> (Welch’s one-way ANOVA by default, or
 Fisher’s ANOVA if equal variances are assumed)</li>
 <li>
-<strong>Nonparametric</strong> (Kruskal-Wallis test with Dunn
-pairwise comparisons)</li>
+<strong>Nonparametric</strong> (Kruskal-Wallis omnibus test with
+Dunn pairwise comparisons)</li>
 <li>
-<strong>Robust</strong> (trimmed-means ANOVA with Yuen pairwise
-comparisons)</li>
+<strong>Robust</strong> (heteroscedastic trimmed-means ANOVA with
+trimmed-mean pairwise comparisons)</li>
 <li>
 <strong>Bayesian</strong> (Bayesian one-way ANOVA with Bayes factor
 and Bayesian
@@ -176,8 +185,9 @@ and Bayesian
 </ul>
 </li>
 <li>Under <strong>Pairwise Comparisons</strong>, enable pairwise
-comparisons to display multiplicity-adjusted post-hoc brackets between
-groups.</li>
+comparisons. For the parametric three-group comparison, the plot uses
+Games–Howell. The adjustment selector applies to methods that support a
+separate adjustment.</li>
 </ol>
 </div>
 <div class="section level4">
@@ -217,7 +227,7 @@ depending on the centrality type).</li>
 <strong>Subtitle Statistics</strong>: When <strong>Statistical
 results</strong> (<code>resultssubtitle</code>, under Annotations and
 Guides) is enabled, the subtitle reports the omnibus test statistic,
-degrees of freedom, exact
+degrees of freedom,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value,
 effect size
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mover><mi>ω</mi><mo accent="true">̂</mo></mover><mi>p</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\hat{\omega}_p^2</annotation></semantics></math>
@@ -230,13 +240,14 @@ effect size
 /
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mtext mathvariant="normal">Bayes</mtext><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{\text{Bayes}}</annotation></semantics></math>)
 with its confidence or credible interval, and complete-case sample size.
-A non-significant omnibus test does not show that the groups are equal;
-it means the data did not provide enough evidence of a difference.</li>
+A non-significant omnibus test gives insufficient evidence for a
+difference under the stated test. Use a prespecified clinical difference
+and its interval to assess practical importance.</li>
 <li>
 <strong>Reproducibility Caption</strong>: Whenever resampling or
 Bayesian estimation affects displayed numbers, the plot caption prints
-<code>Random seed: &lt;N&gt;</code> so colleagues can reproduce
-identical intervals.</li>
+<code>Random seed: &lt;N&gt;</code> so colleagues can reproduce the
+calculation with the same data, settings, and software versions.</li>
 <li>
 <strong>Notices Panel</strong>: Any missing-data exclusions, small
 group sizes, or statistical assumption caveats are reported directly in

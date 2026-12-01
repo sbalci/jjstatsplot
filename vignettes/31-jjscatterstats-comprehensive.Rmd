@@ -165,16 +165,17 @@ print(result_mtcars)
 # jjstatsplot: remotes::install_github("sbalci/ClinicoPathJamoviModule"))
 data("jjscatterstats_clinical", package = "ClinicoPath")
 
-# Analyze tumor size vs Ki67 percentage
+# Examine two measurements of glycemia within diagnosis categories.
 clinical_result <- jjscatterstats(
   data = jjscatterstats_clinical,
-  dep = "tumor_size_mm",
-  group = "ki67_percentage",
-  grvar = "stage",
+  dep = "glucose",
+  group = "hemoglobin_a1c",
+  grvar = "diagnosis",
   typestatistics = "parametric",
-  mytitle = "Tumor Size vs Ki67 by Cancer Stage",
-  xtitle = "Tumor Size (mm)",
-  ytitle = "Ki67 Percentage (%)"
+  resultssubtitle = TRUE,
+  mytitle = "Glucose and HbA1c by Diagnosis",
+  xtitle = "Glucose",
+  ytitle = "HbA1c"
 )
 
 print(clinical_result)
@@ -186,13 +187,14 @@ print(clinical_result)
 # Biomarker correlation analysis
 biomarker_result <- jjscatterstats(
   data = jjscatterstats_clinical,
-  dep = "mutation_count",
-  group = "survival_months",
-  grvar = "histology",
+  dep = "triglycerides",
+  group = "hdl_cholesterol",
+  grvar = "diagnosis",
   typestatistics = "nonparametric",
-  mytitle = "Mutation Count vs Survival by Histology",
-  xtitle = "Mutation Count",
-  ytitle = "Survival (months)"
+  resultssubtitle = TRUE,
+  mytitle = "Triglycerides and HDL Cholesterol by Diagnosis",
+  xtitle = "Triglycerides",
+  ytitle = "HDL cholesterol"
 )
 
 print(biomarker_result)
@@ -314,6 +316,8 @@ try({
 ```
 
 # Best Practices and Recommendations
+
+The optional ggpubr panel has a separate correlation-method selector. When you choose Spearman in both panels, the annotations use the same inference for the same observations, including the exact permutation test for perfectly aligned tied ranks.
 
 ## Statistical Type Selection
 

@@ -11,18 +11,15 @@
 
 ## Statistical Visualization Made Simple
 
-**jjstatsplot** brings the power of
-[ggstatsplot](https://www.indrapatil.com/ggstatsplot/) and modern
-statistical plotting tools to [jamovi](https://www.jamovi.org), making
-publication-ready statistical visualizations accessible through an
-intuitive point-and-click interface. It automatically integrates
-hypothesis tests, effect sizes, confidence intervals, sample sizes, and
-distribution diagnostics directly onto your figures—without writing a
-single line of code.
+**jjstatsplot** brings
+[ggstatsplot](https://www.indrapatil.com/ggstatsplot/) and other R
+plotting tools to [jamovi](https://www.jamovi.org). Depending on the
+analysis and settings, the results can include hypothesis tests, effect
+sizes, uncertainty intervals, sample sizes, and distribution
+diagnostics.
 
-With **19 distinct analysis types**, jjstatsplot covers everything from
-baseline univariate distributions to multi-group comparisons, network
-arcs, ridgeline density plots, and automated intelligent plot selection.
+The **19 analyses** cover distributions, independent and paired
+comparisons, association, composition, trends, and networks.
 
 ------------------------------------------------------------------------
 
@@ -31,102 +28,48 @@ arcs, ridgeline density plots, and automated intelligent plot selection.
 All analyses are in the **JJStatsPlot** menu of jamovi, under the
 submenu shown below.
 
-| Menu (JJStatsPlot →) | Analysis | Function | Statistical Details & Clinical Applications |
+| Menu (JJStatsPlot →) | Analysis | Function | Statistical details |
 |:---|:---|:---|:---|
 | **Distribution** | **Histogram** | `jjhistostats` | Distribution histogram with an optional one-sample location test against a test value (Student’s t, Wilcoxon signed-rank, trimmed-mean bootstrap, or Bayesian t), centrality line, density overlay, and Q-Q/ECDF diagnostics. |
 | **Distribution** | **Advanced Ridge Plot** | `jjridges` | Staggered multi-group density ridges (joyplots) for comparing biomarker distribution shifts across stages or cohorts, with optional pairwise tests and effect sizes. |
-| **Distribution** | **Waffle Charts** | `jwaffle` | 100-square waffle charts (each square = 1%) for intuitive patient-level proportion visualization. |
+| **Distribution** | **Waffle Charts** | `jwaffle` | Approximate category proportions with an optional split. In a 100-square grid each square represents one percentage point. |
 | **Continuous vs Continuous** | **Scatter Plot** | `jjscatterstats` | Pairwise association with Pearson, Spearman, robust (Winsorized) or Bayesian correlation, regression fits, and marginal distribution plots. |
-| **Continuous vs Continuous** | **Correlation Matrix** | `jjcorrmat` | Multi-variable (optionally partial) correlation matrices showing pairwise correlation strength with non-significant cells crossed out after p-value adjustment. |
-| **Continuous vs Continuous** | **Hull Plot** | `hullplot` | Bivariate scatter with concave polygonal hull boundaries ([`ggforce::geom_mark_hull`](https://ggforce.data-imaginist.com/reference/geom_mark_hull.html)) highlighting clinical clusters and group separation. |
+| **Continuous vs Continuous** | **Correlation Matrix** | `jjcorrmat` | Zero-order and partial correlations with optional multiplicity adjustment and significance cross-outs for frequentist methods. |
+| **Continuous vs Continuous** | **Hull Plot** | `hullplot` | Bivariate scatter with concave polygonal hull boundaries ([`ggforce::geom_mark_hull`](https://rdrr.io/pkg/ggforce/man/geom_mark_hull.html)) outlining analyst-supplied groups. |
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Between Groups** | `jjbetweenstats` | Independent-groups comparison with violin plots, boxplots and raw data points: Welch/Student t-test or ANOVA, Mann-Whitney/Kruskal-Wallis, Yuen trimmed-means, or Bayesian tests, pairwise post-hoc tests, and effect sizes. |
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Within Groups** | `jjwithinstats` | Repeated measurements (2–4 time points or conditions): paired t-test/repeated-measures ANOVA, Wilcoxon signed-rank/Friedman, trimmed-means, or Bayesian tests with paired trajectory lines. |
 | **Categorical vs Continuous** | **Horizontal Box-Violin Comparison** | `jjdotplotstats` | Horizontal box-violin comparison of a continuous variable across groups with parametric, nonparametric, robust, and Bayesian statistics. |
-| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean, or mode) with Student-t, bootstrap, or Yuen trimmed-mean intervals, compared against a reference value. |
+| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean, or mode) using Student-t, bootstrap, or Yuen trimmed-mean intervals and a test across equally weighted group summaries against a reference value when estimable. |
 | **Categorical vs Continuous** | **Lollipop Chart** | `lollipop` | Clean, high data-to-ink lollipop plots for comparing values (or group means/medians/sums) across categories. Descriptive; no tests. |
 | **Categorical vs Continuous** | **Raincloud Plot** | `raincloud` | Integrated distribution display combining raw points, boxplot summary, and half-violin cloud, with optional normality, variance (Brown-Forsythe) and group-comparison tests. |
 | **Categorical vs Continuous** | **Advanced Raincloud Plot** | `advancedraincloud` | Enhanced raincloud plot supporting longitudinal (subject-linked) data, clinical cutoffs, reference ranges, MCID bands, effect sizes, and change scores. |
 | **Categorical vs Categorical** | **Bar Charts** | `jjbarstats` | Stacked bar charts with Pearson’s chi-squared test and Cramér’s V, Fisher’s exact test for sparse 2×2 tables, McNemar’s test for paired data, or a Bayesian contingency analysis, plus natural-language summaries. |
-| **Categorical vs Categorical** | **Pie Charts** | `jjpiestats` | Proportion visualization with a chi-squared goodness-of-fit test (one variable) or test of association (with a grouping variable). |
+| **Categorical vs Categorical** | **Pie Charts** | `jjpiestats` | Proportions with optional goodness-of-fit, independence, paired McNemar, or Bayesian analysis. |
 | **Categorical vs Categorical** | **Segmented Total Bar Charts** | `jjsegmentedtotalbar` | 100% stacked bars of segment composition within each category, with optional chi-squared/Fisher’s exact tests and standardized residuals. |
 | **Network** | **Arc Diagram** | `jjarcdiagram` | Network arc diagrams displaying connections and their strength between discrete entities (genes, patients, comorbidities), with network statistics. |
-| **Lines** | **Line Chart** | `linechart` | Trajectory and trend plots over a continuous, ordered or (in R) `Date`/`POSIXct` X, optionally by group, with confidence bands, linear trend lines, correlation/regression-slope tables, and reference lines. |
-| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Inspects the selected variable types and study design (independent or repeated) and draws the matching ggstatsplot (or alluvial) plot. |
+| **Lines** | **Line Chart** | `linechart` | Trends over numeric, categorical or R `Date`/`POSIXct` x-values, with optional confidence bands and trend summaries. Trend inference assumes independent rows. |
+| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Routes by variable types and the user-selected design. Check that the resulting method answers your research question. |
 
-— \| :— \| :— \| :— \| \| **Continuous Distributions** \| **Histogram**
-\| `jjhistostats` \| Distribution visualization with Shapiro-Wilk
-normality testing, parametric/robust/Bayesian central tendency, and
-density overlays. \| \| **Continuous vs Continuous** \| **Scatter Plot**
-\| `jjscatterstats` \| Pairwise association with Pearson/Spearman/robust
-correlation coefficients, regression fits, and marginal distribution
-plots. \| \| **Continuous vs Continuous** \| **Correlation Matrix** \|
-`jjcorrmat` \| Multi-variable correlation matrices displaying pairwise
-correlation strength, significance markers, and clustering. \| \|
-**Continuous vs Continuous** \| **Hull Plot** \| `hullplot` \| Bivariate
-scatter with concave or convex polygonal hull boundaries
-([`ggforce::geom_mark_hull`](https://ggforce.data-imaginist.com/reference/geom_mark_hull.html))
-highlighting distinct clinical clusters and group separation. \| \|
-**Group Comparisons** \| **Between-Groups Box-Violin** \|
-`jjbetweenstats` \| Group comparison with violin plots, boxplots, raw
-data points, one-way ANOVA / Kruskal-Wallis / trimmed-means / Bayesian
-tests, post-hoc tests, and effect sizes. \| \| **Group Comparisons** \|
-**Within-Subjects Box-Violin** \| `jjwithinstats` \| Repeated measures
-and matched-pair comparison using repeated measures ANOVA, Friedman,
-trimmed-means, or Bayesian tests with paired trajectory lines. \| \|
-**Group Comparisons** \| **Horizontal Box-Violin Comparison** \|
-`jjdotplotstats` \| Horizontal distribution and group-mean comparison
-across categorical factors with parametric, nonparametric, robust, and
-Bayesian statistics. \| \| **Group Comparisons** \| **Dot Chart** \|
-`jjdotchart` \| Cleveland-style dot charts with Student-t, Yuen
-trimmed-mean, or bootstrap confidence intervals comparing group
-summaries against clinical benchmarks. \| \| **Categorical
-Associations** \| **Bar Charts** \| `jjbarstats` \| Frequency
-comparisons with Pearson Chi-square, Fisher’s exact test, Cramer’s V
-effect size, and natural language summary annotations. \| \|
-**Categorical Associations** \| **Pie Charts** \| `jjpiestats` \|
-Proportion visualization with chi-square goodness-of-fit testing for
-composition analysis. \| \| **Categorical Associations** \| **Segmented
-Total Bar** \| `jjsegmentedtotalbar` \| Stacked proportion bars
-reporting both segment-level and aggregate total category statistics. \|
-\| **Categorical Associations** \| **Waffle Charts** \| `jwaffle` \|
-Square icon/matrix waffle charts for intuitive patient-level proportion
-and ratio visualization. \| \| **Advanced Distributions** \| **Raincloud
-Plot** \| `raincloud` \| Integrated distribution display combining raw
-scatter points (jitter), boxplot summary, and smoothed half-density
-cloud. \| \| **Advanced Distributions** \| **Advanced Raincloud** \|
-`advancedraincloud` \| Enhanced raincloud plot supporting longitudinal
-tracking, multi-group stratification, and custom orientation. \| \|
-**Advanced Distributions** \| **Ridgeline Plot** \| `jjridges` \|
-Staggered multi-group density ridges (joyplots) for comparing biomarker
-distribution shifts across stages or cohorts. \| \| **Network & Flows**
-\| **Arc Diagram** \| `jjarcdiagram` \| Network arc diagrams displaying
-connections and co-occurrence strength between discrete pathological
-entities. \| \| **Trends & Time Series** \| **Line Chart** \|
-`linechart` \| Longitudinal trajectory and trend plots with error bars,
-confidence intervals, and slope change annotations. \| \| **Ranked
-Data** \| **Lollipop Chart** \| `lollipop` \| Clean, high-data-to-ink
-ratio lollipop plots for comparing ranked numerical values across
-extensive categories. \| \| **Automated Selection** \| **Automatic Plot
-Selection** \| `statsplot2` \| Intelligent plotting engine that
-automatically inspects selected variable types and renders the optimal
-statistical plot. \|
+## Practice with the jamovi workbooks
 
-------------------------------------------------------------------------
+Open the examples from **Open → Data Library → jjstatsplot**. Select a
+saved result to inspect its variable assignments and options. The
+workbook guide lists the arguments each example demonstrates. [Guided
+jamovi
+workbooks](https://www.serdarbalci.com/jjstatsplot/GUI_EXAMPLES.md)
 
-## 🚀 Advanced Capabilities
+## Reproduce the analysis
 
-- **Statistical Paradigms**: Switch between parametric, non-parametric,
-  robust, and Bayesian approaches (where they apply; the categorical
-  analyses offer frequentist and Bayesian tests).
-- **Grouped & Faceted Analysis**: Optional multi-panel plots split by a
-  secondary clinical factor.
-- **Theme & Aesthetic Control**: Choose between native jamovi styling or
-  ggstatsplot’s color palettes and typography.
-- **Reproducibility**: All GUI analyses run directly in R via
-  `jjstatsplot::<analysis>()` calls (with jamovi Syntax Mode support and
-  explicit random seeds for resampled/Bayesian statistics).
+Use jamovi’s **Syntax Mode** to inspect the R call. Record the module
+version, variable roles, filters, statistical approach, and seed when
+the output uses resampling or posterior sampling.
 
-------------------------------------------------------------------------
+Check the unit of analysis before interpreting a result. Use
+independent-group comparisons for independent observations, and use the
+within-group comparison for repeated measures stored in separate
+columns. A split-by variable creates separate analyses. An association
+or change from baseline alone cannot establish a treatment effect, and
+clinical overlays use values supplied by the analyst.
 
 ## 📦 Installation
 
@@ -137,11 +80,13 @@ statistical plot. \|
 3.  Search for **jjstatsplot**.
 4.  Click **Install**.
 
+Check the version shown by jamovi when reproducing a saved analysis.
+
 ### As an R Package
 
 \
 `# Install development version from GitHub`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"sbalci/jjstatsplot"``)`\
+`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"sbalci/jjstatsplot"``)`\
 \
 `# The package loads as`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`

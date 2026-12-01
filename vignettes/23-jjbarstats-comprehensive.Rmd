@@ -19,14 +19,14 @@ knitr::opts_chunk$set(
 ```
 
 
-```{r setup 2, include=FALSE}
+```{r load-example-data}
 # Load required packages
 library(jjstatsplot)
 library(ggplot2)
 library(dplyr)
 
-# Load datasets. Apart from `histopathology`, these example datasets ship with
-# the ClinicoPath umbrella package, not with jjstatsplot:
+# These extended examples use teaching datasets from the ClinicoPath R package.
+# Install it before calling data() for those datasets:
 # remotes::install_github("sbalci/ClinicoPathJamoviModule")
 data("medical_study_data", package = "ClinicoPath")
 data("patient_satisfaction_data", package = "ClinicoPath")
@@ -176,7 +176,7 @@ jjbarstats(
 
 ## Paired / Matched Data (McNemar's Test)
 
-When the same subjects are classified twice (before/after, two raters, matched case-control pairs), set `paired = TRUE`. The outcome and the group variable must then be the two paired classifications in wide format (one row per subject). McNemar's test uses only the discordant pairs and is reported without continuity correction; the effect size is Cohen's g.
+When the same subjects are classified twice (before/after, two raters, matched case-control pairs), set `paired = TRUE`. The outcome and the group variable must then be the two paired classifications in wide format (one row per pair). Use the same two category labels in both measurements. McNemar's test uses only the discordant pairs and is reported without continuity correction; the effect size is Cohen's g.
 
 ```{r paired-mcnemar}
 # Hypothetical paired data: test result before and after re-staining
@@ -197,7 +197,7 @@ jjbarstats(
 
 ## Proportion Tests Within Each Group
 
-`proportiontest = TRUE` adds a goodness-of-fit test of the outcome distribution inside each bar. By default the expected proportions are equal; `ratio` takes a comma-separated set of expected proportions (one per outcome level, summing to 1).
+`proportiontest = TRUE` adds a goodness-of-fit test of the outcome distribution inside each bar. By default the expected proportions are equal; `ratio` takes a comma-separated set of expected proportions (one positive value per outcome level). The entries can be probabilities, such as `0.5,0.3,0.2`, or relative weights, such as `5,3,2`. The analysis normalizes the values and matches them in factor-level order. Compare the named category-to-probability mapping in the output with your prespecified null distribution.
 
 ```{r proportion-test}
 jjbarstats(

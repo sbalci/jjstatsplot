@@ -99,8 +99,8 @@
 brings publication-ready statistical visualizations based on
 <code>ggstatsplot</code> and modern ggplot2 extensions to jamovi and R.
 It integrates hypothesis tests, effect sizes, confidence intervals,
-sample sizes, and clinical diagnostics directly into figures through a
-point-and-click interface or reproducible R calls.</p>
+sample sizes, and distribution diagnostics directly into figures through
+a point-and-click interface or reproducible R calls.</p>
 <div class="section level3">
 <h3 id="module-overview-19-shipped-analyses">Module Overview (19 Shipped Analyses)<a class="anchor" aria-label="anchor" href="#module-overview-19-shipped-analyses"></a>
 </h3>
@@ -146,9 +146,9 @@ parametric, nonparametric, robust, or Bayesian tests.</li>
 statistical annotations and effect sizes.</li>
 <li>
 <strong>Dot Chart (Summary vs Reference Value)</strong>
-(<code>jjdotchart</code>): Cleveland dot charts with Student-t, Yuen
-trimmed-mean, or bootstrap confidence intervals against a benchmark
-line.</li>
+(<code>jjdotchart</code>): Cleveland dot charts with within-group
+intervals. The benchmark test uses one summary per group and gives each
+group equal weight.</li>
 <li>
 <strong>Raincloud Plot</strong> (<code>raincloud</code>):
 Half-density clouds, boxplots, and jittered raw observations with
@@ -180,7 +180,7 @@ and confidence intervals.</li>
 <li>
 <strong>Hull Plot</strong> (<code>hullplot</code>): Bivariate
 scatter plots with concave or convex polygonal hulls
-(<code><a href="https://ggforce.data-imaginist.com/reference/geom_mark_hull.html" class="external-link">ggforce::geom_mark_hull</a></code>) and cluster diagnostics.</li>
+(<code><a href="https://rdrr.io/pkg/ggforce/man/geom_mark_hull.html" class="external-link">ggforce::geom_mark_hull</a></code>) and cluster diagnostics.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -198,8 +198,8 @@ McNemar, or Bayesian tests.</li>
 <li>
 <strong>Segmented Total Bar Charts</strong>
 (<code>jjsegmentedtotalbar</code>): 100% stacked composition charts
-(plus Flerlage style) with count-affirmed chi-squared, Fisher’s exact,
-and CMH testing.</li>
+(plus Flerlage style) with optional chi-squared, Fisher’s exact, or
+stratified CMH tests for counts.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -217,8 +217,8 @@ or unweighted network arc diagrams with degree/strength and betweenness
 centrality.</li>
 <li>
 <strong>Automatic Plot Selection</strong> (<code>statsplot2</code>):
-Automatically chooses an appropriate visualization and statistical test
-from the types of the selected variables.</li>
+Selects a visualization by variable types and the design you choose.
+Check the displayed method and unit of analysis.</li>
 </ul>
 </div>
 </div>
@@ -233,7 +233,7 @@ from the types of the selected variables.</li>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">clinical_data</span> <span class="op">&lt;-</span> <span class="va">histopathology</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    Grade_Factor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">Grade</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Grade 1"</span>, <span class="st">"Grade 2"</span>, <span class="st">"Grade 3"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    TStage_Factor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">TStage</span><span class="op">)</span>,</span>
 <span>    Group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">Group</span><span class="op">)</span>,</span>
@@ -264,7 +264,7 @@ from the types of the selected variables.</li>
 <code class="sourceCode R"><span><span class="co"># In jamovi: JJStatsPlot -&gt; Categorical vs Categorical -&gt; Pie Charts</span></span>
 <span><span class="fu"><a href="../reference/jjpiestats.html">jjpiestats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">clinical_data</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"Grade_Level"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"Grade_Factor"</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Group"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -386,9 +386,10 @@ resist outliers.</li>
 and credible intervals, with explicit random seeds for
 reproducibility.</li>
 </ul>
-<p>Whichever paradigm you choose, a non-significant result does not show
-that groups are equal or that variables are unrelated, and an
-association in observational data does not establish causation.</p>
+<p>Choose the method for the study design and the quantity you want to
+estimate. A non-significant difference or association leaves uncertainty
+about its magnitude. Interpret observational associations alongside the
+design and possible confounding.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

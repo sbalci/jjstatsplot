@@ -66,7 +66,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -86,7 +86,7 @@ Package</h4>
             
             <h4 data-toc-skip class="date">2026-11-30</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/30-linechart-comprehensive.Rmd" class="external-link"><code>vignettes/30-linechart-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/30-linechart-comprehensive.Rmd" class="external-link"><code>vignettes/30-linechart-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>30-linechart-comprehensive.Rmd</code></div>
     </div>
 
@@ -266,95 +266,53 @@ not drawn.</p>
 <p><strong>Repeated measures caveat.</strong> The correlation, slope and
 <em>p</em>-values in the Correlation Analysis table treat every row as
 an independent observation. When the same patients are measured at
-several visits they overstate precision; <code>linechart</code> does not
-fit mixed-effects models.</p>
+several visits, those calculations ignore within-patient dependence and
+can give misleading uncertainty. Use a longitudinal model for
+inference.</p>
 </blockquote>
 </div>
 <div class="section level3">
 <h3 id="interpretation-guidelines">Interpretation Guidelines<a class="anchor" aria-label="anchor" href="#interpretation-guidelines"></a>
 </h3>
-<table class="table">
-<caption>Illustrative trend-magnitude bands (not computed by linechart;
-clinical relevance depends on the measure and its minimal clinically
-important difference)</caption>
-<colgroup>
-<col width="22%">
-<col width="23%">
-<col width="30%">
-<col width="23%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Change per Unit Time</th>
-<th align="left">Clinical Significance</th>
-<th align="left">Clinical Action</th>
-<th align="left">Examples</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">&lt; 5%</td>
-<td align="left">Minimal</td>
-<td align="left">Monitor</td>
-<td align="left">Lab variation</td>
-</tr>
-<tr class="even">
-<td align="left">5-15%</td>
-<td align="left">Small</td>
-<td align="left">Consider intervention</td>
-<td align="left">Modest improvement</td>
-</tr>
-<tr class="odd">
-<td align="left">15-30%</td>
-<td align="left">Moderate</td>
-<td align="left">Likely clinically meaningful</td>
-<td align="left">Notable response</td>
-</tr>
-<tr class="even">
-<td align="left">&gt; 30%</td>
-<td align="left">Large</td>
-<td align="left">Definite clinical impact</td>
-<td align="left">Major clinical change</td>
-</tr>
-</tbody>
-</table>
+<p>Report the slope in outcome units per time unit with its uncertainty.
+A clinical interpretation depends on the chosen outcome, time horizon,
+and a prespecified change that matters to patients.</p>
 <table class="table">
 <caption>Conventional (arbitrary) correlation-strength labels used by
 linechart; these bands are rules of thumb, not thresholds</caption>
 <thead><tr class="header">
-<th align="left">Correlation (r)</th>
+<th align="left">Absolute Pearson correlation</th>
 <th align="left">Strength</th>
-<th align="left">Clinical Utility</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">0.0 - 0.1</td>
+<td align="left">&lt; 0.10</td>
 <td align="left">Negligible</td>
-<td align="left">No trend</td>
 </tr>
 <tr class="even">
-<td align="left">0.1 - 0.3</td>
+<td align="left">0.10–&lt;0.30</td>
 <td align="left">Weak</td>
-<td align="left">Minimal trend</td>
 </tr>
 <tr class="odd">
-<td align="left">0.3 - 0.5</td>
+<td align="left">0.30–&lt;0.50</td>
 <td align="left">Moderate</td>
-<td align="left">Noticeable pattern</td>
 </tr>
 <tr class="even">
-<td align="left">0.5 - 0.7</td>
+<td align="left">0.50–&lt;0.70</td>
 <td align="left">Strong</td>
-<td align="left">Clear trend</td>
 </tr>
 <tr class="odd">
-<td align="left">0.7 - 1.0</td>
-<td align="left">Very Strong</td>
-<td align="left">Highly predictable</td>
+<td align="left">0.70–1.00</td>
+<td align="left">Very strong</td>
 </tr>
 </tbody>
 </table>
-<p>The R-squared row of the correlation table is labelled on its own
-(variance-explained) scale, which does not map one-to-one onto the
-correlation bands above:</p>
+<p>For a simple linear fit with an intercept,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2=r^2</annotation></semantics></math>.
+The displayed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+labels have their own cutoffs. Neither label establishes predictive
+performance on new data.</p>
 <table class="table">
 <caption>R-squared labels used by linechart (conventions, not clinical
 thresholds)</caption>
@@ -507,7 +465,7 @@ normal:</p>
 <span>  groupby <span class="op">=</span> <span class="st">"disease_stage"</span>,</span>
 <span>  showRefline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refline <span class="op">=</span> <span class="fl">100</span>,</span>
-<span>  reflineLabel <span class="op">=</span> <span class="st">"Upper Limit of Normal"</span>,</span>
+<span>  reflineLabel <span class="op">=</span> <span class="st">"Illustrative marker reference"</span>,</span>
 <span>  xlabel <span class="op">=</span> <span class="st">"Follow-up Week"</span>,</span>
 <span>  ylabel <span class="op">=</span> <span class="st">"Serum Tumor Marker (U/mL)"</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"Tumor Marker Trajectory by Disease Stage"</span>,</span>
@@ -522,8 +480,8 @@ normal:</p>
 <strong>Laboratory normal ranges</strong>: haemoglobin, liver
 enzymes, kidney function</li>
 <li>
-<strong>Blood pressure targets</strong>: &lt;140/90 mmHg for
-hypertension</li>
+<strong>Blood pressure</strong>: a prespecified value appropriate
+for the setting and measurement protocol</li>
 <li>
 <strong>Pain score thresholds</strong>: &lt;=3/10 for adequate pain
 control</li>
@@ -672,7 +630,7 @@ erythropoietin (EPO) therapy.</p>
 <span>  patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_patients</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  visit_week <span class="op">=</span> <span class="va">visit_weeks</span></span>
 <span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>      patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_patients</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>      treatment_group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"EPO_Low"</span>, <span class="st">"EPO_High"</span><span class="op">)</span>, <span class="va">n_patients</span>,</span>
@@ -682,7 +640,7 @@ erythropoietin (EPO) therapy.</p>
 <span>    <span class="op">)</span>,</span>
 <span>    by <span class="op">=</span> <span class="st">"patient_id"</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">visit_week</span><span class="op">)</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">visit_week</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Treatment-specific trajectories</span></span>
 <span><span class="va">slope</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Control <span class="op">=</span> <span class="op">-</span><span class="fl">0.03</span>, EPO_Low <span class="op">=</span> <span class="fl">0.08</span>, EPO_High <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span></span>
@@ -723,7 +681,7 @@ erythropoietin (EPO) therapy.</p>
 <span>  points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  showRefline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refline <span class="op">=</span> <span class="fl">12</span>,</span>
-<span>  reflineLabel <span class="op">=</span> <span class="st">"Normal Lower Limit"</span>,</span>
+<span>  reflineLabel <span class="op">=</span> <span class="st">"Illustrative hemoglobin reference"</span>,</span>
 <span>  xlabel <span class="op">=</span> <span class="st">"Weeks Since Treatment Start"</span>,</span>
 <span>  ylabel <span class="op">=</span> <span class="st">"Hemoglobin (g/dL)"</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"Hemoglobin Response to EPO Treatment"</span>,</span>
@@ -758,7 +716,7 @@ erythropoietin (EPO) therapy.</p>
 <li>
 <strong>Visual patterns</strong>: the control group declines
 slightly or stays low; EPO low dose improves gradually; EPO high dose
-improves more steeply, reaching the normal range.</li>
+rises more steeply, crossing the illustrative reference line.</li>
 <li>
 <strong>Statistics</strong> (simulated data; your values will
 differ): positive per-group slopes for the EPO groups, a small negative
@@ -769,7 +727,7 @@ independent rows.</li>
 groups rise faster than control; a real claim that EPO <em>causes</em>
 recovery needs a randomised design and a longitudinal model, not a line
 chart. The reference line helps identify where group means cross the
-normal range.</li>
+specified reference.</li>
 </ol>
 </div>
 <div class="section level3">
@@ -786,7 +744,7 @@ medication, and combined therapy.</p>
 <span>  subject_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"BP"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_subjects</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  month <span class="op">=</span> <span class="va">months</span></span>
 <span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>      subject_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"BP"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_subjects</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>      intervention <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Lifestyle"</span>, <span class="st">"Medication"</span>, <span class="st">"Combined"</span><span class="op">)</span>, <span class="va">n_subjects</span>,</span>
@@ -796,23 +754,23 @@ medication, and combined therapy.</p>
 <span>    <span class="op">)</span>,</span>
 <span>    by <span class="op">=</span> <span class="st">"subject_id"</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">subject_id</span>, <span class="va">month</span><span class="op">)</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">subject_id</span>, <span class="va">month</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Intervention-specific reductions</span></span>
 <span><span class="va">bp_data</span> <span class="op">&lt;-</span> <span class="va">bp_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    reduction <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="va">intervention</span> <span class="op">==</span> <span class="st">"Lifestyle"</span> <span class="op">~</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>      <span class="va">intervention</span> <span class="op">==</span> <span class="st">"Medication"</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">month</span> <span class="op">&lt;=</span> <span class="fl">3</span>, <span class="fl">8</span> <span class="op">*</span> <span class="op">(</span><span class="va">month</span> <span class="op">/</span> <span class="fl">3</span><span class="op">)</span>, <span class="fl">8</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="va">month</span> <span class="op">-</span> <span class="fl">3</span><span class="op">)</span> <span class="op">/</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">month</span> <span class="op">&lt;=</span> <span class="fl">2</span>, <span class="fl">6</span> <span class="op">*</span> <span class="op">(</span><span class="va">month</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span>, <span class="fl">6</span> <span class="op">+</span> <span class="fl">8</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="va">month</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    reduction <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
+<span>      <span class="va">intervention</span> <span class="op">==</span> <span class="st">"Lifestyle"</span> <span class="op">~</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>      <span class="va">intervention</span> <span class="op">==</span> <span class="st">"Medication"</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">month</span> <span class="op">&lt;=</span> <span class="fl">3</span>, <span class="fl">8</span> <span class="op">*</span> <span class="op">(</span><span class="va">month</span> <span class="op">/</span> <span class="fl">3</span><span class="op">)</span>, <span class="fl">8</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="va">month</span> <span class="op">-</span> <span class="fl">3</span><span class="op">)</span> <span class="op">/</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">month</span> <span class="op">&lt;=</span> <span class="fl">2</span>, <span class="fl">6</span> <span class="op">*</span> <span class="op">(</span><span class="va">month</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span>, <span class="fl">6</span> <span class="op">+</span> <span class="fl">8</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="va">month</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    systolic_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fl">90</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fl">200</span>, <span class="va">baseline_sbp</span> <span class="op">-</span> <span class="va">reduction</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">bp_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">month</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">intervention</span>, <span class="va">month</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>mean_sbp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">systolic_bp</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">month</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">intervention</span>, <span class="va">month</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>mean_sbp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">systolic_bp</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
 <span><span class="co">#&gt;   intervention month mean_sbp</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -832,7 +790,7 @@ medication, and combined therapy.</p>
 <span>  trendline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  showRefline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  refline <span class="op">=</span> <span class="fl">140</span>,</span>
-<span>  reflineLabel <span class="op">=</span> <span class="st">"Hypertension Threshold"</span>,</span>
+<span>  reflineLabel <span class="op">=</span> <span class="st">"Illustrative blood pressure reference"</span>,</span>
 <span>  xlabel <span class="op">=</span> <span class="st">"Months Since Intervention Start"</span>,</span>
 <span>  ylabel <span class="op">=</span> <span class="st">"Systolic Blood Pressure (mmHg)"</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"Blood Pressure Response to Different Interventions"</span>,</span>
@@ -869,7 +827,7 @@ immunotherapy.</p>
 <span>  patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"IMM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_patients</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  visit_day <span class="op">=</span> <span class="va">visit_days</span></span>
 <span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>      patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"IMM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_patients</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>      response_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Responder"</span>, <span class="st">"Non_Responder"</span>, <span class="st">"Progressive"</span><span class="op">)</span>, <span class="va">n_patients</span>,</span>
@@ -879,28 +837,28 @@ immunotherapy.</p>
 <span>    <span class="op">)</span>,</span>
 <span>    by <span class="op">=</span> <span class="st">"patient_id"</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">visit_day</span><span class="op">)</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">visit_day</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Response-specific patterns</span></span>
 <span><span class="va">biomarker_data</span> <span class="op">&lt;-</span> <span class="va">biomarker_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    factor <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="va">response_type</span> <span class="op">==</span> <span class="st">"Responder"</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.003</span> <span class="op">*</span> <span class="va">visit_day</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      <span class="va">response_type</span> <span class="op">==</span> <span class="st">"Non_Responder"</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="va">visit_day</span> <span class="op">/</span> <span class="fl">50</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">0.002</span> <span class="op">*</span> <span class="va">visit_day</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    factor <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
+<span>      <span class="va">response_type</span> <span class="op">==</span> <span class="st">"Responder"</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.003</span> <span class="op">*</span> <span class="va">visit_day</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      <span class="va">response_type</span> <span class="op">==</span> <span class="st">"Non_Responder"</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="va">visit_day</span> <span class="op">/</span> <span class="fl">50</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">0.002</span> <span class="op">*</span> <span class="va">visit_day</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    il6_pg_ml <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fl">100</span>, <span class="va">baseline_il6</span> <span class="op">*</span> <span class="va">factor</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Mean IL-6 and percent change from day 0 to day 168 by response type</span></span>
 <span><span class="va">biomarker_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">visit_day</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">168</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">response_type</span>, <span class="va">visit_day</span>, <span class="va">il6_pg_ml</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">visit_day</span>, values_from <span class="op">=</span> <span class="va">il6_pg_ml</span>, names_prefix <span class="op">=</span> <span class="st">"day_"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>percent_change <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="va">day_168</span> <span class="op">-</span> <span class="va">day_0</span><span class="op">)</span> <span class="op">/</span> <span class="va">day_0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">response_type</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">visit_day</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">168</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">response_type</span>, <span class="va">visit_day</span>, <span class="va">il6_pg_ml</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu">pivot_wider</span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">visit_day</span>, values_from <span class="op">=</span> <span class="va">il6_pg_ml</span>, names_prefix <span class="op">=</span> <span class="st">"day_"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>percent_change <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="va">day_168</span> <span class="op">-</span> <span class="va">day_0</span><span class="op">)</span> <span class="op">/</span> <span class="va">day_0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">response_type</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    mean_baseline <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">day_0</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>    mean_final <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">day_168</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>    mean_change <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">percent_change</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
@@ -1091,26 +1049,32 @@ group value and says how many in a Notice (section 5). Before plotting,
 look at who is missing - for example by comparing outcomes across
 dropout patterns:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">missing_analysis</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">patient_id</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n_visits <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    n_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    last_visit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">study_day</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>    dropout_pattern <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="va">n_missing</span> <span class="op">==</span> <span class="fl">0</span> <span class="op">~</span> <span class="st">"Complete"</span>,</span>
-<span>      <span class="va">n_missing</span> <span class="op">&lt;</span> <span class="va">n_visits</span> <span class="op">/</span> <span class="fl">2</span> <span class="op">~</span> <span class="st">"Sporadic missing"</span>,</span>
-<span>      <span class="va">last_visit</span> <span class="op">&lt;</span> <span class="fl">168</span> <span class="op">~</span> <span class="st">"Early dropout"</span>,</span>
-<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="st">"Late dropout"</span></span>
-<span>    <span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># Synthetic scheduled visits. NA marks a missing outcome at a scheduled visit.</span></span>
+<span><span class="va">clinical_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  study_day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">28</span>, <span class="fl">84</span>, <span class="fl">168</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>,</span>
+<span>  primary_outcome <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">14</span>, <span class="fl">13</span>, <span class="fl">12</span>, <span class="fl">12</span>, <span class="fl">10</span>, <span class="cn">NA</span>, <span class="fl">9</span>, <span class="fl">8</span>, <span class="fl">17</span>, <span class="fl">15</span>, <span class="cn">NA</span>, <span class="cn">NA</span>,</span>
+<span>                      <span class="fl">18</span>, <span class="fl">16</span>, <span class="fl">13</span>, <span class="fl">12</span>, <span class="fl">11</span>, <span class="cn">NA</span>, <span class="fl">11</span>, <span class="fl">9</span>, <span class="fl">15</span>, <span class="fl">14</span>, <span class="fl">12</span>, <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">missing_analysis</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">group_by</span><span class="op">(</span><span class="va">patient_id</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">summarise</span><span class="op">(</span></span>
+<span>    pattern <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">case_when</span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">)</span><span class="op">)</span> <span class="op">~</span> <span class="st">"No recorded outcomes"</span>,</span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">)</span><span class="op">)</span> <span class="op">~</span> <span class="st">"Complete"</span>,</span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">study_day</span><span class="op">)</span><span class="op">]</span><span class="op">)</span> <span class="op">~</span> <span class="st">"Final visit missing"</span>,</span>
+<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="st">"Earlier visit missing"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">missing_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">clinical_data</span>, <span class="va">missing_analysis</span>, by <span class="op">=</span> <span class="st">"patient_id"</span><span class="op">)</span>,</span>
+<span>  data <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">left_join</span><span class="op">(</span><span class="va">clinical_data</span>, <span class="va">missing_analysis</span>, by <span class="op">=</span> <span class="st">"patient_id"</span><span class="op">)</span>,</span>
 <span>  xvar <span class="op">=</span> <span class="st">"study_day"</span>,</span>
 <span>  yvar <span class="op">=</span> <span class="st">"primary_outcome"</span>,</span>
-<span>  groupby <span class="op">=</span> <span class="st">"dropout_pattern"</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Outcome by Missing Data Pattern"</span></span>
+<span>  groupby <span class="op">=</span> <span class="st">"pattern"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Recorded Outcomes by Visit Availability"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -1129,7 +1093,7 @@ dropout patterns:</p>
 <span>  title <span class="op">=</span> <span class="st">"Hemoglobin Response Over Time"</span>,</span>
 <span>  showRefline <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># clinical context</span></span>
 <span>  refline <span class="op">=</span> <span class="fl">12</span>,</span>
-<span>  reflineLabel <span class="op">=</span> <span class="st">"Normal Lower Limit (Women)"</span>,</span>
+<span>  reflineLabel <span class="op">=</span> <span class="st">"Illustrative reference"</span>,</span>
 <span>  width <span class="op">=</span> <span class="fl">800</span>,                 <span class="co"># 300-1200 px</span></span>
 <span>  height <span class="op">=</span> <span class="fl">600</span>                 <span class="co"># 300-1000 px</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -1168,8 +1132,14 @@ intervals” Notice).</p>
 <p><strong>Option 1 - use actual visit times</strong> as a numeric X
 (days since enrolment), with smoothing over the irregular intervals:</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">visit_data</span> <span class="op">&lt;-</span> <span class="va">visit_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>actual_visit_day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">visit_date</span> <span class="op">-</span> <span class="va">enrollment_date</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">start</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-01-01"</span><span class="op">)</span></span>
+<span><span class="va">visit_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  enrollment_date <span class="op">=</span> <span class="va">start</span>,</span>
+<span>  visit_date <span class="op">=</span> <span class="va">start</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">30</span>, <span class="fl">32</span>, <span class="fl">35</span>, <span class="fl">80</span>, <span class="fl">88</span>, <span class="fl">92</span>, <span class="fl">165</span>, <span class="fl">170</span>, <span class="fl">178</span><span class="op">)</span>,</span>
+<span>  lab_result <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">14</span>, <span class="fl">12</span>, <span class="fl">13</span>, <span class="fl">13</span>, <span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">11</span>, <span class="fl">9</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">visit_data</span> <span class="op">&lt;-</span> <span class="va">visit_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>actual_visit_day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">visit_date</span> <span class="op">-</span> <span class="va">enrollment_date</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">irregular_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">visit_data</span>,</span>
@@ -1182,8 +1152,8 @@ categories are ordered alphabetically, so give the windows an explicit
 level order:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">standardized_data</span> <span class="op">&lt;-</span> <span class="va">visit_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    visit_period <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    visit_period <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
 <span>      <span class="va">actual_visit_day</span> <span class="op">&lt;=</span> <span class="fl">10</span> <span class="op">~</span> <span class="st">"Baseline"</span>,</span>
 <span>      <span class="va">actual_visit_day</span> <span class="op">&lt;=</span> <span class="fl">35</span> <span class="op">~</span> <span class="st">"Month 1"</span>,</span>
 <span>      <span class="va">actual_visit_day</span> <span class="op">&lt;=</span> <span class="fl">95</span> <span class="op">~</span> <span class="st">"Month 3"</span>,</span>
@@ -1215,7 +1185,13 @@ day.</p>
 <p><strong>Problem</strong>: large fluctuations obscure underlying
 trends.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Smoothed line with its uncertainty, individual points hidden</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">311</span><span class="op">)</span></span>
+<span><span class="va">noisy_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  time <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">25</span>,</span>
+<span>  variable_outcome <span class="op">=</span> <span class="fl">10</span> <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">25</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">25</span>, sd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Smoothed line with its uncertainty, individual points hidden</span></span>
 <span><span class="va">smooth_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">noisy_data</span>,</span>
 <span>  xvar <span class="op">=</span> <span class="st">"time"</span>,</span>
@@ -1225,38 +1201,49 @@ trends.</p>
 <span>  points <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Alternative: per-patient moving averages before plotting</span></span>
-<span><span class="va">smoothed_data</span> <span class="op">&lt;-</span> <span class="va">noisy_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">time_point</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">patient_id</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>moving_avg <span class="op">=</span> <span class="fu">zoo</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/zoo/man/rollmean.html" class="external-link">rollmean</a></span><span class="op">(</span><span class="va">outcome</span>, k <span class="op">=</span> <span class="fl">3</span>, fill <span class="op">=</span> <span class="cn">NA</span>, align <span class="op">=</span> <span class="st">"center"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># For repeated visits, per-patient moving averages are descriptive.</span></span>
+<span><span class="va">smoothed_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">arrange</span><span class="op">(</span><span class="va">patient_id</span>, <span class="va">study_day</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">group_by</span><span class="op">(</span><span class="va">patient_id</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">mutate</span><span class="op">(</span></span>
+<span>    moving_avg <span class="op">=</span> <span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">lag</span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">)</span> <span class="op">+</span> <span class="va">primary_outcome</span> <span class="op">+</span></span>
+<span>                  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">lead</span><span class="op">(</span><span class="va">primary_outcome</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="multiple-y-variables">Multiple Y Variables<a class="anchor" aria-label="anchor" href="#multiple-y-variables"></a>
 </h3>
 <p><strong>Problem</strong>: you want to show several related outcomes.
-<code>linechart</code> takes one <code>yvar</code>.</p>
+<code>linechart</code> takes one <code>yvar</code>. If you stack
+measurements from the same people, use the combined chart descriptively
+and account for within-person dependence in the analysis.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Option 1: standardise to z-scores and stack them, one group per outcome</span></span>
-<span><span class="va">standardized_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="co"># Option 1: use bp_data from the grouped blood pressure example above.</span></span>
+<span><span class="co"># Add a synthetic second outcome for this illustration.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">312</span><span class="op">)</span></span>
+<span><span class="va">two_outcomes</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">mutate</span><span class="op">(</span></span>
+<span>  <span class="va">bp_data</span>, diastolic_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">0.55</span> <span class="op">*</span> <span class="va">systolic_bp</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># Standardize and stack the two outcomes for descriptive comparison.</span></span>
+<span><span class="va">standardized_data</span> <span class="op">&lt;-</span> <span class="va">two_outcomes</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">mutate</span><span class="op">(</span></span>
 <span>    sbp_z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">systolic_bp</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    dbp_z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">diastolic_bp</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">sbp_z</span>, <span class="va">dbp_z</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"bp_type"</span>, values_to <span class="op">=</span> <span class="st">"z_score"</span><span class="op">)</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu">pivot_longer</span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">sbp_z</span>, <span class="va">dbp_z</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"bp_type"</span>, values_to <span class="op">=</span> <span class="st">"z_score"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">multi_outcome_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">standardized_data</span>,</span>
-<span>  xvar <span class="op">=</span> <span class="st">"visit_month"</span>,</span>
+<span>  xvar <span class="op">=</span> <span class="st">"month"</span>,</span>
 <span>  yvar <span class="op">=</span> <span class="st">"z_score"</span>,</span>
 <span>  groupby <span class="op">=</span> <span class="st">"bp_type"</span>,</span>
 <span>  ylabel <span class="op">=</span> <span class="st">"Standardized Blood Pressure (Z-score)"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Option 2: separate charts</span></span>
-<span><span class="va">sbp_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">bp_data</span>, xvar <span class="op">=</span> <span class="st">"month"</span>, yvar <span class="op">=</span> <span class="st">"systolic_bp"</span><span class="op">)</span></span>
-<span><span class="va">dbp_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">bp_data</span>, xvar <span class="op">=</span> <span class="st">"month"</span>, yvar <span class="op">=</span> <span class="st">"diastolic_bp"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">sbp_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">two_outcomes</span>, xvar <span class="op">=</span> <span class="st">"month"</span>, yvar <span class="op">=</span> <span class="st">"systolic_bp"</span><span class="op">)</span></span>
+<span><span class="va">dbp_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">two_outcomes</span>, xvar <span class="op">=</span> <span class="st">"month"</span>, yvar <span class="op">=</span> <span class="st">"diastolic_bp"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="small-sample-sizes">Small Sample Sizes<a class="anchor" aria-label="anchor" href="#small-sample-sizes"></a>
@@ -1265,7 +1252,13 @@ trends.</p>
 <code>linechart</code> warns when the trend analysis has fewer than 5
 points, the confidence band fewer than 10, or a group fewer than 3.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Emphasise the data points; no confidence band</span></span>
+<code class="sourceCode R"><span><span class="va">pilot_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  patient_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">14</span>, <span class="fl">13</span>, <span class="fl">13</span>, <span class="fl">12</span>, <span class="fl">11</span>, <span class="fl">10</span>, <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Emphasize the data points without a confidence band.</span></span>
 <span><span class="va">small_sample_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pilot_data</span>,</span>
 <span>  xvar <span class="op">=</span> <span class="st">"time"</span>,</span>
@@ -1273,7 +1266,7 @@ points, the confidence band fewer than 10, or a group fewer than 3.</p>
 <span>  points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  confidence <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  smooth <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Individual Patient Trajectories (n=8)"</span></span>
+<span>  title <span class="op">=</span> <span class="st">"Eight Measurements from Two Patients"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Spaghetti plot: each patient as a separate line</span></span>

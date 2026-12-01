@@ -84,18 +84,13 @@ Pie charts may be considered only when:
 #| echo: true
 #| eval: false
 
-# Instead of pie charts, consider:
-
-# 1. Bar charts (jjbarstats function; requires a grouping variable)
+# Compare the same categorical outcomes in bars.
+data("histopathology", package = "jjstatsplot")
 jjbarstats(
-  data = your_data,
-  dep = "outcome_variable",
-  group = "grouping_variable"
+  data = histopathology,
+  dep = "Grade_Level",
+  group = "Group"
 )
-
-# 2. Stacked bar charts
-# 3. Cleveland dot plots
-# 4. Horizontal bar charts for long category names
 ```
 
 ## Function Parameters
@@ -143,6 +138,27 @@ result <- jjpiestats(
 
 # View the plot
 result$plot1
+```
+
+### Prespecified expected proportions
+
+Without a grouping variable, the goodness-of-fit test checks the category proportions against the supplied distribution. Set the factor levels explicitly and enter the probabilities in that order. Check the named mapping in the notice before using the test result. Pie Charts rescales accepted rounded probabilities whose sum is within 0.001 of one. In a one-way split analysis, the null distribution still includes a category absent from an individual panel. In a two-way panel missing an entire outcome category, the custom within-group proportion tests are omitted for that panel and a notice identifies it.
+
+```{r expected-proportions, eval=FALSE}
+response <- data.frame(
+  status = factor(
+    rep(c("Complete", "Partial", "Stable"), c(25, 24, 11)),
+    levels = c("Complete", "Partial", "Stable")
+  )
+)
+
+jjstatsplot::jjpiestats(
+  data = response,
+  dep = "status",
+  ratio = "0.4,0.35,0.25",
+  proportiontest = TRUE,
+  resultssubtitle = TRUE
+)
 ```
 
 ### Contingency Table Analysis
@@ -291,20 +307,20 @@ variable_of_interest <- "tumor_grade"
 grouping_variable <- "treatment_arm"
 
 # Frequentist approach (Pearson's chi-squared; Fisher's exact on sparse 2x2 tables)
-param_result <- jjpiestats(
+param_result <- do.call(jjpiestats, list(
   data = jjpiestats_test_data,
   dep = variable_of_interest,
   group = grouping_variable,
   typestatistics = "parametric"
-)
+))
 
 # Bayesian approach
-bayes_result <- jjpiestats(
+bayes_result <- do.call(jjpiestats, list(
   data = jjpiestats_test_data,
   dep = variable_of_interest,
   group = grouping_variable,
   typestatistics = "bayes"
-)
+))
 ```
 
 ## Data Requirements
@@ -445,23 +461,22 @@ Despite their limitations, pie charts are sometimes requested in:
 #| echo: true
 #| eval: false
 
-# Step 1: Create pie chart if required
+# Use the same variables to compare how the two charts display the data.
 pie_result <- jjpiestats(
-  data = clinical_data,
-  dep = "primary_outcome",
-  typestatistics = "parametric"
-)
-
-# Step 2: ALSO create bar chart alternative (jjbarstats needs a grouping variable)
-bar_result <- jjbarstats( # Recommended alternative
-  data = clinical_data,
-  dep = "primary_outcome",
+  data = jjpiestats_test_data,
+  dep = "treatment_response",
   group = "treatment_arm",
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
 )
 
-# Step 3: Present both, emphasizing bar chart advantages
-# Step 4: With the same dep/group pair, both report Pearson's chi-squared test of independence
+bar_result <- jjbarstats(
+  data = jjpiestats_test_data,
+  dep = "treatment_response",
+  group = "treatment_arm",
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
+)
 ```
 
 ## Troubleshooting
@@ -474,7 +489,7 @@ bar_result <- jjbarstats( # Recommended alternative
    - Consider excluding incomplete cases
 
 2. **Empty pie slices**
-   - Combine rare categories (frequency <5%)
+   - If categories cannot be read, use a bar chart or a frequency table
    - Check factor level definitions
    - Verify data coding consistency
 
@@ -486,7 +501,7 @@ bar_result <- jjbarstats( # Recommended alternative
 4. **Statistical test warnings**
    - Check expected cell counts for Chi-square tests
    - Fisher's exact test is used automatically only for sparse unpaired 2x2 tables
-   - Consider category combination
+   - Combine categories only when that grouping was planned or is substantively justified
 
 ### Error Handling
 
@@ -494,7 +509,8 @@ bar_result <- jjbarstats( # Recommended alternative
 #| echo: true
 #| eval: false
 
-# Example error handling
+# This template intentionally uses an invalid example to illustrate diagnostics.
+my_data <- data.frame(categorical_var = factor(rep("One category", 8)))
 tryCatch(
   {
     result <- jjpiestats(
@@ -507,8 +523,7 @@ tryCatch(
     message("Error in pie chart analysis: ", e$message)
     message("Consider these alternatives:")
     message("1. Check factor levels in your data")
-    message("2. Combine rare categories")
-    message("3. Use bar charts instead (jjbarstats)")
+    message("2. Verify the number of observed categories")
 
     # Diagnostic information
     cat("Data structure:\n")
@@ -552,5 +567,5 @@ The `jjpiestats` function is best used when pie charts are specifically required
 ## Session Information
 
 ```{r session-info}
-sessionInfo()
+cat(trimws(capture.output(sessionInfo()), which = "right"), sep = "\n")
 ```

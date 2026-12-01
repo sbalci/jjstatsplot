@@ -115,34 +115,22 @@ Prediction intervals (bounds for future individual observations) are not drawn.
 
 > **Repeated measures caveat.** The correlation, slope and *p*-values in the
 > Correlation Analysis table treat every row as an independent observation. When
-> the same patients are measured at several visits they overstate precision;
-> `linechart` does not fit mixed-effects models.
+> the same patients are measured at several visits, those calculations ignore within-patient dependence and can give misleading uncertainty. Use a longitudinal model for inference.
 
 ## Interpretation Guidelines
 
-```{r trend-interpretation, echo=FALSE}
-trend_guide <- data.frame(
-  `Change per Unit Time` = c("< 5%", "5-15%", "15-30%", "> 30%"),
-  `Clinical Significance` = c("Minimal", "Small", "Moderate", "Large"),
-  `Clinical Action` = c("Monitor", "Consider intervention", "Likely clinically meaningful", "Definite clinical impact"),
-  `Examples` = c("Lab variation", "Modest improvement", "Notable response", "Major clinical change"),
-  check.names = FALSE
-)
-knitr::kable(trend_guide, caption = "Illustrative trend-magnitude bands (not computed by linechart; clinical relevance depends on the measure and its minimal clinically important difference)")
-```
+Report the slope in outcome units per time unit with its uncertainty. A clinical interpretation depends on the chosen outcome, time horizon, and a prespecified change that matters to patients.
 
 ```{r correlation-interpretation, echo=FALSE}
 correlation_guide <- data.frame(
-  `Correlation (r)` = c("0.0 - 0.1", "0.1 - 0.3", "0.3 - 0.5", "0.5 - 0.7", "0.7 - 1.0"),
-  `Strength` = c("Negligible", "Weak", "Moderate", "Strong", "Very Strong"),
-  `Clinical Utility` = c("No trend", "Minimal trend", "Noticeable pattern", "Clear trend", "Highly predictable"),
+  `Absolute Pearson correlation` = c("< 0.10", "0.10–<0.30", "0.30–<0.50", "0.50–<0.70", "0.70–1.00"),
+  `Strength` = c("Negligible", "Weak", "Moderate", "Strong", "Very strong"),
   check.names = FALSE
 )
 knitr::kable(correlation_guide, caption = "Conventional (arbitrary) correlation-strength labels used by linechart; these bands are rules of thumb, not thresholds")
 ```
 
-The R-squared row of the correlation table is labelled on its own (variance-explained)
-scale, which does not map one-to-one onto the correlation bands above:
+For a simple linear fit with an intercept, $R^2=r^2$. The displayed $R^2$ labels have their own cutoffs. Neither label establishes predictive performance on new data.
 
 ```{r rsquared-interpretation, echo=FALSE}
 rsq_guide <- data.frame(
@@ -221,7 +209,7 @@ res_ref <- linechart(
   groupby = "disease_stage",
   showRefline = TRUE,
   refline = 100,
-  reflineLabel = "Upper Limit of Normal",
+  reflineLabel = "Illustrative marker reference",
   xlabel = "Follow-up Week",
   ylabel = "Serum Tumor Marker (U/mL)",
   title = "Tumor Marker Trajectory by Disease Stage",
@@ -234,7 +222,7 @@ print(res_ref$plot)
 Common clinical references:
 
 - **Laboratory normal ranges**: haemoglobin, liver enzymes, kidney function
-- **Blood pressure targets**: <140/90 mmHg for hypertension
+- **Blood pressure**: a prespecified value appropriate for the setting and measurement protocol
 - **Pain score thresholds**: <=3/10 for adequate pain control
 - **Quality metrics**: infection rates, readmission benchmarks
 
@@ -388,7 +376,7 @@ hemoglobin_result <- linechart(
   points = TRUE,
   showRefline = TRUE,
   refline = 12,
-  reflineLabel = "Normal Lower Limit",
+  reflineLabel = "Illustrative hemoglobin reference",
   xlabel = "Weeks Since Treatment Start",
   ylabel = "Hemoglobin (g/dL)",
   title = "Hemoglobin Response to EPO Treatment",
@@ -402,14 +390,14 @@ print(hemoglobin_result$plot)
 **Interpretation:**
 
 1. **Visual patterns**: the control group declines slightly or stays low; EPO low dose
-   improves gradually; EPO high dose improves more steeply, reaching the normal range.
+   improves gradually; EPO high dose rises more steeply, crossing the illustrative reference line.
 2. **Statistics** (simulated data; your values will differ): positive per-group slopes
    for the EPO groups, a small negative slope for control. Pooled correlation and
    *p*-values assume independent rows.
 3. **Clinical reading**: in this simulated example the EPO groups rise faster than
    control; a real claim that EPO *causes* recovery needs a randomised design and a
    longitudinal model, not a line chart. The reference line helps identify where group
-   means cross the normal range.
+   means cross the specified reference.
 
 ## Example 2: Blood Pressure Response to Interventions
 
@@ -464,7 +452,7 @@ bp_result <- linechart(
   trendline = TRUE,
   showRefline = TRUE,
   refline = 140,
-  reflineLabel = "Hypertension Threshold",
+  reflineLabel = "Illustrative blood pressure reference",
   xlabel = "Months Since Intervention Start",
   ylabel = "Systolic Blood Pressure (mmHg)",
   title = "Blood Pressure Response to Different Interventions",
@@ -613,26 +601,32 @@ many in a Notice (section 5). Before plotting, look at who is missing - for exam
 comparing outcomes across dropout patterns:
 
 ```{r missing-data, eval=FALSE}
+# Synthetic scheduled visits. NA marks a missing outcome at a scheduled visit.
+clinical_data <- data.frame(
+  patient_id = rep(1:6, each = 4),
+  study_day = rep(c(0, 28, 84, 168), times = 6),
+  primary_outcome = c(14, 13, 12, 12, 10, NA, 9, 8, 17, 15, NA, NA,
+                      18, 16, 13, 12, 11, NA, 11, 9, 15, 14, 12, NA)
+)
+
 missing_analysis <- clinical_data %>%
-  group_by(patient_id) %>%
-  summarise(
-    n_visits = n(),
-    n_missing = sum(is.na(primary_outcome)),
-    last_visit = max(study_day, na.rm = TRUE),
-    dropout_pattern = case_when(
-      n_missing == 0 ~ "Complete",
-      n_missing < n_visits / 2 ~ "Sporadic missing",
-      last_visit < 168 ~ "Early dropout",
-      TRUE ~ "Late dropout"
-    )
+  dplyr::group_by(patient_id) %>%
+  dplyr::summarise(
+    pattern = dplyr::case_when(
+      all(is.na(primary_outcome)) ~ "No recorded outcomes",
+      all(!is.na(primary_outcome)) ~ "Complete",
+      is.na(primary_outcome[which.max(study_day)]) ~ "Final visit missing",
+      TRUE ~ "Earlier visit missing"
+    ),
+    .groups = "drop"
   )
 
 missing_plot <- linechart(
-  data = left_join(clinical_data, missing_analysis, by = "patient_id"),
+  data = dplyr::left_join(clinical_data, missing_analysis, by = "patient_id"),
   xvar = "study_day",
   yvar = "primary_outcome",
-  groupby = "dropout_pattern",
-  title = "Outcome by Missing Data Pattern"
+  groupby = "pattern",
+  title = "Recorded Outcomes by Visit Availability"
 )
 ```
 
@@ -651,7 +645,7 @@ publication_chart <- linechart(
   title = "Hemoglobin Response Over Time",
   showRefline = TRUE,          # clinical context
   refline = 12,
-  reflineLabel = "Normal Lower Limit (Women)",
+  reflineLabel = "Illustrative reference",
   width = 800,                 # 300-1200 px
   height = 600                 # 300-1000 px
 )
@@ -694,6 +688,12 @@ with an "Unequal time intervals" Notice).
 smoothing over the irregular intervals:
 
 ```{r irregular-timepoints, eval=FALSE}
+start <- as.Date("2026-01-01")
+visit_data <- data.frame(
+  enrollment_date = start,
+  visit_date = start + c(1, 4, 7, 30, 32, 35, 80, 88, 92, 165, 170, 178),
+  lab_result = c(14, 12, 13, 13, 12, 10, 10, 11, 9, 8, 9, 7)
+)
 visit_data <- visit_data %>%
   mutate(actual_visit_day = as.numeric(visit_date - enrollment_date))
 
@@ -740,6 +740,12 @@ a `Date`; a `Date` X gives a slope per day.
 **Problem**: large fluctuations obscure underlying trends.
 
 ```{r variable-data, eval=FALSE}
+set.seed(311)
+noisy_data <- data.frame(
+  time = 1:25,
+  variable_outcome = 10 + 0.3 * (1:25) + rnorm(25, sd = 2)
+)
+
 # Smoothed line with its uncertainty, individual points hidden
 smooth_chart <- linechart(
   data = noisy_data,
@@ -750,22 +756,31 @@ smooth_chart <- linechart(
   points = FALSE
 )
 
-# Alternative: per-patient moving averages before plotting
-smoothed_data <- noisy_data %>%
-  arrange(patient_id, time_point) %>%
-  group_by(patient_id) %>%
-  mutate(moving_avg = zoo::rollmean(outcome, k = 3, fill = NA, align = "center")) %>%
-  ungroup()
+# For repeated visits, per-patient moving averages are descriptive.
+smoothed_data <- clinical_data %>%
+  dplyr::arrange(patient_id, study_day) %>%
+  dplyr::group_by(patient_id) %>%
+  dplyr::mutate(
+    moving_avg = (dplyr::lag(primary_outcome) + primary_outcome +
+                  dplyr::lead(primary_outcome)) / 3
+  ) %>%
+  dplyr::ungroup()
 ```
 
 ## Multiple Y Variables
 
-**Problem**: you want to show several related outcomes. `linechart` takes one `yvar`.
+**Problem**: you want to show several related outcomes. `linechart` takes one `yvar`. If you stack measurements from the same people, use the combined chart descriptively and account for within-person dependence in the analysis.
 
 ```{r multiple-outcomes, eval=FALSE}
-# Option 1: standardise to z-scores and stack them, one group per outcome
-standardized_data <- clinical_data %>%
-  mutate(
+# Option 1: use bp_data from the grouped blood pressure example above.
+# Add a synthetic second outcome for this illustration.
+set.seed(312)
+two_outcomes <- dplyr::mutate(
+  bp_data, diastolic_bp = round(0.55 * systolic_bp + rnorm(dplyr::n(), sd = 3))
+)
+# Standardize and stack the two outcomes for descriptive comparison.
+standardized_data <- two_outcomes %>%
+  dplyr::mutate(
     sbp_z = as.numeric(scale(systolic_bp)),
     dbp_z = as.numeric(scale(diastolic_bp))
   ) %>%
@@ -773,15 +788,15 @@ standardized_data <- clinical_data %>%
 
 multi_outcome_chart <- linechart(
   data = standardized_data,
-  xvar = "visit_month",
+  xvar = "month",
   yvar = "z_score",
   groupby = "bp_type",
   ylabel = "Standardized Blood Pressure (Z-score)"
 )
 
 # Option 2: separate charts
-sbp_chart <- linechart(data = bp_data, xvar = "month", yvar = "systolic_bp")
-dbp_chart <- linechart(data = bp_data, xvar = "month", yvar = "diastolic_bp")
+sbp_chart <- linechart(data = two_outcomes, xvar = "month", yvar = "systolic_bp")
+dbp_chart <- linechart(data = two_outcomes, xvar = "month", yvar = "diastolic_bp")
 ```
 
 ## Small Sample Sizes
@@ -790,7 +805,13 @@ dbp_chart <- linechart(data = bp_data, xvar = "month", yvar = "diastolic_bp")
 has fewer than 5 points, the confidence band fewer than 10, or a group fewer than 3.
 
 ```{r small-samples, eval=FALSE}
-# Emphasise the data points; no confidence band
+pilot_data <- data.frame(
+  patient_id = rep(c("A", "B"), each = 4),
+  time = rep(c(0, 1, 3, 6), times = 2),
+  outcome = c(15, 14, 13, 13, 12, 11, 10, 8)
+)
+
+# Emphasize the data points without a confidence band.
 small_sample_chart <- linechart(
   data = pilot_data,
   xvar = "time",
@@ -798,7 +819,7 @@ small_sample_chart <- linechart(
   points = TRUE,
   confidence = FALSE,
   smooth = FALSE,
-  title = "Individual Patient Trajectories (n=8)"
+  title = "Eight Measurements from Two Patients"
 )
 
 # Spaghetti plot: each patient as a separate line

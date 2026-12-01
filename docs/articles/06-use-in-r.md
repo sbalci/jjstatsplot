@@ -4,8 +4,8 @@
 
 Every analysis available in the jamovi **JJStatsPlot** ribbon is also an
 exported R function in the `jjstatsplot` package. Calling any function
-returns a `jmvcore::ResultsGroup` object containing the rendered plots,
-summary tables, interpretation panels, and notices.
+returns a `jmvcore::ResultsGroup` object containing the results exposed
+by that analysis, such as plots, summary tables, and notices.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`
@@ -19,7 +19,7 @@ summary tables, interpretation panels, and notices.
 | [`jwaffle()`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md) | Distribution -\> Waffle Charts | Unit-square categorical proportions |
 | [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md) | Categorical vs Continuous -\> Box-Violin Plots to Compare Between Groups | Independent-group comparisons |
 | [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md) | Categorical vs Continuous -\> Box-Violin Plots to Compare Within Groups | Paired / repeated-measures comparisons (wide format) |
-| [`jjdotplotstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md) | Categorical vs Continuous -\> Horizontal Box-Violin Comparison | Horizontal group-mean comparisons |
+| [`jjdotplotstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md) | Categorical vs Continuous -\> Horizontal Box-Violin Comparison | Horizontal independent-group comparisons |
 | [`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md) | Categorical vs Continuous -\> Dot Chart (Summary vs Reference Value) | Group summaries vs clinical reference value |
 | [`raincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/raincloud.md) | Categorical vs Continuous -\> Raincloud Plot | Half-density + boxplot + raw points |
 | [`advancedraincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md) | Categorical vs Continuous -\> Advanced Raincloud Plot | Longitudinal & clinical raincloud plots |
@@ -40,6 +40,20 @@ summary tables, interpretation panels, and notices.
 [`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
 [`data`](https://rdrr.io/r/utils/data.html)`(``"hullplot_clinical_data"``, package ``=`` ``"jjstatsplot"``)`\
 [`data`](https://rdrr.io/r/utils/data.html)`(``"categorical_quality_data"``, package ``=`` ``"jjstatsplot"``)`
+
+### Supplying column names programmatically
+
+The generated wrappers accept literal strings or unquoted column names.
+When a name is stored in an R variable,
+[`do.call()`](https://rdrr.io/r/base/do.call.html) supplies the string
+value to the wrapper:
+
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+`outcome`` ``<-`` ``"Age"`\
+[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjstatsplot``::`[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`, `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  data ``=`` ``histopathology``, dep ``=`` ``outcome``, group ``=`` ``"Grade_Level"`\
+`)``)`
 
 ### Accessing Result Elements in R
 

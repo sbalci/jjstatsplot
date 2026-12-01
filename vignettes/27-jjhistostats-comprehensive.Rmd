@@ -363,18 +363,20 @@ Typical research scenarios:
 
 1. **Clinical Trials**: Assess baseline characteristics and endpoint distributions
 2. **Epidemiology**: Examine exposure and outcome variable distributions
-3. **Laboratory Medicine**: Establish reference ranges and quality control
+3. **Laboratory Medicine**: Explore distributions for quality control and reference-interval studies
 4. **Biomarker Studies**: Understand biomarker distributions across populations
 
 ### Normality assessment workflow
 
 ```{r clinical-workflow, eval=FALSE}
-# Typical clinical research workflow (clinical_data = your own data frame)
+# Use the bundled teaching data.
+data("histopathology", package = "jjstatsplot")
+clinical_data <- histopathology
 
 # Step 1: Initial exploration
 initial_assessment <- jjhistostats(
   data = clinical_data,
-  dep = c("primary_endpoint", "key_biomarker"),
+  dep = c("Age", "MeasurementA"),
   addGGPubrPlot = TRUE,
   ggpubrAddDensity = TRUE,
   centralityline = TRUE
@@ -383,7 +385,7 @@ initial_assessment <- jjhistostats(
 # Step 2: Visual normality diagnostics (density, Q-Q, ECDF)
 normality_check <- jjhistostats(
   data = clinical_data,
-  dep = "primary_endpoint",
+  dep = "MeasurementA",
   addDistributionDiagnostics = TRUE,
   ggpubrShowQQ = TRUE,
   ggpubrShowECDF = TRUE
@@ -392,13 +394,13 @@ normality_check <- jjhistostats(
 # Step 3: Stratified analysis
 stratified_analysis <- jjhistostats(
   data = clinical_data,
-  dep = "primary_endpoint",
-  grvar = "treatment_group",
+  dep = "MeasurementA",
+  grvar = "Group",
   typestatistics = "parametric"
 )
 
 # Step 4: Decision for downstream analysis
-# Based on the distribution shape, choose appropriate statistical tests
+# Consider the distribution alongside the sampling design and estimand.
 ```
 
 ---
@@ -450,6 +452,8 @@ res_tiny$plot2
 Example error handling when scripting:
 
 ```{r error-handling, eval=FALSE}
+# An intentionally invalid dataset for this error-handling example.
+my_data <- data.frame(continuous_var = rep(NA_real_, 6))
 tryCatch(
   {
     result <- jjhistostats(

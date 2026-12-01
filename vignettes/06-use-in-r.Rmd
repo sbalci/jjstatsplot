@@ -16,7 +16,7 @@ knitr::opts_chunk$set(
 
 # Using jjstatsplot Directly in R
 
-Every analysis available in the jamovi **JJStatsPlot** ribbon is also an exported R function in the `jjstatsplot` package. Calling any function returns a `jmvcore::ResultsGroup` object containing the rendered plots, summary tables, interpretation panels, and notices.
+Every analysis available in the jamovi **JJStatsPlot** ribbon is also an exported R function in the `jjstatsplot` package. Calling any function returns a `jmvcore::ResultsGroup` object containing the results exposed by that analysis, such as plots, summary tables, and notices.
 
 ```{r load}
 library(jjstatsplot)
@@ -31,7 +31,7 @@ library(jjstatsplot)
 | `jwaffle()` | Distribution -> Waffle Charts | Unit-square categorical proportions |
 | `jjbetweenstats()` | Categorical vs Continuous -> Box-Violin Plots to Compare Between Groups | Independent-group comparisons |
 | `jjwithinstats()` | Categorical vs Continuous -> Box-Violin Plots to Compare Within Groups | Paired / repeated-measures comparisons (wide format) |
-| `jjdotplotstats()` | Categorical vs Continuous -> Horizontal Box-Violin Comparison | Horizontal group-mean comparisons |
+| `jjdotplotstats()` | Categorical vs Continuous -> Horizontal Box-Violin Comparison | Horizontal independent-group comparisons |
 | `jjdotchart()` | Categorical vs Continuous -> Dot Chart (Summary vs Reference Value) | Group summaries vs clinical reference value |
 | `raincloud()` | Categorical vs Continuous -> Raincloud Plot | Half-density + boxplot + raw points |
 | `advancedraincloud()` | Categorical vs Continuous -> Advanced Raincloud Plot | Longitudinal & clinical raincloud plots |
@@ -52,6 +52,18 @@ library(jjstatsplot)
 data("histopathology", package = "jjstatsplot")
 data("hullplot_clinical_data", package = "jjstatsplot")
 data("categorical_quality_data", package = "jjstatsplot")
+```
+
+## Supplying column names programmatically
+
+The generated wrappers accept literal strings or unquoted column names. When a name is stored in an R variable, `do.call()` supplies the string value to the wrapper:
+
+```{r computed-column}
+data("histopathology", package = "jjstatsplot")
+outcome <- "Age"
+do.call(jjstatsplot::jjbetweenstats, list(
+  data = histopathology, dep = outcome, group = "Grade_Level"
+))
 ```
 
 ## Accessing Result Elements in R

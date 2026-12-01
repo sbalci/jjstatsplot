@@ -14,8 +14,8 @@ Waffle charts are a powerful alternative to traditional pie charts that
 offer several advantages:
 
 - **Easy to read**: Grid-based layout is more intuitive than pie slices
-- **Precise comparison**: Individual squares make exact proportions
-  clear
+- **Approximate proportions**: Treat the grid as a visual summary and
+  use the reported counts or percentages for exact comparisons
 - **Fixed scaling**: In `jwaffle` the grid always holds 100 squares, so
   each square = 1% of the (panel) total, apportioned by the
   largest-remainder method
@@ -218,8 +218,8 @@ When you have aggregated data with counts:
 \
 `# Aggregate data first`\
 `brand_summary`` ``<-`` ``market_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``preferred_brand``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(``customer_count ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, .groups ``=`` ``"drop"``)`\
+`  ``group_by``(``preferred_brand``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``summarise``(``customer_count ``=`` ``n``(``)``, .groups ``=`` ``"drop"``)`\
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``brand_summary``)`\
 \
@@ -544,8 +544,8 @@ subpopulations separately
 \
 `# Create complex segmented data`\
 `complex_data`` ``<-`` ``market_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
-`    customer_segment ``=`` `[`case_when`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)`(`\
+`  ``mutate``(`\
+`    customer_segment ``=`` ``case_when``(`\
 `      ``loyalty_program`` ``==`` ``"Member"`` ``&`` ``income_level`` ``==`` ``"High"`` ``~`` ``"Premium_Customer"``,`\
 `      ``loyalty_program`` ``==`` ``"Member"`` ``&`` ``income_level`` ``==`` ``"Middle"`` ``~`` ``"Standard_Member"``, `\
 `      ``loyalty_program`` ``==`` ``"Member"`` ``&`` ``income_level`` ``==`` ``"Low"`` ``~`` ``"Budget_Member"``,`\
@@ -708,7 +708,7 @@ Waffle charts are ideal for:
 `  ``)`\
 `)`\
 \
-`knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``best_practices``, caption ``=`` ``"Waffle Chart Best Practices by Use Case"``)`
+`knitr``::``kable``(``best_practices``, caption ``=`` ``"Waffle Chart Best Practices by Use Case"``)`
 
 ### Design Guidelines
 
@@ -738,7 +738,7 @@ Waffle charts are ideal for:
 `  ``)`\
 `)`\
 \
-`knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``color_guide``, caption ``=`` ``"Color Palette Selection Guide"``)`
+`knitr``::``kable``(``color_guide``, caption ``=`` ``"Color Palette Selection Guide"``)`
 
 #### Layout Recommendations
 
@@ -760,7 +760,7 @@ Waffle charts are ideal for:
 `  ``)`\
 `)`\
 \
-`knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``layout_guide``, caption ``=`` ``"Grid Size Selection Guide"``)`
+`knitr``::``kable``(``layout_guide``, caption ``=`` ``"Grid Size Selection Guide"``)`
 
 ### Accessibility Considerations
 
@@ -825,30 +825,32 @@ alternative text descriptions for digital formats
 `# Function to generate waffle chart reports`\
 `generate_waffle_report`` ``<-`` ``function``(``data``, ``group_var``, ``facet_var`` ``=`` ``NULL``, ``title_prefix`` ``=`` ``""``)`` ``{`\
 `  `\
-`  ``# Basic summary statistics`\
-`  ``summary_stats`` ``<-`` ``data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`    `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``.data``[[``group_var``]``]``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`    `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`      count ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
-`      percentage ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)`` ``/`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data``)`` ``*`` ``100``, ``1``)``,`\
-`      .groups ``=`` ``"drop"`\
-`    ``)`\
-`  `\
-`  ``# Create waffle chart`\
-`  ``chart`` ``<-`` `[`jwaffle`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md)`(`\
-`    data ``=`` ``data``,`\
+`  ``# Summarize the complete observations shown in the chart.`\
+`  ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``group_var``, ``facet_var``)`\
+`  ``complete_data`` ``<-`` ``data``[``stats``::`[`complete.cases`](https://rdrr.io/r/stats/complete.cases.html)`(``data``[``columns``]``)``, , drop ``=`` ``FALSE``]`\
+`  ``summary_stats`` ``<-`` ``complete_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`    ``dplyr``::``count``(``dplyr``::``across``(``dplyr``::``all_of``(``columns``)``)``, name ``=`` ``"count"``)`\
+`  ``if`` ``(``!`[`is.null`](https://rdrr.io/r/base/NULL.html)`(``facet_var``)``)`` ``{`\
+`    ``summary_stats`` ``<-`` ``dplyr``::``group_by``(``summary_stats``, ``.data``[[``facet_var``]``]``)`\
+`  ``}`\
+`  ``summary_stats`` ``<-`` ``summary_stats`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`    ``dplyr``::``mutate``(``percentage ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``100`` ``*`` ``count`` ``/`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``count``)``, ``1``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`    ``dplyr``::``ungroup``(``)`\
+\
+`  ``chart`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jwaffle``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    data ``=`` ``complete_data``,`\
 `    groups ``=`` ``group_var``,`\
 `    facet ``=`` ``facet_var``,`\
 `    mytitle ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``title_prefix``, ``"Distribution of"``, `[`gsub`](https://rdrr.io/r/base/grep.html)`(``"_"``, ``" "``, ``group_var``)``)``,`\
 `    legendtitle ``=`` `[`gsub`](https://rdrr.io/r/base/grep.html)`(``"_"``, ``" "``, ``group_var``)``,`\
 `    color_palette ``=`` ``"professional"`\
-`  ``)`\
-`  `\
+`  ``)``)`\
+\
 `  ``# Return summary and chart`\
 `  `[`return`](https://rdrr.io/r/base/function.html)`(`[`list`](https://rdrr.io/r/base/list.html)`(`\
 `    summary ``=`` ``summary_stats``,`\
 `    chart ``=`` ``chart``,`\
-`    total_n ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data``)`\
+`    total_n ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``complete_data``)`\
 `  ``)``)`\
 `}`\
 \
@@ -994,7 +996,7 @@ alternative text descriptions for digital formats
 `  ``)`\
 `)`\
 \
-`knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``perf_tips``, caption ``=`` ``"Performance Optimization Guide"``)`
+`knitr``::``kable``(``perf_tips``, caption ``=`` ``"Performance Optimization Guide"``)`
 
 ## Summary
 

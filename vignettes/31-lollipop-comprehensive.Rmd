@@ -117,7 +117,7 @@ Lollipop charts excel at highlighting **outliers**:
 
 - **Statistical Outliers**: Values > Q3 + 1.5×IQR or < Q1 - 1.5×IQR
 - **Clinical Outliers**: Values outside clinical reference ranges
-- **Extreme Values**: Observations requiring clinical attention
+- **Extreme values**: Observations to check against the data source and study context
 
 # Getting Started with Lollipop Charts
 
@@ -286,7 +286,7 @@ print(treatment_analysis)
 ### Clinical Insights
 - **Ranking**: Treatments ordered by effectiveness (highest to lowest)
 - **Comparative Efficacy**: Clear visual comparison of response rates
-- **Treatment Selection**: Supports clinical decision-making
+- **Treatment summaries**: Show the observed values for the treatments in the teaching data
 - **Performance Gaps**: Shows the size of differences; whether they are statistically significant needs a separate test (the chart runs none)
 
 ## Example 3: Patient Timeline Visualization
@@ -747,7 +747,7 @@ comprehensive_analysis <- lollipop(
 print(comprehensive_analysis)
 ```
 
-## Multiple Dataset Comparison
+## Descriptive Comparison of Multiple Metrics
 
 ```{r multiple-datasets}
 # Compare different aspects of the same treatments
@@ -756,24 +756,19 @@ cat("=== TREATMENT COMPARISON ACROSS MULTIPLE METRICS ===\n")
 # Response score analysis
 cat("\n1. Response Score Analysis:\n")
 response_analysis <- treatment_data %>%
-  select(treatment, response_score) %>%
+  dplyr::select(treatment, response_score) %>%
   arrange(desc(response_score))
 print(response_analysis)
 
 # Cost analysis
 cat("\n2. Cost Analysis:\n")
 cost_analysis <- treatment_data %>%
-  select(treatment, cost_thousands) %>%
+  dplyr::select(treatment, cost_thousands) %>%
   arrange(cost_thousands)
 print(cost_analysis)
 
-# Cost-effectiveness ratio
-cat("\n3. Cost-Effectiveness Analysis:\n")
-cost_effectiveness <- treatment_data %>%
-  mutate(cost_per_response = round(cost_thousands / response_score * 100, 2)) %>%
-  select(treatment, response_score, cost_thousands, cost_per_response) %>%
-  arrange(cost_per_response)
-print(cost_effectiveness)
+# Compare the two measurements side by side.
+dplyr::select(treatment_data, treatment, response_score, cost_thousands)
 ```
 
 # Best Practices and Clinical Guidelines
@@ -822,7 +817,7 @@ check_data_quality(biomarker_data, "biomarker_level", "patient_id")
 
 ### 2. Clinical Reference Ranges
 ```{r clinical-ranges}
-# Define clinical reference ranges
+# Define illustrative cutoffs for this synthetic example
 clinical_ranges <- list(
   biomarker = list(
     normal = c(0, 40),
@@ -898,21 +893,21 @@ cat("5. Skewness: Asymmetric distributions\n")
 
 ### 2. Clinical Significance Assessment
 ```{r clinical-significance}
-# Assess clinical significance of biomarker levels
-assess_clinical_significance <- function(data, threshold = 60) {
-  high_risk <- sum(data$biomarker_level > threshold)
+# Count observations above an illustrative threshold.
+summarise_threshold <- function(data, threshold = 60) {
+  above_threshold <- sum(data$biomarker_level > threshold)
   total <- nrow(data)
-  percentage <- round(high_risk / total * 100, 1)
+  percentage <- round(above_threshold / total * 100, 1)
   
   cat("=== CLINICAL SIGNIFICANCE ASSESSMENT ===\n")
-  cat("Patients above threshold (", threshold, " ng/mL):", high_risk, "/", total, " (", percentage, "%)\n")
+  cat("Patients above threshold (", threshold, " ng/mL):", above_threshold, "/", total, " (", percentage, "%)\n")
   cat("Clinical interpretation:", 
       if (percentage > 30) "High proportion of at-risk patients" 
       else if (percentage > 10) "Moderate proportion of at-risk patients"
       else "Low proportion of at-risk patients", "\n")
 }
 
-assess_clinical_significance(biomarker_data)
+summarise_threshold(biomarker_data)
 ```
 
 ## Communication Strategies

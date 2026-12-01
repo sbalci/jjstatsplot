@@ -3,13 +3,11 @@
 ## Introduction to jjscatterstats
 
 The `jjscatterstats` function is a powerful wrapper around
-[`ggstatsplot::ggscatterstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggscatterstats.html)
-and
-[`ggstatsplot::grouped_ggscatterstats()`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggscatterstats.html)
-that provides comprehensive scatter plot analysis with statistical
-testing capabilities. This function is particularly useful for exploring
-relationships between continuous variables in clinical and research
-settings.
+`ggstatsplot::ggscatterstats()` and
+`ggstatsplot::grouped_ggscatterstats()` that provides comprehensive
+scatter plot analysis with statistical testing capabilities. This
+function is particularly useful for exploring relationships between
+continuous variables in clinical and research settings.
 
 ### Key Features
 
@@ -89,11 +87,8 @@ sepal length and petal length in the iris dataset:
 `#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px`\
 `#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color:`\
 `#>  inherit;'>Heavy ties in 'Petal.Width': only 22 distinct values across`\
-`#>  150 observations. Spearman's p-value then uses a Student-t`\
-`#>  approximation rather than an exact permutation test, and coarse`\
-`#>  discretization attenuates the correlation. For a variable with this`\
-`#>  few levels, a test designed for ordered categories is usually the`\
-`#>  better choice.`\
+`#>  150 observations. Spearman's p-value uses a Student-t approximation.`\
+`#>  Coarse grouping can affect the correlation.`\
 `#> `\
 `#>  Completed Spearman correlation on 150 complete pairs.`
 
@@ -199,7 +194,7 @@ scatter plots:
 \
 `# Prepare mtcars data`\
 `mtcars_modified`` ``<-`` ``mtcars`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`  ``mutate``(`\
 `    transmission ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``am``, levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``)``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Automatic"``, ``"Manual"``)``)``,`\
 `    cylinders ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``cyl``)`\
 `  ``)`\
@@ -258,16 +253,17 @@ scatter plots:
 `# jjstatsplot: remotes::install_github("sbalci/ClinicoPathJamoviModule"))`\
 [`data`](https://rdrr.io/r/utils/data.html)`(``"jjscatterstats_clinical"``, package ``=`` ``"ClinicoPath"``)`\
 \
-`# Analyze tumor size vs Ki67 percentage`\
+`# Examine two measurements of glycemia within diagnosis categories.`\
 `clinical_result`` ``<-`` `[`jjscatterstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)`(`\
 `  data ``=`` ``jjscatterstats_clinical``,`\
-`  dep ``=`` ``"tumor_size_mm"``,`\
-`  group ``=`` ``"ki67_percentage"``,`\
-`  grvar ``=`` ``"stage"``,`\
+`  dep ``=`` ``"glucose"``,`\
+`  group ``=`` ``"hemoglobin_a1c"``,`\
+`  grvar ``=`` ``"diagnosis"``,`\
 `  typestatistics ``=`` ``"parametric"``,`\
-`  mytitle ``=`` ``"Tumor Size vs Ki67 by Cancer Stage"``,`\
-`  xtitle ``=`` ``"Tumor Size (mm)"``,`\
-`  ytitle ``=`` ``"Ki67 Percentage (%)"`\
+`  resultssubtitle ``=`` ``TRUE``,`\
+`  mytitle ``=`` ``"Glucose and HbA1c by Diagnosis"``,`\
+`  xtitle ``=`` ``"Glucose"``,`\
+`  ytitle ``=`` ``"HbA1c"`\
 `)`\
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``clinical_result``)`
@@ -278,13 +274,14 @@ scatter plots:
 `# Biomarker correlation analysis`\
 `biomarker_result`` ``<-`` `[`jjscatterstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)`(`\
 `  data ``=`` ``jjscatterstats_clinical``,`\
-`  dep ``=`` ``"mutation_count"``,`\
-`  group ``=`` ``"survival_months"``,`\
-`  grvar ``=`` ``"histology"``,`\
+`  dep ``=`` ``"triglycerides"``,`\
+`  group ``=`` ``"hdl_cholesterol"``,`\
+`  grvar ``=`` ``"diagnosis"``,`\
 `  typestatistics ``=`` ``"nonparametric"``,`\
-`  mytitle ``=`` ``"Mutation Count vs Survival by Histology"``,`\
-`  xtitle ``=`` ``"Mutation Count"``,`\
-`  ytitle ``=`` ``"Survival (months)"`\
+`  resultssubtitle ``=`` ``TRUE``,`\
+`  mytitle ``=`` ``"Triglycerides and HDL Cholesterol by Diagnosis"``,`\
+`  xtitle ``=`` ``"Triglycerides"``,`\
+`  ytitle ``=`` ``"HDL cholesterol"`\
 `)`\
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``biomarker_result``)`
@@ -445,6 +442,11 @@ scatter plots:
 
 ## Best Practices and Recommendations
 
+The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.
+
 ### Statistical Type Selection
 
 - **Parametric**: Pearson correlation; assumes a linear relationship and
@@ -558,79 +560,79 @@ For complete parameter documentation, see:
 `#> [1] dplyr_1.2.1       ggplot2_4.0.3     jjstatsplot_1.1.7`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
-`#>   [1] ggstatsplot_1.1.1         splines_4.6.0            `\
+`#>   [1] ggstatsplot_1.0.0         splines_4.6.0            `\
 `#>   [3] later_1.4.8               tibble_3.3.1             `\
-`#>   [5] ggpp_0.6.1                jmvcore_2.7.38           `\
-`#>   [7] polyclip_1.10-7           datawizard_1.4.0         `\
+`#>   [5] ggpp_0.6.0                jmvcore_28.3             `\
+`#>   [7] polyclip_1.10-7           datawizard_1.3.1         `\
 `#>   [9] hardhat_1.4.3             rpart_4.1.27             `\
 `#>  [11] ggExtra_0.11.0            lifecycle_1.0.5          `\
-`#>  [13] rstatix_1.1.0             globals_0.19.1           `\
+`#>  [13] rstatix_0.7.3             globals_0.19.1           `\
 `#>  [15] lattice_0.23-1            MASS_7.3-66              `\
-`#>  [17] insight_1.5.4             ggdist_3.3.3             `\
+`#>  [17] insight_1.5.0             ggdist_3.3.3             `\
 `#>  [19] backports_1.5.1           magrittr_2.0.5           `\
-`#>  [21] sass_0.4.10               rmarkdown_2.32           `\
+`#>  [21] sass_0.4.10               rmarkdown_2.31           `\
 `#>  [23] jquerylib_0.1.4           yaml_2.3.12              `\
 `#>  [25] httpuv_1.6.17             otel_0.2.0               `\
 `#>  [27] cowplot_1.2.0             pbapply_1.7-5            `\
-`#>  [29] RColorBrewer_1.1-3        easyalluvial_0.4.1       `\
+`#>  [29] RColorBrewer_1.1-3        easyalluvial_0.4.0       `\
 `#>  [31] lubridate_1.9.5           multcomp_1.4-32          `\
 `#>  [33] abind_1.4-8               purrr_1.2.2              `\
 `#>  [35] nnet_7.3-21               TH.data_1.1-5            `\
 `#>  [37] tweenr_2.0.3              sandwich_3.1-3           `\
-`#>  [39] ipred_0.9-16              lava_1.9.3               `\
-`#>  [41] ggrepel_0.9.8             listenv_1.0.0            `\
+`#>  [39] ipred_0.9-15              lava_1.9.0               `\
+`#>  [41] ggrepel_0.9.8             listenv_0.10.1           `\
 `#>  [43] correlation_0.8.8         moments_0.14.1           `\
-`#>  [45] MatrixModels_0.5-4        parallelly_1.48.0        `\
+`#>  [45] MatrixModels_0.5-4        parallelly_1.47.0        `\
 `#>  [47] pkgdown_2.2.1             codetools_0.2-20         `\
 `#>  [49] DT_0.34.0                 ggforce_0.5.0            `\
 `#>  [51] tidyselect_1.2.1          farver_2.1.2             `\
-`#>  [53] viridis_0.6.5             effectsize_1.0.3         `\
+`#>  [53] viridis_0.6.5             effectsize_1.0.2         `\
 `#>  [55] WRS2_1.1-7                jsonlite_2.0.0           `\
-`#>  [57] progressr_1.0.0           Formula_1.2-6            `\
+`#>  [57] progressr_0.19.0          Formula_1.2-6            `\
 `#>  [59] ggridges_0.5.7            ggalluvial_0.12.6        `\
 `#>  [61] survival_3.8-12           emmeans_2.0.4            `\
 `#>  [63] systemfonts_1.3.2         tools_4.6.0              `\
 `#>  [65] waffle_1.0.2              ragg_1.5.2               `\
-`#>  [67] Rcpp_1.1.2                glue_1.8.1               `\
+`#>  [67] Rcpp_1.1.1-1.1            glue_1.8.1               `\
 `#>  [69] prodlim_2026.03.11        gridExtra_2.3.1          `\
-`#>  [71] Rttf2pt1_1.3.14           xfun_0.61                `\
-`#>  [73] mgcv_1.9-4                distributional_0.9.0     `\
-`#>  [75] ggsegmentedtotalbar_0.1.0 withr_3.0.3              `\
+`#>  [71] Rttf2pt1_1.3.14           xfun_0.57                `\
+`#>  [73] mgcv_1.9-4                distributional_0.7.0     `\
+`#>  [75] ggsegmentedtotalbar_0.1.0 withr_3.0.2              `\
 `#>  [77] fastmap_1.2.0             boot_1.3-32              `\
 `#>  [79] digest_0.6.39             timechange_0.4.0         `\
 `#>  [81] R6_2.6.1                  mime_0.13                `\
 `#>  [83] estimability_2.0.0        ggprism_1.0.7            `\
 `#>  [85] textshaping_1.0.5         ggrain_0.1.2             `\
 `#>  [87] tidyr_1.3.2               generics_0.1.4           `\
-`#>  [89] data.table_1.18.6.1       recipes_1.4.0            `\
+`#>  [89] data.table_1.18.4         recipes_1.3.2            `\
 `#>  [91] class_7.3-24              htmlwidgets_1.6.4        `\
-`#>  [93] parameters_0.29.3         pkgconfig_2.0.3          `\
+`#>  [93] parameters_0.29.0         pkgconfig_2.0.3          `\
 `#>  [95] gtable_0.3.6              timeDate_4052.112        `\
-`#>  [97] statsExpressions_2.1.1    S7_0.2.2                 `\
+`#>  [97] statsExpressions_2.0.0    S7_0.2.2                 `\
 `#>  [99] BayesFactor_0.9.12-4.8    htmltools_0.5.9          `\
 `#> [101] carData_3.0-6             scales_1.4.0             `\
-`#> [103] gower_1.0.2               knitr_1.52               `\
+`#> [103] gower_1.0.2               knitr_1.51               `\
 `#> [105] coda_0.19-4.1             nlme_3.1-171             `\
-`#> [107] curl_8.0.0                ggcorrplot_0.3.0         `\
+`#> [107] curl_7.1.0                ggcorrplot_0.1.4.1       `\
 `#> [109] cachem_1.1.0              zoo_1.9-0                `\
 `#> [111] stringr_1.6.0             parallel_4.6.0           `\
 `#> [113] miniUI_0.1.2              extrafont_0.20           `\
 `#> [115] desc_1.4.3                pillar_1.11.1            `\
 `#> [117] grid_4.6.0                reshape_0.8.10           `\
 `#> [119] vctrs_0.7.3               promises_1.5.0           `\
-`#> [121] ggpubr_1.0.0              car_3.1-5                `\
+`#> [121] ggpubr_0.6.3              car_3.1-5                `\
 `#> [123] xtable_1.8-8              extrafontdb_1.1          `\
 `#> [125] paletteer_1.7.0           evaluate_1.0.5           `\
 `#> [127] mvtnorm_1.4-2             cli_3.6.6                `\
-`#> [129] compiler_4.6.0            rlang_1.3.0              `\
-`#> [131] rstantools_2.7.1          future.apply_1.20.2      `\
+`#> [129] compiler_4.6.0            rlang_1.2.0              `\
+`#> [131] rstantools_2.6.0          future.apply_1.20.2      `\
 `#> [133] ggsignif_0.6.4            labeling_0.4.3           `\
 `#> [135] rematch2_2.1.2            plyr_1.8.9               `\
 `#> [137] forcats_1.0.1             fs_2.1.0                 `\
-`#> [139] stringi_1.8.9             viridisLite_0.4.3        `\
-`#> [141] bayestestR_0.19.0         Matrix_1.7-6             `\
+`#> [139] stringi_1.8.7             viridisLite_0.4.3        `\
+`#> [141] bayestestR_0.17.0         Matrix_1.7-6             `\
 `#> [143] hms_1.1.4                 patchwork_1.3.2          `\
-`#> [145] future_1.75.0             shiny_1.14.0             `\
+`#> [145] future_1.70.0             shiny_1.13.0             `\
 `#> [147] haven_2.5.5               igraph_2.3.3             `\
-`#> [149] broom_1.0.13              RcppParallel_6.2.1       `\
-`#> [151] bslib_0.12.0              polynom_1.4-1`
+`#> [149] broom_1.0.12              RcppParallel_6.2.1       `\
+`#> [151] bslib_0.10.0              polynom_1.4-1`

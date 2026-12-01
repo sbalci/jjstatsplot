@@ -66,7 +66,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-30</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/34-jjwithinstats-comprehensive.Rmd" class="external-link"><code>vignettes/34-jjwithinstats-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/34-jjwithinstats-comprehensive.Rmd" class="external-link"><code>vignettes/34-jjwithinstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>34-jjwithinstats-comprehensive.Rmd</code></div>
     </div>
 
@@ -95,7 +95,7 @@
 <h2 id="introduction-to-jjwithinstats">Introduction to jjwithinstats<a class="anchor" aria-label="anchor" href="#introduction-to-jjwithinstats"></a>
 </h2>
 <p>The <code>jjwithinstats</code> function is a powerful wrapper around
-the <code><a href="https://www.indrapatil.com/ggstatsplot/reference/ggwithinstats.html" class="external-link">ggstatsplot::ggwithinstats</a></code> function that creates
+the <code>ggstatsplot::ggwithinstats</code> function that creates
 publication-ready violin-box plots for within-subjects (repeated
 measures) designs. Within-subjects designs are fundamental in research
 where the same participants are measured at multiple time points or
@@ -276,8 +276,8 @@ measurement are excluded listwise (at least 3 complete subjects needed)
 <code class="sourceCode R"><span><span class="co"># Create example data for statistical comparisons</span></span>
 <span><span class="va">stat_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  measurement_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">85</span>, <span class="fl">78</span>, <span class="fl">82</span>, <span class="fl">88</span>, <span class="fl">75</span>, <span class="fl">83</span>, <span class="fl">79</span>, <span class="fl">86</span>, <span class="fl">81</span><span class="op">)</span>,</span>
-<span>  measurement_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">70</span>, <span class="fl">75</span>, <span class="fl">68</span>, <span class="fl">72</span>, <span class="fl">78</span>, <span class="fl">65</span>, <span class="fl">73</span>, <span class="fl">69</span>, <span class="fl">76</span>, <span class="fl">71</span><span class="op">)</span>,</span>
-<span>  measurement_3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">60</span>, <span class="fl">65</span>, <span class="fl">58</span>, <span class="fl">62</span>, <span class="fl">68</span>, <span class="fl">55</span>, <span class="fl">63</span>, <span class="fl">59</span>, <span class="fl">66</span>, <span class="fl">61</span><span class="op">)</span></span>
+<span>  measurement_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">70</span>, <span class="fl">78</span>, <span class="fl">71</span>, <span class="fl">74</span>, <span class="fl">83</span>, <span class="fl">65</span>, <span class="fl">75</span>, <span class="fl">70</span>, <span class="fl">76</span>, <span class="fl">74</span><span class="op">)</span>,</span>
+<span>  measurement_3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">64</span>, <span class="fl">70</span>, <span class="fl">60</span>, <span class="fl">68</span>, <span class="fl">70</span>, <span class="fl">63</span>, <span class="fl">69</span>, <span class="fl">65</span>, <span class="fl">71</span>, <span class="fl">68</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Parametric analysis (assumes normality)</span></span>
@@ -294,7 +294,7 @@ measurement are excluded listwise (at least 3 complete subjects needed)
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result_parametric</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Nonparametric analysis (distribution-free)</span></span>
+<span><span class="co"># Friedman test for complete blocks</span></span>
 <span><span class="va">result_nonparam</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjwithinstats.html">jjwithinstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">stat_data</span>,</span>
 <span>  dep1 <span class="op">=</span> <span class="st">"measurement_1"</span>,</span>
@@ -321,6 +321,7 @@ measurement are excluded listwise (at least 3 complete subjects needed)
 <span>  typestatistics <span class="op">=</span> <span class="st">"robust"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  mytitle <span class="op">=</span> <span class="st">"Robust Analysis (Trimmed Means)"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralitytype <span class="op">=</span> <span class="st">"robust"</span></span>
 <span><span class="op">)</span></span>
@@ -336,6 +337,7 @@ measurement are excluded listwise (at least 3 complete subjects needed)
 <span>  typestatistics <span class="op">=</span> <span class="st">"bayes"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  mytitle <span class="op">=</span> <span class="st">"Bayesian Analysis"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralitytype <span class="op">=</span> <span class="st">"bayes"</span></span>
 <span><span class="op">)</span></span>

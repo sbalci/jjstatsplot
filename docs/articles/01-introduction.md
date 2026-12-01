@@ -5,9 +5,9 @@
 **jjstatsplot** (part of the ClinicoPath ecosystem) brings
 publication-ready statistical visualizations based on `ggstatsplot` and
 modern ggplot2 extensions to jamovi and R. It integrates hypothesis
-tests, effect sizes, confidence intervals, sample sizes, and clinical
-diagnostics directly into figures through a point-and-click interface or
-reproducible R calls.
+tests, effect sizes, confidence intervals, sample sizes, and
+distribution diagnostics directly into figures through a point-and-click
+interface or reproducible R calls.
 
 ### Module Overview (19 Shipped Analyses)
 
@@ -40,8 +40,8 @@ All-In-One):
   group comparisons with one-way statistical annotations and effect
   sizes.
 - **Dot Chart (Summary vs Reference Value)** (`jjdotchart`): Cleveland
-  dot charts with Student-t, Yuen trimmed-mean, or bootstrap confidence
-  intervals against a benchmark line.
+  dot charts with within-group intervals. The benchmark test uses one
+  summary per group and gives each group equal weight.
 - **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and
   jittered raw observations with normality, Brown-Forsythe variance
   homogeneity, and outlier diagnostics.
@@ -62,7 +62,7 @@ All-In-One):
   intervals.
 - **Hull Plot** (`hullplot`): Bivariate scatter plots with concave or
   convex polygonal hulls
-  ([`ggforce::geom_mark_hull`](https://ggforce.data-imaginist.com/reference/geom_mark_hull.html))
+  ([`ggforce::geom_mark_hull`](https://rdrr.io/pkg/ggforce/man/geom_mark_hull.html))
   and cluster diagnostics.
 
 #### 4. Categorical vs Categorical
@@ -73,8 +73,8 @@ All-In-One):
 - **Pie Charts** (`jjpiestats`): Pie and optional donut charts with
   goodness-of-fit, independence, paired McNemar, or Bayesian tests.
 - **Segmented Total Bar Charts** (`jjsegmentedtotalbar`): 100% stacked
-  composition charts (plus Flerlage style) with count-affirmed
-  chi-squared, Fisher’s exact, and CMH testing.
+  composition charts (plus Flerlage style) with optional chi-squared,
+  Fisher’s exact, or stratified CMH tests for counts.
 
 #### 5. Lines, Network & All-In-One
 
@@ -83,9 +83,9 @@ All-In-One):
   columns are treated as categories), confidence ribbons, and smoothers.
 - **Arc Diagram** (`jjarcdiagram`): Weighted or unweighted network arc
   diagrams with degree/strength and betweenness centrality.
-- **Automatic Plot Selection** (`statsplot2`): Automatically chooses an
-  appropriate visualization and statistical test from the types of the
-  selected variables.
+- **Automatic Plot Selection** (`statsplot2`): Selects a visualization
+  by variable types and the design you choose. Check the displayed
+  method and unit of analysis.
 
 ### Getting Started in R
 
@@ -97,7 +97,7 @@ All-In-One):
 [`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
 \
 `clinical_data`` ``<-`` ``histopathology`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`  `[`mutate`](https://rdrr.io/pkg/dplyr/man/mutate.html)`(`\
 `    Grade_Factor ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``Grade``, levels ``=`` ``1``:``3``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Grade 1"``, ``"Grade 2"``, ``"Grade 3"``)``)``,`\
 `    TStage_Factor ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``TStage``)``,`\
 `    Group ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``Group``)``,`\
@@ -125,7 +125,7 @@ All-In-One):
 `# In jamovi: JJStatsPlot -> Categorical vs Categorical -> Pie Charts`\
 [`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
 `  data ``=`` ``clinical_data``,`\
-`  dep ``=`` ``"Grade_Level"``,`\
+`  dep ``=`` ``"Grade_Factor"``,`\
 `  group ``=`` ``"Group"``,`\
 `  typestatistics ``=`` ``"parametric"``,`\
 `  resultssubtitle ``=`` ``TRUE`\
@@ -225,6 +225,7 @@ only frequentist and Bayesian tests):
   $`\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}`$) and credible intervals,
   with explicit random seeds for reproducibility.
 
-Whichever paradigm you choose, a non-significant result does not show
-that groups are equal or that variables are unrelated, and an
-association in observational data does not establish causation.
+Choose the method for the study design and the quantity you want to
+estimate. A non-significant difference or association leaves uncertainty
+about its magnitude. Interpret observational associations alongside the
+design and possible confounding.

@@ -11,9 +11,9 @@
 `jjhistostats` creates single-variable, multi-variable, and grouped
 histograms that visualize the distribution of continuous variables. It
 wraps
-[`ggstatsplot::gghistostats`](https://www.indrapatil.com/ggstatsplot/reference/gghistostats.html)
+[`ggstatsplot::gghistostats`](https://rdrr.io/pkg/ggstatsplot/man/gghistostats.html)
 and
-[`ggstatsplot::grouped_gghistostats`](https://www.indrapatil.com/ggstatsplot/reference/grouped_gghistostats.html),
+[`ggstatsplot::grouped_gghistostats`](https://rdrr.io/pkg/ggstatsplot/man/grouped_gghistostats.html),
 and adds optional one-sample location inference, publication-ready
 density/mean overlays (`ggpubr`), distribution diagnostics (density,
 Q-Q, and ECDF plots), severity-ranked clinical/statistical warnings, and
@@ -468,20 +468,22 @@ Typical research scenarios:
     distributions
 2.  **Epidemiology**: Examine exposure and outcome variable
     distributions
-3.  **Laboratory Medicine**: Establish reference ranges and quality
-    control
+3.  **Laboratory Medicine**: Explore distributions for quality control
+    and reference-interval studies
 4.  **Biomarker Studies**: Understand biomarker distributions across
     populations
 
 ### Normality assessment workflow
 
 \
-`# Typical clinical research workflow (clinical_data = your own data frame)`\
+`# Use the bundled teaching data.`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+`clinical_data`` ``<-`` ``histopathology`\
 \
 `# Step 1: Initial exploration`\
 `initial_assessment`` ``<-`` `[`jjhistostats`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)`(`\
 `  data ``=`` ``clinical_data``,`\
-`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"primary_endpoint"``, ``"key_biomarker"``)``,`\
+`  dep ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Age"``, ``"MeasurementA"``)``,`\
 `  addGGPubrPlot ``=`` ``TRUE``,`\
 `  ggpubrAddDensity ``=`` ``TRUE``,`\
 `  centralityline ``=`` ``TRUE`\
@@ -490,7 +492,7 @@ Typical research scenarios:
 `# Step 2: Visual normality diagnostics (density, Q-Q, ECDF)`\
 `normality_check`` ``<-`` `[`jjhistostats`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)`(`\
 `  data ``=`` ``clinical_data``,`\
-`  dep ``=`` ``"primary_endpoint"``,`\
+`  dep ``=`` ``"MeasurementA"``,`\
 `  addDistributionDiagnostics ``=`` ``TRUE``,`\
 `  ggpubrShowQQ ``=`` ``TRUE``,`\
 `  ggpubrShowECDF ``=`` ``TRUE`\
@@ -499,13 +501,13 @@ Typical research scenarios:
 `# Step 3: Stratified analysis`\
 `stratified_analysis`` ``<-`` `[`jjhistostats`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)`(`\
 `  data ``=`` ``clinical_data``,`\
-`  dep ``=`` ``"primary_endpoint"``,`\
-`  grvar ``=`` ``"treatment_group"``,`\
+`  dep ``=`` ``"MeasurementA"``,`\
+`  grvar ``=`` ``"Group"``,`\
 `  typestatistics ``=`` ``"parametric"`\
 `)`\
 \
 `# Step 4: Decision for downstream analysis`\
-`# Based on the distribution shape, choose appropriate statistical tests`
+`# Consider the distribution alongside the sampling design and estimand.`
 
 ------------------------------------------------------------------------
 
@@ -564,6 +566,8 @@ and heavy ties in the trimmed core.
 Example error handling when scripting:
 
 \
+`# An intentionally invalid dataset for this error-handling example.`\
+`my_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``continuous_var ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``NA_real_``, ``6``)``)`\
 [`tryCatch`](https://rdrr.io/r/base/conditions.html)`(`\
 `  ``{`\
 `    ``result`` ``<-`` `[`jjhistostats`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)`(`\

@@ -5,9 +5,9 @@
 The `jjpiestats` function provides a comprehensive interface for
 creating pie charts with statistical analysis of categorical data. This
 function is a wrapper around
-[`ggstatsplot::ggpiestats`](https://www.indrapatil.com/ggstatsplot/reference/ggpiestats.html)
+[`ggstatsplot::ggpiestats`](https://rdrr.io/pkg/ggstatsplot/man/ggpiestats.html)
 and
-[`ggstatsplot::grouped_ggpiestats`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggpiestats.html),
+[`ggstatsplot::grouped_ggpiestats`](https://rdrr.io/pkg/ggstatsplot/man/grouped_ggpiestats.html),
 offering single and grouped pie chart visualizations with advanced
 statistical testing.
 
@@ -87,18 +87,13 @@ time point** (not comparing across groups)
 ### Recommended Alternatives
 
 \
-`# Instead of pie charts, consider:`\
-\
-`# 1. Bar charts (jjbarstats function; requires a grouping variable)`\
+`# Compare the same categorical outcomes in bars.`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
 [`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`\
-`  data ``=`` ``your_data``,`\
-`  dep ``=`` ``"outcome_variable"``,`\
-`  group ``=`` ``"grouping_variable"`\
-`)`\
-\
-`# 2. Stacked bar charts`\
-`# 3. Cleveland dot plots`\
-`# 4. Horizontal bar charts for long category names`
+`  data ``=`` ``histopathology``,`\
+`  dep ``=`` ``"Grade_Level"``,`\
+`  group ``=`` ``"Group"`\
+`)`
 
 ## Function Parameters
 
@@ -148,6 +143,34 @@ counts only two analyses exist:
 \
 `# View the plot`\
 `result``$``plot1`
+
+### Prespecified expected proportions
+
+Without a grouping variable, the goodness-of-fit test checks the
+category proportions against the supplied distribution. Set the factor
+levels explicitly and enter the probabilities in that order. Check the
+named mapping in the notice before using the test result. Pie Charts
+rescales accepted rounded probabilities whose sum is within 0.001 of
+one. In a one-way split analysis, the null distribution still includes a
+category absent from an individual panel. In a two-way panel missing an
+entire outcome category, the custom within-group proportion tests are
+omitted for that panel and a notice identifies it.
+
+\
+`response`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  status ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`\
+`    `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Complete"``, ``"Partial"``, ``"Stable"``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``25``, ``24``, ``11``)``)``,`\
+`    levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Complete"``, ``"Partial"``, ``"Stable"``)`\
+`  ``)`\
+`)`\
+\
+`jjstatsplot``::`[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`  data ``=`` ``response``,`\
+`  dep ``=`` ``"status"``,`\
+`  ratio ``=`` ``"0.4,0.35,0.25"``,`\
+`  proportiontest ``=`` ``TRUE``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`
 
 ### Contingency Table Analysis
 
@@ -272,20 +295,20 @@ counts only two analyses exist:
 `grouping_variable`` ``<-`` ``"treatment_arm"`\
 \
 `# Frequentist approach (Pearson's chi-squared; Fisher's exact on sparse 2x2 tables)`\
-`param_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`param_result`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjpiestats``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `  data ``=`` ``jjpiestats_test_data``,`\
 `  dep ``=`` ``variable_of_interest``,`\
 `  group ``=`` ``grouping_variable``,`\
 `  typestatistics ``=`` ``"parametric"`\
-`)`\
+`)``)`\
 \
 `# Bayesian approach`\
-`bayes_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
+`bayes_result`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjpiestats``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `  data ``=`` ``jjpiestats_test_data``,`\
 `  dep ``=`` ``variable_of_interest``,`\
 `  group ``=`` ``grouping_variable``,`\
 `  typestatistics ``=`` ``"bayes"`\
-`)`
+`)``)`
 
 ## Data Requirements
 
@@ -412,23 +435,22 @@ Despite their limitations, pie charts are sometimes requested in:
 ### Recommended Workflow
 
 \
-`# Step 1: Create pie chart if required`\
+`# Use the same variables to compare how the two charts display the data.`\
 `pie_result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
-`  data ``=`` ``clinical_data``,`\
-`  dep ``=`` ``"primary_outcome"``,`\
-`  typestatistics ``=`` ``"parametric"`\
-`)`\
-\
-`# Step 2: ALSO create bar chart alternative (jjbarstats needs a grouping variable)`\
-`bar_result`` ``<-`` `[`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`` ``# Recommended alternative`\
-`  data ``=`` ``clinical_data``,`\
-`  dep ``=`` ``"primary_outcome"``,`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
 `  group ``=`` ``"treatment_arm"``,`\
-`  typestatistics ``=`` ``"parametric"`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
 `)`\
 \
-`# Step 3: Present both, emphasizing bar chart advantages`\
-`# Step 4: With the same dep/group pair, both report Pearson's chi-squared test of independence`
+`bar_result`` ``<-`` `[`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`\
+`  data ``=`` ``jjpiestats_test_data``,`\
+`  dep ``=`` ``"treatment_response"``,`\
+`  group ``=`` ``"treatment_arm"``,`\
+`  typestatistics ``=`` ``"parametric"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
+`)`
 
 ## Troubleshooting
 
@@ -439,7 +461,7 @@ Despite their limitations, pie charts are sometimes requested in:
     - Ensure factor variables have valid levels
     - Consider excluding incomplete cases
 2.  **Empty pie slices**
-    - Combine rare categories (frequency \<5%)
+    - If categories cannot be read, use a bar chart or a frequency table
     - Check factor level definitions
     - Verify data coding consistency
 3.  **Overlapping labels**
@@ -450,12 +472,14 @@ Despite their limitations, pie charts are sometimes requested in:
     - Check expected cell counts for Chi-square tests
     - Fisher’s exact test is used automatically only for sparse unpaired
       2x2 tables
-    - Consider category combination
+    - Combine categories only when that grouping was planned or is
+      substantively justified
 
 ### Error Handling
 
 \
-`# Example error handling`\
+`# This template intentionally uses an invalid example to illustrate diagnostics.`\
+`my_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``categorical_var ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``"One category"``, ``8``)``)``)`\
 [`tryCatch`](https://rdrr.io/r/base/conditions.html)`(`\
 `  ``{`\
 `    ``result`` ``<-`` `[`jjpiestats`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)`(`\
@@ -468,8 +492,7 @@ Despite their limitations, pie charts are sometimes requested in:
 `    `[`message`](https://rdrr.io/r/base/message.html)`(``"Error in pie chart analysis: "``, ``e``$``message``)`\
 `    `[`message`](https://rdrr.io/r/base/message.html)`(``"Consider these alternatives:"``)`\
 `    `[`message`](https://rdrr.io/r/base/message.html)`(``"1. Check factor levels in your data"``)`\
-`    `[`message`](https://rdrr.io/r/base/message.html)`(``"2. Combine rare categories"``)`\
-`    `[`message`](https://rdrr.io/r/base/message.html)`(``"3. Use bar charts instead (jjbarstats)"``)`\
+`    `[`message`](https://rdrr.io/r/base/message.html)`(``"2. Verify the number of observed categories"``)`\
 \
 `    ``# Diagnostic information`\
 `    `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Data structure:\n"``)`\
@@ -517,14 +540,14 @@ alternatives when possible.
 ## Session Information
 
 \
-[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`trimws`](https://rdrr.io/r/base/trimws.html)`(`[`capture.output`](https://rdrr.io/r/utils/capture.output.html)`(`[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)``)``, which ``=`` ``"right"``)``, sep ``=`` ``"\n"``)`
 
     ## R version 4.6.0 (2026-04-24)
     ## Platform: aarch64-apple-darwin23
     ## Running under: macOS 27.2.1
     ## 
     ## Matrix products: default
-    ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+    ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib
     ## LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
     ## 
     ## locale:
@@ -534,13 +557,16 @@ alternatives when possible.
     ## tzcode source: internal
     ## 
     ## attached base packages:
-    ## [1] stats     graphics  grDevices utils     datasets  methods   base     
+    ## [1] stats     graphics  grDevices utils     datasets  methods   base
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.61         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
-    ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
-    ## [13] pkgdown_2.2.1     textshaping_1.0.5 jquerylib_0.1.4   systemfonts_1.3.2
-    ## [17] compiler_4.6.0    tools_4.6.0       ragg_1.5.2        bslib_0.12.0     
-    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.2.0        jsonlite_2.0.0   
-    ## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4
+    ##  [1] vctrs_0.7.3       cli_3.6.6         knitr_1.52        rlang_1.3.0
+    ##  [5] xfun_0.61         otel_0.2.0        purrr_1.2.2       textshaping_1.0.5
+    ##  [9] jsonlite_2.0.0    glue_1.8.1        htmltools_0.5.9   ragg_1.5.2
+    ## [13] sass_0.4.10       rmarkdown_2.32    jquerylib_0.1.4   evaluate_1.0.5
+    ## [17] tibble_3.3.1      fastmap_1.2.0     yaml_2.3.12       lifecycle_1.0.5
+    ## [21] memoise_2.0.1     whisker_0.4.1     compiler_4.6.0    fs_2.1.0
+    ## [25] htmlwidgets_1.6.4 downlit_0.4.5     pkgconfig_2.0.3   rstudioapi_0.19.0
+    ## [29] systemfonts_1.3.2 digest_0.6.39     R6_2.6.1          pillar_1.11.1
+    ## [33] magrittr_2.0.5    bslib_0.12.0      tools_4.6.0       withr_3.0.3
+    ## [37] pkgdown_2.2.1     xml2_1.6.0        cachem_1.1.0      desc_1.4.3

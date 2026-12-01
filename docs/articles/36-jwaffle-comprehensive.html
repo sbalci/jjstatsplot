@@ -66,7 +66,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -87,7 +87,7 @@ Visualization Using Grid-Based Charts</h3>
             
             <h4 data-toc-skip class="date">last-modified</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/36-jwaffle-comprehensive.Rmd" class="external-link"><code>vignettes/36-jwaffle-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/36-jwaffle-comprehensive.Rmd" class="external-link"><code>vignettes/36-jwaffle-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>36-jwaffle-comprehensive.Rmd</code></div>
     </div>
 
@@ -111,8 +111,9 @@ that offer several advantages:</p>
 <strong>Easy to read</strong>: Grid-based layout is more intuitive
 than pie slices</li>
 <li>
-<strong>Precise comparison</strong>: Individual squares make exact
-proportions clear</li>
+<strong>Approximate proportions</strong>: Treat the grid as a visual
+summary and use the reported counts or percentages for exact
+comparisons</li>
 <li>
 <strong>Fixed scaling</strong>: In <code>jwaffle</code> the grid
 always holds 100 squares, so each square = 1% of the (panel) total,
@@ -342,8 +343,8 @@ than one square</li>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Aggregate data first</span></span>
 <span><span class="va">brand_summary</span> <span class="op">&lt;-</span> <span class="va">market_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">preferred_brand</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>customer_count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">preferred_brand</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>customer_count <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">brand_summary</span><span class="op">)</span></span>
 <span></span>
@@ -702,8 +703,8 @@ backgrounds</li>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create complex segmented data</span></span>
 <span><span class="va">complex_data</span> <span class="op">&lt;-</span> <span class="va">market_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    customer_segment <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    customer_segment <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
 <span>      <span class="va">loyalty_program</span> <span class="op">==</span> <span class="st">"Member"</span> <span class="op">&amp;</span> <span class="va">income_level</span> <span class="op">==</span> <span class="st">"High"</span> <span class="op">~</span> <span class="st">"Premium_Customer"</span>,</span>
 <span>      <span class="va">loyalty_program</span> <span class="op">==</span> <span class="st">"Member"</span> <span class="op">&amp;</span> <span class="va">income_level</span> <span class="op">==</span> <span class="st">"Middle"</span> <span class="op">~</span> <span class="st">"Standard_Member"</span>, </span>
 <span>      <span class="va">loyalty_program</span> <span class="op">==</span> <span class="st">"Member"</span> <span class="op">&amp;</span> <span class="va">income_level</span> <span class="op">==</span> <span class="st">"Low"</span> <span class="op">~</span> <span class="st">"Budget_Member"</span>,</span>
@@ -890,7 +891,7 @@ member/non-member</li>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">best_practices</span>, caption <span class="op">=</span> <span class="st">"Waffle Chart Best Practices by Use Case"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu">kable</span><span class="op">(</span><span class="va">best_practices</span>, caption <span class="op">=</span> <span class="st">"Waffle Chart Best Practices by Use Case"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="design-guidelines">Design Guidelines<a class="anchor" aria-label="anchor" href="#design-guidelines"></a>
@@ -922,7 +923,7 @@ member/non-member</li>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">color_guide</span>, caption <span class="op">=</span> <span class="st">"Color Palette Selection Guide"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu">kable</span><span class="op">(</span><span class="va">color_guide</span>, caption <span class="op">=</span> <span class="st">"Color Palette Selection Guide"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="layout-recommendations">Layout Recommendations<a class="anchor" aria-label="anchor" href="#layout-recommendations"></a>
@@ -945,7 +946,7 @@ member/non-member</li>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">layout_guide</span>, caption <span class="op">=</span> <span class="st">"Grid Size Selection Guide"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu">kable</span><span class="op">(</span><span class="va">layout_guide</span>, caption <span class="op">=</span> <span class="st">"Grid Size Selection Guide"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -1015,30 +1016,32 @@ descriptions for digital formats</p>
 <code class="sourceCode R"><span><span class="co"># Function to generate waffle chart reports</span></span>
 <span><span class="va">generate_waffle_report</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">group_var</span>, <span class="va">facet_var</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">title_prefix</span> <span class="op">=</span> <span class="st">""</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  </span>
-<span>  <span class="co"># Basic summary statistics</span></span>
-<span>  <span class="va">summary_stats</span> <span class="op">&lt;-</span> <span class="va">data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">.data</span><span class="op">[[</span><span class="va">group_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>      count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>      percentage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>      .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>    <span class="op">)</span></span>
-<span>  </span>
-<span>  <span class="co"># Create waffle chart</span></span>
-<span>  <span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jwaffle.html">jwaffle</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">data</span>,</span>
+<span>  <span class="co"># Summarize the complete observations shown in the chart.</span></span>
+<span>  <span class="va">columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">group_var</span>, <span class="va">facet_var</span><span class="op">)</span></span>
+<span>  <span class="va">complete_data</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">[</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html" class="external-link">complete.cases</a></span><span class="op">(</span><span class="va">data</span><span class="op">[</span><span class="va">columns</span><span class="op">]</span><span class="op">)</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="va">summary_stats</span> <span class="op">&lt;-</span> <span class="va">complete_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">count</span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">across</span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">all_of</span><span class="op">(</span><span class="va">columns</span><span class="op">)</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"count"</span><span class="op">)</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">facet_var</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">summary_stats</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">group_by</span><span class="op">(</span><span class="va">summary_stats</span>, <span class="va">.data</span><span class="op">[[</span><span class="va">facet_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">summary_stats</span> <span class="op">&lt;-</span> <span class="va">summary_stats</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">mutate</span><span class="op">(</span>percentage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">count</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">jwaffle</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">complete_data</span>,</span>
 <span>    groups <span class="op">=</span> <span class="va">group_var</span>,</span>
 <span>    facet <span class="op">=</span> <span class="va">facet_var</span>,</span>
 <span>    mytitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">title_prefix</span>, <span class="st">"Distribution of"</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">gsub</a></span><span class="op">(</span><span class="st">"_"</span>, <span class="st">" "</span>, <span class="va">group_var</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    legendtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">gsub</a></span><span class="op">(</span><span class="st">"_"</span>, <span class="st">" "</span>, <span class="va">group_var</span><span class="op">)</span>,</span>
 <span>    color_palette <span class="op">=</span> <span class="st">"professional"</span></span>
-<span>  <span class="op">)</span></span>
-<span>  </span>
+<span>  <span class="op">)</span><span class="op">)</span></span>
+<span></span>
 <span>  <span class="co"># Return summary and chart</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    summary <span class="op">=</span> <span class="va">summary_stats</span>,</span>
 <span>    chart <span class="op">=</span> <span class="va">chart</span>,</span>
-<span>    total_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
+<span>    total_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">complete_data</span><span class="op">)</span></span>
 <span>  <span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
@@ -1190,7 +1193,7 @@ descriptions for digital formats</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">perf_tips</span>, caption <span class="op">=</span> <span class="st">"Performance Optimization Guide"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu">kable</span><span class="op">(</span><span class="va">perf_tips</span>, caption <span class="op">=</span> <span class="st">"Performance Optimization Guide"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 </div>

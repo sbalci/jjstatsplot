@@ -50,8 +50,9 @@ both overall and stratified by study group (`Group`).
 
 ## Interpreting the Statistical Paradigm
 
-- **Parametric**: Pearson product-moment correlation $`r`$ with
-  Fisher-$`z`$ confidence interval and OLS regression line.
+- **Parametric**: Pearson product-moment correlation $`r`$ with a
+  Fisher-$`z`$ confidence interval. The optional fitted line uses a
+  separate regression setting.
 - **Nonparametric**: Spearman rank correlation $`\rho`$ (including exact
   log-space permutation $`p`$-values for tied perfect correlations).
 - **Robust**: 20% Winsorized Pearson correlation, resistant to marginal
@@ -61,7 +62,13 @@ both overall and stratified by study group (`Group`).
   $`\log_e(\mathrm{BF}_{01})`$, posterior median $`\hat{\rho}`$, and
   highest density credible interval (HDI).
 
-A non-significant correlation does not show that the variables are
-unrelated (the relationship may be weak, non-monotonic, or the sample
-too small), and a correlation in observational data does not establish
-causation.
+The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.
+
+Use the scatter plot and interval to assess the direction, possible
+nonlinearity, and uncertainty of the association. If you split by a
+group, the panel tests address association within each group. Comparing
+those separate $`p`$-values does not test a difference between
+correlations.

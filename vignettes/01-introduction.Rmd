@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-**jjstatsplot** (part of the ClinicoPath ecosystem) brings publication-ready statistical visualizations based on `ggstatsplot` and modern ggplot2 extensions to jamovi and R. It integrates hypothesis tests, effect sizes, confidence intervals, sample sizes, and clinical diagnostics directly into figures through a point-and-click interface or reproducible R calls.
+**jjstatsplot** (part of the ClinicoPath ecosystem) brings publication-ready statistical visualizations based on `ggstatsplot` and modern ggplot2 extensions to jamovi and R. It integrates hypothesis tests, effect sizes, confidence intervals, sample sizes, and distribution diagnostics directly into figures through a point-and-click interface or reproducible R calls.
 
 ## Module Overview (19 Shipped Analyses)
 
@@ -34,7 +34,7 @@ All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized int
 - **Box-Violin Plots to Compare Between Groups** (`jjbetweenstats`): Independent-group violin/box/point plots with ANOVA, Kruskal-Wallis, trimmed-means, or Bayesian comparisons and pairwise post-hoc tests.
 - **Box-Violin Plots to Compare Within Groups** (`jjwithinstats`): Repeated-measures comparisons (wide format: 2–4 measurement columns) with paired trajectories and parametric, nonparametric, robust, or Bayesian tests.
 - **Horizontal Box-Violin Comparison** (`jjdotplotstats`): Horizontal group comparisons with one-way statistical annotations and effect sizes.
-- **Dot Chart (Summary vs Reference Value)** (`jjdotchart`): Cleveland dot charts with Student-t, Yuen trimmed-mean, or bootstrap confidence intervals against a benchmark line.
+- **Dot Chart (Summary vs Reference Value)** (`jjdotchart`): Cleveland dot charts with within-group intervals. The benchmark test uses one summary per group and gives each group equal weight.
 - **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and jittered raw observations with normality, Brown-Forsythe variance homogeneity, and outlier diagnostics.
 - **Advanced Raincloud Plot** (`advancedraincloud`): Longitudinal and clinical raincloud plots with baseline/follow-up change scores, MCID bands, and native summary tables.
 - **Lollipop Chart** (`lollipop`): Clean ranked category comparisons with aggregation, sorting, highlighting, and clinical threshold coloring.
@@ -47,12 +47,12 @@ All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized int
 ### 4. Categorical vs Categorical
 - **Bar Charts** (`jjbarstats`): Stacked/grouped bar charts with Pearson chi-squared, Fisher's exact (sparse 2x2), McNemar's paired test, or Bayesian contingency tests.
 - **Pie Charts** (`jjpiestats`): Pie and optional donut charts with goodness-of-fit, independence, paired McNemar, or Bayesian tests.
-- **Segmented Total Bar Charts** (`jjsegmentedtotalbar`): 100% stacked composition charts (plus Flerlage style) with count-affirmed chi-squared, Fisher's exact, and CMH testing.
+- **Segmented Total Bar Charts** (`jjsegmentedtotalbar`): 100% stacked composition charts (plus Flerlage style) with optional chi-squared, Fisher's exact, or stratified CMH tests for counts.
 
 ### 5. Lines, Network & All-In-One
 - **Line Chart** (`linechart`): Time-series and trend plots supporting numeric, categorical, and R `Date`/`POSIXct` x-axes (jamovi text date columns are treated as categories), confidence ribbons, and smoothers.
 - **Arc Diagram** (`jjarcdiagram`): Weighted or unweighted network arc diagrams with degree/strength and betweenness centrality.
-- **Automatic Plot Selection** (`statsplot2`): Automatically chooses an appropriate visualization and statistical test from the types of the selected variables.
+- **Automatic Plot Selection** (`statsplot2`): Selects a visualization by variable types and the design you choose. Check the displayed method and unit of analysis.
 
 ## Getting Started in R
 
@@ -94,7 +94,7 @@ jjbarstats(
 # In jamovi: JJStatsPlot -> Categorical vs Categorical -> Pie Charts
 jjpiestats(
   data = clinical_data,
-  dep = "Grade_Level",
+  dep = "Grade_Factor",
   group = "Group",
   typestatistics = "parametric",
   resultssubtitle = TRUE
@@ -191,4 +191,4 @@ Most statistical plot analyses in `jjstatsplot` let you choose among four paradi
 - **Robust**: Trimmed-mean / Winsorized procedures (Yuen's $t$, heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that resist outliers.
 - **Bayesian**: Bayes factors ($\mathrm{BF}_{10}$ = evidence for the alternative relative to the null; $\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}$) and credible intervals, with explicit random seeds for reproducibility.
 
-Whichever paradigm you choose, a non-significant result does not show that groups are equal or that variables are unrelated, and an association in observational data does not establish causation.
+Choose the method for the study design and the quantity you want to estimate. A non-significant difference or association leaves uncertainty about its magnitude. Interpret observational associations alongside the design and possible confounding.

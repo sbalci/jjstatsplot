@@ -1,9 +1,25 @@
 # High-Performance Violin Plot Analysis with jjbetweenstats
 
+\
+\
+`# Load required packages`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+\
+`# Load datasets. All except histopathology ship with the ClinicoPath umbrella package`\
+`# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot.`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"clinical_lab_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"biomarker_expression_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"pharmacokinetics_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"psychological_assessment_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"exercise_physiology_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``)`
+
 ## Introduction to jjbetweenstats
 
 The `jjbetweenstats` function is a wrapper around
-[`ggstatsplot::ggbetweenstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)
+[`ggstatsplot::ggbetweenstats()`](https://rdrr.io/pkg/ggstatsplot/man/ggbetweenstats.html)
 that creates publication-ready box-violin plots comparing a continuous
 variable between independent groups (jamovi menu: JJStatsPlot \>
 Categorical vs Continuous \> Box-Violin Plots to Compare Between
@@ -377,7 +393,7 @@ Choose appropriate correction methods:
 `# Show all pairwise comparisons`\
 [`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
 `  data ``=`` ``clinical_lab_data``,`\
-`  dep ``=`` ``bilirubin``,`\
+`  dep ``=`` ``"albumin"``,`\
 `  group ``=`` ``treatment_group``,`\
 `  pairwisecomparisons ``=`` ``TRUE``,`\
 `  pairwisedisplay ``=`` ``"everything"`\
@@ -411,7 +427,7 @@ how many rows were dropped:
 `  group ``=`` ``treatment_group`\
 `)`
 
-### Optimal Statistical Method Selection
+### Choosing a Statistical Method
 
 #### Guidelines for Method Selection:
 
@@ -447,7 +463,7 @@ how many rows were dropped:
 \
 `# When you have many groups, consider grouping or filtering`\
 `filtered_data`` ``<-`` ``clinical_lab_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``treatment_group`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"Drug A"``)``)`\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``treatment_group`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"Treatment A"``)``)`\
 \
 [`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
 `  data ``=`` ``filtered_data``,`\
@@ -471,7 +487,8 @@ how many rows were dropped:
 ### Understanding the Statistical Output
 
 1.  **Main Test Results**: Displayed in the plot subtitle
-2.  **Effect Sizes**: Indicate practical significance
+2.  **Effect sizes**: Estimate the magnitude of a contrast. Interpret it
+    against a threshold justified for the outcome and population
 3.  **Confidence Intervals**: Show precision of estimates
 4.  **Pairwise Comparisons**: Identify specific group differences
 

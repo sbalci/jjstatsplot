@@ -114,11 +114,11 @@ variables <- c("ki67_index", "mitotic_count", "necrosis_percent")
 
 results <- list()
 for (method in methods) {
-  results[[method]] <- jjcorrmat(
+  results[[method]] <- do.call(jjcorrmat, list(
     data = jjcorrmat_test,
     dep = variables,
     typestatistics = method
-  )
+  ))
 }
 
 # Each result contains the correlation matrix plot
@@ -137,19 +137,19 @@ for (method in methods) {
 biomarkers <- c("ki67_index", "mitotic_count", "necrosis_percent", "tumor_size", "age")
 
 # Overall correlation matrix
-overall_corr <- jjcorrmat(
+overall_corr <- do.call(jjcorrmat, list(
   data = jjcorrmat_test,
   dep = biomarkers,
   typestatistics = "parametric"
-)
+))
 
 # Stratified by tumor stage
-stratified_corr <- jjcorrmat(
+stratified_corr <- do.call(jjcorrmat, list(
   data = jjcorrmat_test,
   dep = biomarkers,
   grvar = "tumor_stage",
   typestatistics = "parametric"
-)
+))
 
 # Rank-based correlations across tumor stages
 stage_corr <- jjcorrmat(

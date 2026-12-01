@@ -154,9 +154,10 @@ separately within each subgroup.</li>
 <li>
 <strong>Parametric</strong>: Pearson product-moment correlation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-with
+with a
 Fisher-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
-confidence interval and OLS regression line.</li>
+confidence interval. The optional fitted line uses a separate regression
+setting.</li>
 <li>
 <strong>Nonparametric</strong>: Spearman rank correlation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
@@ -174,10 +175,16 @@ posterior median
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ρ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\rho}</annotation></semantics></math>,
 and highest density credible interval (HDI).</li>
 </ul>
-<p>A non-significant correlation does not show that the variables are
-unrelated (the relationship may be weak, non-monotonic, or the sample
-too small), and a correlation in observational data does not establish
-causation.</p>
+<p>The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.</p>
+<p>Use the scatter plot and interval to assess the direction, possible
+nonlinearity, and uncertainty of the association. If you split by a
+group, the panel tests address association within each group. Comparing
+those separate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
+does not test a difference between correlations.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

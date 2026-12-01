@@ -5,7 +5,7 @@
 The `jjcorrmat` function provides a comprehensive interface for creating
 correlation matrices with advanced statistical analysis capabilities. It
 follows the
-[`ggstatsplot::ggcorrmat()`](https://www.indrapatil.com/ggstatsplot/reference/ggcorrmat.html)
+[`ggstatsplot::ggcorrmat()`](https://rdrr.io/pkg/ggstatsplot/man/ggcorrmat.html)
 approach (coefficients from the `correlation` package, matrix drawn with
 `ggcorrplot`), offering both single and grouped (`grvar`) correlation
 matrix visualizations.
@@ -111,11 +111,11 @@ The `typestatistics` parameter supports four different approaches:
 \
 `results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
 `for`` ``(``method`` ``in`` ``methods``)`` ``{`\
-`  ``results``[[``method``]``]`` ``<-`` `[`jjcorrmat`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)`(`\
+`  ``results``[[``method``]``]`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjcorrmat``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `    data ``=`` ``jjcorrmat_test``,`\
 `    dep ``=`` ``variables``,`\
 `    typestatistics ``=`` ``method`\
-`  ``)`\
+`  ``)``)`\
 `}`\
 \
 `# Each result contains the correlation matrix plot`\
@@ -130,19 +130,19 @@ The `typestatistics` parameter supports four different approaches:
 `biomarkers`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"ki67_index"``, ``"mitotic_count"``, ``"necrosis_percent"``, ``"tumor_size"``, ``"age"``)`\
 \
 `# Overall correlation matrix`\
-`overall_corr`` ``<-`` `[`jjcorrmat`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)`(`\
+`overall_corr`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjcorrmat``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `  data ``=`` ``jjcorrmat_test``,`\
 `  dep ``=`` ``biomarkers``,`\
 `  typestatistics ``=`` ``"parametric"`\
-`)`\
+`)``)`\
 \
 `# Stratified by tumor stage`\
-`stratified_corr`` ``<-`` `[`jjcorrmat`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)`(`\
+`stratified_corr`` ``<-`` `[`do.call`](https://rdrr.io/r/base/do.call.html)`(``jjcorrmat``, `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `  data ``=`` ``jjcorrmat_test``,`\
 `  dep ``=`` ``biomarkers``,`\
 `  grvar ``=`` ``"tumor_stage"``,`\
 `  typestatistics ``=`` ``"parametric"`\
-`)`\
+`)``)`\
 \
 `# Rank-based correlations across tumor stages`\
 `stage_corr`` ``<-`` `[`jjcorrmat`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)`(`\

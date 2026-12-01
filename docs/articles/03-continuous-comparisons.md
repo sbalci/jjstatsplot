@@ -22,13 +22,13 @@ Each function has its own in-depth article:
 The
 [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
 function creates box-violin plots to compare continuous variables
-between independent groups. It automatically performs appropriate
-statistical tests (parametric, non-parametric, robust, or Bayesian) and
-displays the results.
+between independent groups. Select a parametric, rank-based, robust, or
+Bayesian method based on the study design and the quantity you want to
+estimate.
 
 \
 `# Underlying function that jjbetweenstats() wraps`\
-`ggstatsplot``::`[`ggbetweenstats`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)`(`\
+`ggstatsplot``::`[`ggbetweenstats`](https://rdrr.io/pkg/ggstatsplot/man/ggbetweenstats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``cyl``,`\
 `  y ``=`` ``mpg``,`\
@@ -48,7 +48,7 @@ You can choose different types of statistical analyses:
 
 \
 `# Non-parametric analysis with Kruskal-Wallis test`\
-`ggstatsplot``::`[`ggbetweenstats`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)`(`\
+`ggstatsplot``::`[`ggbetweenstats`](https://rdrr.io/pkg/ggstatsplot/man/ggbetweenstats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``gear``,`\
 `  y ``=`` ``hp``,`\
@@ -73,7 +73,7 @@ companion plot.
 
 \
 `# Underlying function that jjhistostats() wraps`\
-`ggstatsplot``::`[`gghistostats`](https://www.indrapatil.com/ggstatsplot/reference/gghistostats.html)`(`\
+`ggstatsplot``::`[`gghistostats`](https://rdrr.io/pkg/ggstatsplot/man/gghistostats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``mpg``,`\
 `  type ``=`` ``"parametric"``,`\
@@ -91,7 +91,7 @@ You can also create histograms split by a grouping variable:
 
 \
 `# Grouped histogram`\
-`ggstatsplot``::`[`grouped_gghistostats`](https://www.indrapatil.com/ggstatsplot/reference/grouped_gghistostats.html)`(`\
+`ggstatsplot``::`[`grouped_gghistostats`](https://rdrr.io/pkg/ggstatsplot/man/grouped_gghistostats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``mpg``,`\
 `  grouping.var ``=`` ``am``,`\
@@ -106,8 +106,8 @@ The
 [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
 function (**Box-Violin Plots to Compare Within Groups**) is designed for
 repeated measures or paired comparisons. It reshapes the data
-internally, shows individual trajectories and performs appropriate
-paired tests.
+internally, can show individual trajectories, and runs the selected
+paired or repeated-measures method.
 
 ### Data format requirement: wide format
 
@@ -187,7 +187,7 @@ builds this structure from the wide columns for you.
 `)`\
 \
 `# Underlying function that jjwithinstats() wraps`\
-`ggstatsplot``::`[`ggwithinstats`](https://www.indrapatil.com/ggstatsplot/reference/ggwithinstats.html)`(`\
+`ggstatsplot``::`[`ggwithinstats`](https://rdrr.io/pkg/ggstatsplot/man/ggwithinstats.html)`(`\
 `  data ``=`` ``paired_data``,`\
 `  x ``=`` ``condition``,`\
 `  y ``=`` ``value``,`\
@@ -209,9 +209,10 @@ builds this structure from the wide columns for you.
   (or zero), `jjwithinstats` handles the degenerate variance cleanly and
   reports the exact status without printing misleading test statistics
   or Bayes factors.
-- **Additional diagnostic plot**: Enabling `addGGPubrPlot` provides a
-  companion paired boxplot or line plot synchronized with the selected
-  statistical paradigm.
+- **Additional diagnostic plot**: Enable `addGGPubrPlot` for a companion
+  view of the same complete cases. The paired style shows subject-level
+  points and can connect visits with `ggpubrShowLines`. The line style
+  displays the mean at each visit.
 
 ## Horizontal comparisons with `jjdotplotstats()`
 
@@ -228,8 +229,8 @@ reference value, use
 
 \
 `# Roughly what jjdotplotstats() draws`\
-`ggstatsplot``::`[`ggbetweenstats`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)`(`\
-`  data ``=`` ``mtcars``,`\
+`ggstatsplot``::`[`ggbetweenstats`](https://rdrr.io/pkg/ggstatsplot/man/ggbetweenstats.html)`(`\
+`  data ``=`` `[`transform`](https://rdrr.io/r/base/transform.html)`(``mtcars``, cyl ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``cyl``)``)``,`\
 `  x ``=`` ``cyl``,`\
 `  y ``=`` ``hp``,`\
 `  type ``=`` ``"parametric"``,`\
@@ -237,7 +238,7 @@ reference value, use
 `  title ``=`` ``"Horsepower by Number of Cylinders"``,`\
 `  xlab ``=`` ``"Number of Cylinders"``,`\
 `  ylab ``=`` ``"Horsepower"`\
-`)`` ``+`` ``ggplot2``::`[`coord_flip`](https://ggplot2.tidyverse.org/reference/coord_flip.html)`(``)`
+`)`` ``+`` ``ggplot2``::`[`coord_flip`](https://rdrr.io/pkg/ggplot2/man/coord_flip.html)`(``)`
 
 ![](03-continuous-comparisons_files/figure-html/dotplot-horizontal-1.png)
 
@@ -245,8 +246,9 @@ reference value, use
 
 All these functions provide:
 
-1.  **Automatic statistical testing**: Based on the `type` parameter,
-    appropriate tests are selected:
+1.  **Automatic statistical testing**: The `typestatistics` setting
+    selects the test family. Within each family, the number of groups or
+    measurements determines the method:
     - Parametric: Welch’s t-test / Welch’s ANOVA by default
       (Student’s/Fisher’s when equal variances are assumed), paired
       t-test, repeated-measures ANOVA
@@ -312,7 +314,7 @@ functions:
 
 \
 `# Example with extensive customization`\
-`ggstatsplot``::`[`ggbetweenstats`](https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html)`(`\
+`ggstatsplot``::`[`ggbetweenstats`](https://rdrr.io/pkg/ggstatsplot/man/ggbetweenstats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``am``,`\
 `  y ``=`` ``mpg``,`\
@@ -320,11 +322,11 @@ functions:
 `  ``# Visual customization`\
 `  violin.args ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``width ``=`` ``0.5``, alpha ``=`` ``0.2``)``,`\
 `  boxplot.args ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``width ``=`` ``0.2``, alpha ``=`` ``0.5``)``,`\
-`  point.args ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``alpha ``=`` ``0.5``, size ``=`` ``3``, position ``=`` ``ggplot2``::`[`position_jitter`](https://ggplot2.tidyverse.org/reference/position_jitter.html)`(``width ``=`` ``0.1``)``)``,`\
+`  point.args ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``alpha ``=`` ``0.5``, size ``=`` ``3``, position ``=`` ``ggplot2``::`[`position_jitter`](https://rdrr.io/pkg/ggplot2/man/position_jitter.html)`(``width ``=`` ``0.1``)``)``,`\
 `  ``# Statistical options`\
 `  conf.level ``=`` ``0.99``,`\
 `  ``# Theming`\
-`  ggtheme ``=`` ``ggplot2``::`[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)``,`\
+`  ggtheme ``=`` ``ggplot2``::`[`theme_minimal`](https://rdrr.io/pkg/ggplot2/man/ggtheme.html)`(``)``,`\
 `  ``# Labels`\
 `  title ``=`` ``"Fuel Efficiency: Manual vs Automatic Transmission"``,`\
 `  xlab ``=`` ``"Transmission Type"``,`\
@@ -340,7 +342,7 @@ The continuous comparison functions in jjstatsplot provide:
 
 - Comprehensive statistical analyses with minimal code
 - Publication-ready visualizations
-- Automatic selection of appropriate statistical tests
+- Selection among methods for independent or repeated measurements
 - Integration with jamovi’s graphical interface
 - Flexibility for advanced R users
 

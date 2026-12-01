@@ -98,8 +98,8 @@
 <p>Every analysis available in the jamovi <strong>JJStatsPlot</strong>
 ribbon is also an exported R function in the <code>jjstatsplot</code>
 package. Calling any function returns a
-<code>jmvcore::ResultsGroup</code> object containing the rendered plots,
-summary tables, interpretation panels, and notices.</p>
+<code>jmvcore::ResultsGroup</code> object containing the results exposed
+by that analysis, such as plots, summary tables, and notices.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/jjstatsplot/">jjstatsplot</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
@@ -149,7 +149,7 @@ format)</td>
 <td align="left"><code><a href="../reference/jjdotplotstats.html">jjdotplotstats()</a></code></td>
 <td align="left">Categorical vs Continuous -&gt; Horizontal Box-Violin
 Comparison</td>
-<td align="left">Horizontal group-mean comparisons</td>
+<td align="left">Horizontal independent-group comparisons</td>
 </tr>
 <tr class="odd">
 <td align="left"><code><a href="../reference/jjdotchart.html">jjdotchart()</a></code></td>
@@ -234,9 +234,22 @@ Charts</td>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"categorical_quality_data"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="supplying-column-names-programmatically">Supplying column names programmatically<a class="anchor" aria-label="anchor" href="#supplying-column-names-programmatically"></a>
+</h3>
+<p>The generated wrappers accept literal strings or unquoted column
+names. When a name is stored in an R variable, <code><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call()</a></code>
+supplies the string value to the wrapper:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
+<span><span class="va">outcome</span> <span class="op">&lt;-</span> <span class="st">"Age"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="fu">jjstatsplot</span><span class="fu">::</span><span class="va"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>, dep <span class="op">=</span> <span class="va">outcome</span>, group <span class="op">=</span> <span class="st">"Grade_Level"</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="accessing-result-elements-in-r">Accessing Result Elements in R<a class="anchor" aria-label="anchor" href="#accessing-result-elements-in-r"></a>
 </h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">jjstatsplot</span><span class="fu">::</span><span class="fu"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"Age"</span>,</span>

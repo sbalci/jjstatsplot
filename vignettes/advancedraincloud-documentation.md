@@ -52,8 +52,8 @@
 | `show_effect_size` | `Bool` | `FALSE` | Effect size |
 | `effect_size_type` | `List` | `cohens_d` | Effect Size Type |
 | `show_change_scores` | `Bool` | `FALSE` | Change analysis |
-| `baseline_group` | `String` | `` | Baseline Group Identifier. Change from baseline is computed per subject against the follow-up level(s) that come AFTER the baseline in factor-level order, so time-point levels must be in chronological order (alphabetical "Screening, Week12, Week4" would pick the wrong follow-up); the app names the follow-up level it used and warns when the ordering is non-numeric |
-| `responder_threshold` | `Number` | `20` | Response Threshold (%) |
+| `baseline_group` | `String` | `` | Baseline Group Identifier. With two visit levels, uses the other level as follow-up. With more than two, uses each subject’s last available visit after baseline in factor order. The Change Score Summary note names the actual visits and counts. Set chronological order or restrict data to baseline and the planned endpoint. |
+| `responder_threshold` | `Number` | `20` | Signed percentage threshold. A positive value counts sufficiently large increases and a negative value counts sufficiently large decreases. Percentages use change divided by the absolute baseline, and zero baselines are excluded from the response-rate denominator. |
 | `show_sample_size` | `Bool` | `FALSE` | Sample sizes |
 | `show_missing_info` | `Bool` | `FALSE` | Missing data info |
 | `trial_arms` | `String` | `` | Treatment Arm Labels |

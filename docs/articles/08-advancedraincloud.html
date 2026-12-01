@@ -96,10 +96,8 @@ at a glance.</p>
 <div class="section level2">
 <h2 id="the-clinical-scenario">The Clinical Scenario<a class="anchor" aria-label="anchor" href="#the-clinical-scenario"></a>
 </h2>
-<p>A researcher is comparing the effectiveness of two different
-therapies. They have collected a “score” from patients in two groups: a
-control group and a treatment group. They want to answer the
-question:</p>
+<p>Use the bundled teaching data to compare the distribution of a score
+across two groups:</p>
 <blockquote>
 <p><strong>Is there a difference in the distribution of scores between
 the control and treatment groups?</strong></p>
@@ -146,8 +144,9 @@ Categorical vs Continuous -&gt; Advanced Raincloud Plot</strong>.</li>
 <li>
 <strong>The “Cloud” (half-violin)</strong>: The shaded density shows
 the distribution of the data (by default on the left; see
-<strong>Raincloud Position</strong>, <code>rain_side</code>). The wider
-the cloud, the more data points there are at that score.</li>
+<strong>Raincloud Position</strong>, <code>rain_side</code>). Wider
+regions indicate higher estimated density. Use the individual dots and
+group counts to assess sample size.</li>
 <li>
 <strong>The “Rain” (Data Points)</strong>: The individual jittered
 dots are the actual data points for each patient. This helps you to see
@@ -159,11 +158,12 @@ the box represents the interquartile range, and the whiskers extend to
 the most extreme values within 1.5 × IQR of the box (points beyond are
 potential outliers).</li>
 </ol>
-<p>Compare the clouds and boxes: if one group’s distribution sits higher
-than the other’s, that is a visual impression only. The plot alone does
-not tell you whether the difference is larger than chance; enable
-<strong>Group comparisons</strong> (<code>show_comparisons</code>) or
-run a formal test.</p>
+<p>For independent rows, <strong>Group comparisons</strong>
+(<code>show_comparisons</code>) reports a Wilcoxon rank-sum test for two
+groups or a Kruskal–Wallis omnibus test for three or more. When
+<strong>Fill Variable</strong> is assigned, the test pools observations
+by that variable. With repeated subject IDs supplied, the module omits
+the independent-group test.</p>
 </div>
 <div class="section level2">
 <h2 id="advanced-feature-longitudinal-connections">Advanced Feature: Longitudinal Connections<a class="anchor" aria-label="anchor" href="#advanced-feature-longitudinal-connections"></a>
@@ -178,40 +178,44 @@ ID variable. Assign the ID variable to <strong>Longitudinal ID
 <strong>Longitudinal connections</strong>
 (<code>show_longitudinal</code>):</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># long_df: one row per patient per time point (columns: patient, time, score)</span></span>
+<code class="sourceCode R"><span><span class="co"># Synthetic measurements, one row per patient and visit.</span></span>
+<span><span class="va">long_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  patient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Week4"</span>, <span class="st">"Week12"</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>,</span>
+<span>                levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Week4"</span>, <span class="st">"Week12"</span><span class="op">)</span>, ordered <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">19</span>, <span class="fl">17</span>, <span class="fl">24</span>, <span class="fl">22</span>, <span class="fl">20</span>, <span class="fl">16</span>, <span class="fl">14</span>, <span class="fl">15</span>,</span>
+<span>            <span class="fl">20</span>, <span class="fl">17</span>, <span class="fl">16</span>, <span class="fl">22</span>, <span class="fl">21</span>, <span class="cn">NA</span>, <span class="fl">18</span>, <span class="fl">16</span>, <span class="fl">12</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu"><a href="../reference/advancedraincloud.html">advancedraincloud</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">long_df</span>,</span>
 <span>  y_var <span class="op">=</span> <span class="st">"score"</span>,</span>
 <span>  x_var <span class="op">=</span> <span class="st">"time"</span>,</span>
 <span>  id_var <span class="op">=</span> <span class="st">"patient"</span>,</span>
-<span>  show_longitudinal <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  show_longitudinal <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_change_scores <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  baseline_group <span class="op">=</span> <span class="st">"Baseline"</span>,</span>
+<span>  responder_threshold <span class="op">=</span> <span class="op">-</span><span class="fl">15</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>If you also request change scores (<code>show_change_scores</code>,
-with <code>baseline_group</code>), change from baseline is computed per
-patient against the follow-up level(s) that come <strong>after</strong>
-the baseline in the factor-level order of the time variable. Make sure
-the time levels are in chronological order: alphabetical ordering such
-as “Screening, Week12, Week4” would pick the wrong follow-up. The app
-names the follow-up level it used and warns when the ordering is not
-numeric.</p>
+<p>With <strong>Change analysis</strong> enabled, each participant
+contributes the last available visit after baseline in factor order. In
+this example, the participant missing Week12 contributes Week4. The
+table note lists the visits used and their counts. If the intended
+endpoint is Week12 for everyone, filter to Baseline and Week12 before
+calculating change. The response threshold of −15% illustrates a
+decrease of at least 15%; choose a threshold justified for your outcome
+and study. Percent change is unavailable when the baseline is zero.</p>
 </div>
 <div class="section level2">
 <h2 id="step-4-reporting-the-results">Step 4: Reporting the Results<a class="anchor" aria-label="anchor" href="#step-4-reporting-the-results"></a>
 </h2>
-<p>When reporting the results of a raincloud plot, you should describe
-the visual findings and supplement them with the appropriate statistical
-test (e.g., a t-test or ANOVA).</p>
-<blockquote>
-<p>A raincloud plot was used to visualize the distribution of scores in
-the control and treatment groups. [Describe the visual finding, e.g. the
-treatment group had a higher median score and a distribution shifted
-towards higher values.] A Welch two-sample t-test [gave / did not give]
-evidence of a difference in means (<em>t</em>([df]) = [value],
-<em>p</em> = [value]; mean difference [value], 95% CI [lower,
-upper]).</p>
-</blockquote>
-<p>A non-significant test should be reported as “no evidence of a
-difference”, not as evidence that the groups are the same.</p>
+<p>Report the groups and counts, the distribution features you observed,
+and the method named in the test output. A rank-sum result concerns the
+ordering of observations. A location-shift interpretation requires
+similarly shaped distributions. For the longitudinal example, report the
+paired count, visit or visits used, and the definition and units of
+change. The clinical cutoff, reference range, and MCID overlays display
+values supplied by the analyst.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

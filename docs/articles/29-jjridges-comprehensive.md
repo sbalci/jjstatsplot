@@ -1,12 +1,15 @@
 # jjridges: Ridgeline Plots
 
-> **Rewritten for 1.0.52.** The previous version of this vignette
-> documented the option names of `jjridgestats`, an earlier analysis
-> that no longer exists (`dep`, `group`, `plotStyle`, `scaling`,
-> `colorscheme`, `mytitle`). None of those arguments works with
-> [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md),
-> so every example on the page failed. The API below is taken from
-> `jamovi/jjridges.a.yaml` in this release.
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`\
+\
+`mydata`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  biomarker_expression ``=`` ``histopathology``$``MeasurementA``,`\
+`  disease_stage ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``histopathology``$``TStage``)``,`\
+`  treatment_arm ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``histopathology``$``Group``)``,`\
+`  sex ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``histopathology``$``Sex``)`\
+`)`
 
 ## What it does
 
@@ -14,8 +17,8 @@
 draws ridgeline plots — overlapping density curves, one per group — so
 distributions can be compared by shape rather than by summary statistic
 alone. It is well suited to biomarker values across disease stages, lab
-results across time points, or any case where you want to see bimodality
-and skew that a box plot would hide.
+results across independent cohorts, or whenever you want to inspect
+bimodality and skew that a box plot would hide.
 
 ## The two required variables
 
@@ -118,10 +121,10 @@ A ridgeline plot compares *distributions*; read the pairwise p-values
 (adjusted for multiplicity when there are three or more groups) together
 with the effect sizes and the plot itself. A non-significant pair is not
 evidence that the two distributions are the same. All tests treat the
-observations as independent. Do not test long-format repeated measures
-(the same subjects measured at several time points) here; use
-`jjwithinstats` (wide format) or `advancedraincloud` with a longitudinal
-ID instead.
+observations as independent. For formal paired inference use
+`jjwithinstats` with one column per visit or a repeated-measures model.
+Advanced Raincloud Plot with a longitudinal ID can visualize individual
+trajectories.
 
 ## Splitting and colouring
 
@@ -134,7 +137,7 @@ into panels, and `reverse_order` flips the y ordering.
 `  x_var         ``=`` ``"biomarker_expression"``,`\
 `  y_var         ``=`` ``"disease_stage"``,`\
 `  fill_var      ``=`` ``"treatment_arm"``,`\
-`  facet_var     ``=`` ``"hospital_site"``,`\
+`  facet_var     ``=`` ``"sex"``,`\
 `  color_palette ``=`` ``"clinical_colorblind"``,`\
 `  reverse_order ``=`` ``TRUE`\
 `)`

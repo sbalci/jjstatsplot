@@ -49,19 +49,15 @@ All jjstatsplot functions return jamovi results objects (`jmvcore` results group
 
 ### Basic Pattern
 
-```{r basic-pattern, eval=FALSE}
-# General function signature
-result <- jj[function_name](
-  data = your_data,
-  dep = dependent_variable(s),
-  group = grouping_variable,
-  grvar = grouping_for_separate_plots,
-  # Additional options...
+```{r basic-pattern}
+# Inspect a result object after running an analysis.
+result <- jjbetweenstats(
+  data = iris,
+  dep = "Sepal.Length",
+  group = "Species",
+  resultssubtitle = TRUE
 )
-
-# Extract the plot
-plot <- result$plot
-print(plot)
+result$plot
 ```
 
 ## Function-by-Function Guide

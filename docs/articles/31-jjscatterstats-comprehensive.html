@@ -66,7 +66,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-30</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/31-jjscatterstats-comprehensive.Rmd" class="external-link"><code>vignettes/31-jjscatterstats-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/31-jjscatterstats-comprehensive.Rmd" class="external-link"><code>vignettes/31-jjscatterstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>31-jjscatterstats-comprehensive.Rmd</code></div>
     </div>
 
@@ -95,8 +95,8 @@
 <h2 id="introduction-to-jjscatterstats">Introduction to jjscatterstats<a class="anchor" aria-label="anchor" href="#introduction-to-jjscatterstats"></a>
 </h2>
 <p>The <code>jjscatterstats</code> function is a powerful wrapper around
-<code><a href="https://www.indrapatil.com/ggstatsplot/reference/ggscatterstats.html" class="external-link">ggstatsplot::ggscatterstats()</a></code> and
-<code><a href="https://www.indrapatil.com/ggstatsplot/reference/grouped_ggscatterstats.html" class="external-link">ggstatsplot::grouped_ggscatterstats()</a></code> that provides
+<code>ggstatsplot::ggscatterstats()</code> and
+<code>ggstatsplot::grouped_ggscatterstats()</code> that provides
 comprehensive scatter plot analysis with statistical testing
 capabilities. This function is particularly useful for exploring
 relationships between continuous variables in clinical and research
@@ -192,11 +192,8 @@ between sepal length and petal length in the iris dataset:</p>
 <span><span class="co">#&gt;  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span></span>
 <span><span class="co">#&gt;  solid #ffc107; padding: 8px 12px; margin: 6px 0; color:</span></span>
 <span><span class="co">#&gt;  inherit;'&gt;Heavy ties in 'Petal.Width': only 22 distinct values across</span></span>
-<span><span class="co">#&gt;  150 observations. Spearman's p-value then uses a Student-t</span></span>
-<span><span class="co">#&gt;  approximation rather than an exact permutation test, and coarse</span></span>
-<span><span class="co">#&gt;  discretization attenuates the correlation. For a variable with this</span></span>
-<span><span class="co">#&gt;  few levels, a test designed for ordered categories is usually the</span></span>
-<span><span class="co">#&gt;  better choice.</span></span>
+<span><span class="co">#&gt;  150 observations. Spearman's p-value uses a Student-t approximation.</span></span>
+<span><span class="co">#&gt;  Coarse grouping can affect the correlation.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Completed Spearman correlation on 150 complete pairs.</span></span></code></pre></div>
 <p><img src="31-jjscatterstats-comprehensive_files/figure-html/nonparametric-1.png" class="r-plt" alt="" width="768"></p>
@@ -304,7 +301,7 @@ scatter plots:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Prepare mtcars data</span></span>
 <span><span class="va">mtcars_modified</span> <span class="op">&lt;-</span> <span class="va">mtcars</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
 <span>    transmission <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">am</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Automatic"</span>, <span class="st">"Manual"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    cylinders <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
@@ -365,16 +362,17 @@ scatter plots:</p>
 <span><span class="co"># jjstatsplot: remotes::install_github("sbalci/ClinicoPathJamoviModule"))</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"jjscatterstats_clinical"</span>, package <span class="op">=</span> <span class="st">"ClinicoPath"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze tumor size vs Ki67 percentage</span></span>
+<span><span class="co"># Examine two measurements of glycemia within diagnosis categories.</span></span>
 <span><span class="va">clinical_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">jjscatterstats_clinical</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"tumor_size_mm"</span>,</span>
-<span>  group <span class="op">=</span> <span class="st">"ki67_percentage"</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="st">"stage"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"glucose"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"hemoglobin_a1c"</span>,</span>
+<span>  grvar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
-<span>  mytitle <span class="op">=</span> <span class="st">"Tumor Size vs Ki67 by Cancer Stage"</span>,</span>
-<span>  xtitle <span class="op">=</span> <span class="st">"Tumor Size (mm)"</span>,</span>
-<span>  ytitle <span class="op">=</span> <span class="st">"Ki67 Percentage (%)"</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  mytitle <span class="op">=</span> <span class="st">"Glucose and HbA1c by Diagnosis"</span>,</span>
+<span>  xtitle <span class="op">=</span> <span class="st">"Glucose"</span>,</span>
+<span>  ytitle <span class="op">=</span> <span class="st">"HbA1c"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">clinical_result</span><span class="op">)</span></span></code></pre></div>
@@ -386,13 +384,14 @@ scatter plots:</p>
 <code class="sourceCode R"><span><span class="co"># Biomarker correlation analysis</span></span>
 <span><span class="va">biomarker_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">jjscatterstats_clinical</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"mutation_count"</span>,</span>
-<span>  group <span class="op">=</span> <span class="st">"survival_months"</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="st">"histology"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"triglycerides"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"hdl_cholesterol"</span>,</span>
+<span>  grvar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
-<span>  mytitle <span class="op">=</span> <span class="st">"Mutation Count vs Survival by Histology"</span>,</span>
-<span>  xtitle <span class="op">=</span> <span class="st">"Mutation Count"</span>,</span>
-<span>  ytitle <span class="op">=</span> <span class="st">"Survival (months)"</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  mytitle <span class="op">=</span> <span class="st">"Triglycerides and HDL Cholesterol by Diagnosis"</span>,</span>
+<span>  xtitle <span class="op">=</span> <span class="st">"Triglycerides"</span>,</span>
+<span>  ytitle <span class="op">=</span> <span class="st">"HDL cholesterol"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">biomarker_result</span><span class="op">)</span></span></code></pre></div>
@@ -563,6 +562,10 @@ scatter plots:</p>
 <div class="section level2">
 <h2 id="best-practices-and-recommendations">Best Practices and Recommendations<a class="anchor" aria-label="anchor" href="#best-practices-and-recommendations"></a>
 </h2>
+<p>The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.</p>
 <div class="section level3">
 <h3 id="statistical-type-selection">Statistical Type Selection<a class="anchor" aria-label="anchor" href="#statistical-type-selection"></a>
 </h3>
@@ -704,82 +707,82 @@ environment.</p>
 <span><span class="co">#&gt; [1] dplyr_1.2.1       ggplot2_4.0.3     jjstatsplot_1.1.7</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span><span class="co">#&gt;   [1] ggstatsplot_1.1.1         splines_4.6.0            </span></span>
+<span><span class="co">#&gt;   [1] ggstatsplot_1.0.0         splines_4.6.0            </span></span>
 <span><span class="co">#&gt;   [3] later_1.4.8               tibble_3.3.1             </span></span>
-<span><span class="co">#&gt;   [5] ggpp_0.6.1                jmvcore_2.7.38           </span></span>
-<span><span class="co">#&gt;   [7] polyclip_1.10-7           datawizard_1.4.0         </span></span>
+<span><span class="co">#&gt;   [5] ggpp_0.6.0                jmvcore_28.3             </span></span>
+<span><span class="co">#&gt;   [7] polyclip_1.10-7           datawizard_1.3.1         </span></span>
 <span><span class="co">#&gt;   [9] hardhat_1.4.3             rpart_4.1.27             </span></span>
 <span><span class="co">#&gt;  [11] ggExtra_0.11.0            lifecycle_1.0.5          </span></span>
-<span><span class="co">#&gt;  [13] rstatix_1.1.0             globals_0.19.1           </span></span>
+<span><span class="co">#&gt;  [13] rstatix_0.7.3             globals_0.19.1           </span></span>
 <span><span class="co">#&gt;  [15] lattice_0.23-1            MASS_7.3-66              </span></span>
-<span><span class="co">#&gt;  [17] insight_1.5.4             ggdist_3.3.3             </span></span>
+<span><span class="co">#&gt;  [17] insight_1.5.0             ggdist_3.3.3             </span></span>
 <span><span class="co">#&gt;  [19] backports_1.5.1           magrittr_2.0.5           </span></span>
-<span><span class="co">#&gt;  [21] sass_0.4.10               rmarkdown_2.32           </span></span>
+<span><span class="co">#&gt;  [21] sass_0.4.10               rmarkdown_2.31           </span></span>
 <span><span class="co">#&gt;  [23] jquerylib_0.1.4           yaml_2.3.12              </span></span>
 <span><span class="co">#&gt;  [25] httpuv_1.6.17             otel_0.2.0               </span></span>
 <span><span class="co">#&gt;  [27] cowplot_1.2.0             pbapply_1.7-5            </span></span>
-<span><span class="co">#&gt;  [29] RColorBrewer_1.1-3        easyalluvial_0.4.1       </span></span>
+<span><span class="co">#&gt;  [29] RColorBrewer_1.1-3        easyalluvial_0.4.0       </span></span>
 <span><span class="co">#&gt;  [31] lubridate_1.9.5           multcomp_1.4-32          </span></span>
 <span><span class="co">#&gt;  [33] abind_1.4-8               purrr_1.2.2              </span></span>
 <span><span class="co">#&gt;  [35] nnet_7.3-21               TH.data_1.1-5            </span></span>
 <span><span class="co">#&gt;  [37] tweenr_2.0.3              sandwich_3.1-3           </span></span>
-<span><span class="co">#&gt;  [39] ipred_0.9-16              lava_1.9.3               </span></span>
-<span><span class="co">#&gt;  [41] ggrepel_0.9.8             listenv_1.0.0            </span></span>
+<span><span class="co">#&gt;  [39] ipred_0.9-15              lava_1.9.0               </span></span>
+<span><span class="co">#&gt;  [41] ggrepel_0.9.8             listenv_0.10.1           </span></span>
 <span><span class="co">#&gt;  [43] correlation_0.8.8         moments_0.14.1           </span></span>
-<span><span class="co">#&gt;  [45] MatrixModels_0.5-4        parallelly_1.48.0        </span></span>
+<span><span class="co">#&gt;  [45] MatrixModels_0.5-4        parallelly_1.47.0        </span></span>
 <span><span class="co">#&gt;  [47] pkgdown_2.2.1             codetools_0.2-20         </span></span>
 <span><span class="co">#&gt;  [49] DT_0.34.0                 ggforce_0.5.0            </span></span>
 <span><span class="co">#&gt;  [51] tidyselect_1.2.1          farver_2.1.2             </span></span>
-<span><span class="co">#&gt;  [53] viridis_0.6.5             effectsize_1.0.3         </span></span>
+<span><span class="co">#&gt;  [53] viridis_0.6.5             effectsize_1.0.2         </span></span>
 <span><span class="co">#&gt;  [55] WRS2_1.1-7                jsonlite_2.0.0           </span></span>
-<span><span class="co">#&gt;  [57] progressr_1.0.0           Formula_1.2-6            </span></span>
+<span><span class="co">#&gt;  [57] progressr_0.19.0          Formula_1.2-6            </span></span>
 <span><span class="co">#&gt;  [59] ggridges_0.5.7            ggalluvial_0.12.6        </span></span>
 <span><span class="co">#&gt;  [61] survival_3.8-12           emmeans_2.0.4            </span></span>
 <span><span class="co">#&gt;  [63] systemfonts_1.3.2         tools_4.6.0              </span></span>
 <span><span class="co">#&gt;  [65] waffle_1.0.2              ragg_1.5.2               </span></span>
-<span><span class="co">#&gt;  [67] Rcpp_1.1.2                glue_1.8.1               </span></span>
+<span><span class="co">#&gt;  [67] Rcpp_1.1.1-1.1            glue_1.8.1               </span></span>
 <span><span class="co">#&gt;  [69] prodlim_2026.03.11        gridExtra_2.3.1          </span></span>
-<span><span class="co">#&gt;  [71] Rttf2pt1_1.3.14           xfun_0.61                </span></span>
-<span><span class="co">#&gt;  [73] mgcv_1.9-4                distributional_0.9.0     </span></span>
-<span><span class="co">#&gt;  [75] ggsegmentedtotalbar_0.1.0 withr_3.0.3              </span></span>
+<span><span class="co">#&gt;  [71] Rttf2pt1_1.3.14           xfun_0.57                </span></span>
+<span><span class="co">#&gt;  [73] mgcv_1.9-4                distributional_0.7.0     </span></span>
+<span><span class="co">#&gt;  [75] ggsegmentedtotalbar_0.1.0 withr_3.0.2              </span></span>
 <span><span class="co">#&gt;  [77] fastmap_1.2.0             boot_1.3-32              </span></span>
 <span><span class="co">#&gt;  [79] digest_0.6.39             timechange_0.4.0         </span></span>
 <span><span class="co">#&gt;  [81] R6_2.6.1                  mime_0.13                </span></span>
 <span><span class="co">#&gt;  [83] estimability_2.0.0        ggprism_1.0.7            </span></span>
 <span><span class="co">#&gt;  [85] textshaping_1.0.5         ggrain_0.1.2             </span></span>
 <span><span class="co">#&gt;  [87] tidyr_1.3.2               generics_0.1.4           </span></span>
-<span><span class="co">#&gt;  [89] data.table_1.18.6.1       recipes_1.4.0            </span></span>
+<span><span class="co">#&gt;  [89] data.table_1.18.4         recipes_1.3.2            </span></span>
 <span><span class="co">#&gt;  [91] class_7.3-24              htmlwidgets_1.6.4        </span></span>
-<span><span class="co">#&gt;  [93] parameters_0.29.3         pkgconfig_2.0.3          </span></span>
+<span><span class="co">#&gt;  [93] parameters_0.29.0         pkgconfig_2.0.3          </span></span>
 <span><span class="co">#&gt;  [95] gtable_0.3.6              timeDate_4052.112        </span></span>
-<span><span class="co">#&gt;  [97] statsExpressions_2.1.1    S7_0.2.2                 </span></span>
+<span><span class="co">#&gt;  [97] statsExpressions_2.0.0    S7_0.2.2                 </span></span>
 <span><span class="co">#&gt;  [99] BayesFactor_0.9.12-4.8    htmltools_0.5.9          </span></span>
 <span><span class="co">#&gt; [101] carData_3.0-6             scales_1.4.0             </span></span>
-<span><span class="co">#&gt; [103] gower_1.0.2               knitr_1.52               </span></span>
+<span><span class="co">#&gt; [103] gower_1.0.2               knitr_1.51               </span></span>
 <span><span class="co">#&gt; [105] coda_0.19-4.1             nlme_3.1-171             </span></span>
-<span><span class="co">#&gt; [107] curl_8.0.0                ggcorrplot_0.3.0         </span></span>
+<span><span class="co">#&gt; [107] curl_7.1.0                ggcorrplot_0.1.4.1       </span></span>
 <span><span class="co">#&gt; [109] cachem_1.1.0              zoo_1.9-0                </span></span>
 <span><span class="co">#&gt; [111] stringr_1.6.0             parallel_4.6.0           </span></span>
 <span><span class="co">#&gt; [113] miniUI_0.1.2              extrafont_0.20           </span></span>
 <span><span class="co">#&gt; [115] desc_1.4.3                pillar_1.11.1            </span></span>
 <span><span class="co">#&gt; [117] grid_4.6.0                reshape_0.8.10           </span></span>
 <span><span class="co">#&gt; [119] vctrs_0.7.3               promises_1.5.0           </span></span>
-<span><span class="co">#&gt; [121] ggpubr_1.0.0              car_3.1-5                </span></span>
+<span><span class="co">#&gt; [121] ggpubr_0.6.3              car_3.1-5                </span></span>
 <span><span class="co">#&gt; [123] xtable_1.8-8              extrafontdb_1.1          </span></span>
 <span><span class="co">#&gt; [125] paletteer_1.7.0           evaluate_1.0.5           </span></span>
 <span><span class="co">#&gt; [127] mvtnorm_1.4-2             cli_3.6.6                </span></span>
-<span><span class="co">#&gt; [129] compiler_4.6.0            rlang_1.3.0              </span></span>
-<span><span class="co">#&gt; [131] rstantools_2.7.1          future.apply_1.20.2      </span></span>
+<span><span class="co">#&gt; [129] compiler_4.6.0            rlang_1.2.0              </span></span>
+<span><span class="co">#&gt; [131] rstantools_2.6.0          future.apply_1.20.2      </span></span>
 <span><span class="co">#&gt; [133] ggsignif_0.6.4            labeling_0.4.3           </span></span>
 <span><span class="co">#&gt; [135] rematch2_2.1.2            plyr_1.8.9               </span></span>
 <span><span class="co">#&gt; [137] forcats_1.0.1             fs_2.1.0                 </span></span>
-<span><span class="co">#&gt; [139] stringi_1.8.9             viridisLite_0.4.3        </span></span>
-<span><span class="co">#&gt; [141] bayestestR_0.19.0         Matrix_1.7-6             </span></span>
+<span><span class="co">#&gt; [139] stringi_1.8.7             viridisLite_0.4.3        </span></span>
+<span><span class="co">#&gt; [141] bayestestR_0.17.0         Matrix_1.7-6             </span></span>
 <span><span class="co">#&gt; [143] hms_1.1.4                 patchwork_1.3.2          </span></span>
-<span><span class="co">#&gt; [145] future_1.75.0             shiny_1.14.0             </span></span>
+<span><span class="co">#&gt; [145] future_1.70.0             shiny_1.13.0             </span></span>
 <span><span class="co">#&gt; [147] haven_2.5.5               igraph_2.3.3             </span></span>
-<span><span class="co">#&gt; [149] broom_1.0.13              RcppParallel_6.2.1       </span></span>
-<span><span class="co">#&gt; [151] bslib_0.12.0              polynom_1.4-1</span></span></code></pre></div>
+<span><span class="co">#&gt; [149] broom_1.0.12              RcppParallel_6.2.1       </span></span>
+<span><span class="co">#&gt; [151] bslib_0.10.0              polynom_1.4-1</span></span></code></pre></div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

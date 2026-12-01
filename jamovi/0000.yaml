@@ -286,18 +286,83 @@ analyses:
       publication-ready formatting. Supports both basic and complex ridge plots
       with inside plots, double ridgelines, and color gradients.
 datasets:
-  - name: histopathology including analysis
+  - name: Histopathology graph examples
     path: histopathologyGraphsPlots.omv
-    description: Examples for Graphs and Plots
+    description: Nine saved analyses on the legacy histopathology example data.
     tags:
-      - GGStatsPlot
+      - Histopathology
+      - Graphs
+      - Teaching
+  - name: Distributions and independent groups
+    path: jjstatsplot_distributions.omv
+    description: >-
+      Explore synthetic specimen measurements with histograms, independent
+      comparisons, ridges and rainclouds.
+    tags:
       - Histogram
-      - Violin Plots
-      - Bar Charts
-      - Pie Charts
-      - Dot Charts
-      - Scatter Plots
-      - Correlation Matrix
+      - Independent groups
+      - Teaching
+  - name: Scatter plots and correlation matrices
+    path: jjstatsplot_relationships.omv
+    description: >-
+      Compare marginal scatter plots, zero-order and partial correlations, and
+      group hulls.
+    tags:
+      - Correlation
+      - Scatter plot
+      - Teaching
+  - name: Paired and repeated measurements
+    path: jjstatsplot_repeated_measurements.omv
+    description: >-
+      Compare two or three measurements on the same specimen and read paired
+      change estimates.
+    tags:
+      - Paired data
+      - Repeated measures
+      - Teaching
+  - name: Long-format trajectories and changes
+    path: jjstatsplot_longitudinal.omv
+    description: >-
+      Use specimen IDs to connect visits, estimate changes from baseline and
+      display group means.
+    tags:
+      - Longitudinal
+      - Raincloud
+      - Teaching
+  - name: Categorical displays with frequency counts
+    path: jjstatsplot_category_counts.omv
+    description: >-
+      Compare bar, pie, donut, segmented and waffle displays of the same
+      synthetic counts.
+    tags:
+      - Categorical
+      - Frequencies
+      - Teaching
+  - name: Paired categorical readings
+    path: jjstatsplot_paired_categories.omv
+    description: Use a frequency table of paired readings to illustrate McNemar's test.
+    tags:
+      - McNemar
+      - Paired data
+      - Teaching
+  - name: Laboratory benchmarks and ranked summaries
+    path: jjstatsplot_lab_benchmark.omv
+    description: >-
+      Compare equally weighted laboratory summaries with a reference and display
+      ranked medians.
+    tags:
+      - Dot chart
+      - Benchmarking
+      - Teaching
+  - name: Workflow transfer network
+    path: jjstatsplot_transfer_network.omv
+    description: >-
+      Display directed workflow links with transfer counts as connection
+      strengths.
+    tags:
+      - Arc diagram
+      - Network
+      - Teaching
 usesNative: true
 minApp: 2.7.27
 

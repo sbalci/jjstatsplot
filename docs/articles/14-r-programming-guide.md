@@ -12,7 +12,7 @@ workflows.
 \
 `# Install from GitHub`\
 `if`` ``(``!`[`require`](https://rdrr.io/r/base/library.html)`(`[`devtools`](https://devtools.r-lib.org/)`)``)`` `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"devtools"``)`\
-`devtools``::`[`install_github`](https://devtools.r-lib.org/reference/install-deprecated.html)`(``"sbalci/jjstatsplot"``)`\
+`devtools``::`[`install_github`](https://rdrr.io/pkg/devtools/man/install-deprecated.html)`(``"sbalci/jjstatsplot"``)`\
 \
 `# Install dependencies if needed`\
 [`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"ggplot2"``, ``"ggstatsplot"``, ``"dplyr"``, ``"jmvcore"``)``)`
@@ -45,18 +45,14 @@ names its plots `plot1`, `plot2` and `plot4`
 #### Basic Pattern
 
 \
-`# General function signature`\
-`result`` ``<-`` ``jj``[``function_name``]``(`\
-`  data ``=`` ``your_data``,`\
-`  dep ``=`` ``dependent_variable``(``s``)``,`\
-`  group ``=`` ``grouping_variable``,`\
-`  grvar ``=`` ``grouping_for_separate_plots``,`\
-`  ``# Additional options...`\
+`# Inspect a result object after running an analysis.`\
+`result`` ``<-`` `[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
+`  data ``=`` ``iris``,`\
+`  dep ``=`` ``"Sepal.Length"``,`\
+`  group ``=`` ``"Species"``,`\
+`  resultssubtitle ``=`` ``TRUE`\
 `)`\
-\
-`# Extract the plot`\
-`plot`` ``<-`` ``result``$``plot`\
-[`print`](https://rdrr.io/r/base/print.html)`(``plot``)`
+`result``$``plot`
 
 ### Function-by-Function Guide
 
@@ -217,11 +213,11 @@ names its plots `plot1`, `plot2` and `plot4`
 \
 `# Preprocessing with dplyr, then plotting`\
 `mtcars_processed`` ``<-`` ``mtcars`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`  `[`mutate`](https://rdrr.io/pkg/dplyr/man/mutate.html)`(`\
 `    cyl_factor ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``cyl``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"4-cyl"``, ``"6-cyl"``, ``"8-cyl"``)``)``,`\
 `    am_factor ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``am``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Automatic"``, ``"Manual"``)``)`\
 `  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``hp`` ``>`` ``100``)`\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``hp`` ``>`` ``100``)`\
 \
 `# Use processed data`\
 `result`` ``<-`` `[`jjbetweenstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)`(`\
@@ -258,16 +254,16 @@ the function’s own title/label/theme options, or call the underlying
 ggstatsplot function directly when you need full ggplot2 control:
 
 \
-`custom_plot`` ``<-`` ``ggstatsplot``::`[`ggscatterstats`](https://www.indrapatil.com/ggstatsplot/reference/ggscatterstats.html)`(`\
+`custom_plot`` ``<-`` ``ggstatsplot``::`[`ggscatterstats`](https://rdrr.io/pkg/ggstatsplot/man/ggscatterstats.html)`(`\
 `  data ``=`` ``mtcars``,`\
 `  x ``=`` ``mpg``,`\
 `  y ``=`` ``hp`\
 `)`` ``+`\
-`  `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(`\
 `    title ``=`` ``"Fuel Efficiency vs Horsepower"``,`\
 `    caption ``=`` ``"Data: mtcars dataset"`\
 `  ``)`` ``+`\
-`  `[`theme`](https://ggplot2.tidyverse.org/reference/theme.html)`(``plot.title ``=`` `[`element_text`](https://ggplot2.tidyverse.org/reference/element.html)`(``size ``=`` ``16``, face ``=`` ``"bold"``)``)`\
+`  `[`theme`](https://rdrr.io/pkg/ggplot2/man/theme.html)`(``plot.title ``=`` `[`element_text`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``size ``=`` ``16``, face ``=`` ``"bold"``)``)`\
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``custom_plot``)`
 

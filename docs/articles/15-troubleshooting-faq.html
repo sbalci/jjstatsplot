@@ -130,13 +130,14 @@ sparse tables”<a class="anchor" aria-label="anchor" href="#i-get-an-error-abou
 <li>
 <strong>Group size &amp; variance</strong>: Parametric tests require
 at least 2 observations per group and non-zero variance. Check group
-counts using <strong>Exploration -&gt; Descriptives</strong> or switch
-to <strong>Nonparametric</strong> when assumptions are violated.</li>
+counts and distributions using <strong>Exploration →
+Descriptives</strong>. Choose another method only if its assumptions and
+estimand fit your research question.</li>
 <li>
 <strong>Paired 2x2 tests (<code>jjbarstats</code>,
-<code>jjpiestats</code>)</strong>: McNemar’s test requires a 2x2 table
-(two total distinct levels across the two paired variables) and at least
-one discordant pair.</li>
+<code>jjpiestats</code>)</strong>: Use one row per matched pair and the
+same two category labels in each column. The test uses only discordant
+pairs.</li>
 <li>
 <strong>Within-subjects format
 (<code>jjwithinstats</code>)</strong>: Supply repeated measurements in
@@ -144,8 +145,9 @@ one discordant pair.</li>
 <code>dep1</code>, <code>dep2</code>, …), not stacked long format.</li>
 <li>
 <strong>Network weights (<code>jjarcdiagram</code>)</strong>: Edge
-weights must be non-negative; in <strong>Distance</strong> mode,
-zero-length edges are rejected because path length 0 is undefined.</li>
+weights must be non-negative; in <strong>Distance</strong> mode, edge
+lengths must be strictly positive for the weighted shortest-path
+calculation.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -160,8 +162,8 @@ px per side). Increasing height for horizontal charts or width for many
 groups resolves most label collisions.</li>
 <li>
 <strong>Export vector graphics</strong>: Right-click the figure and
-export to <strong>SVG</strong> or <strong>PDF</strong> for crisp
-manuscript typography.</li>
+choose an available export format. Check a PDF or SVG export for the
+resolution and text quality required by your intended use.</li>
 </ul>
 </div>
 <div class="section level4">

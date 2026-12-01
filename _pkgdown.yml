@@ -2,3 +2,9 @@ url: https://www.serdarbalci.com/jjstatsplot/
 template:
   bootstrap: 5
 
+repo:
+  url:
+    home: https://github.com/sbalci/jjstatsplot/
+    source: https://github.com/sbalci/jjstatsplot/blob/HEAD/
+    issue: https://github.com/sbalci/ClinicoPathJamoviModule/issues/
+    user: https://github.com/

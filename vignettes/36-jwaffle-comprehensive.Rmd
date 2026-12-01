@@ -31,7 +31,7 @@ The `jwaffle` function provides professional waffle chart visualizations for pro
 Waffle charts are a powerful alternative to traditional pie charts that offer several advantages:
 
 - **Easy to read**: Grid-based layout is more intuitive than pie slices
-- **Precise comparison**: Individual squares make exact proportions clear
+- **Approximate proportions**: Treat the grid as a visual summary and use the reported counts or percentages for exact comparisons
 - **Fixed scaling**: In `jwaffle` the grid always holds 100 squares, so each square = 1% of the (panel) total, apportioned by the largest-remainder method
 - **Professional appearance**: Clean, modern aesthetic suitable for presentations
 - **Accessible design**: Color patterns are easier to distinguish than pie segments
@@ -847,30 +847,32 @@ print("Statistical analysis with waffle chart created")
 # Function to generate waffle chart reports
 generate_waffle_report <- function(data, group_var, facet_var = NULL, title_prefix = "") {
   
-  # Basic summary statistics
-  summary_stats <- data %>%
-    group_by(.data[[group_var]]) %>%
-    summarise(
-      count = n(),
-      percentage = round(n() / nrow(data) * 100, 1),
-      .groups = "drop"
-    )
-  
-  # Create waffle chart
-  chart <- jwaffle(
-    data = data,
+  # Summarize the complete observations shown in the chart.
+  columns <- c(group_var, facet_var)
+  complete_data <- data[stats::complete.cases(data[columns]), , drop = FALSE]
+  summary_stats <- complete_data %>%
+    dplyr::count(dplyr::across(dplyr::all_of(columns)), name = "count")
+  if (!is.null(facet_var)) {
+    summary_stats <- dplyr::group_by(summary_stats, .data[[facet_var]])
+  }
+  summary_stats <- summary_stats %>%
+    dplyr::mutate(percentage = round(100 * count / sum(count), 1)) %>%
+    dplyr::ungroup()
+
+  chart <- do.call(jwaffle, list(
+    data = complete_data,
     groups = group_var,
     facet = facet_var,
     mytitle = paste(title_prefix, "Distribution of", gsub("_", " ", group_var)),
     legendtitle = gsub("_", " ", group_var),
     color_palette = "professional"
-  )
-  
+  ))
+
   # Return summary and chart
   return(list(
     summary = summary_stats,
     chart = chart,
-    total_n = nrow(data)
+    total_n = nrow(complete_data)
   ))
 }
 

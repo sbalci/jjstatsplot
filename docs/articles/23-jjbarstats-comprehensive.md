@@ -1,9 +1,25 @@
 # Comprehensive Bar Chart Analysis with jjbarstats
 
+\
+`# Load required packages`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+\
+`# These extended examples use teaching datasets from the ClinicoPath R package.`\
+`# Install it before calling data() for those datasets:`\
+`# remotes::install_github("sbalci/ClinicoPathJamoviModule")`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"medical_study_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"patient_satisfaction_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"clinical_trial_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"diagnostic_test_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"quality_improvement_data"``, package ``=`` ``"ClinicoPath"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``, package ``=`` ``"jjstatsplot"``)`
+
 ## Introduction to jjbarstats
 
 The `jjbarstats` function wraps
-[`ggstatsplot::ggbarstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbarstats.html)
+[`ggstatsplot::ggbarstats()`](https://rdrr.io/pkg/ggstatsplot/man/ggbarstats.html)
 (and `grouped_ggbarstats()` for split plots) to create stacked bar
 charts of one categorical variable across the levels of another, with an
 optional statistical test in the plot subtitle. In jamovi it is found
@@ -175,9 +191,9 @@ logistic model).
 When the same subjects are classified twice (before/after, two raters,
 matched case-control pairs), set `paired = TRUE`. The outcome and the
 group variable must then be the two paired classifications in wide
-format (one row per subject). McNemar’s test uses only the discordant
-pairs and is reported without continuity correction; the effect size is
-Cohen’s g.
+format (one row per pair). Use the same two category labels in both
+measurements. McNemar’s test uses only the discordant pairs and is
+reported without continuity correction; the effect size is Cohen’s g.
 
 \
 `# Hypothetical paired data: test result before and after re-staining`\
@@ -200,7 +216,11 @@ Cohen’s g.
 `proportiontest = TRUE` adds a goodness-of-fit test of the outcome
 distribution inside each bar. By default the expected proportions are
 equal; `ratio` takes a comma-separated set of expected proportions (one
-per outcome level, summing to 1).
+positive value per outcome level). The entries can be probabilities,
+such as `0.5,0.3,0.2`, or relative weights, such as `5,3,2`. The
+analysis normalizes the values and matches them in factor-level order.
+Compare the named category-to-probability mapping in the output with
+your prespecified null distribution.
 
 \
 [`jjbarstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjbarstats.md)`(`\
@@ -385,7 +405,7 @@ across analyses.
 \
 `# Ensure categorical variables are properly formatted`\
 `medical_study_clean`` ``<-`` ``medical_study_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`  `[`mutate`](https://rdrr.io/pkg/dplyr/man/mutate.html)`(`\
 `    treatment_group ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``treatment_group``, `\
 `                           levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"Treatment A"``, ``"Treatment B"``)``)``,`\
 `    response ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``response``,`\

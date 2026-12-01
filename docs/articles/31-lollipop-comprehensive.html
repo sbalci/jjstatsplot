@@ -66,7 +66,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -86,7 +86,7 @@ Package</h4>
             
             <h4 data-toc-skip class="date">2026-11-30</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/vignettes/31-lollipop-comprehensive.Rmd" class="external-link"><code>vignettes/31-lollipop-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/31-lollipop-comprehensive.Rmd" class="external-link"><code>vignettes/31-lollipop-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>31-lollipop-comprehensive.Rmd</code></div>
     </div>
 
@@ -310,8 +310,8 @@ testing</li>
 <strong>Clinical Outliers</strong>: Values outside clinical
 reference ranges</li>
 <li>
-<strong>Extreme Values</strong>: Observations requiring clinical
-attention</li>
+<strong>Extreme values</strong>: Observations to check against the
+data source and study context</li>
 </ul>
 </div>
 </div>
@@ -546,8 +546,8 @@ explaining results to patients</li>
 <strong>Comparative Efficacy</strong>: Clear visual comparison of
 response rates</li>
 <li>
-<strong>Treatment Selection</strong>: Supports clinical
-decision-making</li>
+<strong>Treatment summaries</strong>: Show the observed values for
+the treatments in the teaching data</li>
 <li>
 <strong>Performance Gaps</strong>: Shows the size of differences;
 whether they are statistically significant needs a separate test (the
@@ -990,8 +990,8 @@ time</li>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate descriptive statistics for biomarker data</span></span>
 <span><span class="va">biomarker_stats</span> <span class="op">&lt;-</span> <span class="va">biomarker_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
@@ -1022,7 +1022,7 @@ time</li>
 <span><span class="va">upper_bound</span> <span class="op">&lt;-</span> <span class="va">Q3</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> <span class="va">IQR</span></span>
 <span></span>
 <span><span class="va">outliers</span> <span class="op">&lt;-</span> <span class="va">biomarker_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">biomarker_level</span> <span class="op">&lt;</span> <span class="va">lower_bound</span> <span class="op">|</span> <span class="va">biomarker_level</span> <span class="op">&gt;</span> <span class="va">upper_bound</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">biomarker_level</span> <span class="op">&lt;</span> <span class="va">lower_bound</span> <span class="op">|</span> <span class="va">biomarker_level</span> <span class="op">&gt;</span> <span class="va">upper_bound</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"=== OUTLIER ANALYSIS ===\n"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Lower bound:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">lower_bound</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"ng/mL\n"</span><span class="op">)</span></span>
@@ -1040,9 +1040,9 @@ time</li>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare biomarker levels by risk category</span></span>
 <span><span class="va">risk_comparison</span> <span class="op">&lt;-</span> <span class="va">biomarker_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">risk_category</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">risk_category</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span></span>
+<span>    n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">biomarker_level</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
@@ -1096,7 +1096,7 @@ time</li>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">comprehensive_analysis</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="multiple-dataset-comparison">Multiple Dataset Comparison<a class="anchor" aria-label="anchor" href="#multiple-dataset-comparison"></a>
+<h3 id="descriptive-comparison-of-multiple-metrics">Descriptive Comparison of Multiple Metrics<a class="anchor" aria-label="anchor" href="#descriptive-comparison-of-multiple-metrics"></a>
 </h3>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare different aspects of the same treatments</span></span>
@@ -1105,24 +1105,19 @@ time</li>
 <span><span class="co"># Response score analysis</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\n1. Response Score Analysis:\n"</span><span class="op">)</span></span>
 <span><span class="va">response_analysis</span> <span class="op">&lt;-</span> <span class="va">treatment_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">treatment</span>, <span class="va">response_score</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">response_score</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">select</span><span class="op">(</span><span class="va">treatment</span>, <span class="va">response_score</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">response_score</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">response_analysis</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Cost analysis</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\n2. Cost Analysis:\n"</span><span class="op">)</span></span>
 <span><span class="va">cost_analysis</span> <span class="op">&lt;-</span> <span class="va">treatment_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">treatment</span>, <span class="va">cost_thousands</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">cost_thousands</span><span class="op">)</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">select</span><span class="op">(</span><span class="va">treatment</span>, <span class="va">cost_thousands</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">cost_thousands</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cost_analysis</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Cost-effectiveness ratio</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\n3. Cost-Effectiveness Analysis:\n"</span><span class="op">)</span></span>
-<span><span class="va">cost_effectiveness</span> <span class="op">&lt;-</span> <span class="va">treatment_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>cost_per_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">cost_thousands</span> <span class="op">/</span> <span class="va">response_score</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">treatment</span>, <span class="va">response_score</span>, <span class="va">cost_thousands</span>, <span class="va">cost_per_response</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">cost_per_response</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cost_effectiveness</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Compare the two measurements side by side.</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">select</span><span class="op">(</span><span class="va">treatment_data</span>, <span class="va">treatment</span>, <span class="va">response_score</span>, <span class="va">cost_thousands</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -1176,7 +1171,7 @@ time</li>
 <h4 id="clinical-reference-ranges">2. Clinical Reference Ranges<a class="anchor" aria-label="anchor" href="#clinical-reference-ranges"></a>
 </h4>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Define clinical reference ranges</span></span>
+<code class="sourceCode R"><span><span class="co"># Define illustrative cutoffs for this synthetic example</span></span>
 <span><span class="va">clinical_ranges</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  biomarker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    normal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">40</span><span class="op">)</span>,</span>
@@ -1263,21 +1258,21 @@ time</li>
 <h4 id="clinical-significance-assessment">2. Clinical Significance Assessment<a class="anchor" aria-label="anchor" href="#clinical-significance-assessment"></a>
 </h4>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Assess clinical significance of biomarker levels</span></span>
-<span><span class="va">assess_clinical_significance</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">threshold</span> <span class="op">=</span> <span class="fl">60</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">high_risk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">biomarker_level</span> <span class="op">&gt;</span> <span class="va">threshold</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># Count observations above an illustrative threshold.</span></span>
+<span><span class="va">summarise_threshold</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">threshold</span> <span class="op">=</span> <span class="fl">60</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">above_threshold</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">biomarker_level</span> <span class="op">&gt;</span> <span class="va">threshold</span><span class="op">)</span></span>
 <span>  <span class="va">total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
-<span>  <span class="va">percentage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">high_risk</span> <span class="op">/</span> <span class="va">total</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="va">percentage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">above_threshold</span> <span class="op">/</span> <span class="va">total</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span>  </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"=== CLINICAL SIGNIFICANCE ASSESSMENT ===\n"</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Patients above threshold ("</span>, <span class="va">threshold</span>, <span class="st">" ng/mL):"</span>, <span class="va">high_risk</span>, <span class="st">"/"</span>, <span class="va">total</span>, <span class="st">" ("</span>, <span class="va">percentage</span>, <span class="st">"%)\n"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Patients above threshold ("</span>, <span class="va">threshold</span>, <span class="st">" ng/mL):"</span>, <span class="va">above_threshold</span>, <span class="st">"/"</span>, <span class="va">total</span>, <span class="st">" ("</span>, <span class="va">percentage</span>, <span class="st">"%)\n"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Clinical interpretation:"</span>, </span>
 <span>      <span class="kw">if</span> <span class="op">(</span><span class="va">percentage</span> <span class="op">&gt;</span> <span class="fl">30</span><span class="op">)</span> <span class="st">"High proportion of at-risk patients"</span> </span>
 <span>      <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">percentage</span> <span class="op">&gt;</span> <span class="fl">10</span><span class="op">)</span> <span class="st">"Moderate proportion of at-risk patients"</span></span>
 <span>      <span class="kw">else</span> <span class="st">"Low proportion of at-risk patients"</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="fu">assess_clinical_significance</span><span class="op">(</span><span class="va">biomarker_data</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">summarise_threshold</span><span class="op">(</span><span class="va">biomarker_data</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">

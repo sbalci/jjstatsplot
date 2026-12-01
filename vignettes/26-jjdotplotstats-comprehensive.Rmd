@@ -178,7 +178,7 @@ biomarkers <- c("crp_level", "esr_level", "platelet_count", "hemoglobin_level")
 biomarker_results <- list()
 
 for (biomarker in biomarkers) {
-  biomarker_results[[biomarker]] <- jjdotplotstats(
+  biomarker_results[[biomarker]] <- do.call(jjdotplotstats, list(
     data = jjdotplotstats_test_data,
     dep = biomarker,
     group = "disease_severity",
@@ -189,7 +189,7 @@ for (biomarker in biomarkers) {
     mytitle = paste("Distribution of", biomarker, "by Disease Severity"),
     xtitle = biomarker,
     ytitle = "Disease Severity"
-  )
+  ))
 }
 ```
 

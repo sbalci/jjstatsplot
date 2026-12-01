@@ -36,7 +36,7 @@ Each function has its own in-depth article: `24-jjbetweenstats-comprehensive`, `
 
 ## Between-group comparisons with `jjbetweenstats()`
 
-The `jjbetweenstats()` function creates box-violin plots to compare continuous variables between independent groups. It automatically performs appropriate statistical tests (parametric, non-parametric, robust, or Bayesian) and displays the results.
+The `jjbetweenstats()` function creates box-violin plots to compare continuous variables between independent groups. Select a parametric, rank-based, robust, or Bayesian method based on the study design and the quantity you want to estimate.
 
 ```{r between-parametric, fig.width=8, fig.height=6}
 # Underlying function that jjbetweenstats() wraps
@@ -105,7 +105,7 @@ ggstatsplot::grouped_gghistostats(
 
 ## Within-group comparisons with `jjwithinstats()`
 
-The `jjwithinstats()` function (**Box-Violin Plots to Compare Within Groups**) is designed for repeated measures or paired comparisons. It reshapes the data internally, shows individual trajectories and performs appropriate paired tests.
+The `jjwithinstats()` function (**Box-Violin Plots to Compare Within Groups**) is designed for repeated measures or paired comparisons. It reshapes the data internally, can show individual trajectories, and runs the selected paired or repeated-measures method.
 
 ### Data format requirement: wide format
 
@@ -189,7 +189,7 @@ ggstatsplot::ggwithinstats(
 
 - **Complete cases**: Only subjects with finite observations across all selected measurements enter the paired comparison; excluded rows are reported in the notices panel.
 - **Constant differences**: When all paired differences are identical (or zero), `jjwithinstats` handles the degenerate variance cleanly and reports the exact status without printing misleading test statistics or Bayes factors.
-- **Additional diagnostic plot**: Enabling `addGGPubrPlot` provides a companion paired boxplot or line plot synchronized with the selected statistical paradigm.
+- **Additional diagnostic plot**: Enable `addGGPubrPlot` for a companion view of the same complete cases. The paired style shows subject-level points and can connect visits with `ggpubrShowLines`. The line style displays the mean at each visit.
 
 ## Horizontal comparisons with `jjdotplotstats()`
 
@@ -198,7 +198,7 @@ Despite its name, `jjdotplotstats()` (jamovi: **Horizontal Box-Violin Comparison
 ```{r dotplot-horizontal, fig.width=7, fig.height=6}
 # Roughly what jjdotplotstats() draws
 ggstatsplot::ggbetweenstats(
-  data = mtcars,
+  data = transform(mtcars, cyl = factor(cyl)),
   x = cyl,
   y = hp,
   type = "parametric",
@@ -213,7 +213,7 @@ ggstatsplot::ggbetweenstats(
 
 All these functions provide:
 
-1. **Automatic statistical testing**: Based on the `type` parameter, appropriate tests are selected:
+1. **Automatic statistical testing**: The `typestatistics` setting selects the test family. Within each family, the number of groups or measurements determines the method:
    - Parametric: Welch's t-test / Welch's ANOVA by default (Student's/Fisher's when equal variances are assumed), paired t-test, repeated-measures ANOVA
    - Non-parametric: Mann-Whitney U, Kruskal-Wallis, Wilcoxon signed-rank, Friedman
    - Robust: Yuen's trimmed-means test, heteroscedastic one-way ANOVA for trimmed means; for paired data, Yuen's paired trimmed-means test / trimmed-means repeated-measures ANOVA
@@ -285,7 +285,7 @@ The continuous comparison functions in jjstatsplot provide:
 
 - Comprehensive statistical analyses with minimal code
 - Publication-ready visualizations
-- Automatic selection of appropriate statistical tests
+- Selection among methods for independent or repeated measurements
 - Integration with jamovi's graphical interface
 - Flexibility for advanced R users
 

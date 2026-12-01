@@ -24,18 +24,19 @@ or directly from R.
 #### “I get an error about insufficient observations, zero variance, or sparse tables”
 
 - **Group size & variance**: Parametric tests require at least 2
-  observations per group and non-zero variance. Check group counts using
-  **Exploration -\> Descriptives** or switch to **Nonparametric** when
-  assumptions are violated.
-- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: McNemar’s test
-  requires a 2x2 table (two total distinct levels across the two paired
-  variables) and at least one discordant pair.
+  observations per group and non-zero variance. Check group counts and
+  distributions using **Exploration → Descriptives**. Choose another
+  method only if its assumptions and estimand fit your research
+  question.
+- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: Use one row per
+  matched pair and the same two category labels in each column. The test
+  uses only discordant pairs.
 - **Within-subjects format (`jjwithinstats`)**: Supply repeated
   measurements in **wide format** (one numeric column per timepoint in
   `dep1`, `dep2`, …), not stacked long format.
 - **Network weights (`jjarcdiagram`)**: Edge weights must be
-  non-negative; in **Distance** mode, zero-length edges are rejected
-  because path length 0 is undefined.
+  non-negative; in **Distance** mode, edge lengths must be strictly
+  positive for the weighted shortest-path calculation.
 
 #### “Labels are overlapping or text looks crowded”
 
@@ -43,8 +44,9 @@ or directly from R.
   explicit **Plot Width** and **Plot Height** controls (capped at 4096
   px per side). Increasing height for horizontal charts or width for
   many groups resolves most label collisions.
-- **Export vector graphics**: Right-click the figure and export to
-  **SVG** or **PDF** for crisp manuscript typography.
+- **Export vector graphics**: Right-click the figure and choose an
+  available export format. Check a PDF or SVG export for the resolution
+  and text quality required by your intended use.
 
 #### “Saved `.omv` file from an older `jjhistostats` version”
 

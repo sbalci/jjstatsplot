@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 ```
 
 
-```{r setup 2, include=FALSE}
+```{r load-example-data}
 
 # Load required packages
 library(jjstatsplot)
@@ -405,7 +405,7 @@ jjbetweenstats(
 # Show all pairwise comparisons
 jjbetweenstats(
   data = clinical_lab_data,
-  dep = bilirubin,
+  dep = "albumin",
   group = treatment_group,
   pairwisecomparisons = TRUE,
   pairwisedisplay = "everything"
@@ -440,7 +440,7 @@ jjbetweenstats(
 )
 ```
 
-## Optimal Statistical Method Selection
+## Choosing a Statistical Method
 
 ### Guidelines for Method Selection:
 
@@ -466,7 +466,7 @@ jjbetweenstats(
 ```{r many-groups}
 # When you have many groups, consider grouping or filtering
 filtered_data <- clinical_lab_data %>%
-  filter(treatment_group %in% c("Control", "Drug A"))
+  filter(treatment_group %in% c("Control", "Treatment A"))
 
 jjbetweenstats(
   data = filtered_data,
@@ -491,7 +491,7 @@ jjbetweenstats(
 ## Understanding the Statistical Output
 
 1. **Main Test Results**: Displayed in the plot subtitle
-2. **Effect Sizes**: Indicate practical significance
+2. **Effect sizes**: Estimate the magnitude of a contrast. Interpret it against a threshold justified for the outcome and population
 3. **Confidence Intervals**: Show precision of estimates
 4. **Pairwise Comparisons**: Identify specific group differences
 

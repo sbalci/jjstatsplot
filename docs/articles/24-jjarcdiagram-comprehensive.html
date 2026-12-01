@@ -128,8 +128,8 @@ thicker arcs</li>
 <li>
 <strong>Customization</strong>: Styling and layout options</li>
 </ul>
-<p>This vignette demonstrates all features of the jjarcdiagram function
-using various real-world network datasets.</p>
+<p>The first examples use a synthetic edge list. Later examples load
+teaching datasets from the separate ClinicoPath R package.</p>
 </div>
 </div>
 <div class="section level2">
@@ -138,9 +138,12 @@ using various real-world network datasets.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/jjstatsplot/">jjstatsplot</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Example datasets used in this vignette ship with the ClinicoPath umbrella package</span></span>
-<span><span class="co"># (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"arcDiagram"</span>, package <span class="op">=</span> <span class="st">"ClinicoPath"</span><span class="op">)</span></span>
+<span><span class="va">arcDiagram</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"E"</span><span class="op">)</span>,</span>
+<span>  target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span><span class="op">)</span>,</span>
+<span>  weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Blue"</span>, <span class="st">"Blue"</span>, <span class="st">"Blue"</span>, <span class="st">"Orange"</span>, <span class="st">"Orange"</span>, <span class="st">"Orange"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Preview the data structure</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">arcDiagram</span><span class="op">)</span></span>
@@ -245,6 +248,9 @@ statistics</li>
 <div class="section level2">
 <h2 id="advanced-network-datasets">Advanced Network Datasets<a class="anchor" aria-label="anchor" href="#advanced-network-datasets"></a>
 </h2>
+<p>These examples require the ClinicoPath R package. Install it with
+<code>remotes::install_github("sbalci/ClinicoPathJamoviModule")</code>
+to load the examples with <code><a href="https://rdrr.io/r/utils/data.html" class="external-link">data()</a></code>.</p>
 <div class="section level3">
 <h3 id="social-network-analysis">Social Network Analysis<a class="anchor" aria-label="anchor" href="#social-network-analysis"></a>
 </h3>

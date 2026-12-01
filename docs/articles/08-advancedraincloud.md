@@ -7,9 +7,8 @@ at a glance.
 
 ## The Clinical Scenario
 
-A researcher is comparing the effectiveness of two different therapies.
-They have collected a “score” from patients in two groups: a control
-group and a treatment group. They want to answer the question:
+Use the bundled teaching data to compare the distribution of a score
+across two groups:
 
 > **Is there a difference in the distribution of scores between the
 > control and treatment groups?**
@@ -45,8 +44,9 @@ The raincloud plot has three components:
 
 1.  **The “Cloud” (half-violin)**: The shaded density shows the
     distribution of the data (by default on the left; see **Raincloud
-    Position**, `rain_side`). The wider the cloud, the more data points
-    there are at that score.
+    Position**, `rain_side`). Wider regions indicate higher estimated
+    density. Use the individual dots and group counts to assess sample
+    size.
 2.  **The “Rain” (Data Points)**: The individual jittered dots are the
     actual data points for each patient. This helps you to see the
     spread of the data and identify any potential outliers.
@@ -56,10 +56,11 @@ The raincloud plot has three components:
     values within 1.5 × IQR of the box (points beyond are potential
     outliers).
 
-Compare the clouds and boxes: if one group’s distribution sits higher
-than the other’s, that is a visual impression only. The plot alone does
-not tell you whether the difference is larger than chance; enable
-**Group comparisons** (`show_comparisons`) or run a formal test.
+For independent rows, **Group comparisons** (`show_comparisons`) reports
+a Wilcoxon rank-sum test for two groups or a Kruskal–Wallis omnibus test
+for three or more. When **Fill Variable** is assigned, the test pools
+observations by that variable. With repeated subject IDs supplied, the
+module omits the independent-group test.
 
 ## Advanced Feature: Longitudinal Connections
 
@@ -74,36 +75,41 @@ variable. Assign the ID variable to **Longitudinal ID (Optional)**
 (`show_longitudinal`):
 
 \
-`# long_df: one row per patient per time point (columns: patient, time, score)`\
+`# Synthetic measurements, one row per patient and visit.`\
+`long_df`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"P"``, ``1``:``6``)``, each ``=`` ``3``)``,`\
+`  time ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Baseline"``, ``"Week4"``, ``"Week12"``)``, times ``=`` ``6``)``,`\
+`                levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Baseline"``, ``"Week4"``, ``"Week12"``)``, ordered ``=`` ``TRUE``)``,`\
+`  score ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``20``, ``19``, ``17``, ``24``, ``22``, ``20``, ``16``, ``14``, ``15``,`\
+`            ``20``, ``17``, ``16``, ``22``, ``21``, ``NA``, ``18``, ``16``, ``12``)`\
+`)`\
+\
 [`advancedraincloud`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md)`(`\
 `  data ``=`` ``long_df``,`\
 `  y_var ``=`` ``"score"``,`\
 `  x_var ``=`` ``"time"``,`\
 `  id_var ``=`` ``"patient"``,`\
-`  show_longitudinal ``=`` ``TRUE`\
+`  show_longitudinal ``=`` ``TRUE``,`\
+`  show_change_scores ``=`` ``TRUE``,`\
+`  baseline_group ``=`` ``"Baseline"``,`\
+`  responder_threshold ``=`` ``-``15`\
 `)`
 
-If you also request change scores (`show_change_scores`, with
-`baseline_group`), change from baseline is computed per patient against
-the follow-up level(s) that come **after** the baseline in the
-factor-level order of the time variable. Make sure the time levels are
-in chronological order: alphabetical ordering such as “Screening,
-Week12, Week4” would pick the wrong follow-up. The app names the
-follow-up level it used and warns when the ordering is not numeric.
+With **Change analysis** enabled, each participant contributes the last
+available visit after baseline in factor order. In this example, the
+participant missing Week12 contributes Week4. The table note lists the
+visits used and their counts. If the intended endpoint is Week12 for
+everyone, filter to Baseline and Week12 before calculating change. The
+response threshold of −15% illustrates a decrease of at least 15%;
+choose a threshold justified for your outcome and study. Percent change
+is unavailable when the baseline is zero.
 
 ## Step 4: Reporting the Results
 
-When reporting the results of a raincloud plot, you should describe the
-visual findings and supplement them with the appropriate statistical
-test (e.g., a t-test or ANOVA).
-
-> A raincloud plot was used to visualize the distribution of scores in
-> the control and treatment groups. \[Describe the visual finding,
-> e.g. the treatment group had a higher median score and a distribution
-> shifted towards higher values.\] A Welch two-sample t-test \[gave /
-> did not give\] evidence of a difference in means (*t*(\[df\]) =
-> \[value\], *p* = \[value\]; mean difference \[value\], 95% CI \[lower,
-> upper\]).
-
-A non-significant test should be reported as “no evidence of a
-difference”, not as evidence that the groups are the same.
+Report the groups and counts, the distribution features you observed,
+and the method named in the test output. A rank-sum result concerns the
+ordering of observations. A location-shift interpretation requires
+similarly shaped distributions. For the longitudinal example, report the
+paired count, visit or visits used, and the definition and units of
+change. The clinical cutoff, reference range, and MCID overlays display
+values supplied by the analyst.

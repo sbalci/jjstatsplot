@@ -25,17 +25,20 @@ structures with minimal visual clutter.
   connectivity, degree/strength and betweenness centrality)
 - **Customization**: Styling and layout options
 
-This vignette demonstrates all features of the jjarcdiagram function
-using various real-world network datasets.
+The first examples use a synthetic edge list. Later examples load
+teaching datasets from the separate ClinicoPath R package.
 
 ## Loading Required Libraries and Data
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`jjstatsplot`](https://www.serdarbalci.com/jjstatsplot/)`)`\
 \
-`# Example datasets used in this vignette ship with the ClinicoPath umbrella package`\
-`# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot.`\
-[`data`](https://rdrr.io/r/utils/data.html)`(``"arcDiagram"``, package ``=`` ``"ClinicoPath"``)`\
+`arcDiagram`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  source ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"A"``, ``"B"``, ``"C"``, ``"D"``, ``"E"``)``,`\
+`  target ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"B"``, ``"C"``, ``"D"``, ``"D"``, ``"E"``, ``"F"``)``,`\
+`  weight ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``2``, ``3``, ``5``, ``1``, ``2``)``,`\
+`  group ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Blue"``, ``"Blue"``, ``"Blue"``, ``"Orange"``, ``"Orange"``, ``"Orange"``)`\
+`)`\
 \
 `# Preview the data structure`\
 [`str`](https://rdrr.io/r/utils/str.html)`(``arcDiagram``)`\
@@ -115,6 +118,10 @@ connections:
 `)`
 
 ## Advanced Network Datasets
+
+These examples require the ClinicoPath R package. Install it with
+`remotes::install_github("sbalci/ClinicoPathJamoviModule")` to load the
+examples with [`data()`](https://rdrr.io/r/utils/data.html).
 
 ### Social Network Analysis
 

@@ -97,10 +97,10 @@ groups with <code>jjbarstats</code>.</p>
 <div class="section level2">
 <h2 id="clinical-scenario">Clinical Scenario<a class="anchor" aria-label="anchor" href="#clinical-scenario"></a>
 </h2>
-<p>Using the bundled <code>histopathology</code> dataset, we evaluate
-whether lymphovascular invasion (<code>LVI</code>: Present vs Absent) is
-associated with study group (<code>Group</code>: Control vs
-Treatment).</p>
+<p>Using the bundled teaching dataset <code>histopathology</code>, we
+demonstrate how to check whether lymphovascular invasion
+(<code>LVI</code>: Present vs Absent) is associated with study group
+(<code>Group</code>: Control vs Treatment).</p>
 </div>
 <div class="section level2">
 <h2 id="step-1-run-the-analysis-in-jamovi">Step 1: Run the Analysis in jamovi<a class="anchor" aria-label="anchor" href="#step-1-run-the-analysis-in-jamovi"></a>
@@ -111,13 +111,9 @@ Treatment).</p>
 Categorical -&gt; Bar Charts</strong>.</li>
 <li>Assign <code>LVI</code> to <strong>Outcome Variable</strong> and
 <code>Group</code> to <strong>Group Variable</strong>.</li>
-<li>Keep <strong>Test type</strong> at <strong>Parametric</strong> for
-Pearson’s
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>
-test (or switch to <strong>Bayesian</strong> for a contingency Bayes
-factor; enable <strong>Paired/matched data (McNemar’s test)</strong> for
-matched outcomes), and tick <strong>Statistics in plot subtitle</strong>
-to show the test on the chart (it is off by default).</li>
+<li>Keep <strong>Test type</strong> at <strong>Frequentist
+(chi-squared)</strong> and enable <strong>Statistics in plot
+subtitle</strong>. Study groups in this example are independent.</li>
 </ol>
 </div>
 <div class="section level2">
@@ -152,24 +148,25 @@ exact test</strong> instead of Pearson’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>,
 and the assumptions panel explains why.</li>
 <li>
-<strong>Paired 2x2 tables</strong>: Enable
-<code>paired = TRUE</code> for matched-pair outcomes (McNemar’s test
-without continuity correction, with Cohen’s
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
-effect size; a notice warns when there are too few discordant pairs for
-any result to reach
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.05</annotation></semantics></math>).</li>
+<strong>Paired 2x2 tables</strong>: Enable <strong>Paired/matched
+data (McNemar’s test)</strong> (<code>paired = TRUE</code>) only when
+each row contains a genuine pair and both measurements use the same two
+category labels. McNemar’s test uses the two discordant cell counts.
+With few discordant pairs, check the method named in the output before
+interpreting the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.</li>
 <li>
 <strong>Split-by faceting</strong>: Assigning a <strong>Subgroup
-Analysis</strong> variable (<code>grvar</code>) creates multi-panel bar
-charts with a multiplicity notice reminding readers that per-panel
+Analysis (Optional)</strong> variable (<code>grvar</code>) creates
+multi-panel bar charts with a multiplicity notice reminding readers that
+per-panel
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
 are unadjusted across panels.</li>
 <li>
-<strong>Interpretation</strong>: A non-significant test does not
-show that LVI is independent of group, and a significant association in
-observational data does not establish that group membership causes
-LVI.</li>
+<strong>Interpretation</strong>: Interpret the association in the
+context of the study design, cell counts, and effect size. The test
+addresses independence in the population under its sampling
+assumptions.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

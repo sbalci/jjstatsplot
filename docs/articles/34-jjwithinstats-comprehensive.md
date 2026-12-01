@@ -3,13 +3,12 @@
 ## Introduction to jjwithinstats
 
 The `jjwithinstats` function is a powerful wrapper around the
-[`ggstatsplot::ggwithinstats`](https://www.indrapatil.com/ggstatsplot/reference/ggwithinstats.html)
-function that creates publication-ready violin-box plots for
-within-subjects (repeated measures) designs. Within-subjects designs are
-fundamental in research where the same participants are measured at
-multiple time points or under different conditions, making this tool
-essential for longitudinal studies, clinical trials, and experimental
-research.
+`ggstatsplot::ggwithinstats` function that creates publication-ready
+violin-box plots for within-subjects (repeated measures) designs.
+Within-subjects designs are fundamental in research where the same
+participants are measured at multiple time points or under different
+conditions, making this tool essential for longitudinal studies,
+clinical trials, and experimental research.
 
 ### Key Features
 
@@ -162,8 +161,8 @@ least 3 complete subjects needed) - Numeric measurements only
 `# Create example data for statistical comparisons`\
 `stat_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `  measurement_1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``80``, ``85``, ``78``, ``82``, ``88``, ``75``, ``83``, ``79``, ``86``, ``81``)``,`\
-`  measurement_2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``70``, ``75``, ``68``, ``72``, ``78``, ``65``, ``73``, ``69``, ``76``, ``71``)``,`\
-`  measurement_3 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``60``, ``65``, ``58``, ``62``, ``68``, ``55``, ``63``, ``59``, ``66``, ``61``)`\
+`  measurement_2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``70``, ``78``, ``71``, ``74``, ``83``, ``65``, ``75``, ``70``, ``76``, ``74``)``,`\
+`  measurement_3 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``64``, ``70``, ``60``, ``68``, ``70``, ``63``, ``69``, ``65``, ``71``, ``68``)`\
 `)`\
 \
 `# Parametric analysis (assumes normality)`\
@@ -180,7 +179,7 @@ least 3 complete subjects needed) - Numeric measurements only
 \
 [`print`](https://rdrr.io/r/base/print.html)`(``result_parametric``)`\
 \
-`# Nonparametric analysis (distribution-free)`\
+`# Friedman test for complete blocks`\
 `result_nonparam`` ``<-`` `[`jjwithinstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)`(`\
 `  data ``=`` ``stat_data``,`\
 `  dep1 ``=`` ``"measurement_1"``,`\
@@ -206,6 +205,7 @@ least 3 complete subjects needed) - Numeric measurements only
 `  typestatistics ``=`` ``"robust"``,`\
 `  pairwisecomparisons ``=`` ``TRUE``,`\
 `  mytitle ``=`` ``"Robust Analysis (Trimmed Means)"``,`\
+`  resultssubtitle ``=`` ``TRUE``,`\
 `  centralityplotting ``=`` ``TRUE``,`\
 `  centralitytype ``=`` ``"robust"`\
 `)`\
@@ -221,6 +221,7 @@ least 3 complete subjects needed) - Numeric measurements only
 `  typestatistics ``=`` ``"bayes"``,`\
 `  pairwisecomparisons ``=`` ``TRUE``,`\
 `  mytitle ``=`` ``"Bayesian Analysis"``,`\
+`  resultssubtitle ``=`` ``TRUE``,`\
 `  centralityplotting ``=`` ``TRUE``,`\
 `  centralitytype ``=`` ``"bayes"`\
 `)`\

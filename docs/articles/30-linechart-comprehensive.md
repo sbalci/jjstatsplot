@@ -125,37 +125,30 @@ drawn.
 
 > **Repeated measures caveat.** The correlation, slope and *p*-values in
 > the Correlation Analysis table treat every row as an independent
-> observation. When the same patients are measured at several visits
-> they overstate precision; `linechart` does not fit mixed-effects
-> models.
+> observation. When the same patients are measured at several visits,
+> those calculations ignore within-patient dependence and can give
+> misleading uncertainty. Use a longitudinal model for inference.
 
 ### Interpretation Guidelines
 
-| Change per Unit Time | Clinical Significance | Clinical Action | Examples |
-|:---|:---|:---|:---|
-| \< 5% | Minimal | Monitor | Lab variation |
-| 5-15% | Small | Consider intervention | Modest improvement |
-| 15-30% | Moderate | Likely clinically meaningful | Notable response |
-| \> 30% | Large | Definite clinical impact | Major clinical change |
+Report the slope in outcome units per time unit with its uncertainty. A
+clinical interpretation depends on the chosen outcome, time horizon, and
+a prespecified change that matters to patients.
 
-Illustrative trend-magnitude bands (not computed by linechart; clinical
-relevance depends on the measure and its minimal clinically important
-difference) {.table}
-
-| Correlation (r) | Strength    | Clinical Utility   |
-|:----------------|:------------|:-------------------|
-| 0.0 - 0.1       | Negligible  | No trend           |
-| 0.1 - 0.3       | Weak        | Minimal trend      |
-| 0.3 - 0.5       | Moderate    | Noticeable pattern |
-| 0.5 - 0.7       | Strong      | Clear trend        |
-| 0.7 - 1.0       | Very Strong | Highly predictable |
+| Absolute Pearson correlation | Strength    |
+|:-----------------------------|:------------|
+| \< 0.10                      | Negligible  |
+| 0.10–\<0.30                  | Weak        |
+| 0.30–\<0.50                  | Moderate    |
+| 0.50–\<0.70                  | Strong      |
+| 0.70–1.00                    | Very strong |
 
 Conventional (arbitrary) correlation-strength labels used by linechart;
 these bands are rules of thumb, not thresholds {.table}
 
-The R-squared row of the correlation table is labelled on its own
-(variance-explained) scale, which does not map one-to-one onto the
-correlation bands above:
+For a simple linear fit with an intercept, $`R^2=r^2`$. The displayed
+$`R^2`$ labels have their own cutoffs. Neither label establishes
+predictive performance on new data.
 
 | R² (Variance Explained) | Label shown by linechart |
 |:------------------------|:-------------------------|
@@ -289,7 +282,7 @@ baseline) as well as upper/lower limits of normal:
 `  groupby ``=`` ``"disease_stage"``,`\
 `  showRefline ``=`` ``TRUE``,`\
 `  refline ``=`` ``100``,`\
-`  reflineLabel ``=`` ``"Upper Limit of Normal"``,`\
+`  reflineLabel ``=`` ``"Illustrative marker reference"``,`\
 `  xlabel ``=`` ``"Follow-up Week"``,`\
 `  ylabel ``=`` ``"Serum Tumor Marker (U/mL)"``,`\
 `  title ``=`` ``"Tumor Marker Trajectory by Disease Stage"``,`\
@@ -304,7 +297,8 @@ Common clinical references:
 
 - **Laboratory normal ranges**: haemoglobin, liver enzymes, kidney
   function
-- **Blood pressure targets**: \<140/90 mmHg for hypertension
+- **Blood pressure**: a prespecified value appropriate for the setting
+  and measurement protocol
 - **Pain score thresholds**: \<=3/10 for adequate pain control
 - **Quality metrics**: infection rates, readmission benchmarks
 
@@ -446,7 +440,7 @@ Monitoring anaemia treatment in cancer patients receiving erythropoietin
 `  patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"P"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_patients``)``)``,`\
 `  visit_week ``=`` ``visit_weeks`\
 `)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`left_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html)`(`\
+`  ``left_join``(`\
 `    `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `      patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"P"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_patients``)``)``,`\
 `      treatment_group ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``, ``"EPO_Low"``, ``"EPO_High"``)``, ``n_patients``,`\
@@ -456,7 +450,7 @@ Monitoring anaemia treatment in cancer patients receiving erythropoietin
 `    ``)``,`\
 `    by ``=`` ``"patient_id"`\
 `  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``patient_id``, ``visit_week``)`\
+`  ``arrange``(``patient_id``, ``visit_week``)`\
 \
 `# Treatment-specific trajectories`\
 `slope`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``Control ``=`` ``-``0.03``, EPO_Low ``=`` ``0.08``, EPO_High ``=`` ``0.12``)`\
@@ -498,7 +492,7 @@ In jamovi: `JJStatsPlot` -\> `Lines` -\> `Line Chart`. In R:
 `  points ``=`` ``TRUE``,`\
 `  showRefline ``=`` ``TRUE``,`\
 `  refline ``=`` ``12``,`\
-`  reflineLabel ``=`` ``"Normal Lower Limit"``,`\
+`  reflineLabel ``=`` ``"Illustrative hemoglobin reference"``,`\
 `  xlabel ``=`` ``"Weeks Since Treatment Start"``,`\
 `  ylabel ``=`` ``"Hemoglobin (g/dL)"``,`\
 `  title ``=`` ``"Hemoglobin Response to EPO Treatment"``,`\
@@ -533,16 +527,16 @@ In jamovi: `JJStatsPlot` -\> `Lines` -\> `Line Chart`. In R:
 **Interpretation:**
 
 1.  **Visual patterns**: the control group declines slightly or stays
-    low; EPO low dose improves gradually; EPO high dose improves more
-    steeply, reaching the normal range.
+    low; EPO low dose improves gradually; EPO high dose rises more
+    steeply, crossing the illustrative reference line.
 2.  **Statistics** (simulated data; your values will differ): positive
     per-group slopes for the EPO groups, a small negative slope for
     control. Pooled correlation and *p*-values assume independent rows.
 3.  **Clinical reading**: in this simulated example the EPO groups rise
     faster than control; a real claim that EPO *causes* recovery needs a
     randomised design and a longitudinal model, not a line chart. The
-    reference line helps identify where group means cross the normal
-    range.
+    reference line helps identify where group means cross the specified
+    reference.
 
 ### Example 2: Blood Pressure Response to Interventions
 
@@ -558,7 +552,7 @@ and combined therapy.
 `  subject_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"BP"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_subjects``)``)``,`\
 `  month ``=`` ``months`\
 `)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`left_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html)`(`\
+`  ``left_join``(`\
 `    `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `      subject_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"BP"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_subjects``)``)``,`\
 `      intervention ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Lifestyle"``, ``"Medication"``, ``"Combined"``)``, ``n_subjects``,`\
@@ -568,23 +562,23 @@ and combined therapy.
 `    ``)``,`\
 `    by ``=`` ``"subject_id"`\
 `  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``subject_id``, ``month``)`\
+`  ``arrange``(``subject_id``, ``month``)`\
 \
 `# Intervention-specific reductions`\
 `bp_data`` ``<-`` ``bp_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
-`    reduction ``=`` `[`case_when`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)`(`\
-`      ``intervention`` ``==`` ``"Lifestyle"`` ``~`` ``2`` ``*`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``month``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``2``)``,`\
-`      ``intervention`` ``==`` ``"Medication"`` ``~`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``month`` ``<=`` ``3``, ``8`` ``*`` ``(``month`` ``/`` ``3``)``, ``8`` ``+`` ``2`` ``*`` ``(``(``month`` ``-`` ``3``)`` ``/`` ``5``)``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``3``)``,`\
-`      ``TRUE`` ``~`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``month`` ``<=`` ``2``, ``6`` ``*`` ``(``month`` ``/`` ``2``)``, ``6`` ``+`` ``8`` ``*`` ``(``(``month`` ``-`` ``2``)`` ``/`` ``6``)``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``2``)`\
+`  ``mutate``(`\
+`    reduction ``=`` ``case_when``(`\
+`      ``intervention`` ``==`` ``"Lifestyle"`` ``~`` ``2`` ``*`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``month``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``2``)``,`\
+`      ``intervention`` ``==`` ``"Medication"`` ``~`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``month`` ``<=`` ``3``, ``8`` ``*`` ``(``month`` ``/`` ``3``)``, ``8`` ``+`` ``2`` ``*`` ``(``(``month`` ``-`` ``3``)`` ``/`` ``5``)``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``3``)``,`\
+`      ``TRUE`` ``~`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``month`` ``<=`` ``2``, ``6`` ``*`` ``(``month`` ``/`` ``2``)``, ``6`` ``+`` ``8`` ``*`` ``(``(``month`` ``-`` ``2``)`` ``/`` ``6``)``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``2``)`\
 `    ``)``,`\
 `    systolic_bp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``90``, `[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``200``, ``baseline_sbp`` ``-`` ``reduction``)``)``)`\
 `  ``)`\
 \
 `bp_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``month`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`range`](https://rdrr.io/r/base/range.html)`(``month``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``intervention``, ``month``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(``mean_sbp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``systolic_bp``)``, ``1``)``, .groups ``=`` ``"drop"``)`\
+`  `[`filter`](https://rdrr.io/r/stats/filter.html)`(``month`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`range`](https://rdrr.io/r/base/range.html)`(``month``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``group_by``(``intervention``, ``month``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``summarise``(``mean_sbp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``systolic_bp``)``, ``1``)``, .groups ``=`` ``"drop"``)`\
 `#> ``# A tibble: 6 × 3`\
 `#>   intervention month mean_sbp`\
 `#>   ``<chr>``        ``<int>``    ``<dbl>`\
@@ -605,7 +599,7 @@ and combined therapy.
 `  trendline ``=`` ``TRUE``,`\
 `  showRefline ``=`` ``TRUE``,`\
 `  refline ``=`` ``140``,`\
-`  reflineLabel ``=`` ``"Hypertension Threshold"``,`\
+`  reflineLabel ``=`` ``"Illustrative blood pressure reference"``,`\
 `  xlabel ``=`` ``"Months Since Intervention Start"``,`\
 `  ylabel ``=`` ``"Systolic Blood Pressure (mmHg)"``,`\
 `  title ``=`` ``"Blood Pressure Response to Different Interventions"``,`\
@@ -639,7 +633,7 @@ Tracking an inflammatory biomarker (IL-6) during cancer immunotherapy.
 `  patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"IMM"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_patients``)``)``,`\
 `  visit_day ``=`` ``visit_days`\
 `)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`left_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html)`(`\
+`  ``left_join``(`\
 `    `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `      patient_id ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"IMM"``, `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%03d"``, ``1``:``n_patients``)``)``,`\
 `      response_type ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Responder"``, ``"Non_Responder"``, ``"Progressive"``)``, ``n_patients``,`\
@@ -649,28 +643,28 @@ Tracking an inflammatory biomarker (IL-6) during cancer immunotherapy.
 `    ``)``,`\
 `    by ``=`` ``"patient_id"`\
 `  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``patient_id``, ``visit_day``)`\
+`  ``arrange``(``patient_id``, ``visit_day``)`\
 \
 `# Response-specific patterns`\
 `biomarker_data`` ``<-`` ``biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
-`    factor ``=`` `[`case_when`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)`(`\
-`      ``response_type`` ``==`` ``"Responder"`` ``~`` `[`exp`](https://rdrr.io/r/base/Log.html)`(``-``0.003`` ``*`` ``visit_day``)`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``0.2``)``)``,`\
-`      ``response_type`` ``==`` ``"Non_Responder"`` ``~`` ``1`` ``+`` ``0.1`` ``*`` `[`sin`](https://rdrr.io/r/base/Trig.html)`(``visit_day`` ``/`` ``50``)`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``0.3``)``)``,`\
-`      ``TRUE`` ``~`` ``1`` ``+`` ``0.002`` ``*`` ``visit_day`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``, ``0``, ``0.4``)``)`\
+`  ``mutate``(`\
+`    factor ``=`` ``case_when``(`\
+`      ``response_type`` ``==`` ``"Responder"`` ``~`` `[`exp`](https://rdrr.io/r/base/Log.html)`(``-``0.003`` ``*`` ``visit_day``)`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``0.2``)``)``,`\
+`      ``response_type`` ``==`` ``"Non_Responder"`` ``~`` ``1`` ``+`` ``0.1`` ``*`` `[`sin`](https://rdrr.io/r/base/Trig.html)`(``visit_day`` ``/`` ``50``)`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``0.3``)``)``,`\
+`      ``TRUE`` ``~`` ``1`` ``+`` ``0.002`` ``*`` ``visit_day`` ``*`` ``(``1`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``(``)``, ``0``, ``0.4``)``)`\
 `    ``)``,`\
 `    il6_pg_ml ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``0.1``, `[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``100``, ``baseline_il6`` ``*`` ``factor``)``)``, ``2``)`\
 `  ``)`\
 \
 `# Mean IL-6 and percent change from day 0 to day 168 by response type`\
 `biomarker_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``visit_day`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``168``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``patient_id``, ``response_type``, ``visit_day``, ``il6_pg_ml``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  ``tidyr``::`[`pivot_wider`](https://tidyr.tidyverse.org/reference/pivot_wider.html)`(``names_from ``=`` ``visit_day``, values_from ``=`` ``il6_pg_ml``, names_prefix ``=`` ``"day_"``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``percent_change ``=`` ``100`` ``*`` ``(``day_168`` ``-`` ``day_0``)`` ``/`` ``day_0``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``response_type``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`  `[`filter`](https://rdrr.io/r/stats/filter.html)`(``visit_day`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``168``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``select``(``patient_id``, ``response_type``, ``visit_day``, ``il6_pg_ml``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``tidyr``::``pivot_wider``(``names_from ``=`` ``visit_day``, values_from ``=`` ``il6_pg_ml``, names_prefix ``=`` ``"day_"``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``mutate``(``percent_change ``=`` ``100`` ``*`` ``(``day_168`` ``-`` ``day_0``)`` ``/`` ``day_0``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``group_by``(``response_type``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``summarise``(`\
+`    n ``=`` ``n``(``)``,`\
 `    mean_baseline ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``day_0``)``, ``1``)``,`\
 `    mean_final ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``day_168``)``, ``1``)``,`\
 `    mean_change ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``percent_change``)``, ``1``)``,`\
@@ -748,26 +742,32 @@ and says how many in a Notice (section 5). Before plotting, look at who
 is missing - for example by comparing outcomes across dropout patterns:
 
 \
+`# Synthetic scheduled visits. NA marks a missing outcome at a scheduled visit.`\
+`clinical_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient_id ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``6``, each ``=`` ``4``)``,`\
+`  study_day ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``28``, ``84``, ``168``)``, times ``=`` ``6``)``,`\
+`  primary_outcome ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``13``, ``12``, ``12``, ``10``, ``NA``, ``9``, ``8``, ``17``, ``15``, ``NA``, ``NA``,`\
+`                      ``18``, ``16``, ``13``, ``12``, ``11``, ``NA``, ``11``, ``9``, ``15``, ``14``, ``12``, ``NA``)`\
+`)`\
+\
 `missing_analysis`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``patient_id``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`    n_visits ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
-`    n_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``primary_outcome``)``)``,`\
-`    last_visit ``=`` `[`max`](https://rdrr.io/r/base/Extremes.html)`(``study_day``, na.rm ``=`` ``TRUE``)``,`\
-`    dropout_pattern ``=`` `[`case_when`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)`(`\
-`      ``n_missing`` ``==`` ``0`` ``~`` ``"Complete"``,`\
-`      ``n_missing`` ``<`` ``n_visits`` ``/`` ``2`` ``~`` ``"Sporadic missing"``,`\
-`      ``last_visit`` ``<`` ``168`` ``~`` ``"Early dropout"``,`\
-`      ``TRUE`` ``~`` ``"Late dropout"`\
-`    ``)`\
+`  ``dplyr``::``group_by``(``patient_id``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``summarise``(`\
+`    pattern ``=`` ``dplyr``::``case_when``(`\
+`      `[`all`](https://rdrr.io/r/base/all.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``primary_outcome``)``)`` ``~`` ``"No recorded outcomes"``,`\
+`      `[`all`](https://rdrr.io/r/base/all.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``primary_outcome``)``)`` ``~`` ``"Complete"``,`\
+`      `[`is.na`](https://rdrr.io/r/base/NA.html)`(``primary_outcome``[`[`which.max`](https://rdrr.io/r/base/which.min.html)`(``study_day``)``]``)`` ``~`` ``"Final visit missing"``,`\
+`      ``TRUE`` ``~`` ``"Earlier visit missing"`\
+`    ``)``,`\
+`    .groups ``=`` ``"drop"`\
 `  ``)`\
 \
 `missing_plot`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(`\
-`  data ``=`` `[`left_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html)`(``clinical_data``, ``missing_analysis``, by ``=`` ``"patient_id"``)``,`\
+`  data ``=`` ``dplyr``::``left_join``(``clinical_data``, ``missing_analysis``, by ``=`` ``"patient_id"``)``,`\
 `  xvar ``=`` ``"study_day"``,`\
 `  yvar ``=`` ``"primary_outcome"``,`\
-`  groupby ``=`` ``"dropout_pattern"``,`\
-`  title ``=`` ``"Outcome by Missing Data Pattern"`\
+`  groupby ``=`` ``"pattern"``,`\
+`  title ``=`` ``"Recorded Outcomes by Visit Availability"`\
 `)`
 
 ### Colour, Theme and Labels
@@ -785,7 +785,7 @@ is missing - for example by comparing outcomes across dropout patterns:
 `  title ``=`` ``"Hemoglobin Response Over Time"``,`\
 `  showRefline ``=`` ``TRUE``,          ``# clinical context`\
 `  refline ``=`` ``12``,`\
-`  reflineLabel ``=`` ``"Normal Lower Limit (Women)"``,`\
+`  reflineLabel ``=`` ``"Illustrative reference"``,`\
 `  width ``=`` ``800``,                 ``# 300-1200 px`\
 `  height ``=`` ``600``                 ``# 300-1000 px`\
 `)`
@@ -823,8 +823,14 @@ that needs a test of the group x time interaction in a longitudinal
 enrolment), with smoothing over the irregular intervals:
 
 \
+`start`` ``<-`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2026-01-01"``)`\
+`visit_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  enrollment_date ``=`` ``start``,`\
+`  visit_date ``=`` ``start`` ``+`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``4``, ``7``, ``30``, ``32``, ``35``, ``80``, ``88``, ``92``, ``165``, ``170``, ``178``)``,`\
+`  lab_result ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``12``, ``13``, ``13``, ``12``, ``10``, ``10``, ``11``, ``9``, ``8``, ``9``, ``7``)`\
+`)`\
 `visit_data`` ``<-`` ``visit_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``actual_visit_day ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``visit_date`` ``-`` ``enrollment_date``)``)`\
+`  ``mutate``(``actual_visit_day ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``visit_date`` ``-`` ``enrollment_date``)``)`\
 \
 `irregular_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(`\
 `  data ``=`` ``visit_data``,`\
@@ -838,8 +844,8 @@ alphabetically, so give the windows an explicit level order:
 
 \
 `standardized_data`` ``<-`` ``visit_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
-`    visit_period ``=`` `[`case_when`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)`(`\
+`  ``mutate``(`\
+`    visit_period ``=`` ``case_when``(`\
 `      ``actual_visit_day`` ``<=`` ``10`` ``~`` ``"Baseline"``,`\
 `      ``actual_visit_day`` ``<=`` ``35`` ``~`` ``"Month 1"``,`\
 `      ``actual_visit_day`` ``<=`` ``95`` ``~`` ``"Month 3"``,`\
@@ -868,6 +874,12 @@ slope per day.
 **Problem**: large fluctuations obscure underlying trends.
 
 \
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``311``)`\
+`noisy_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  time ``=`` ``1``:``25``,`\
+`  variable_outcome ``=`` ``10`` ``+`` ``0.3`` ``*`` ``(``1``:``25``)`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``25``, sd ``=`` ``2``)`\
+`)`\
+\
 `# Smoothed line with its uncertainty, individual points hidden`\
 `smooth_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(`\
 `  data ``=`` ``noisy_data``,`\
@@ -878,38 +890,49 @@ slope per day.
 `  points ``=`` ``FALSE`\
 `)`\
 \
-`# Alternative: per-patient moving averages before plotting`\
-`smoothed_data`` ``<-`` ``noisy_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`arrange`](https://dplyr.tidyverse.org/reference/arrange.html)`(``patient_id``, ``time_point``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``patient_id``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``moving_avg ``=`` ``zoo``::`[`rollmean`](https://rdrr.io/pkg/zoo/man/rollmean.html)`(``outcome``, k ``=`` ``3``, fill ``=`` ``NA``, align ``=`` ``"center"``)``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`ungroup`](https://dplyr.tidyverse.org/reference/group_by.html)`(``)`
+`# For repeated visits, per-patient moving averages are descriptive.`\
+`smoothed_data`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``arrange``(``patient_id``, ``study_day``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``group_by``(``patient_id``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``mutate``(`\
+`    moving_avg ``=`` ``(``dplyr``::``lag``(``primary_outcome``)`` ``+`` ``primary_outcome`` ``+`\
+`                  ``dplyr``::``lead``(``primary_outcome``)``)`` ``/`` ``3`\
+`  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``ungroup``(``)`
 
 ### Multiple Y Variables
 
 **Problem**: you want to show several related outcomes. `linechart`
-takes one `yvar`.
+takes one `yvar`. If you stack measurements from the same people, use
+the combined chart descriptively and account for within-person
+dependence in the analysis.
 
 \
-`# Option 1: standardise to z-scores and stack them, one group per outcome`\
-`standardized_data`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`# Option 1: use bp_data from the grouped blood pressure example above.`\
+`# Add a synthetic second outcome for this illustration.`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``312``)`\
+`two_outcomes`` ``<-`` ``dplyr``::``mutate``(`\
+`  ``bp_data``, diastolic_bp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``0.55`` ``*`` ``systolic_bp`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``dplyr``::``n``(``)``, sd ``=`` ``3``)``)`\
+`)`\
+`# Standardize and stack the two outcomes for descriptive comparison.`\
+`standardized_data`` ``<-`` ``two_outcomes`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
+`  ``dplyr``::``mutate``(`\
 `    sbp_z ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`scale`](https://rdrr.io/r/base/scale.html)`(``systolic_bp``)``)``,`\
 `    dbp_z ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`scale`](https://rdrr.io/r/base/scale.html)`(``diastolic_bp``)``)`\
 `  ``)`` `[`%>%`](https://www.serdarbalci.com/jjstatsplot/reference/pipe.md)\
-`  ``tidyr``::`[`pivot_longer`](https://tidyr.tidyverse.org/reference/pivot_longer.html)`(``cols ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``sbp_z``, ``dbp_z``)``, names_to ``=`` ``"bp_type"``, values_to ``=`` ``"z_score"``)`\
+`  ``tidyr``::``pivot_longer``(``cols ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``sbp_z``, ``dbp_z``)``, names_to ``=`` ``"bp_type"``, values_to ``=`` ``"z_score"``)`\
 \
 `multi_outcome_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(`\
 `  data ``=`` ``standardized_data``,`\
-`  xvar ``=`` ``"visit_month"``,`\
+`  xvar ``=`` ``"month"``,`\
 `  yvar ``=`` ``"z_score"``,`\
 `  groupby ``=`` ``"bp_type"``,`\
 `  ylabel ``=`` ``"Standardized Blood Pressure (Z-score)"`\
 `)`\
 \
 `# Option 2: separate charts`\
-`sbp_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(``data ``=`` ``bp_data``, xvar ``=`` ``"month"``, yvar ``=`` ``"systolic_bp"``)`\
-`dbp_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(``data ``=`` ``bp_data``, xvar ``=`` ``"month"``, yvar ``=`` ``"diastolic_bp"``)`
+`sbp_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(``data ``=`` ``two_outcomes``, xvar ``=`` ``"month"``, yvar ``=`` ``"systolic_bp"``)`\
+`dbp_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(``data ``=`` ``two_outcomes``, xvar ``=`` ``"month"``, yvar ``=`` ``"diastolic_bp"``)`
 
 ### Small Sample Sizes
 
@@ -918,7 +941,13 @@ trend analysis has fewer than 5 points, the confidence band fewer than
 10, or a group fewer than 3.
 
 \
-`# Emphasise the data points; no confidence band`\
+`pilot_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient_id ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``)``, each ``=`` ``4``)``,`\
+`  time ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``, ``3``, ``6``)``, times ``=`` ``2``)``,`\
+`  outcome ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``15``, ``14``, ``13``, ``13``, ``12``, ``11``, ``10``, ``8``)`\
+`)`\
+\
+`# Emphasize the data points without a confidence band.`\
 `small_sample_chart`` ``<-`` `[`linechart`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)`(`\
 `  data ``=`` ``pilot_data``,`\
 `  xvar ``=`` ``"time"``,`\
@@ -926,7 +955,7 @@ trend analysis has fewer than 5 points, the confidence band fewer than
 `  points ``=`` ``TRUE``,`\
 `  confidence ``=`` ``FALSE``,`\
 `  smooth ``=`` ``FALSE``,`\
-`  title ``=`` ``"Individual Patient Trajectories (n=8)"`\
+`  title ``=`` ``"Eight Measurements from Two Patients"`\
 `)`\
 \
 `# Spaghetti plot: each patient as a separate line`\

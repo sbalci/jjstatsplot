@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/sbalci/jjstatsplot/blob/HEAD/DESCRIPTION)
 
 Balci S (2026). *jjstatsplot: Wrapper for 'ggstatsplot'*. R package
 version 1.1.7, <https://www.serdarbalci.com/jjstatsplot/>.

@@ -17,13 +17,21 @@ and diagnostic notices in real time as you adjust options.
 5.  Once installed, the **JJStatsPlot** icon appears in the main
     analysis ribbon.
 
+### Practice with the Data Library
+
+Choose **Open → Data Library → jjstatsplot**. Open a workbook and click
+a saved result to inspect the assigned variables and settings. Change
+one option at a time and use **Save As** to keep your own copy. [Guided
+workbook
+index](https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md)
+
 ### Complete Clinical Walkthrough
 
 #### Clinical Scenario
 
 Using the bundled `histopathology` dataset (also available as an example
-`.omv` workbook `histopathologyGraphsPlots.omv` inside the module),
-suppose we want to ask:
+`.omv` workbook `histopathologyGraphsPlots.omv` inside the module), we
+can practice answering this descriptive research question:
 
 > **Does patient age differ across tumor grade levels (`Grade_Level`:
 > low, moderate, high)?**
@@ -49,13 +57,16 @@ suppose we want to ask:
 4.  Under **Statistical Analysis**, select the test paradigm:
     - **Parametric** (Welch’s one-way ANOVA by default, or Fisher’s
       ANOVA if equal variances are assumed)
-    - **Nonparametric** (Kruskal-Wallis test with Dunn pairwise
+    - **Nonparametric** (Kruskal-Wallis omnibus test with Dunn pairwise
       comparisons)
-    - **Robust** (trimmed-means ANOVA with Yuen pairwise comparisons)
+    - **Robust** (heteroscedastic trimmed-means ANOVA with trimmed-mean
+      pairwise comparisons)
     - **Bayesian** (Bayesian one-way ANOVA with Bayes factor and
       Bayesian $`R^2`$)
-5.  Under **Pairwise Comparisons**, enable pairwise comparisons to
-    display multiplicity-adjusted post-hoc brackets between groups.
+5.  Under **Pairwise Comparisons**, enable pairwise comparisons. For the
+    parametric three-group comparison, the plot uses Games–Howell. The
+    adjustment selector applies to methods that support a separate
+    adjustment.
 
 #### Equivalent R Call (Syntax Mode)
 
@@ -88,15 +99,17 @@ You can inspect or reproduce the exact jamovi call by turning on
   type).
 - **Subtitle Statistics**: When **Statistical results**
   (`resultssubtitle`, under Annotations and Guides) is enabled, the
-  subtitle reports the omnibus test statistic, degrees of freedom, exact
+  subtitle reports the omnibus test statistic, degrees of freedom,
   $`p`$-value, effect size ($`\hat{\omega}_p^2`$ / $`\hat{\eta}_p^2`$ /
   $`\hat{\varepsilon}^2`$ / $`\hat{\xi}`$ / $`R^2_{\text{Bayes}}`$) with
   its confidence or credible interval, and complete-case sample size. A
-  non-significant omnibus test does not show that the groups are equal;
-  it means the data did not provide enough evidence of a difference.
+  non-significant omnibus test gives insufficient evidence for a
+  difference under the stated test. Use a prespecified clinical
+  difference and its interval to assess practical importance.
 - **Reproducibility Caption**: Whenever resampling or Bayesian
   estimation affects displayed numbers, the plot caption prints
-  `Random seed: <N>` so colleagues can reproduce identical intervals.
+  `Random seed: <N>` so colleagues can reproduce the calculation with
+  the same data, settings, and software versions.
 - **Notices Panel**: Any missing-data exclusions, small group sizes, or
   statistical assumption caveats are reported directly in the notices
   panel above or below the plot.
