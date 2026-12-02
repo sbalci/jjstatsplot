@@ -21,8 +21,7 @@ suppressPackageStartupMessages({
 > (`JJStatsPlot` -> `Lines` -> `Line Chart`). The R examples below reproduce every
 > option, statistical table, assumption check and jamovi Notice. The example datasets
 > `linechart_simple`, `linechart_grouped`, `linechart_clinical` and `linechart_long`
-> ship with the ClinicoPath umbrella package, not with jjstatsplot
-> (`remotes::install_github("sbalci/ClinicoPathJamoviModule")`).
+> ship with jjstatsplot.
 
 > ### Changed in 1.0.52 - reference lines
 >
@@ -146,7 +145,7 @@ knitr::kable(rsq_guide, caption = "R-squared labels used by linechart (conventio
 ## 1. Basic Time-Series Line Chart
 
 ```{r basic-linechart}
-data("linechart_simple", package = "ClinicoPath")
+data("linechart_simple", package = "jjstatsplot")
 head(linechart_simple)
 
 res_basic <- linechart(
@@ -172,7 +171,7 @@ independent), and adds **per-group stratified trend rows**
 directly.
 
 ```{r grouped-linechart}
-data("linechart_grouped", package = "ClinicoPath")
+data("linechart_grouped", package = "jjstatsplot")
 
 res_grouped <- linechart(
   data = linechart_grouped,
@@ -200,7 +199,7 @@ clinical thresholds at `0` (such as zero change from baseline) as well as upper/
 limits of normal:
 
 ```{r clinical-refline}
-data("linechart_clinical", package = "ClinicoPath")
+data("linechart_clinical", package = "jjstatsplot")
 
 res_ref <- linechart(
   data = linechart_clinical,
@@ -263,7 +262,7 @@ For nonlinear continuous trajectories, enable `smooth = TRUE` (with optional
 `confidence = TRUE` so the shaded ribbon matches the LOESS curve):
 
 ```{r smooth-loess}
-data("linechart_long", package = "ClinicoPath")
+data("linechart_long", package = "jjstatsplot")
 
 res_smooth <- linechart(
   data = linechart_long,

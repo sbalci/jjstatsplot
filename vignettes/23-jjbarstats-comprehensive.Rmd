@@ -25,14 +25,12 @@ library(jjstatsplot)
 library(ggplot2)
 library(dplyr)
 
-# These extended examples use teaching datasets from the ClinicoPath R package.
-# Install it before calling data() for those datasets:
-# remotes::install_github("sbalci/ClinicoPathJamoviModule")
-data("medical_study_data", package = "ClinicoPath")
-data("patient_satisfaction_data", package = "ClinicoPath")
-data("clinical_trial_data", package = "ClinicoPath")
-data("diagnostic_test_data", package = "ClinicoPath")
-data("quality_improvement_data", package = "ClinicoPath")
+# Teaching datasets that ship with jjstatsplot:
+data("medical_study_data", package = "jjstatsplot")
+data("patient_satisfaction_data", package = "jjstatsplot")
+data("clinical_trial_data", package = "jjstatsplot")
+data("diagnostic_test_data", package = "jjstatsplot")
+data("quality_improvement_data", package = "jjstatsplot")
 data("histopathology", package = "jjstatsplot")
 ```
 

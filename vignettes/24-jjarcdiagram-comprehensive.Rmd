@@ -32,7 +32,7 @@ The `jjarcdiagram()` function in jjstatsplot provides elegant network visualizat
 - **Network Analytics**: Optional network statistics (density, connectivity, degree/strength and betweenness centrality)
 - **Customization**: Styling and layout options
 
-The first examples use a synthetic edge list. Later examples load teaching datasets from the separate ClinicoPath R package.
+The first examples use a synthetic edge list. Later examples load teaching datasets that ship with jjstatsplot.
 
 ## Loading Required Libraries and Data
 
@@ -123,13 +123,13 @@ jjarcdiagram(
 
 ## Advanced Network Datasets
 
-These examples require the ClinicoPath R package. Install it with `remotes::install_github("sbalci/ClinicoPathJamoviModule")` to load the examples with `data()`.
+These examples load teaching datasets that ship with jjstatsplot.
 
 ### Social Network Analysis
 
 ```{r social-network}
 # Load social network test data
-data("jjarcdiagram_social_network", package = "ClinicoPath")
+data("jjarcdiagram_social_network", package = "jjstatsplot")
 
 # Preview the social network data
 str(social_network_data)
@@ -156,7 +156,7 @@ jjarcdiagram(
 
 ```{r academic-network}
 # Load academic collaboration data
-data("jjarcdiagram_academic_network", package = "ClinicoPath")
+data("jjarcdiagram_academic_network", package = "jjstatsplot")
 
 # Preview the academic network data
 str(academic_network_data)
@@ -183,7 +183,7 @@ jjarcdiagram(
 
 ```{r org-hierarchy}
 # Load organizational hierarchy data
-data("jjarcdiagram_org_hierarchy", package = "ClinicoPath")
+data("jjarcdiagram_org_hierarchy", package = "jjstatsplot")
 
 # Preview the organizational data
 str(org_hierarchy_data)
@@ -211,7 +211,7 @@ jjarcdiagram(
 
 ```{r gene-network}
 # Load gene regulatory network data
-data("jjarcdiagram_gene_network", package = "ClinicoPath")
+data("jjarcdiagram_gene_network", package = "jjstatsplot")
 # The object is named jjarcdiagram_gene_network; keep a short alias
 gene_network_data <- jjarcdiagram_gene_network
 
@@ -241,7 +241,7 @@ jjarcdiagram(
 
 ```{r supply-chain}
 # Load supply chain data
-data("jjarcdiagram_supply_chain", package = "ClinicoPath")
+data("jjarcdiagram_supply_chain", package = "jjstatsplot")
 
 # Preview the supply chain data
 str(supply_chain_data)
@@ -271,7 +271,7 @@ jjarcdiagram(
 
 ```{r layout-comparison}
 # Load the simple weighted network (object: simple_weighted_network)
-data("jjarcdiagram_simple_weighted", package = "ClinicoPath")
+data("jjarcdiagram_simple_weighted", package = "jjstatsplot")
 
 # Horizontal layout
 jjarcdiagram(
@@ -452,7 +452,7 @@ jjarcdiagram(
 
 ```{r minimal-network}
 # Load minimal test data
-data("jjarcdiagram_minimal_network", package = "ClinicoPath")
+data("jjarcdiagram_minimal_network", package = "jjstatsplot")
 
 # Visualize minimal network
 jjarcdiagram(
@@ -471,7 +471,7 @@ jjarcdiagram(
 
 ```{r selfloop-network}
 # Load self-loop test data
-data("jjarcdiagram_selfloop_network", package = "ClinicoPath")
+data("jjarcdiagram_selfloop_network", package = "jjstatsplot")
 
 # Visualize network with self-loops (self-loops are removed and reported in a notice)
 jjarcdiagram(
@@ -491,7 +491,7 @@ jjarcdiagram(
 
 ```{r large-network}
 # Load large network test data
-data("jjarcdiagram_large_network", package = "ClinicoPath")
+data("jjarcdiagram_large_network", package = "jjstatsplot")
 
 # Preview large network
 cat("Large network size:", nrow(large_network_data), "edges\n")

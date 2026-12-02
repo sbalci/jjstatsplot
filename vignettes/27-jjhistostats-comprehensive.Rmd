@@ -35,7 +35,7 @@ The variable is compared with `testValue` only when `enableOneSampleTest = TRUE`
 library(jjstatsplot)
 ```
 
-These example datasets ship with the ClinicoPath umbrella package (`remotes::install_github("sbalci/ClinicoPathJamoviModule")`), not with jjstatsplot, so they are loaded with `data(..., package = "ClinicoPath")`.
+These example datasets ship with jjstatsplot and are loaded with `data(..., package = "jjstatsplot")`.
 
 | Dataset | N | Key Features | Primary Use |
 |---|---:|---|---|
@@ -57,7 +57,7 @@ The input data should be a data frame with:
 - **Reasonable sample size**: at least 10-15 observations per group for meaningful analysis
 
 ```{r data-structure}
-data("jjhistostats_test", package = "ClinicoPath")
+data("jjhistostats_test", package = "jjstatsplot")
 str(jjhistostats_test)
 ```
 
@@ -111,8 +111,8 @@ Four presets configure statistical defaults for common pathology and laboratory 
 No preset switches on **Statistical results** (`resultssubtitle`): the one-sample test compares against `testValue` (0 unless you set one), so turn it on yourself together with a clinically meaningful test value.
 
 ```{r clinical-presets}
-data("jjhistostats_labvalues", package = "ClinicoPath")
-data("jjhistostats_pathology", package = "ClinicoPath")
+data("jjhistostats_labvalues", package = "jjstatsplot")
+data("jjhistostats_pathology", package = "jjstatsplot")
 
 res_lab <- jjhistostats(
   data = jjhistostats_labvalues,
@@ -156,7 +156,7 @@ res_param$plot
 ### Nonparametric (Wilcoxon signed-rank) & Robust (trimmed-mean bootstrap-*t*)
 
 ```{r nonparametric-and-robust}
-data("jjhistostats_skewed", package = "ClinicoPath")
+data("jjhistostats_skewed", package = "jjstatsplot")
 
 res_np <- jjhistostats(
   data = jjhistostats_skewed,
@@ -221,7 +221,7 @@ res_bayes$plot
 Specify `grvar` to create faceted per-group histograms (`plot2`), and customize bin width, colors, centrality lines, labels, dimensions, and theme.
 
 ```{r grouped-and-styled}
-data("jjhistostats_grouped", package = "ClinicoPath")
+data("jjhistostats_grouped", package = "jjstatsplot")
 
 res_grouped <- jjhistostats(
   data = jjhistostats_grouped,
@@ -270,7 +270,7 @@ res_sub$plot
 When `ggpubrAddDensity = TRUE`, both `ggpubrPlot` and `ggpubrPlot2` automatically plot bars on the probability-density scale (`y = "density"`, `ylab = "Density"`) so bars and density curves share the exact same axis.
 
 ```{r ggpubr-and-diagnostics}
-data("jjhistostats_bimodal", package = "ClinicoPath")
+data("jjhistostats_bimodal", package = "jjstatsplot")
 
 res_diag <- jjhistostats(
   data = jjhistostats_grouped,
@@ -410,7 +410,7 @@ stratified_analysis <- jjhistostats(
 `jjhistostats` includes explicit clinical and numerical guards for small samples, missing grouping values, `n < 3` subgroups, constant values, and heavy ties in the trimmed core.
 
 ```{r edge-cases}
-data("jjhistostats_small", package = "ClinicoPath")
+data("jjhistostats_small", package = "jjstatsplot")
 
 # Small sample (n = 25) and small groups (< 10): surfaces advisory warnings in `todo`
 res_small <- jjhistostats(

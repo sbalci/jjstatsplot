@@ -124,9 +124,8 @@ The `typestatistics` parameter accepts four values, but for categorical counts o
 #| echo: true
 #| eval: false
 
-# Example data ship with the ClinicoPath umbrella package
-# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot
-data("jjpiestats_test_data", package = "ClinicoPath")
+# Example data ship with jjstatsplot
+data("jjpiestats_test_data", package = "jjstatsplot")
 
 # Basic pie chart with statistical testing
 result <- jjpiestats(

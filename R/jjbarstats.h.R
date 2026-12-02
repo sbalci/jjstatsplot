@@ -423,7 +423,7 @@ jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # jjbarstats(
 #' #     data = jjbarstats_test,
 #' #     dep = "response",

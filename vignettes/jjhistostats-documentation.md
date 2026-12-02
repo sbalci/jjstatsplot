@@ -253,10 +253,10 @@ flowchart TD
 
 ## 9. Example Usage
 
-- **Dataset requirements**: A data frame containing at least one continuous numeric column with $\ge 3$ finite observations, and an optional factor column for grouping (e.g. `jjhistostats_test`, $n = 150$, which ships with the ClinicoPath umbrella package, not with jjstatsplot).
+- **Dataset requirements**: A data frame containing at least one continuous numeric column with $\ge 3$ finite observations, and an optional factor column for grouping (e.g. `jjhistostats_test`, $n = 150$, which ships with jjstatsplot).
 - **Example option payload (R)**:
 ```r
-data("jjhistostats_test", package = "ClinicoPath")  # dataset ships with ClinicoPath
+data("jjhistostats_test", package = "jjstatsplot")  # dataset ships with jjstatsplot
 
 jjhistostats(
   data = jjhistostats_test,

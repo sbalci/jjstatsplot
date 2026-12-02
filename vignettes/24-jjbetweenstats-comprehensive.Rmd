@@ -26,13 +26,12 @@ library(jjstatsplot)
 library(ggplot2)
 library(dplyr)
 
-# Load datasets. All except histopathology ship with the ClinicoPath umbrella package
-# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot.
-data("clinical_lab_data", package = "ClinicoPath")
-data("biomarker_expression_data", package = "ClinicoPath")
-data("pharmacokinetics_data", package = "ClinicoPath")
-data("psychological_assessment_data", package = "ClinicoPath")
-data("exercise_physiology_data", package = "ClinicoPath")
+# Load example datasets (all ship with jjstatsplot).
+data("clinical_lab_data", package = "jjstatsplot")
+data("biomarker_expression_data", package = "jjstatsplot")
+data("pharmacokinetics_data", package = "jjstatsplot")
+data("psychological_assessment_data", package = "jjstatsplot")
+data("exercise_physiology_data", package = "jjstatsplot")
 data("histopathology")
 ```
 

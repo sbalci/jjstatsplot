@@ -35,9 +35,8 @@ library(ggplot2)
 #| echo: true
 #| eval: false
 
-# Example data ship with the ClinicoPath umbrella package
-# (remotes::install_github("sbalci/ClinicoPathJamoviModule")), not with jjstatsplot
-data("jjcorrmat_test", package = "ClinicoPath")
+# Example data ship with jjstatsplot
+data("jjcorrmat_test", package = "jjstatsplot")
 
 # Basic correlation matrix
 result <- jjcorrmat(

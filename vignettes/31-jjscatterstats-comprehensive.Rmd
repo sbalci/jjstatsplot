@@ -161,9 +161,8 @@ print(result_mtcars)
 # Example with clinical data (if available)
 # This demonstrates typical clinical research scenarios
 
-# Load clinical test data (ships with the ClinicoPath umbrella package, not with
-# jjstatsplot: remotes::install_github("sbalci/ClinicoPathJamoviModule"))
-data("jjscatterstats_clinical", package = "ClinicoPath")
+# Load clinical test data (ships with jjstatsplot)
+data("jjscatterstats_clinical", package = "jjstatsplot")
 
 # Examine two measurements of glycemia within diagnosis categories.
 clinical_result <- jjscatterstats(
