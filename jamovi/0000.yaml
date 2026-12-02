@@ -1,12 +1,12 @@
 ---
 title: Wrapper for ggstatsplot
 name: jjstatsplot
-version: 1.1.7
+version: 1.1.9
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-29'
+date: '2026-12-02'
 type: R
 description: >
   Comprehensive statistical visualization module for jamovi featuring 19
