@@ -79,7 +79,7 @@ Imports:
 Remotes: ClinicoPath/waffle@f5150355d99521417cb406156b5ee0c626fe94a8
 Encoding: UTF-8
 LazyData: true
-Suggests: knitr, metafor, rmarkdown, RProtoBuf, svglite, testthat
+Suggests: formula.tools, jsonlite, knitr, metafor, rmarkdown, RProtoBuf, svglite, testthat, yaml
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
 Config/testthat/edition: 3

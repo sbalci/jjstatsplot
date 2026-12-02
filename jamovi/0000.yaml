@@ -367,7 +367,8 @@ datasets:
     path: jjstatsplot_automatic_designs.omv
     description: >-
       Synthetic slide quality data. Compare a split scatter plot, a horizontal
-      rank comparison, independent rating frequencies and paired rating transitions.
+      rank comparison, independent rating frequencies and paired rating
+      transitions.
     tags:
       - Automatic plot
       - Study design
@@ -384,8 +385,9 @@ datasets:
   - name: Sparse categorical tables by laboratory site
     path: jjstatsplot_sparse_tables.omv
     description: >-
-      Synthetic repeat-stain counts. Compare pooled and site-specific bar and pie
-      charts, including a sparse table with Fisher’s exact test in the pie panel.
+      Synthetic repeat-stain counts. Compare pooled and site-specific bar and
+      pie charts, including a sparse table with Fisher’s exact test in the pie
+      panel.
     tags:
       - Categorical
       - Fisher exact test

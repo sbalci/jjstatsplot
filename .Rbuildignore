@@ -159,3 +159,4 @@ README_badges.md
 ^TODO.*\.md$
 ^sonograph_log\.md$
 ^development-LLM
+^GUI_EXAMPLES\.md$

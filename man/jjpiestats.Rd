@@ -152,7 +152,7 @@ ggstatsplot::grouped_ggpiestats to generate Pie Charts with statistical
 analysis.
 }
 \examples{
-\dontrun{
+\donttest{
 # Load bundled dataset
 data(histopathology)
 
