@@ -1,12 +1,17 @@
 # jjridges: Ridgeline Plots
 
-> **Rewritten for 1.0.52.** The previous version of this vignette
-> documented the option names of `jjridgestats`, an earlier analysis
-> that no longer exists (`dep`, `group`, `plotStyle`, `scaling`,
-> `colorscheme`, `mytitle`). None of those arguments works with
-> [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md),
-> so every example on the page failed. The API below is taken from
-> `jamovi/jjridges.a.yaml` in this release.
+``` r
+
+library(jjstatsplot)
+data("histopathology", package = "jjstatsplot")
+
+mydata <- data.frame(
+  biomarker_expression = histopathology$MeasurementA,
+  disease_stage = factor(histopathology$TStage),
+  treatment_arm = factor(histopathology$Group),
+  sex = factor(histopathology$Sex)
+)
+```
 
 ## What it does
 
@@ -14,8 +19,8 @@
 draws ridgeline plots — overlapping density curves, one per group — so
 distributions can be compared by shape rather than by summary statistic
 alone. It is well suited to biomarker values across disease stages, lab
-results across time points, or any case where you want to see bimodality
-and skew that a box plot would hide.
+results across independent cohorts, or whenever you want to inspect
+bimodality and skew that a box plot would hide.
 
 ## The two required variables
 
@@ -38,11 +43,13 @@ jjridges(
 
 `plot_type` accepts:
 
-| Value                       | Draws                               |
-|-----------------------------|-------------------------------------|
-| `"ridgeline"`               | Basic ridgeline                     |
-| `"density_ridges"`          | Density ridges (the usual choice)   |
-| `"density_ridges_gradient"` | Density ridges with a fill gradient |
+| Value                       | Draws                                    |
+|-----------------------------|------------------------------------------|
+| `"ridgeline"`               | Basic ridgeline                          |
+| `"density_ridges"`          | Density ridges (the usual choice)        |
+| `"density_ridges_gradient"` | Density ridges with a fill gradient      |
+| `"histogram_ridges"`        | Histogram-style ridges (uses `binwidth`) |
+| `"violin_ridges"`           | Violin-style ridges                      |
 
 ``` r
 
@@ -99,9 +106,15 @@ jjridges(
 
 ## Statistics
 
-`show_stats = TRUE` adds a group-comparison test. Pick the test with
-`test_type`, the multiplicity correction with `p_adjust_method`, and the
-effect size with `effsize_type`.
+`show_stats = TRUE` adds a Statistical Tests table of **pairwise**
+two-group comparisons (every pair of ridges; no omnibus
+ANOVA/Kruskal-Wallis is computed). Pick the test with `test_type`
+(`parametric` = Welch t-test, `nonparametric` = Wilcoxon rank-sum,
+`robust` = Yuen trimmed-means test, `bayes` = Bayes factor t-test), the
+multiplicity correction with `p_adjust_method`, and the effect size with
+`effsize_type` (`d`, `g`, `eta`, `omega` for mean-based tests;
+`cliff_delta`, `hodges_lehmann` for the rank-based test). `seed` fixes
+any resampling.
 
 ``` r
 
@@ -110,15 +123,20 @@ jjridges(
   x_var           = "biomarker_expression",
   y_var           = "disease_stage",
   show_stats      = TRUE,
-  test_type       = "kruskal",
+  test_type       = "nonparametric",
   p_adjust_method = "holm",
-  effsize_type    = "eta"
+  effsize_type    = "cliff_delta"
 )
 ```
 
-A ridgeline plot compares *distributions*; a single omnibus p-value does
-not describe which pair differs, so read it alongside the pairwise
-output rather than as a conclusion on its own.
+A ridgeline plot compares *distributions*; read the pairwise p-values
+(adjusted for multiplicity when there are three or more groups) together
+with the effect sizes and the plot itself. A non-significant pair is not
+evidence that the two distributions are the same. All tests treat the
+observations as independent. For formal paired inference use
+`jjwithinstats` with one column per visit or a repeated-measures model.
+Advanced Raincloud Plot with a longitudinal ID can visualize individual
+trajectories.
 
 ## Splitting and colouring
 
@@ -132,7 +150,7 @@ jjridges(
   x_var         = "biomarker_expression",
   y_var         = "disease_stage",
   fill_var      = "treatment_arm",
-  facet_var     = "hospital_site",
+  facet_var     = "sex",
   color_palette = "clinical_colorblind",
   reverse_order = TRUE
 )
@@ -169,10 +187,12 @@ one built from four hundred.
 `data`, `x_var`, `y_var`, `fill_var`, `facet_var`, `plot_type`, `scale`,
 `bandwidth`, `bandwidth_value`, `binwidth`, `add_boxplot`, `add_points`,
 `point_alpha`, `add_quantiles`, `quantiles`, `add_mean`, `add_median`,
-`show_stats`, `test_type`, `p_adjust_method`, `effsize_type`, `alpha`,
-`color_palette`, `custom_colors`, `gradient_low`, `gradient_high`,
-`fill_ridges`, `reverse_order`, `show_fill_legend`, `show_facet_legend`,
-`theme_style`, `grid_lines`, `expand_panels`, `legend_position`,
-`plot_title`, `plot_subtitle`, `plot_caption`, `x_label`, `y_label`,
-`add_sample_size`, `add_density_values`, `custom_annotations`, `width`,
-`height`, `dpi`, `clinicalPreset`, `showAboutPanel`, `showAssumptions`.
+`show_stats`, `test_type`, `p_adjust_method`, `effsize_type`, `seed`,
+`alpha`, `color_palette`, `custom_colors`, `gradient_low`,
+`gradient_high`, `fill_ridges`, `reverse_order`, `show_fill_legend`,
+`show_facet_legend`, `theme_style`, `grid_lines`, `expand_panels`,
+`legend_position`, `plot_title`, `plot_subtitle`, `plot_caption`,
+`x_label`, `y_label`, `add_sample_size`, `add_density_values`,
+`custom_annotations`, `width`, `height`, `clinicalPreset`,
+`showClinicalSummary`, `showReportSummary`, `showInterpretation`,
+`showAboutPanel`, `showAssumptions`.

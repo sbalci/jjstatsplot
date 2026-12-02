@@ -37,15 +37,16 @@ Melanoma_df$log_thickness <- log(Melanoma_df$thickness + 0.1)
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Box-Violin Plot
+# 1. Select JJStatsPlot → Categorical vs Continuous →
+#    Box-Violin Plots to Compare Between Groups
 # 2. Set 'log_thickness' as dependent variable
 # 3. Set 'ulcer_status' as grouping variable
 # 4. Options:
-#    - Type: "parametric" (t-test) or "nonparametric" (Mann-Whitney)
-#    - Add mean point
-#    - Show sample sizes
-#    - Pairwise comparisons: Games-Howell
-#    - Effect size: Cohen's d
+#    - Type: "parametric" (Welch t-test by default) or "nonparametric" (Mann-Whitney)
+#    - Centrality plotting (adds the mean/median point)
+#    - Group sample sizes appear in the x-axis labels
+#    - Pairwise comparisons apply only with 3+ groups (Games-Howell for parametric)
+#    - Effect size: Cohen's d ("biased") or Hedges' g ("unbiased")
 # 5. Customization:
 #    - Title: "Tumor Thickness by Ulceration Status"
 #    - X-axis: "Ulceration Status"
@@ -57,10 +58,9 @@ Melanoma_df$log_thickness <- log(Melanoma_df$thickness + 0.1)
 ``` r
 
 # In jamovi:
-# 1. Same as above but add 'sex' as grouping factor
+# 1. Same as above but add 'sex' to "Split By (Optional)"
 # 2. This creates separate panels for males and females
-# 3. Enable "Grouped Analysis" option
-# 4. Compare patterns across sexes
+# 3. Compare patterns across sexes (each panel has its own test)
 ```
 
 ## Example 2: Breast Cancer Wisconsin - Multiple Group Comparisons
@@ -84,17 +84,17 @@ bc_subset <- BreastCancerWI_df %>%
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Correlation Matrix
+# 1. Select JJStatsPlot → Continuous vs Continuous → Correlation Matrix
 # 2. Add continuous variables:
 #    - radius_mean
 #    - texture_mean  
 #    - perimeter_mean
 #    - area_mean
 # 3. Options:
-#    - Correlation type: Pearson or Spearman
-#    - Show significance stars
-#    - Adjust p-values: Holm
-# 4. Split by diagnosis for separate matrices
+#    - Correlation method: parametric (Pearson) or nonparametric (Spearman)
+#    - Non-significant cells are crossed out (significance level, default 0.05)
+#    - Adjust p-values: Holm (default)
+# 4. Put diagnosis_label in "Split By" for separate matrices
 ```
 
 ### Scatter Plot with Marginal Distributions
@@ -102,15 +102,14 @@ bc_subset <- BreastCancerWI_df %>%
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Scatter Plot
+# 1. Select JJStatsPlot → Continuous vs Continuous → Scatter Plot
 # 2. X-axis: radius_mean
 # 3. Y-axis: texture_mean
-# 4. Group by: diagnosis_label
+# 4. Split By: diagnosis_label (one panel per diagnosis)
 # 5. Options:
-#    - Add regression lines per group
-#    - Show confidence intervals
-#    - Marginal plots: density
-#    - Correlation coefficient per group
+#    - Regression line (lm, loess or gam) with confidence band
+#    - Marginal distributions: density (single-panel plot)
+#    - Correlation coefficient in each panel's subtitle
 ```
 
 ## Example 3: Smoking and Lung Cancer - Categorical Analysis
@@ -123,37 +122,38 @@ data("SmokingLungCancer_df")
 str(SmokingLungCancer_df)
 ```
 
-### Pie/Donut Chart with Chi-square Test
+### Pie Chart with Chi-square Test
 
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Pie Chart
-# 2. Main variable: cancer_status
-# 3. Grouping: smoking_status
+# 1. Select JJStatsPlot → Categorical vs Categorical → Pie Charts
+# 2. Dependent Variable: cancer_status
+# 3. Grouping Variable: smoking_status
 # 4. Options:
-#    - Display: "donut" (modern) or "pie" (classic)
-#    - Show percentages
-#    - Chi-square test results
-#    - Paired comparisons with adjusted p-values
+#    - Slice labels: percentage, counts or both
+#    - Chi-square test of association in the subtitle
+#      (Fisher's exact test is substituted for sparse 2x2 tables)
+#    - Optional ggpubr donut chart as a second plot
+#    - McNemar's test only for paired/matched data
 ```
 
-### Contingency Table Visualization
+### Bar Chart of the Contingency Table
 
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Contingency Table Plot
-# 2. Rows: smoking_status
-# 3. Columns: cancer_status
+# 1. Select JJStatsPlot → Categorical vs Categorical → Bar Charts
+# 2. Dependent Variable: cancer_status
+# 3. Grouping Variable: smoking_status
 # 4. Statistics:
-#    - Chi-square test
-#    - Cramer's V effect size
-#    - Standardized residuals
+#    - Pearson chi-square test (Fisher's exact test for sparse 2x2 tables)
+#    - Cramer's V effect size with confidence interval
 # 5. Visual options:
-#    - Mosaic plot
-#    - Association plot
-#    - Pearson residuals shading
+#    - Percentage / count labels
+#    - Optional ggpubr balloon plot
+# For standardized residuals use Segmented Total Bar Charts with
+# statistical tests enabled. Mosaic/association plots are not provided.
 ```
 
 ## Example 4: Survival Data Visualization
@@ -173,14 +173,18 @@ LeukemiaSurvival_df$wbc_category <- cut(LeukemiaSurvival_df$logWBC,
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Dot Plot
-# 2. Continuous: time (survival time)
-# 3. Grouping: wbc_category
+# 1. Select JJStatsPlot → Categorical vs Continuous →
+#    Horizontal Box-Violin Comparison
+# 2. Dependent Variable: time (survival time)
+# 3. Grouping Variable: wbc_category
 # 4. Options:
-#    - Central tendency: mean or median
-#    - Error bars: 95% CI or SE
-#    - Test: ANOVA or Kruskal-Wallis
-#    - Post-hoc: Tukey HSD
+#    - Centrality display: mean or median
+#    - Test: Welch ANOVA (parametric) or Kruskal-Wallis (nonparametric)
+#    - Pairwise comparisons: Games-Howell (parametric) or Dunn (nonparametric),
+#      with p-value adjustment (Tukey HSD is not offered)
+# CAUTION: survival times include censored patients (no event yet). Means,
+# medians and tests of observed times ignore censoring and are biased; use
+# Kaplan-Meier / log-rank (e.g. the jsurvival module) for time-to-event data.
 ```
 
 ## Example 5: Paired Data - Before/After Treatment
@@ -201,15 +205,16 @@ paired_data <- data.frame(
 ``` r
 
 # In jamovi:
-# 1. Select Analyses → jjstatsplot → Paired Box-Violin
-# 2. Set data in long format with:
-#    - Measurement variable
-#    - Time variable (before/after)
-#    - ID variable (patient_id)
+# 1. Select JJStatsPlot → Categorical vs Continuous →
+#    Box-Violin Plots to Compare Within Groups
+# 2. Keep data in WIDE format (one row per patient):
+#    - First Measurement: before
+#    - Second Measurement: after
+#    (up to four measurement columns; no long format / ID variable needed)
 # 3. Statistics:
-#    - Paired t-test or Wilcoxon
-#    - Effect size: Cohen's d
-#    - Individual change lines
+#    - Paired t-test or Wilcoxon signed-rank test
+#    - Effect size: Cohen's d or Hedges' g for paired data
+#    - Individual change lines ("point path")
 ```
 
 ## Example 6: Multi-Panel Visualizations
@@ -219,33 +224,32 @@ paired_data <- data.frame(
 ``` r
 
 # Using Melanoma data:
-# 1. Select Analyses → jjstatsplot → Histogram
+# 1. Select JJStatsPlot → Distribution → Histogram
 # 2. Variable: age
-# 3. Grouping: status (survival outcome)
+# 3. Split by: status (one histogram panel per level)
 # 4. Options:
 #    - Bin width: automatic or manual
-#    - Overlay: density curve
-#    - Test normality per group
-#    - Show group statistics
+#    - Centrality line (mean/median)
+#    - Optional one-sample test against a test value
+#    - Distribution diagnostics (density, Q-Q and ECDF plots) and an optional
+#      ggpubr histogram with density overlay
 ```
 
 ### Advanced Customization
 
 ``` r
 
-# All jjstatsplot visualizations support:
+# Most jjstatsplot visualizations support (options differ per analysis):
 # 1. Themes:
-#    - ggplot2 themes (minimal, classic, dark)
-#    - Custom color palettes
-#    - Font adjustments
+#    - jamovi theme or the original ggstatsplot theme
+#    - Analysis-specific color palettes
 # 2. Annotations:
 #    - Custom titles and subtitles
 #    - Caption with statistical results
 #    - Sample size annotations
-# 3. Export options:
-#    - High-resolution PNG/PDF
-#    - Customizable dimensions
-#    - Publication-ready formatting
+# 3. Export options (jamovi's own plot export):
+#    - PNG, PDF, SVG and other formats
+#    - Plot width/height options in many analyses
 ```
 
 ## Example 7: Complex Relationships
@@ -256,19 +260,14 @@ data("BrainCancerCases_df")
 str(BrainCancerCases_df)
 ```
 
-### Matrix Scatter Plot
+### Correlation Matrix of Several Variables
 
 ``` r
 
-# In jamovi:
-# 1. Select Analyses → jjstatsplot → Scatter Matrix
-# 2. Add multiple continuous variables
-# 3. Group by categorical variable
-# 4. Options:
-#    - Lower triangle: scatter plots
-#    - Diagonal: density plots
-#    - Upper triangle: correlation coefficients
-#    - Smooth lines with confidence bands
+# jjstatsplot has no scatter-plot matrix. Instead:
+# 1. Select JJStatsPlot → Continuous vs Continuous → Correlation Matrix
+#    and add several continuous variables (optionally Split By a factor)
+# 2. Inspect individual pairs with Scatter Plot (regression line + CI band)
 ```
 
 ## Best Practices for Statistical Visualization
@@ -337,10 +336,8 @@ str(BrainCancerCases_df)
 # Workflow example:
 # 1. Data cleaning with ClinicoPathDescriptives
 # 2. Survival analysis with jsurvival
-# 3. Visualize results with jjstatsplot:
-#    - Kaplan-Meier curve comparisons
-#    - Hazard ratio forest plots
-#    - Time-dependent ROC curves
+#    (Kaplan-Meier curves, hazard ratios and time-dependent ROC are in jsurvival)
+# 3. Visualize distributions and associations with jjstatsplot
 ```
 
 ## Advanced Features
@@ -361,11 +358,8 @@ str(BrainCancerCases_df)
 
 ``` r
 
-# When used in jamovi:
-# - Hover for exact values
-# - Click to highlight groups
-# - Zoom for detailed views
-# - Export selected regions
+# jjstatsplot plots are static images in jamovi; there is no hover, click or
+# zoom interaction. Change options in the analysis panel to update a plot.
 ```
 
 ## Conclusion

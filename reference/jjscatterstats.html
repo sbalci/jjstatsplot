@@ -11,7 +11,7 @@ correlation analysis and optional marginal distributions."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,8 +25,7 @@ correlation analysis and optional marginal distributions."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -39,22 +38,20 @@ correlation analysis and optional marginal distributions."></head><body>
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -64,7 +61,7 @@ correlation analysis and optional marginal distributions."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Scatter Plot</h1>
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/R/jjscatterstats.h.R" class="external-link"><code>R/jjscatterstats.h.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/R/jjscatterstats.h.R" class="external-link"><code>R/jjscatterstats.h.R</code></a></small>
       <div class="d-none name"><code>jjscatterstats.Rd</code></div>
     </div>
 
@@ -193,13 +190,14 @@ plots.</p></dd>
 <dd><p>Choose based on your data distribution. Pearson
 assumes bivariate normality and a linear relationship (common for lab
 values after transformation). Spearman works for any monotonic relationship
-(tumor grades, symptom scores), using exact permutation p-values when
-untied (n &lt;= 1290) and Bonett-Wright confidence intervals. Robust uses a
-20\<!-- % two-sided WINSORIZED PEARSON correlation (Wilcox df = n - 2g - 2 with -->
-seeded percentile-bootstrap confidence intervals), pulling extreme values
-in to the 20th and 80th percentiles before computing Pearson's r; report it
-by that name, not as a percentage-bend correlation. Bayesian analysis uses
-a shifted Beta(1.41, 1.41) prior (rscale = 0.707) and reports log_e(BF01)
+(tumor grades, symptom scores), using AS 89 p-values when untied (exact for
+n &lt; 10, Edgeworth-series approximation for 10 &lt;= n &lt; 1290) and
+Bonett-Wright confidence intervals. Robust uses a 20\<!-- % two-sided WINSORIZED -->
+PEARSON correlation (Wilcox df = n - 2g - 2 with seeded
+percentile-bootstrap confidence intervals), pulling extreme values in to
+the 20th and 80th percentiles before computing Pearson's r; report it by
+that name, not as a percentage-bend correlation. Bayesian analysis uses a
+shifted Beta(1.41, 1.41) prior (rscale = 0.707) and reports log_e(BF01)
 alongside the posterior median and highest-density credible interval at the
 selected confidence level.</p></dd>
 
@@ -340,7 +338,7 @@ automatically selects Custom.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Load test data</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"mtcars"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
@@ -353,25 +351,6 @@ automatically selects Custom.</p></dd>
 <span class="r-in"><span>  conflevel <span class="op">=</span> <span class="fl">0.95</span>,</span></span>
 <span class="r-in"><span>  k <span class="op">=</span> <span class="fl">2</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  SCATTER PLOT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Important data or statistical assumption cautions were detected for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  this correlation; review the Warnings section below before</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  interpreting the coefficient.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a scatter plot with correlation analysis.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'&gt;The</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  relationship is not a straight line: a curved fit explains 76% of the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variation where a straight one explains 60%. This correlation measures</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  only the linear part, so it understates a real association here - a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  coefficient near zero does NOT mean the two variables are unrelated.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Read the scatter plot itself before concluding anything.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Completed Pearson correlation on 32 complete pairs.</span>
-<span class="r-plt img"><img src="jjscatterstats-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Scatter plot with marginal histograms</span></span></span>
 <span class="r-in"><span><span class="fu">jjscatterstats</span><span class="op">(</span></span></span>
@@ -386,25 +365,6 @@ automatically selects Custom.</p></dd>
 <span class="r-in"><span>  smoothlinesize <span class="op">=</span> <span class="fl">2</span>,</span></span>
 <span class="r-in"><span>  smoothlinecolor <span class="op">=</span> <span class="st">"red"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  SCATTER PLOT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Important data or statistical assumption cautions were detected for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  this correlation; review the Warnings section below before</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  interpreting the coefficient.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a scatter plot with correlation analysis.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'&gt;The</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  relationship is not a straight line: a curved fit explains 76% of the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variation where a straight one explains 60%. This correlation measures</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  only the linear part, so it understates a real association here - a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  coefficient near zero does NOT mean the two variables are unrelated.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Read the scatter plot itself before concluding anything.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Completed Pearson correlation on 32 complete pairs.</span>
-<span class="r-plt img"><img src="jjscatterstats-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped scatter plot by number of cylinders</span></span></span>
 <span class="r-in"><span><span class="fu">jjscatterstats</span><span class="op">(</span></span></span>
@@ -416,33 +376,7 @@ automatically selects Custom.</p></dd>
 <span class="r-in"><span>  bfmessage <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  SCATTER PLOT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Important data or statistical assumption cautions were detected for</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  this correlation; review the Warnings section below before</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  interpreting the coefficient.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a scatter plot with correlation analysis.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'&gt;One</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  test per group, unadjusted. Each of the 3 panels shows its own</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  correlation tested at the nominal level, with no correction for the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  fact that 3 tests are being read together. If you are screening groups</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rather than testing one pre-specified comparison, adjust the p-values</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  yourself (Holm or FDR over the 3 values) before drawing conclusions.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'&gt;Very</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  small sample in subgroup(s): 6 (n = 7). Correlations from fewer than</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  10 pairs have very wide confidence intervals and should be treated as</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  descriptive only.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Completed Spearman correlation on 32 complete pairs across 3 groups.</span>
-<span class="r-plt img"><img src="jjscatterstats-3.png" alt="" width="700" height="433"></span>
-<span class="r-plt img"><img src="jjscatterstats-4.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

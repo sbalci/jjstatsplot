@@ -121,15 +121,16 @@ jjscatterstats(
   Choose based on your data distribution. Pearson assumes bivariate
   normality and a linear relationship (common for lab values after
   transformation). Spearman works for any monotonic relationship (tumor
-  grades, symptom scores), using exact permutation p-values when untied
-  (n \<= 1290) and Bonett-Wright confidence intervals. Robust uses a
-  20\\ seeded percentile-bootstrap confidence intervals), pulling
-  extreme values in to the 20th and 80th percentiles before computing
-  Pearson's r; report it by that name, not as a percentage-bend
-  correlation. Bayesian analysis uses a shifted Beta(1.41, 1.41) prior
-  (rscale = 0.707) and reports log_e(BF01) alongside the posterior
-  median and highest-density credible interval at the selected
-  confidence level.
+  grades, symptom scores), using AS 89 p-values when untied (exact for n
+  \< 10, Edgeworth-series approximation for 10 \<= n \< 1290) and
+  Bonett-Wright confidence intervals. Robust uses a 20\\ PEARSON
+  correlation (Wilcox df = n - 2g - 2 with seeded percentile-bootstrap
+  confidence intervals), pulling extreme values in to the 20th and 80th
+  percentiles before computing Pearson's r; report it by that name, not
+  as a percentage-bend correlation. Bayesian analysis uses a shifted
+  Beta(1.41, 1.41) prior (rscale = 0.707) and reports log_e(BF01)
+  alongside the posterior median and highest-density credible interval
+  at the selected confidence level.
 
 - seed:
 
@@ -277,7 +278,7 @@ A results object containing:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # Load test data
 data("mtcars")
 
@@ -290,25 +291,6 @@ jjscatterstats(
   conflevel = 0.95,
   k = 2
 )
-#> 
-#>  SCATTER PLOT
-#> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
-#> 
-#>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
-#>  relationship is not a straight line: a curved fit explains 76% of the
-#>  variation where a straight one explains 60%. This correlation measures
-#>  only the linear part, so it understates a real association here - a
-#>  coefficient near zero does NOT mean the two variables are unrelated.
-#>  Read the scatter plot itself before concluding anything.
-#> 
-#>  Completed Pearson correlation on 32 complete pairs.
-
 
 # Scatter plot with marginal histograms
 jjscatterstats(
@@ -323,25 +305,6 @@ jjscatterstats(
   smoothlinesize = 2,
   smoothlinecolor = "red"
 )
-#> 
-#>  SCATTER PLOT
-#> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
-#> 
-#>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
-#>  relationship is not a straight line: a curved fit explains 76% of the
-#>  variation where a straight one explains 60%. This correlation measures
-#>  only the linear part, so it understates a real association here - a
-#>  coefficient near zero does NOT mean the two variables are unrelated.
-#>  Read the scatter plot itself before concluding anything.
-#> 
-#>  Completed Pearson correlation on 32 complete pairs.
-
 
 # Grouped scatter plot by number of cylinders
 jjscatterstats(
@@ -353,31 +316,5 @@ jjscatterstats(
   bfmessage = FALSE,
   resultssubtitle = TRUE
 )
-#> 
-#>  SCATTER PLOT
-#> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
-#> 
-#>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>One
-#>  test per group, unadjusted. Each of the 3 panels shows its own
-#>  correlation tested at the nominal level, with no correction for the
-#>  fact that 3 tests are being read together. If you are screening groups
-#>  rather than testing one pre-specified comparison, adjust the p-values
-#>  yourself (Holm or FDR over the 3 values) before drawing conclusions.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>Very
-#>  small sample in subgroup(s): 6 (n = 7). Correlations from fewer than
-#>  10 pairs have very wide confidence intervals and should be treated as
-#>  descriptive only.
-#> 
-#>  Completed Spearman correlation on 32 complete pairs across 3 groups.
-
-
-# }
+} # }
 ```

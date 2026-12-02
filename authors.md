@@ -8,15 +8,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/sbalci/jjstatsplot/blob/HEAD/DESCRIPTION)
 
 Balci S (2026). *jjstatsplot: Wrapper for 'ggstatsplot'*. R package
-version 1.1.6, <https://www.serdarbalci.com/jjstatsplot/>.
+version 1.1.9, <https://www.serdarbalci.com/jjstatsplot/>.
 
     @Manual{,
       title = {jjstatsplot: Wrapper for 'ggstatsplot'},
       author = {Serdar Balci},
       year = {2026},
-      note = {R package version 1.1.6},
+      note = {R package version 1.1.9},
       url = {https://www.serdarbalci.com/jjstatsplot/},
     }

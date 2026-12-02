@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Comparing Paired Data with Within-Subject Plots • jjstatsplot</title>
+<title>Continuous Variable Comparisons: Between Groups, Distributions and Paired Data • jjstatsplot</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Comparing Paired Data with Within-Subject Plots">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Continuous Variable Comparisons: Between Groups, Distributions and Paired Data">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -82,24 +79,126 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Comparing Paired Data with Within-Subject Plots</h1>
+      <h1>Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</h1>
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/03-continuous-comparisons.Rmd" class="external-link"><code>vignettes/03-continuous-comparisons.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/03-continuous-comparisons.Rmd" class="external-link"><code>vignettes/03-continuous-comparisons.Rmd</code></a></small>
       <div class="d-none name"><code>03-continuous-comparisons.Rmd</code></div>
     </div>
 
     
     
-<p>This guide explains how to analyze paired or repeated-measures data
-using <code>jjwithinstats</code> (<strong>Box-Violin Plots to Compare
-Within Groups</strong>).</p>
+<p>This vignette demonstrates functions for analyzing and visualizing
+continuous variables in the jjstatsplot package. These functions provide
+comprehensive statistical analyses alongside publication-ready
+plots:</p>
+<ul>
+<li>
+<code><a href="../reference/jjbetweenstats.html">jjbetweenstats()</a></code> compares independent groups,</li>
+<li>
+<code><a href="../reference/jjhistostats.html">jjhistostats()</a></code> shows the distribution of a single
+variable,</li>
+<li>
+<code><a href="../reference/jjwithinstats.html">jjwithinstats()</a></code> compares paired or repeated
+measurements on the same subjects,</li>
+<li>
+<code><a href="../reference/jjdotplotstats.html">jjdotplotstats()</a></code> draws a horizontal between-groups
+comparison.</li>
+</ul>
+<p>Each function has its own in-depth article:
+<code>24-jjbetweenstats-comprehensive</code>,
+<code>27-jjhistostats-comprehensive</code>,
+<code>34-jjwithinstats-comprehensive</code> and
+<code>26-jjdotplotstats-comprehensive</code>.</p>
 <div class="section level2">
-<h2 id="important-data-format-requirement-wide-format">Important Data Format Requirement: Wide Format<a class="anchor" aria-label="anchor" href="#important-data-format-requirement-wide-format"></a>
+<h2 id="between-group-comparisons-with-jjbetweenstats">Between-group comparisons with <code>jjbetweenstats()</code><a class="anchor" aria-label="anchor" href="#between-group-comparisons-with-jjbetweenstats"></a>
 </h2>
+<p>The <code><a href="../reference/jjbetweenstats.html">jjbetweenstats()</a></code> function creates box-violin plots
+to compare continuous variables between independent groups. Select a
+parametric, rank-based, robust, or Bayesian method based on the study
+design and the quantity you want to estimate.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Underlying function that jjbetweenstats() wraps</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html" class="external-link">ggbetweenstats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">mtcars</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">cyl</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">mpg</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  pairwise.display <span class="op">=</span> <span class="st">"significant"</span>,</span>
+<span>  centrality.plotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Fuel Efficiency by Number of Cylinders"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Number of Cylinders"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Miles per Gallon"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/between-parametric-1.png" class="r-plt" alt="" width="768"></p>
+<div class="section level3">
+<h3 id="customizing-the-analysis-type">Customizing the analysis type<a class="anchor" aria-label="anchor" href="#customizing-the-analysis-type"></a>
+</h3>
+<p>You can choose different types of statistical analyses:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Non-parametric analysis with Kruskal-Wallis test</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html" class="external-link">ggbetweenstats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">mtcars</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">gear</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">hp</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
+<span>  centrality.plotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  centrality.type <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Horsepower Distribution by Number of Gears (Non-parametric)"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Number of Gears"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Horsepower"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/between-nonparametric-1.png" class="r-plt" alt="" width="768"></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="histograms-with-jjhistostats">Histograms with <code>jjhistostats()</code><a class="anchor" aria-label="anchor" href="#histograms-with-jjhistostats"></a>
+</h2>
+<p>The <code><a href="../reference/jjhistostats.html">jjhistostats()</a></code> function creates histograms with an
+optional one-sample test of location against a specified test value
+(shown in the subtitle). A density overlay is available in jjhistostats
+through its optional ggpubr companion plot.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Underlying function that jjhistostats() wraps</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/gghistostats.html" class="external-link">gghistostats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">mtcars</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">mpg</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  test.value <span class="op">=</span> <span class="fl">20</span>,</span>
+<span>  binwidth <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Distribution of Fuel Efficiency"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Miles per Gallon"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/histogram-1.png" class="r-plt" alt="" width="672"></p>
+<div class="section level3">
+<h3 id="grouped-histograms">Grouped histograms<a class="anchor" aria-label="anchor" href="#grouped-histograms"></a>
+</h3>
+<p>You can also create histograms split by a grouping variable:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Grouped histogram</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/grouped_gghistostats.html" class="external-link">grouped_gghistostats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">mtcars</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">mpg</span>,</span>
+<span>  grouping.var <span class="op">=</span> <span class="va">am</span>,</span>
+<span>  binwidth <span class="op">=</span> <span class="fl">3</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/histogram-grouped-1.png" class="r-plt" alt="" width="960"></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="within-group-comparisons-with-jjwithinstats">Within-group comparisons with <code>jjwithinstats()</code><a class="anchor" aria-label="anchor" href="#within-group-comparisons-with-jjwithinstats"></a>
+</h2>
+<p>The <code><a href="../reference/jjwithinstats.html">jjwithinstats()</a></code> function (<strong>Box-Violin Plots
+to Compare Within Groups</strong>) is designed for repeated measures or
+paired comparisons. It reshapes the data internally, can show individual
+trajectories, and runs the selected paired or repeated-measures
+method.</p>
+<div class="section level3">
+<h3 id="data-format-requirement-wide-format">Data format requirement: wide format<a class="anchor" aria-label="anchor" href="#data-format-requirement-wide-format"></a>
+</h3>
 <p><code>jjwithinstats</code> expects <strong>wide-format</strong> data
 where each row is one subject/patient and each repeated measurement is
 its own numeric column (<code>dep1</code>, <code>dep2</code>, and
@@ -110,19 +209,19 @@ or use <strong>Advanced Raincloud Plot</strong>
 (<code>advancedraincloud</code>) / <strong>Automatic Plot
 Selection</strong> (<code>statsplot2</code>).</p>
 </div>
-<div class="section level2">
-<h2 id="clinical-scenario">Clinical Scenario<a class="anchor" aria-label="anchor" href="#clinical-scenario"></a>
-</h2>
+<div class="section level3">
+<h3 id="clinical-scenario">Clinical scenario<a class="anchor" aria-label="anchor" href="#clinical-scenario"></a>
+</h3>
 <p>We compare two paired measurements (<code>Measurement1</code> and
 <code>Measurement2</code>) recorded on the same patients in the bundled
 <code>histopathology</code> dataset, as well as a simulated
 before-and-after biomarker study.</p>
 </div>
-<div class="section level2">
-<h2 id="example-1-using-the-bundled-histopathology-dataset">Example 1: Using the Bundled <code>histopathology</code>
-Dataset<a class="anchor" aria-label="anchor" href="#example-1-using-the-bundled-histopathology-dataset"></a>
-</h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="section level3">
+<h3 id="example-1-two-paired-measurements-histopathology">Example 1: two paired measurements
+(<code>histopathology</code>)<a class="anchor" aria-label="anchor" href="#example-1-two-paired-measurements-histopathology"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># In jamovi: JJStatsPlot -&gt; Categorical vs Continuous -&gt; Box-Violin Plots to Compare Within Groups</span></span>
@@ -136,11 +235,11 @@ Dataset<a class="anchor" aria-label="anchor" href="#example-1-using-the-bundled-
 <span>  ytitle <span class="op">=</span> <span class="st">"Measurement Value"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="example-2-simulated-3-timepoint-repeated-measures-wide-format">Example 2: Simulated 3-Timepoint Repeated Measures (Wide
-Format)<a class="anchor" aria-label="anchor" href="#example-2-simulated-3-timepoint-repeated-measures-wide-format"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="section level3">
+<h3 id="example-2-simulated-three-timepoint-repeated-measures-wide-format">Example 2: simulated three-timepoint repeated measures (wide
+format)<a class="anchor" aria-label="anchor" href="#example-2-simulated-three-timepoint-repeated-measures-wide-format"></a>
+</h3>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">20250101</span><span class="op">)</span></span>
 <span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">25</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">wide_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -162,33 +261,37 @@ Format)<a class="anchor" aria-label="anchor" href="#example-2-simulated-3-timepo
 <span>  ytitle <span class="op">=</span> <span class="st">"Biomarker Concentration"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="step-by-step-in-jamovi">Step-by-Step in jamovi<a class="anchor" aria-label="anchor" href="#step-by-step-in-jamovi"></a>
-</h2>
-<ol style="list-style-type: decimal">
-<li>Load your wide-format dataset into jamovi (one row per
-subject).</li>
-<li>Click <strong>JJStatsPlot -&gt; Categorical vs Continuous -&gt;
-Box-Violin Plots to Compare Within Groups</strong>.</li>
-<li>Place the first measurement column in <strong>1st Measurement
-(<code>dep1</code>)</strong> and the second in <strong>2nd Measurement
-(<code>dep2</code>)</strong> (and optionally 3rd/4th measurements in
-<code>dep3</code>/<code>dep4</code>).</li>
-<li>Choose <strong>Parametric</strong> (paired
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>-test
-/ repeated-measures ANOVA), <strong>Nonparametric</strong> (Wilcoxon
-signed-rank / Friedman test), <strong>Robust</strong> (Yuen
-trimmed-means), or <strong>Bayesian</strong> (Bayesian paired
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
-/ RM-ANOVA).</li>
-<li>Enable <strong>Display Individual Trajectories</strong>
-(<code>pointpath</code>) and <strong>Mean/Centrality Path</strong>
-(<code>centralitypath</code>) to inspect subject-level changes.</li>
-</ol>
+<div class="section level3">
+<h3 id="the-underlying-ggwithinstats-call-long-format">The underlying <code>ggwithinstats()</code> call (long format)<a class="anchor" aria-label="anchor" href="#the-underlying-ggwithinstats-call-long-format"></a>
+</h3>
+<p>The underlying <code>ggwithinstats()</code> call below uses long
+format with a subject identifier; <code><a href="../reference/jjwithinstats.html">jjwithinstats()</a></code> builds
+this structure from the wide columns for you.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Simulate paired measurements (e.g., before and after treatment)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">20250101</span><span class="op">)</span></span>
+<span><span class="va">paired_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">16</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  condition <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Before"</span>, <span class="st">"After"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">16</span><span class="op">)</span>,</span>
+<span>  value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">$</span><span class="va">mpg</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">16</span><span class="op">]</span>, <span class="va">mtcars</span><span class="op">$</span><span class="va">mpg</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">16</span><span class="op">]</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">16</span>, mean <span class="op">=</span> <span class="fl">2</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Underlying function that jjwithinstats() wraps</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/ggwithinstats.html" class="external-link">ggwithinstats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">paired_data</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">condition</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">value</span>,</span>
+<span>  subject.id <span class="op">=</span> <span class="va">id</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Paired Comparison of Fuel Efficiency"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Measurement Time"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Miles per Gallon"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/within-ggwithinstats-1.png" class="r-plt" alt="" width="768"></p>
 </div>
-<div class="section level2">
-<h2 id="statistical-clinical-notes">Statistical &amp; Clinical Notes<a class="anchor" aria-label="anchor" href="#statistical-clinical-notes"></a>
-</h2>
+<div class="section level3">
+<h3 id="notes-for-paired-data">Notes for paired data<a class="anchor" aria-label="anchor" href="#notes-for-paired-data"></a>
+</h3>
 <ul>
 <li>
 <strong>Complete cases</strong>: Only subjects with finite
@@ -200,10 +303,174 @@ are identical (or zero), <code>jjwithinstats</code> handles the
 degenerate variance cleanly and reports the exact status without
 printing misleading test statistics or Bayes factors.</li>
 <li>
-<strong>Additional diagnostic plot</strong>: Enabling
-<code>addGGPubrPlot</code> provides a companion paired boxplot or line
-plot synchronized with the selected statistical paradigm.</li>
+<strong>Additional diagnostic plot</strong>: Enable
+<code>addGGPubrPlot</code> for a companion view of the same complete
+cases. The paired style shows subject-level points and can connect
+visits with <code>ggpubrShowLines</code>. The line style displays the
+mean at each visit.</li>
 </ul>
+</div>
+</div>
+<div class="section level2">
+<h2 id="horizontal-comparisons-with-jjdotplotstats">Horizontal comparisons with <code>jjdotplotstats()</code><a class="anchor" aria-label="anchor" href="#horizontal-comparisons-with-jjdotplotstats"></a>
+</h2>
+<p>Despite its name, <code><a href="../reference/jjdotplotstats.html">jjdotplotstats()</a></code> (jamovi:
+<strong>Horizontal Box-Violin Comparison</strong>) does not wrap
+<code>ggdotplotstats()</code>. It draws a between-groups box-violin
+comparison (the same statistics as <code>ggbetweenstats()</code>) with
+the axes flipped, so long group labels read horizontally, and it can add
+a reference line at a test value. For Cleveland dot charts of group
+summaries against a reference value, use <code><a href="../reference/jjdotchart.html">jjdotchart()</a></code>
+(<strong>Dot Chart (Summary vs Reference Value)</strong>).</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Roughly what jjdotplotstats() draws</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html" class="external-link">ggbetweenstats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">mtcars</span>, cyl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">cyl</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">hp</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  centrality.plotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Horsepower by Number of Cylinders"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Number of Cylinders"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Horsepower"</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/dotplot-horizontal-1.png" class="r-plt" alt="" width="672"></p>
+</div>
+<div class="section level2">
+<h2 id="statistical-details">Statistical details<a class="anchor" aria-label="anchor" href="#statistical-details"></a>
+</h2>
+<p>All these functions provide:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Automatic statistical testing</strong>: The
+<code>typestatistics</code> setting selects the test family. Within each
+family, the number of groups or measurements determines the method:
+<ul>
+<li>Parametric: Welch’s t-test / Welch’s ANOVA by default
+(Student’s/Fisher’s when equal variances are assumed), paired t-test,
+repeated-measures ANOVA</li>
+<li>Non-parametric: Mann-Whitney U, Kruskal-Wallis, Wilcoxon
+signed-rank, Friedman</li>
+<li>Robust: Yuen’s trimmed-means test, heteroscedastic one-way ANOVA for
+trimmed means; for paired data, Yuen’s paired trimmed-means test /
+trimmed-means repeated-measures ANOVA</li>
+<li>Bayesian: Bayes factors with posterior estimates and credible
+intervals</li>
+</ul>
+</li>
+<li>
+<strong>Effect sizes</strong>: Appropriate effect size measures are
+computed and displayed:
+<ul>
+<li>Cohen’s d or Hedges’ g (for t-tests)</li>
+<li>(Partial) eta-squared or omega-squared (for ANOVA)</li>
+<li>Rank-biserial correlation (Mann-Whitney, Wilcoxon), epsilon-squared
+(Kruskal-Wallis), Kendall’s W (Friedman)</li>
+<li>Trimmed-mean-based robust effect sizes (robust tests)</li>
+</ul>
+</li>
+<li>
+<strong>Pairwise comparisons</strong>: When comparing multiple
+groups, post-hoc pairwise comparisons are available with p-value
+adjustment methods.</li>
+</ol>
+</div>
+<div class="section level2">
+<h2 id="usage-in-jamovi">Usage in jamovi<a class="anchor" aria-label="anchor" href="#usage-in-jamovi"></a>
+</h2>
+<p>These functions are integrated into the jamovi interface where they
+provide:</p>
+<ul>
+<li>Point-and-click variable selection</li>
+<li>Interactive options for customizing plots</li>
+<li>Automatic handling of missing data</li>
+<li>Export options for plots and results</li>
+</ul>
+<p>To use these in jamovi:</p>
+<ol style="list-style-type: decimal">
+<li>Install the jjstatsplot module from the jamovi library</li>
+<li>Load your dataset</li>
+<li>Navigate to JJStatsPlot → Categorical vs Continuous (group
+comparisons) or JJStatsPlot → Distribution (histograms)</li>
+<li>Select the appropriate analysis</li>
+<li>Configure options through the user-friendly interface</li>
+</ol>
+<div class="section level3">
+<h3 id="step-by-step-paired-data-with-box-violin-plots-to-compare-within-groups">Step by step: paired data with Box-Violin Plots to Compare Within
+Groups<a class="anchor" aria-label="anchor" href="#step-by-step-paired-data-with-box-violin-plots-to-compare-within-groups"></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li>Load your wide-format dataset into jamovi (one row per
+subject).</li>
+<li>Click <strong>JJStatsPlot -&gt; Categorical vs Continuous -&gt;
+Box-Violin Plots to Compare Within Groups</strong>.</li>
+<li>Place the first measurement column in <strong>First
+Measurement</strong> (<code>dep1</code>) and the second in
+<strong>Second Measurement</strong> (<code>dep2</code>) (and optionally
+<strong>Third/Fourth Measurement</strong> in
+<code>dep3</code>/<code>dep4</code>).</li>
+<li>Choose <strong>Parametric</strong> (paired
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>-test
+/ repeated-measures ANOVA), <strong>Nonparametric</strong> (Wilcoxon
+signed-rank / Friedman test), <strong>Robust</strong> (Yuen paired
+trimmed-means test / trimmed-means repeated-measures ANOVA), or
+<strong>Bayesian</strong> (Bayesian paired
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+/ RM-ANOVA).</li>
+<li>Enable <strong>Point path</strong> (<code>pointpath</code>) to
+connect each subject’s measurements, and <strong>Average values</strong>
+(<code>centralityplotting</code>) with its child <strong>Centrality
+path</strong> (<code>centralitypath</code>) to connect the group
+centres. Tick <strong>Statistical results</strong>
+(<code>resultssubtitle</code>) to show the test in the subtitle (off by
+default).</li>
+</ol>
+</div>
+</div>
+<div class="section level2">
+<h2 id="advanced-customization">Advanced customization<a class="anchor" aria-label="anchor" href="#advanced-customization"></a>
+</h2>
+<p>While the jamovi interface provides the most common options, R users
+can access additional customization through the underlying ggstatsplot
+functions:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Example with extensive customization</span></span>
+<span><span class="fu">ggstatsplot</span><span class="fu">::</span><span class="fu"><a href="https://www.indrapatil.com/ggstatsplot/reference/ggbetweenstats.html" class="external-link">ggbetweenstats</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">mtcars</span>,</span>
+<span>  x <span class="op">=</span> <span class="va">am</span>,</span>
+<span>  y <span class="op">=</span> <span class="va">mpg</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  <span class="co"># Visual customization</span></span>
+<span>  violin.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.5</span>, alpha <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span>,</span>
+<span>  boxplot.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>,</span>
+<span>  point.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.5</span>, size <span class="op">=</span> <span class="fl">3</span>, position <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_jitter.html" class="external-link">position_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="co"># Statistical options</span></span>
+<span>  conf.level <span class="op">=</span> <span class="fl">0.99</span>,</span>
+<span>  <span class="co"># Theming</span></span>
+<span>  ggtheme <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="co"># Labels</span></span>
+<span>  title <span class="op">=</span> <span class="st">"Fuel Efficiency: Manual vs Automatic Transmission"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Transmission Type"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Miles per Gallon"</span>,</span>
+<span>  caption <span class="op">=</span> <span class="st">"Data: Motor Trend Car Road Tests"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-continuous-comparisons_files/figure-html/advanced-customization-1.png" class="r-plt" alt="" width="768"></p>
+</div>
+<div class="section level2">
+<h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
+</h2>
+<p>The continuous comparison functions in jjstatsplot provide:</p>
+<ul>
+<li>Comprehensive statistical analyses with minimal code</li>
+<li>Publication-ready visualizations</li>
+<li>Selection among methods for independent or repeated
+measurements</li>
+<li>Integration with jamovi’s graphical interface</li>
+<li>Flexibility for advanced R users</li>
+</ul>
+<p>These tools make it easy to perform rigorous statistical comparisons
+while creating informative visualizations suitable for both exploration
+and presentation.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

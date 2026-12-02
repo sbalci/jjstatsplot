@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -88,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/01-introduction.Rmd" class="external-link"><code>vignettes/01-introduction.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/01-introduction.Rmd" class="external-link"><code>vignettes/01-introduction.Rmd</code></a></small>
       <div class="d-none name"><code>01-introduction.Rmd</code></div>
     </div>
 
@@ -101,21 +98,24 @@
 brings publication-ready statistical visualizations based on
 <code>ggstatsplot</code> and modern ggplot2 extensions to jamovi and R.
 It integrates hypothesis tests, effect sizes, confidence intervals,
-sample sizes, and clinical diagnostics directly into figures through a
-point-and-click interface or reproducible R calls.</p>
+sample sizes, and distribution diagnostics directly into figures through
+a point-and-click interface or reproducible R calls.</p>
 <div class="section level3">
 <h3 id="module-overview-19-shipped-analyses">Module Overview (19 Shipped Analyses)<a class="anchor" aria-label="anchor" href="#module-overview-19-shipped-analyses"></a>
 </h3>
 <p>All 19 analyses appear under the <strong>JJStatsPlot</strong> ribbon
-in jamovi, organized into six subgroups:</p>
+in jamovi, organized into seven submenus (Distribution, Categorical vs
+Continuous, Continuous vs Continuous, Categorical vs Categorical, Lines,
+Network, All-In-One):</p>
 <div class="section level4">
 <h4 id="distribution">1. Distribution<a class="anchor" aria-label="anchor" href="#distribution"></a>
 </h4>
 <ul>
 <li>
-<strong>Histogram</strong> (<code>jjhistostats</code>): One-sample
-parametric, nonparametric, robust, or Bayesian distribution tests with
-centrality lines and optional ggpubr diagnostic panels.</li>
+<strong>Histogram</strong> (<code>jjhistostats</code>): Optional
+one-sample location test against a test value (Student’s t, Wilcoxon
+signed-rank, trimmed-mean bootstrap, or Bayesian t) with centrality
+lines and optional ggpubr diagnostic panels.</li>
 <li>
 <strong>Advanced Ridge Plot</strong> (<code>jjridges</code>):
 Multi-group density ridgeline plots with quantiles, summary indicators,
@@ -145,9 +145,9 @@ parametric, nonparametric, robust, or Bayesian tests.</li>
 statistical annotations and effect sizes.</li>
 <li>
 <strong>Dot Chart (Summary vs Reference Value)</strong>
-(<code>jjdotchart</code>): Cleveland dot charts with Student-t, Yuen
-trimmed-mean, or bootstrap confidence intervals against a benchmark
-line.</li>
+(<code>jjdotchart</code>): Cleveland dot charts with within-group
+intervals. The benchmark test uses one summary per group and gives each
+group equal weight.</li>
 <li>
 <strong>Raincloud Plot</strong> (<code>raincloud</code>):
 Half-density clouds, boxplots, and jittered raw observations with
@@ -170,7 +170,7 @@ clinical threshold coloring.</li>
 <ul>
 <li>
 <strong>Scatter Plot</strong> (<code>jjscatterstats</code>):
-Bivariate scatter plots with Pearson, Spearman, percentage-bend robust,
+Bivariate scatter plots with Pearson, Spearman, robust (20% Winsorized),
 or Bayesian correlation and optional marginal histograms.</li>
 <li>
 <strong>Correlation Matrix</strong> (<code>jjcorrmat</code>):
@@ -197,8 +197,8 @@ McNemar, or Bayesian tests.</li>
 <li>
 <strong>Segmented Total Bar Charts</strong>
 (<code>jjsegmentedtotalbar</code>): 100% stacked composition charts
-(plus Flerlage style) with count-affirmed chi-squared, Fisher’s exact,
-and CMH testing.</li>
+(plus Flerlage style) with optional chi-squared, Fisher’s exact, or
+stratified CMH tests for counts.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -207,16 +207,17 @@ and CMH testing.</li>
 <ul>
 <li>
 <strong>Line Chart</strong> (<code>linechart</code>): Time-series
-and trend plots supporting numeric, categorical, and Date/POSIXt x-axes,
-confidence ribbons, and smoothers.</li>
+and trend plots supporting numeric, categorical, and R
+<code>Date</code>/<code>POSIXct</code> x-axes (jamovi text date columns
+are treated as categories), confidence ribbons, and smoothers.</li>
 <li>
 <strong>Arc Diagram</strong> (<code>jjarcdiagram</code>): Weighted
 or unweighted network arc diagrams with degree/strength and betweenness
 centrality.</li>
 <li>
 <strong>Automatic Plot Selection</strong> (<code>statsplot2</code>):
-Automatically chooses an appropriate visualization and statistical test
-from the types of the selected variables.</li>
+Selects a visualization by variable types and the design you choose.
+Check the displayed method and unit of analysis.</li>
 </ul>
 </div>
 </div>
@@ -262,7 +263,7 @@ from the types of the selected variables.</li>
 <code class="sourceCode R"><span><span class="co"># In jamovi: JJStatsPlot -&gt; Categorical vs Categorical -&gt; Pie Charts</span></span>
 <span><span class="fu"><a href="../reference/jjpiestats.html">jjpiestats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">clinical_data</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"Grade_Level"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"Grade_Factor"</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Group"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -292,6 +293,7 @@ from the types of the selected variables.</li>
 <span><span class="fu"><a href="../reference/jjhistostats.html">jjhistostats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">clinical_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"Age"</span>,</span>
+<span>  enableOneSampleTest <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># without this, testValue is ignored and the test is against 0</span></span>
 <span>  testValue <span class="op">=</span> <span class="fl">50</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -353,7 +355,9 @@ from the types of the selected variables.</li>
 <h3 id="choosing-a-statistical-paradigm">Choosing a Statistical Paradigm<a class="anchor" aria-label="anchor" href="#choosing-a-statistical-paradigm"></a>
 </h3>
 <p>Most statistical plot analyses in <code>jjstatsplot</code> let you
-choose among four paradigms:</p>
+choose among four paradigms (the categorical analyses
+<code>jjbarstats</code>/<code>jjpiestats</code> offer only frequentist
+and Bayesian tests):</p>
 <ul>
 <li>
 <strong>Parametric</strong>: Classical mean-based tests (Welch’s
@@ -371,16 +375,20 @@ Kruskal-Wallis, Friedman, Spearman
 <strong>Robust</strong>: Trimmed-mean / Winsorized procedures
 (Yuen’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
-heteroscedastic one-way trimmed ANOVA, percentage-bend correlation) that
+heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that
 resist outliers.</li>
 <li>
 <strong>Bayesian</strong>: Bayes factors
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><annotation encoding="application/x-tex">\mathrm{BF}_{01}</annotation></semantics></math>
-/
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub><annotation encoding="application/x-tex">\mathrm{BF}_{10}</annotation></semantics></math>)
-and credible intervals (HDI) with explicit random seeds for
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub><annotation encoding="application/x-tex">\mathrm{BF}_{10}</annotation></semantics></math>
+= evidence for the alternative relative to the null;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}</annotation></semantics></math>)
+and credible intervals, with explicit random seeds for
 reproducibility.</li>
 </ul>
+<p>Choose the method for the study design and the quantity you want to
+estimate. A non-significant difference or association leaves uncertainty
+about its magnitude. Interpret observational associations alongside the
+design and possible confounding.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

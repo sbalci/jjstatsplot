@@ -3,21 +3,22 @@
 ## Overview
 
 The `jjcorrmat` function provides a comprehensive interface for creating
-correlation matrices with advanced statistical analysis capabilities.
-This function is a wrapper around
-[`ggstatsplot::ggcorrmat`](https://www.indrapatil.com/ggstatsplot/reference/ggcorrmat.html)
-and
-[`ggstatsplot::grouped_ggcorrmat`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggcorrmat.html),
-offering both single and grouped correlation matrix visualizations.
+correlation matrices with advanced statistical analysis capabilities. It
+follows the
+[`ggstatsplot::ggcorrmat()`](https://www.indrapatil.com/ggstatsplot/reference/ggcorrmat.html)
+approach (coefficients from the `correlation` package, matrix drawn with
+`ggcorrplot`), offering both single and grouped (`grvar`) correlation
+matrix visualizations.
 
 ## Key Features
 
 - **Multiple correlation methods**: Parametric (Pearson), nonparametric
-  (Spearman), robust, and Bayesian
+  (Spearman), robust (20% Winsorized Pearson), and Bayesian (Pearson
+  with Bayes factor)
 - **Grouped analysis**: Create separate correlation matrices for
   different groups
-- **Performance optimized**: Uses internal caching to eliminate
-  redundant computations
+- **Partial correlations** (`partial = TRUE`, 3+ variables) and listwise
+  or pairwise missing-data handling (`naHandling`)
 - **Comprehensive visualization**: High-quality correlation plots with
   statistical annotations
 
@@ -25,9 +26,7 @@ offering both single and grouped correlation matrix visualizations.
 
 ``` r
 
-# Install ClinicoPath if not already installed
-library(jjstatsplot)
-
+# install.packages("remotes"); remotes::install_github("sbalci/jjstatsplot")
 library(jjstatsplot)
 library(ggplot2)
 ```
@@ -38,13 +37,13 @@ library(ggplot2)
 
 ``` r
 
-# Load test data
-data(jjcorrmat_test_data)
+# Example data ship with jjstatsplot
+data("jjcorrmat_test", package = "jjstatsplot")
 
 # Basic correlation matrix
 result <- jjcorrmat(
-  data = jjcorrmat_test_data,
-  dep = c("ki67_percent", "p53_score", "her2_intensity", "tumor_size_mm"),
+  data = jjcorrmat_test,
+  dep = c("ki67_index", "mitotic_count", "necrosis_percent", "tumor_size"),
   typestatistics = "parametric"
 )
 
@@ -56,11 +55,11 @@ result$plot
 
 ``` r
 
-# Grouped correlation matrix by tumor grade
+# Grouped correlation matrix by tumor stage
 result_grouped <- jjcorrmat(
-  data = jjcorrmat_test_data,
-  dep = c("ki67_percent", "p53_score", "her2_intensity"),
-  grvar = "tumor_grade",
+  data = jjcorrmat_test,
+  dep = c("ki67_index", "mitotic_count", "necrosis_percent"),
+  grvar = "tumor_stage",
   typestatistics = "nonparametric"
 )
 
@@ -84,53 +83,27 @@ result_grouped$plot2
 The `typestatistics` parameter supports four different approaches:
 
 1.  **“parametric”** (default): Pearson product-moment correlation
-    - Assumes normal distribution
-    - Best for linear relationships
-    - Most commonly used
+    - Measures linear association; its p-values/CIs assume approximate
+      bivariate normality
+    - Sensitive to outliers
 2.  **“nonparametric”**: Spearman’s rank correlation
-    - Distribution-free method
-    - Robust to outliers
+    - Rank-based; no normality assumption
+    - Less sensitive to outliers than Pearson
     - Captures monotonic relationships
-3.  **“robust”**: Percentage bend correlation
-    - Robust to outliers and non-normality
-    - Good compromise between parametric and nonparametric
-    - Uses WRS2::pbcor()
-4.  **“bayes”**: Bayesian correlation analysis
-    - Provides Bayes factors for evidence assessment
-    - Incorporates prior beliefs
-    - Gives probabilistic interpretation
-
-## Performance Optimizations
-
-### Version History
-
-The function has been significantly optimized for performance:
-
-**Previous Issues:** - Redundant data processing in `.plot()` and
-`.plot2()` methods - Unused caching infrastructure - Repeated formula
-construction and variable processing
-
-**Current Optimizations:** - **Data Caching**: Uses `.prepareData()`
-method to cache processed data - **Options Caching**: Uses
-`.prepareOptions()` method to cache formula processing - **Eliminated
-Redundancy**: Both plot methods now use cached results - **Better
-Progress Feedback**: Clear user messaging during processing
-
-### Performance Benefits
-
-``` r
-
-# Performance comparison (conceptual)
-# Before optimization: 
-# - Data processed twice (once for each plot)
-# - Formula construction repeated
-# - Variable processing duplicated
-
-# After optimization:
-# - Data processed once and cached
-# - Formula construction done once
-# - Significant speedup for large datasets
-```
+3.  **“robust”**: 20% Winsorized Pearson correlation
+    - The most extreme 20% of values in each tail are pulled in (not
+      removed) before computing Pearson’s r
+    - Less influenced by outliers and heavy tails
+    - Matches
+      [`WRS2::wincor()`](https://rdrr.io/pkg/WRS2/man/pbcor.html);
+      confidence intervals use a seeded percentile bootstrap
+      (`bayesseed`)
+4.  **“bayes”**: Bayesian Pearson correlation
+    - Reports the posterior median and BF10 (evidence for a correlation
+      relative to none; BF01 = 1/BF10)
+    - Uses a fixed default prior (shifted Beta(1.414, 1.414),
+      i.e. rscale = 0.707); user priors are not supported
+    - Results come from MCMC sampling, so `bayesseed` fixes them
 
 ## Advanced Usage Examples
 
@@ -140,15 +113,15 @@ Progress Feedback**: Clear user messaging during processing
 
 # Compare different correlation methods
 methods <- c("parametric", "nonparametric", "robust", "bayes")
-variables <- c("ki67_percent", "p53_score", "her2_intensity")
+variables <- c("ki67_index", "mitotic_count", "necrosis_percent")
 
 results <- list()
 for (method in methods) {
-  results[[method]] <- jjcorrmat(
-    data = jjcorrmat_test_data,
+  results[[method]] <- do.call(jjcorrmat, list(
+    data = jjcorrmat_test,
     dep = variables,
     typestatistics = method
-  )
+  ))
 }
 
 # Each result contains the correlation matrix plot
@@ -161,30 +134,30 @@ for (method in methods) {
 
 ``` r
 
-# Analyze biomarker correlations in breast cancer data
-biomarkers <- c("ki67_percent", "p53_score", "her2_intensity", "tumor_size_mm", "age_years")
+# Analyze pathology marker correlations
+biomarkers <- c("ki67_index", "mitotic_count", "necrosis_percent", "tumor_size", "age")
 
 # Overall correlation matrix
-overall_corr <- jjcorrmat(
-  data = jjcorrmat_test_data,
+overall_corr <- do.call(jjcorrmat, list(
+  data = jjcorrmat_test,
   dep = biomarkers,
   typestatistics = "parametric"
-)
+))
 
-# Stratified by hormone receptor status
-stratified_corr <- jjcorrmat(
-  data = jjcorrmat_test_data,
+# Stratified by tumor stage
+stratified_corr <- do.call(jjcorrmat, list(
+  data = jjcorrmat_test,
   dep = biomarkers,
-  grvar = "hormone_status",
+  grvar = "tumor_stage",
   typestatistics = "parametric"
-)
+))
 
-# Compare correlations across tumor grades
-grade_corr <- jjcorrmat(
-  data = jjcorrmat_test_data,
+# Rank-based correlations across tumor stages
+stage_corr <- jjcorrmat(
+  data = jjcorrmat_test,
   dep = biomarkers[1:4],  # Exclude age for clarity
-  grvar = "tumor_grade",
-  typestatistics = "spearman"
+  grvar = "tumor_stage",
+  typestatistics = "nonparametric"
 )
 ```
 
@@ -197,23 +170,19 @@ The input data should be a data frame with:
 - **Continuous variables**: Numeric columns for correlation analysis
 - **Grouping variables**: Factor or character columns for stratified
   analysis
-- **Complete cases**: Missing values are automatically excluded
+- **Missing values**: `naHandling = "listwise"` (default) drops rows
+  with any missing selected variable; `"pairwise"` uses all available
+  data for each pair
 
 ### Example Data Structure
 
 ``` r
 
-# Structure of test data
-str(jjcorrmat_test_data)
+# Structure of the example data
+str(jjcorrmat_test)
 
-# Key variables:
-# - ki67_percent: Numeric (0-100)
-# - p53_score: Numeric (0-50)
-# - her2_intensity: Numeric (0-30)
-# - tumor_size_mm: Numeric (5-50)
-# - age_years: Numeric (18-90)
-# - tumor_grade: Factor (Grade 1/2/3)
-# - hormone_status: Factor (ER+/PR+, etc.)
+# Variables: patient_id, tumor_size, ki67_index, mitotic_count,
+# necrosis_percent, age, bmi (numeric) and tumor_stage (factor)
 ```
 
 ## Best Practices
@@ -239,13 +208,21 @@ str(jjcorrmat_test_data)
 
 ### Interpretation Guidelines
 
-- **Correlation strength**:
-  - 0.00-0.30: Weak
-  - 0.30-0.70: Moderate  
-  - 0.70-1.00: Strong
-- **Statistical significance**: Consider both p-values and effect sizes
-- **Clinical significance**: Strong statistical correlation may not be
-  clinically meaningful
+- **Correlation strength** (a rough convention, not a fixed rule; bands
+  vary by field):
+  - \|r\| \< 0.30: weak
+
+  - 0.30-0.70: moderate
+
+  - > 0.70: strong
+- **Statistical significance**: Consider both p-values and the size/CI
+  of r; a non-significant r is not evidence of no association
+- **Clinical significance**: A statistically significant correlation may
+  be too weak to be clinically meaningful
+- **Association is not causation**: correlations may reflect confounding
+  (consider `partial = TRUE`)
+- **Multiple testing**: matrix p-values are adjusted with
+  `padjustmethod` (Holm by default)
 
 ## Troubleshooting
 
@@ -258,7 +235,7 @@ str(jjcorrmat_test_data)
     - Verify that you have at least 2 continuous variables
     - Check that variables are properly formatted as numeric
 3.  **Slow performance**
-    - The optimized version should be much faster
+    - Bayesian and robust (bootstrap CI) methods are slower
     - For very large datasets, consider sampling
 
 ### Error Messages
@@ -284,29 +261,16 @@ tryCatch({
 
 The `jjcorrmat` function is built on:
 
-- **ggstatsplot::ggcorrmat**: For single correlation matrices
-- **ggstatsplot::grouped_ggcorrmat**: For grouped analyses
-- **jmvcore**: For data handling and formula processing
-
-### Caching Implementation
-
-``` r
-
-# Internal caching structure (conceptual)
-# private$.processedData: Cached cleaned data
-# private$.processedOptions: Cached formula and variable processing
-# 
-# Benefits:
-# - Eliminates redundant jmvcore::naOmit() calls
-# - Avoids repeated formula construction
-# - Shares processed data between plot methods
-```
+- **ggcorrplot::ggcorrplot**: Draws each correlation matrix (one per
+  `grvar` level in grouped mode)
+- **correlation** (easystats): For the correlation coefficients,
+  p-values and CIs
+- **jmvcore**: For data handling
 
 ## Conclusion
 
-The optimized `jjcorrmat` function provides:
+The `jjcorrmat` function provides:
 
-- **High performance**: Significant speed improvements through caching
 - **Flexibility**: Multiple statistical methods and grouping options
 - **Reliability**: Comprehensive error handling and validation
 - **Usability**: Clear documentation and examples
@@ -343,7 +307,7 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.62         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+    ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
     ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
     ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.4
     ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     

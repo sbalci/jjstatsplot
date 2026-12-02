@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -88,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/15-troubleshooting-faq.Rmd" class="external-link"><code>vignettes/15-troubleshooting-faq.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/15-troubleshooting-faq.Rmd" class="external-link"><code>vignettes/15-troubleshooting-faq.Rmd</code></a></small>
       <div class="d-none name"><code>15-troubleshooting-faq.Rmd</code></div>
     </div>
 
@@ -132,13 +129,14 @@ sparse tables”<a class="anchor" aria-label="anchor" href="#i-get-an-error-abou
 <li>
 <strong>Group size &amp; variance</strong>: Parametric tests require
 at least 2 observations per group and non-zero variance. Check group
-counts using <strong>Exploration -&gt; Descriptives</strong> or switch
-to <strong>Nonparametric</strong> when assumptions are violated.</li>
+counts and distributions using <strong>Exploration →
+Descriptives</strong>. Choose another method only if its assumptions and
+estimand fit your research question.</li>
 <li>
 <strong>Paired 2x2 tests (<code>jjbarstats</code>,
-<code>jjpiestats</code>)</strong>: McNemar’s test requires a 2x2 table
-(two total distinct levels across the two paired variables) and at least
-one discordant pair.</li>
+<code>jjpiestats</code>)</strong>: Use one row per matched pair and the
+same two category labels in each column. The test uses only discordant
+pairs.</li>
 <li>
 <strong>Within-subjects format
 (<code>jjwithinstats</code>)</strong>: Supply repeated measurements in
@@ -146,8 +144,9 @@ one discordant pair.</li>
 <code>dep1</code>, <code>dep2</code>, …), not stacked long format.</li>
 <li>
 <strong>Network weights (<code>jjarcdiagram</code>)</strong>: Edge
-weights must be non-negative; in <strong>Distance</strong> mode,
-zero-length edges are rejected because path length 0 is undefined.</li>
+weights must be non-negative; in <strong>Distance</strong> mode, edge
+lengths must be strictly positive for the weighted shortest-path
+calculation.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -162,8 +161,8 @@ px per side). Increasing height for horizontal charts or width for many
 groups resolves most label collisions.</li>
 <li>
 <strong>Export vector graphics</strong>: Right-click the figure and
-export to <strong>SVG</strong> or <strong>PDF</strong> for crisp
-manuscript typography.</li>
+choose an available export format. Check a PDF or SVG export for the
+resolution and text quality required by your intended use.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -174,8 +173,11 @@ manuscript typography.</li>
 <code>jjhistostats</code> options were renamed to camelCase
 (<code>test.value</code> -&gt; <code>testValue</code>,
 <code>conf.level</code> -&gt; <code>confLevel</code>,
-<code>bf.message</code> -&gt; <code>bfMessage</code>). Re-selecting
-those values once in jamovi updates the saved analysis cleanly.</p>
+<code>bf.message</code> -&gt; <code>bfMessage</code>). Values saved
+under the old names are not carried over when an older <code>.omv</code>
+file is opened: the options return to their defaults, so re-enter the
+test value, confidence level and Bayes-factor setting once and re-save
+the file.</p>
 </div>
 </div>
 <div class="section level3">
@@ -194,9 +196,10 @@ pass column names as character strings (e.g.,
 ungrouped view (or is hidden).</li>
 <li>
 <strong>Reproducibility of resampled or Bayesian intervals</strong>:
-Pass an explicit integer <code>seed</code> (or <code>randomSeed</code>,
-depending on the analysis) to verify that borderline intervals or Bayes
-factors are stable across resamples.</li>
+Pass an explicit integer <code>seed</code> (named <code>bayesseed</code>
+in <code>jjcorrmat</code> and <code>jitter_seed</code> in
+<code>advancedraincloud</code>) to verify that borderline intervals or
+Bayes factors are stable across resamples.</li>
 <li>
 <strong>Required <code>highlight</code> argument in
 <code><a href="../reference/lollipop.html">lollipop()</a></code></strong>: Because <code>highlight</code> is a

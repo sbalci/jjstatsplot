@@ -7,9 +7,8 @@ at a glance.
 
 ## The Clinical Scenario
 
-A researcher is comparing the effectiveness of two different therapies.
-They have collected a “score” from patients in two groups: a control
-group and a treatment group. They want to answer the question:
+Use the bundled teaching data to compare the distribution of a score
+across two groups:
 
 > **Is there a difference in the distribution of scores between the
 > control and treatment groups?**
@@ -24,7 +23,7 @@ question.
     vs Continuous -\> Advanced Raincloud Plot**.
 3.  In the analysis panel:
     - Move `MeasurementA` to **Y-Axis Variable (Continuous)**.
-    - Move `Group` to **X-Axis Variable (Grouping)**.
+    - Move `Group` to **X-Axis Variable (Groups)**.
 
 ## Step 2: Equivalent R Code
 
@@ -45,20 +44,25 @@ advancedraincloud(
 
 The raincloud plot has three components:
 
-1.  **The “Cloud” (Violin Plot)**: The shaded area on the left shows the
-    distribution of the data. The wider the cloud, the more data points
-    there are at that score.
-2.  **The “Rain” (Data Points)**: The individual dots on the right are
-    the actual data points for each patient. This helps you to see the
+1.  **The “Cloud” (half-violin)**: The shaded density shows the
+    distribution of the data (by default on the left; see **Raincloud
+    Position**, `rain_side`). Wider regions indicate higher estimated
+    density. Use the individual dots and group counts to assess sample
+    size.
+2.  **The “Rain” (Data Points)**: The individual jittered dots are the
+    actual data points for each patient. This helps you to see the
     spread of the data and identify any potential outliers.
-3.  **The “Box” (Box Plot)**: The box plot below the violin provides a
-    summary of the data. The line in the middle of the box is the
-    median, the box represents the interquartile range, and the whiskers
-    show the range of the data.
+3.  **The “Box” (Box Plot)**: The narrow box plot summarizes the data.
+    The line in the middle of the box is the median, the box represents
+    the interquartile range, and the whiskers extend to the most extreme
+    values within 1.5 × IQR of the box (points beyond are potential
+    outliers).
 
-From this plot, we can see that the treatment group appears to have
-higher scores than the control group. The distribution of the treatment
-group is shifted to the right.
+For independent rows, **Group comparisons** (`show_comparisons`) reports
+a Wilcoxon rank-sum test for two groups or a Kruskal–Wallis omnibus test
+for three or more. When **Fill Variable** is assigned, the test pools
+observations by that variable. With repeated subject IDs supplied, the
+module omits the independent-group test.
 
 ## Advanced Feature: Longitudinal Connections
 
@@ -68,23 +72,48 @@ patients at two different time points, you can connect the dots to see
 the individual change for each patient.
 
 To do this, you would need your data in a long format with a patient ID
-variable. You would then assign the ID variable to the `ID` box in the
-analysis window and turn on the `Show Longitudinal` option.
+variable. Assign the ID variable to **Longitudinal ID (Optional)**
+(`id_var`) and turn on **Longitudinal connections**
+(`show_longitudinal`):
 
-------------------------------------------------------------------------
+``` r
 
-\[Image of a raincloud plot with longitudinal connections, showing lines
-connecting the dots between two time points.\] \*\*\*
+# Synthetic measurements, one row per patient and visit.
+long_df <- data.frame(
+  patient = rep(paste0("P", 1:6), each = 3),
+  time = factor(rep(c("Baseline", "Week4", "Week12"), times = 6),
+                levels = c("Baseline", "Week4", "Week12"), ordered = TRUE),
+  score = c(20, 19, 17, 24, 22, 20, 16, 14, 15,
+            20, 17, 16, 22, 21, NA, 18, 16, 12)
+)
+
+advancedraincloud(
+  data = long_df,
+  y_var = "score",
+  x_var = "time",
+  id_var = "patient",
+  show_longitudinal = TRUE,
+  show_change_scores = TRUE,
+  baseline_group = "Baseline",
+  responder_threshold = -15
+)
+```
+
+With **Change analysis** enabled, each participant contributes the last
+available visit after baseline in factor order. In this example, the
+participant missing Week12 contributes Week4. The table note lists the
+visits used and their counts. If the intended endpoint is Week12 for
+everyone, filter to Baseline and Week12 before calculating change. The
+response threshold of −15% illustrates a decrease of at least 15%;
+choose a threshold justified for your outcome and study. Percent change
+is unavailable when the baseline is zero.
 
 ## Step 4: Reporting the Results
 
-When reporting the results of a raincloud plot, you should describe the
-visual findings and supplement them with the appropriate statistical
-test (e.g., a t-test or ANOVA).
-
-> A raincloud plot was used to visualize the distribution of scores in
-> the control and treatment groups. The plot revealed that the treatment
-> group had a higher median score and a distribution shifted towards
-> higher values compared to the control group. A two-sample t-test
-> confirmed that this difference was statistically significant (*t*(98)
-> = -5.4, *p* \< 0.001).
+Report the groups and counts, the distribution features you observed,
+and the method named in the test output. A rank-sum result concerns the
+ordering of observations. A location-shift interpretation requires
+similarly shaped distributions. For the longitudinal example, report the
+paired count, visit or visits used, and the definition and units of
+change. The clinical cutoff, reference range, and MCID overlays display
+values supplied by the analyst.

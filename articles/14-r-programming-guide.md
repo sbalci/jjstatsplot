@@ -28,32 +28,36 @@ library(dplyr)
 # Load example data
 data(mtcars)
 data(iris)
+
+# Grouping variables must be factors (mtcars stores them as numbers)
+mtcars$cyl <- factor(mtcars$cyl)
+mtcars$am <- factor(mtcars$am)
 ```
 
 ### Understanding jjstatsplot Function Structure
 
 #### Return Objects
 
-All jjstatsplot functions return jamovi results objects with: -
-`$plot` - The main ggplot2 object - `$plot2` - Secondary plot (when
-grouping variables are used) - Statistical results and metadata
+All jjstatsplot functions return jamovi results objects (`jmvcore`
+results groups) with: - `$plot` - The main plot, a jamovi `Image` result
+that renders when printed (it is not a ggplot2 object) - `$plot2` -
+Split plots (when `grvar` is used) - Other elements (tables, HTML
+summaries, notices) named in each function’s help page;
+[`jjpiestats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjpiestats.md)
+names its plots `plot1`, `plot2` and `plot4`
 
 #### Basic Pattern
 
 ``` r
 
-# General function signature
-result <- jj[function_name](
-  data = your_data,
-  dep = dependent_variable(s),
-  group = grouping_variable,
-  grvar = grouping_for_separate_plots,
-  # Additional options...
+# Inspect a result object after running an analysis.
+result <- jjbetweenstats(
+  data = iris,
+  dep = "Sepal.Length",
+  group = "Species",
+  resultssubtitle = TRUE
 )
-
-# Extract the plot
-plot <- result$plot
-print(plot)
+result$plot
 ```
 
 ### Function-by-Function Guide
@@ -278,35 +282,25 @@ str(corr_analysis, max.level = 2)
 
 #### Plot Modifications
 
+The plots returned by jjstatsplot are jamovi `Image` results, not
+ggplot2 objects, so ggplot2 layers cannot be added to them with `+`. Use
+the function’s own title/label/theme options, or call the underlying
+ggstatsplot function directly when you need full ggplot2 control:
+
 ``` r
 
-# Extract base plot and modify
-base_plot <- jjscatterstats(
+custom_plot <- ggstatsplot::ggscatterstats(
   data = mtcars,
-  dep = "mpg",
-  group = "hp",
-  grvar = NULL
-)$plot
+  x = mpg,
+  y = hp
+) +
+  labs(
+    title = "Fuel Efficiency vs Horsepower",
+    caption = "Data: mtcars dataset"
+  ) +
+  theme(plot.title = element_text(size = 16, face = "bold"))
 
-# Add custom modifications
-tryCatch({
-  custom_plot <- base_plot +
-    labs(
-      title = "Fuel Efficiency vs Horsepower",
-      subtitle = "Modified jjstatsplot output",
-      caption = "Data: mtcars dataset"
-    ) +
-    theme_minimal() +
-    theme(
-      plot.title = element_text(size = 16, face = "bold"),
-      plot.subtitle = element_text(size = 12)
-    )
-  
-  print(custom_plot)
-}, error = function(e) {
-  cat("Plot customization temporarily unavailable due to compatibility issues.\n")
-  print(base_plot)
-})
+print(custom_plot)
 ```
 
 ### Integration with R Markdown
@@ -477,8 +471,10 @@ large_data_plot <- function(data, dep, sample_size = 1000) {
 
 #### 4. Output Management
 
-- Extract plots with `result$plot`
-- Modify plots using standard ggplot2 syntax
+- Extract plots with `result$plot` (an Image result that prints the
+  plot)
+- For ggplot2-level modifications, use the underlying ggstatsplot
+  functions
 - Save plots with appropriate dimensions and resolution
 
 #### 5. Documentation
@@ -489,6 +485,6 @@ large_data_plot <- function(data, dep, sample_size = 1000) {
 
 This guide provides a foundation for using jjstatsplot functions
 programmatically in R. The functions offer a convenient way to create
-publication-ready statistical visualizations with minimal code while
-maintaining access to the underlying ggplot2 objects for further
+publication-ready statistical visualizations with minimal code while the
+underlying ggstatsplot functions remain available for further ggplot2
 customization.

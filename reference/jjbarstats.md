@@ -133,10 +133,11 @@ jjbarstats(
 
 - clinicalpreset:
 
-  Tailors the interpretation guide and the prevalence check to a common
-  clinical scenario. In the jamovi interface choosing a preset also
-  switches on the statistics subtitle (and, for risk factor analysis,
-  the proportion tests); the R function leaves those options as given.
+  Tailors the interpretation guide to a common clinical scenario. The
+  diagnostic preset flags a rare observed outcome category. In jamovi,
+  choosing a preset also switches on the statistics subtitle (and, for
+  risk factor analysis, the proportion tests); the R function leaves
+  those options as given.
 
 - showexplanations:
 
@@ -187,12 +188,12 @@ A results object containing:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # jjbarstats(
 #     data = jjbarstats_test,
 #     dep = "response",
 #     group = "treatment",
 #     resultssubtitle = TRUE
 # )
-# }
+} # }
 ```

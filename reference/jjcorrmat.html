@@ -13,7 +13,7 @@ adjustment."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,8 +27,7 @@ adjustment."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -41,22 +40,20 @@ adjustment."></head><body>
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -66,7 +63,7 @@ adjustment."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Correlation Matrix</h1>
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/R/jjcorrmat.h.R" class="external-link"><code>R/jjcorrmat.h.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/R/jjcorrmat.h.R" class="external-link"><code>R/jjcorrmat.h.R</code></a></small>
       <div class="d-none name"><code>jjcorrmat.Rd</code></div>
     </div>
 
@@ -235,7 +232,7 @@ is 450.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Load example data</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"mtcars"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
@@ -245,33 +242,6 @@ is 450.</p></dd>
 <span class="r-in"><span>  dep <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span>, <span class="st">"qsec"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  CORRELATION MATRIX</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a correlation matrix to compare continuous</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(33,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  163, 188, 0.21); border-left: 4px solid #0c5460; padding: 10px;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  margin: 5px 0; border-radius: 4px; color: inherit;'&gt;&lt;strong</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='color: inherit;'&gt; INFO: &lt;span style='color: inherit;'&gt;Computed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6 zero-order Pearson correlations of 4 variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Correlation Table                                                                                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Variable 1    Variable 2    N     Coefficient    Lower       Upper      p         p (adjusted)    Method                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           hp            32        -0.7762    -0.88527    -0.5861    &lt; .001          &lt; .001    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           wt            32        -0.8677    -0.93383    -0.7441    &lt; .001          &lt; .001    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           qsec          32         0.4187     0.08195     0.6696      .017            .034    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            wt            32         0.6587     0.40251     0.8193    &lt; .001          &lt; .001    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            qsec          32        -0.7082    -0.84760    -0.4774    &lt; .001          &lt; .001    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            qsec          32        -0.1747    -0.49335     0.1853      .339            .339    Pearson correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. &lt;b&gt;p (adjusted)&lt;/b&gt; applies the Holm correction across pairwise tests within each split panel (not across</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    panels). This is the p-value the plot uses to mark cells as non-significant at 0.05.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-plt img"><img src="jjcorrmat-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Partial Spearman correlation matrix with circle display</span></span></span>
 <span class="r-in"><span><span class="fu">jjcorrmat</span><span class="op">(</span></span></span>
@@ -285,39 +255,6 @@ is 450.</p></dd>
 <span class="r-in"><span>  k <span class="op">=</span> <span class="fl">3</span>,</span></span>
 <span class="r-in"><span>  title <span class="op">=</span> <span class="st">"Motor Trend Partial Correlations"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  CORRELATION MATRIX</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a correlation matrix to compare continuous</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(33,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  163, 188, 0.21); border-left: 4px solid #0c5460; padding: 10px;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  margin: 5px 0; border-radius: 4px; color: inherit;'&gt;&lt;strong</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='color: inherit;'&gt; INFO: &lt;span style='color: inherit;'&gt;Computed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  10 partial Spearman correlations of 5 variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Correlation Table                                                                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Variable 1    Variable 2    N     Coefficient    Lower      Upper       p         p (adjusted)    Method                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           hp            32       -0.46766    -0.7177    -0.11086      .011            .105    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           wt            32       -0.33424    -0.6312     0.04811      .076            .764    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           qsec          32       -0.02662    -0.3989     0.35322      .891           1.000    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           disp          32       -0.26574    -0.5837     0.12285      .164           1.000    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            wt            32        0.23041    -0.1597     0.55830      .229           1.000    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            qsec          32       -0.62962    -0.8132    -0.33197    &lt; .001            .003    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            disp          32        0.01653    -0.3620     0.39041      .932           1.000    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            qsec          32        0.58254     0.2641     0.78644    &lt; .001            .009    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            disp          32        0.56996     0.2465     0.77915      .001            .012    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    qsec          disp          32       -0.30377    -0.6103     0.08189      .109           1.000    Partial Spearman correlation   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. &lt;b&gt;p (adjusted)&lt;/b&gt; applies the Bonferroni correction across pairwise tests within each split panel (not across</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    panels). This is the p-value the plot uses to mark cells as non-significant at 0.05. Spearman confidence intervals use the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Fieller, Hartley &amp; Pearson (1957) approximation; zero-order p-values use the exact distribution when untied (n &lt;= 1290) and</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    exact permutation at tied |rho| = 1.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-plt img"><img src="jjcorrmat-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped 20 percent Winsorized robust correlation matrix</span></span></span>
 <span class="r-in"><span><span class="va">mtcars_g</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span></span>
@@ -329,55 +266,7 @@ is 450.</p></dd>
 <span class="r-in"><span>  typestatistics <span class="op">=</span> <span class="st">"robust"</span>,</span></span>
 <span class="r-in"><span>  siglevel <span class="op">=</span> <span class="fl">0.01</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  CORRELATION MATRIX</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  You have selected to use a correlation matrix to compare continuous</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='margin: 10px 0;'&gt;&lt;div style='background-color: rgba(255,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  202, 33, 0.23); border-left: 4px solid #ff9800; padding: 10px; margin:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5px 0; border-radius: 4px; color: inherit;'&gt;&lt;strong style='color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt; STRONG WARNING: &lt;span style='color: inherit;'&gt;Small sample</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  size in subgroup(s): 4 (n = 11), 6 (n = 7), 8 (n = 14). Correlations</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  with n &lt; 20 may be unreliable. Consider collecting more data or</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  interpreting subgroup results cautiously.&lt;div style='background-color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rgba(33, 163, 188, 0.21); border-left: 4px solid #0c5460; padding:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  10px; margin: 5px 0; border-radius: 4px; color: inherit;'&gt;&lt;strong</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='color: inherit;'&gt; INFO: &lt;span style='color: inherit;'&gt;Computed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  18 zero-order Winsorized Pearson correlations of 4 variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Correlation Table                                                                                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Variable 1    Variable 2    N     Coefficient    Lower       Upper      p       p (adjusted)    Method                            Group   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           hp            11       -0.58845    -0.96878     0.2305    .081            .404    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           wt            11       -0.83499    -0.97933    -0.1293    .006            .037    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           qsec          11       -0.19512    -0.76222     0.6312    .577           1.000    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            wt            11        0.37266    -0.57199     0.9309    .282            .941    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            qsec          11       -0.21579    -0.85425     0.6077    .537           1.000    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            qsec          11        0.41000    -0.28527     0.8858    .235            .941    Winsorized Pearson correlation    4       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           hp             7       -0.51680    -1.00000     0.9225    .270           1.000    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           wt             7       -0.72258    -1.00000     0.6741    .101            .507    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           qsec           7       -0.50027    -0.98970     0.8872    .287           1.000    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            wt             7        0.23566    -0.97853     0.9055    .625           1.000    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            qsec           7       -0.08120    -0.99788     0.7338    .867           1.000    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            qsec           7        0.89097    -0.35583     1.0000    .022            .132    Winsorized Pearson correlation    6       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           hp            14       -0.59190    -0.83196     0.1478    .035            .173    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           wt            14       -0.53741    -0.92531     0.4349    .058            .233    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mpg           qsec          14        0.11877    -0.73567     0.6254    .689           1.000    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            wt            14        0.15384    -0.62159     0.7891    .604           1.000    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hp            qsec          14       -0.71185    -0.95522     0.4384    .008            .048    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    wt            qsec          14        0.51958    -0.01873     0.8321    .068            .233    Winsorized Pearson correlation    8       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Random seed: 20250101</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. &lt;b&gt;p (adjusted)&lt;/b&gt; applies the Holm correction across pairwise tests within each split panel (not across panels). This is the</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    p-value the plot uses to mark cells as non-significant at 0.01. Winsorized Pearson (20% per tail) uses Wilcox's (2012) effective</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    degrees of freedom (df = h - 2, reduced by control variables when partial) and seeded percentile bootstrap confidence intervals (599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    resamples).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-plt img"><img src="jjcorrmat-3.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

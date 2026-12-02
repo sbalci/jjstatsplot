@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,7 +82,7 @@
       <h1>Advanced Distribution Visualization with Raincloud Plots</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/08-advancedraincloud.Rmd" class="external-link"><code>vignettes/08-advancedraincloud.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/08-advancedraincloud.Rmd" class="external-link"><code>vignettes/08-advancedraincloud.Rmd</code></a></small>
       <div class="d-none name"><code>08-advancedraincloud.Rmd</code></div>
     </div>
 
@@ -98,10 +95,8 @@ at a glance.</p>
 <div class="section level2">
 <h2 id="the-clinical-scenario">The Clinical Scenario<a class="anchor" aria-label="anchor" href="#the-clinical-scenario"></a>
 </h2>
-<p>A researcher is comparing the effectiveness of two different
-therapies. They have collected a “score” from patients in two groups: a
-control group and a treatment group. They want to answer the
-question:</p>
+<p>Use the bundled teaching data to compare the distribution of a score
+across two groups:</p>
 <blockquote>
 <p><strong>Is there a difference in the distribution of scores between
 the control and treatment groups?</strong></p>
@@ -121,7 +116,7 @@ Categorical vs Continuous -&gt; Advanced Raincloud Plot</strong>.</li>
 <li>Move <code>MeasurementA</code> to <strong>Y-Axis Variable
 (Continuous)</strong>.</li>
 <li>Move <code>Group</code> to <strong>X-Axis Variable
-(Grouping)</strong>.</li>
+(Groups)</strong>.</li>
 </ul>
 </li>
 </ol>
@@ -146,22 +141,28 @@ Categorical vs Continuous -&gt; Advanced Raincloud Plot</strong>.</li>
 <p>The raincloud plot has three components:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>The “Cloud” (Violin Plot)</strong>: The shaded area on the
-left shows the distribution of the data. The wider the cloud, the more
-data points there are at that score.</li>
+<strong>The “Cloud” (half-violin)</strong>: The shaded density shows
+the distribution of the data (by default on the left; see
+<strong>Raincloud Position</strong>, <code>rain_side</code>). Wider
+regions indicate higher estimated density. Use the individual dots and
+group counts to assess sample size.</li>
 <li>
-<strong>The “Rain” (Data Points)</strong>: The individual dots on
-the right are the actual data points for each patient. This helps you to
-see the spread of the data and identify any potential outliers.</li>
+<strong>The “Rain” (Data Points)</strong>: The individual jittered
+dots are the actual data points for each patient. This helps you to see
+the spread of the data and identify any potential outliers.</li>
 <li>
-<strong>The “Box” (Box Plot)</strong>: The box plot below the violin
-provides a summary of the data. The line in the middle of the box is the
-median, the box represents the interquartile range, and the whiskers
-show the range of the data.</li>
+<strong>The “Box” (Box Plot)</strong>: The narrow box plot
+summarizes the data. The line in the middle of the box is the median,
+the box represents the interquartile range, and the whiskers extend to
+the most extreme values within 1.5 × IQR of the box (points beyond are
+potential outliers).</li>
 </ol>
-<p>From this plot, we can see that the treatment group appears to have
-higher scores than the control group. The distribution of the treatment
-group is shifted to the right.</p>
+<p>For independent rows, <strong>Group comparisons</strong>
+(<code>show_comparisons</code>) reports a Wilcoxon rank-sum test for two
+groups or a Kruskal–Wallis omnibus test for three or more. When
+<strong>Fill Variable</strong> is assigned, the test pools observations
+by that variable. With repeated subject IDs supplied, the module omits
+the independent-group test.</p>
 </div>
 <div class="section level2">
 <h2 id="advanced-feature-longitudinal-connections">Advanced Feature: Longitudinal Connections<a class="anchor" aria-label="anchor" href="#advanced-feature-longitudinal-connections"></a>
@@ -171,27 +172,49 @@ paired or repeated-measures data. If you have data from the same
 patients at two different time points, you can connect the dots to see
 the individual change for each patient.</p>
 <p>To do this, you would need your data in a long format with a patient
-ID variable. You would then assign the ID variable to the
-<code>ID</code> box in the analysis window and turn on the
-<code>Show Longitudinal</code> option.</p>
-<hr>
-<p>[Image of a raincloud plot with longitudinal connections, showing
-lines connecting the dots between two time points.] ***</p>
+ID variable. Assign the ID variable to <strong>Longitudinal ID
+(Optional)</strong> (<code>id_var</code>) and turn on
+<strong>Longitudinal connections</strong>
+(<code>show_longitudinal</code>):</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Synthetic measurements, one row per patient and visit.</span></span>
+<span><span class="va">long_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  patient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Week4"</span>, <span class="st">"Week12"</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>,</span>
+<span>                levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Week4"</span>, <span class="st">"Week12"</span><span class="op">)</span>, ordered <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">19</span>, <span class="fl">17</span>, <span class="fl">24</span>, <span class="fl">22</span>, <span class="fl">20</span>, <span class="fl">16</span>, <span class="fl">14</span>, <span class="fl">15</span>,</span>
+<span>            <span class="fl">20</span>, <span class="fl">17</span>, <span class="fl">16</span>, <span class="fl">22</span>, <span class="fl">21</span>, <span class="cn">NA</span>, <span class="fl">18</span>, <span class="fl">16</span>, <span class="fl">12</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/advancedraincloud.html">advancedraincloud</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">long_df</span>,</span>
+<span>  y_var <span class="op">=</span> <span class="st">"score"</span>,</span>
+<span>  x_var <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>  id_var <span class="op">=</span> <span class="st">"patient"</span>,</span>
+<span>  show_longitudinal <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_change_scores <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  baseline_group <span class="op">=</span> <span class="st">"Baseline"</span>,</span>
+<span>  responder_threshold <span class="op">=</span> <span class="op">-</span><span class="fl">15</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>With <strong>Change analysis</strong> enabled, each participant
+contributes the last available visit after baseline in factor order. In
+this example, the participant missing Week12 contributes Week4. The
+table note lists the visits used and their counts. If the intended
+endpoint is Week12 for everyone, filter to Baseline and Week12 before
+calculating change. The response threshold of −15% illustrates a
+decrease of at least 15%; choose a threshold justified for your outcome
+and study. Percent change is unavailable when the baseline is zero.</p>
 </div>
 <div class="section level2">
 <h2 id="step-4-reporting-the-results">Step 4: Reporting the Results<a class="anchor" aria-label="anchor" href="#step-4-reporting-the-results"></a>
 </h2>
-<p>When reporting the results of a raincloud plot, you should describe
-the visual findings and supplement them with the appropriate statistical
-test (e.g., a t-test or ANOVA).</p>
-<blockquote>
-<p>A raincloud plot was used to visualize the distribution of scores in
-the control and treatment groups. The plot revealed that the treatment
-group had a higher median score and a distribution shifted towards
-higher values compared to the control group. A two-sample t-test
-confirmed that this difference was statistically significant
-(<em>t</em>(98) = -5.4, <em>p</em> &lt; 0.001).</p>
-</blockquote>
+<p>Report the groups and counts, the distribution features you observed,
+and the method named in the test output. A rank-sum result concerns the
+ordering of observations. A location-shift interpretation requires
+similarly shaped distributions. For the longitudinal example, report the
+paired count, visit or visits used, and the definition and units of
+change. The clinical cutoff, reference range, and MCID overlays display
+values supplied by the analyst.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

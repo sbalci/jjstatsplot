@@ -1,143 +1,456 @@
-# Line Charts for Clinical Time Series and Trend Analysis
+# Line Charts for Clinical Time Series and Trend Analysis (linechart)
+
+> **Note:**
+> [`linechart()`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)
+> is designed primarily for use within **jamovi’s GUI** (`JJStatsPlot`
+> -\> `Lines` -\> `Line Chart`). The R examples below reproduce every
+> option, statistical table, assumption check and jamovi Notice. The
+> example datasets `linechart_simple`, `linechart_grouped`,
+> `linechart_clinical` and `linechart_long` ship with jjstatsplot.
 
 > ### Changed in 1.0.52 - reference lines
 >
-> The reference line now has its own switch, `showRefline`. Previously a
+> The reference line has its own switch, `showRefline`. Previously a
 > value of `0` meant “no line”, which made the most common clinical
 > reference impossible to draw - zero is where change-from-baseline, a
 > difference and a log fold-change all sit. Set `showRefline = TRUE` and
-> put any value, including `0`, in `refline`.
->
-> Existing scripts that relied on `refline = <non-zero>` alone should
-> add `showRefline = TRUE`; all examples below have been updated.
+> put any value, including `0`, in `refline`. Scripts that relied on
+> `refline = <non-zero>` alone should add `showRefline = TRUE`.
 
-## Introduction to Line Charts in Clinical Research
+## Overview
 
-### What are Line Charts?
+Line charts connect data points with line segments, which makes them the
+natural display for **trends and changes over time** or over ordered
+categories. `linechart` creates time-series and longitudinal line charts
+for clinicopathological and clinical research, combining:
 
-Line charts are fundamental visualization tools that display data points
-connected by straight line segments, making them ideal for showing
-**trends and changes over time** or ordered categories. In clinical and
-pathological research, line charts are essential for:
-
-- **Longitudinal studies**: Tracking patient outcomes over time
-- **Treatment monitoring**: Visualizing response to interventions
-- **Biomarker evolution**: Following laboratory values or disease
-  markers
-- **Quality metrics**: Monitoring healthcare performance indicators
-- **Dose-response relationships**: Understanding therapeutic
-  relationships
-
-#### Key Advantages
-
-1.  **Trend Identification**: Easily spot increasing, decreasing, or
-    stable patterns
-2.  **Comparative Analysis**: Compare multiple groups or treatments
-    simultaneously  
-3.  **Time Series Visualization**: Perfect for longitudinal and
-    follow-up studies
-4.  **Statistical Integration**: Combine with trend lines, confidence
-    intervals, and correlations
-5.  **Clinical Communication**: Intuitive format for presenting to
-    clinicians and patients
+- **Observed trajectories** (`points`, `smooth` LOESS curves,
+  `confidence` 95% bands, and `showRefline` clinical thresholds -
+  including `refline = 0` for change-from-baseline or log fold-change).
+- **Trend and association statistics** (`trendline = TRUE`): Pearson *r*
+  with Fisher-*z* 95% confidence intervals, Spearman rank correlation
+  (disclosing exact vs asymptotic inference for ties and *N* \>= 1,290),
+  OLS regression slope and *R*-squared, copy-ready APA/SAMPL reporting
+  sentences, per-group stratified trends when `groupby` is set, and
+  one-way ANOVA (*F* with degrees of freedom) for categorical X-axis
+  visits.
+- **Assumption diagnostics and native jamovi Notices**: nested
+  polynomial partial *F*-test for linearity, Spearman $`|e|`$
+  constant-variance check, Shapiro-Wilk residual normality check (with
+  explicit *n* \> 5,000 guidance), and priority-ordered single-line
+  [`jmvcore::Notice`](https://rdrr.io/pkg/jmvcore/man/Analysis.html)
+  banners for missing/infinite exclusions, small sample sizes,
+  repeated-X independence cautions, and confidence-band model-fit
+  disclosure.
+- **Accessible styling**: jamovi global theme (`theme = "jamovi"`) and
+  palette integration, Okabe-Ito 8-colour colourblind-safe palette
+  (`colorPalette = "colorblind"`), Viridis, Tableau 10 (`"clinical"`),
+  and high-contrast `publication` styling.
 
 ### When to Use Line Charts
 
-#### Ideal Clinical Scenarios
-
-- **Laboratory Values Over Time**: Hemoglobin, tumor markers,
+- **Laboratory values over time**: haemoglobin, tumour markers,
   inflammatory indices
-- **Treatment Response Monitoring**: Blood pressure, pain scores,
+- **Treatment response monitoring**: blood pressure, pain scores,
   functional assessments
-- **Disease Progression**: Tumor size, cognitive decline, symptom
+- **Disease progression**: tumour size, cognitive decline, symptom
   severity
-- **Quality Improvement**: Infection rates, readmission rates, patient
+- **Quality improvement**: infection rates, readmission rates, patient
   satisfaction
-- **Dose-Response Studies**: Efficacy or toxicity versus drug
+- **Dose-response studies**: efficacy or toxicity versus drug
   concentration
 
-#### Data Requirements
+### Data Requirements
 
-- **X-axis**: Time points, visit numbers, or ordered categories
-- **Y-axis**: Continuous numeric outcomes (laboratory values, scores,
-  measurements)
-- **Optional Grouping**: Treatment arms, patient populations, hospital
-  units
-- **Minimum Data**: At least 3 time points for meaningful trend analysis
+- **X-axis (`xvar`)**: time points, visit numbers, or ordered
+  categories. A numeric variable (or text that holds only numbers) is
+  treated as continuous; an R `Date` or date-time column is also
+  continuous, and its slope is reported per day (per second for
+  date-time). Other text and factors are treated as **categories**;
+  factor levels that are all numbers are put in numeric order, and an
+  `ordered` factor keeps its order.
+- **Dates stored as text are categories.** A jamovi text column holding
+  dates is treated as categorical: the visits are drawn equally spaced
+  and compared by one-way ANOVA rather than as a trend. For a trend
+  analysis convert it to a numeric variable (for example days since
+  enrolment) or, in R, to a `Date`.
+- **Y-axis (`yvar`)**: a continuous numeric outcome (laboratory values,
+  scores, measurements).
+- **Optional grouping (`groupby`)**: treatment arms, patient
+  populations, hospital units.
+- **Minimum data**: `linechart` refuses to run with fewer than 3
+  complete observations and needs at least two distinct X values to draw
+  a line. At least 3 time points are needed for a meaningful trend; the
+  trend analysis warns below 5 data points and the confidence band below
+  10.
 
 ## Statistical Background
 
-### Trend Analysis Methods
+### Linear Trends
 
-#### Linear Trends
-
-Line charts can incorporate **linear regression** to identify overall
-trends:
+With `trendline = TRUE`, `linechart` fits a **linear regression** of the
+outcome on X:
 
 ``` math
 Y = \beta_0 + \beta_1 \times Time + \epsilon
 ```
 
-Where: - $`\beta_1`$ represents the rate of change per time unit -
-Positive $`\beta_1`$: improving/increasing trend - Negative $`\beta_1`$:
-declining/decreasing trend
+- $`\beta_1`$ is the rate of change per unit of X (per day for a `Date`
+  X)
+- Positive $`\beta_1`$: increasing trend; negative $`\beta_1`$:
+  decreasing trend
 
-#### Correlation Analysis
+### Correlation
 
-The relationship between time and outcome can be quantified using:
+The relationship between time and outcome is quantified by:
 
-- **Pearson correlation**: For linear relationships
-- **Spearman correlation**: For monotonic (rank-based) relationships
-- **R-squared**: Proportion of variance explained by time
+- **Pearson correlation**: for linear relationships
+- **Spearman correlation**: for monotonic (rank-based) relationships
+- **R-squared**: proportion of variance explained by X
 
-#### Confidence Intervals
+### Confidence Intervals
 
-Line charts can display **uncertainty** around trends: - **Standard
-error bands**: Show precision of the line - **Confidence intervals**:
-Typically 95% CI around the trend - **Prediction intervals**: Bounds for
-future observations
+`linechart` displays **95% confidence bands** (`confidence = TRUE`):
 
-### Clinical Interpretation Guidelines
+- with a continuous X and `smooth = FALSE`: the 95% CI of a fitted
+  linear regression (`lm`) line;
+- with `smooth = TRUE`: the 95% CI band of the LOESS smoother;
+- with several observations per categorical X value: a pointwise mean ±
+  95% *t* CI ribbon.
 
-#### Trend Magnitude
+Prediction intervals (bounds for future individual observations) are not
+drawn.
 
-| Change.per.Unit.Time | Clinical.Significance | Clinical.Action | Examples |
-|:---|:---|:---|:---|
-| \< 5% | Minimal | Monitor | Lab variation |
-| 5-15% | Small | Consider intervention | Modest improvement |
-| 15-30% | Moderate | Likely clinically meaningful | Notable response |
-| \> 30% | Large | Definite clinical impact | Major clinical change |
+> **Repeated measures caveat.** The correlation, slope and *p*-values in
+> the Correlation Analysis table treat every row as an independent
+> observation. When the same patients are measured at several visits,
+> those calculations ignore within-patient dependence and can give
+> misleading uncertainty. Use a longitudinal model for inference.
 
-Clinical Interpretation of Trend Magnitude {.table}
+### Interpretation Guidelines
 
-#### Correlation Strength
+Report the slope in outcome units per time unit with its uncertainty. A
+clinical interpretation depends on the chosen outcome, time horizon, and
+a prespecified change that matters to patients.
 
-| Correlation..r. | Strength    | Clinical.Utility   | R…Variance.Explained. |
-|:----------------|:------------|:-------------------|:----------------------|
-| 0.0 - 0.1       | Negligible  | No trend           | \< 1%                 |
-| 0.1 - 0.3       | Weak        | Minimal trend      | 1-9%                  |
-| 0.3 - 0.5       | Moderate    | Noticeable pattern | 9-25%                 |
-| 0.5 - 0.7       | Strong      | Clear trend        | 25-49%                |
-| 0.7 - 1.0       | Very Strong | Highly predictable | 49-100%               |
+| Absolute Pearson correlation | Strength    |
+|:-----------------------------|:------------|
+| \< 0.10                      | Negligible  |
+| 0.10–\<0.30                  | Weak        |
+| 0.30–\<0.50                  | Moderate    |
+| 0.50–\<0.70                  | Strong      |
+| 0.70–1.00                    | Very strong |
 
-Correlation Strength Interpretation {.table}
+Conventional (arbitrary) correlation-strength labels used by linechart;
+these bands are rules of thumb, not thresholds {.table}
 
-## Clinical Examples
+For a simple linear fit with an intercept, $`R^2=r^2`$. The displayed
+$`R^2`$ labels have their own cutoffs. Neither label establishes
+predictive performance on new data.
 
-### Example 1: Hemoglobin Monitoring During Cancer Treatment
+| R² (Variance Explained) | Label shown by linechart |
+|:------------------------|:-------------------------|
+| \< 10%                  | Very small               |
+| 10% - 25%               | Small                    |
+| 25% - 50%               | Medium                   |
+| \>= 50%                 | Large                    |
 
-This example demonstrates monitoring anemia treatment in cancer patients
-receiving erythropoietin (EPO) therapy.
+R-squared labels used by linechart (conventions, not clinical
+thresholds) {.table}
+
+## Getting Started with the Example Datasets
+
+### 1. Basic Time-Series Line Chart
 
 ``` r
 
-# Create realistic hemoglobin data
+data("linechart_simple", package = "jjstatsplot")
+head(linechart_simple)
+#> # A tibble: 6 × 3
+#>   time_point value temperature
+#>        <int> <dbl>       <dbl>
+#> 1          1  57.4        21.5
+#> 2          2  48.2        21.6
+#> 3          3  53.3        19.9
+#> 4          4  55.2        23.0
+#> 5          5  54.5        20.8
+#> 6          6  52.5        21.8
+
+res_basic <- linechart(
+  data = linechart_simple,
+  xvar = "time_point",
+  yvar = "value"
+)
+
+res_basic$summary$asDF
+#>                          statistic      value
+#> "n_obs"     Number of Observations        100
+#> "n_x"      Number of X-axis Points        100
+#> "n_groups"        Number of Groups          1
+#> "y_mean"                    Y Mean       75.4
+#> "y_median"                Y Median       76.2
+#> "y_sd"        Y Standard Deviation       15.3
+#> "y_range"                  Y Range 45.7 - 104
+```
+
+``` r
+
+print(res_basic$plot)
+```
+
+![Basic longitudinal line chart with default data
+points.](30-linechart-comprehensive_files/figure-html/basic-plot-1.png)
+
+Basic longitudinal line chart with default data points.
+
+### 2. Grouped Cohort with Trend Analysis and Stratified Per-Group Trends
+
+When `groupby` and `trendline = TRUE` are both specified, `linechart`
+plots per-group lines and dashed OLS overlays, reports the overall
+pooled correlation (explicitly flagged for Simpson’s-paradox risk and
+for treating repeated measurements as independent), and adds **per-group
+stratified trend rows** (`Group Trend: <group> (Pearson r)`) so
+clinicians can compare within-arm trajectories directly.
+
+``` r
+
+data("linechart_grouped", package = "jjstatsplot")
+
+res_grouped <- linechart(
+  data = linechart_grouped,
+  xvar = "time_point",
+  yvar = "lab_value",
+  groupby = "treatment",
+  confidence = TRUE,
+  trendline = TRUE,
+  colorPalette = "colorblind",
+  theme = "publication"
+)
+
+res_grouped$summary$asDF
+#>                             statistic                             value
+#> "n_obs"        Number of Observations                               146
+#> "n_x"         Number of X-axis Points                                50
+#> "n_groups"           Number of Groups                                 3
+#> "group_names"             Group Names Control, Treatment A, Treatment B
+#> "y_mean"                       Y Mean                              82.6
+#> "y_median"                   Y Median                              87.2
+#> "y_sd"           Y Standard Deviation                              25.3
+#> "y_range"                     Y Range                        14.5 - 130
+res_grouped$correlation$asDF[, c("measure", "value", "ci_lower", "ci_upper", "pvalue")]
+#>                                         measure      value   ci_lower
+#> "pearson"                   Pearson Correlation -0.3725785 -0.5044926
+#> "r2"                    R-squared (Effect Size)  0.1388148         NA
+#> "slope"                        Regression Slope -0.6521088         NA
+#> "copy"                       Copy-Ready Summary         NA         NA
+#> "spearman"    Spearman Correlation (Rank-based) -0.3071427         NA
+#> "group_1"      Group Trend: Control (Pearson r)  0.5790054  0.3557261
+#> "group_2"  Group Trend: Treatment A (Pearson r) -0.7870088 -0.8761608
+#> "group_3"  Group Trend: Treatment B (Pearson r) -0.9611032 -0.9778544
+#> "validity"                 Statistical Validity         NA         NA
+#>              ci_upper       pvalue
+#> "pearson"  -0.2236676 3.638374e-06
+#> "r2"               NA           NA
+#> "slope"            NA 3.638374e-06
+#> "copy"             NA           NA
+#> "spearman"         NA 1.626700e-04
+#> "group_1"   0.7397586 1.310036e-05
+#> "group_2"  -0.6457930 5.400312e-11
+#> "group_3"  -0.9321159 1.792788e-28
+#> "validity"         NA           NA
+```
+
+``` r
+
+print(res_grouped$plot)
+```
+
+![Grouped line chart with Okabe-Ito colourblind-safe palette, 95%
+confidence ribbons, and per-group linear trend
+overlays.](30-linechart-comprehensive_files/figure-html/grouped-plot-1.png)
+
+Grouped line chart with Okabe-Ito colourblind-safe palette, 95%
+confidence ribbons, and per-group linear trend overlays.
+
+### 3. Clinical Reference Thresholds (Including Zero)
+
+`showRefline` decouples enabling the reference line from its numeric
+value, allowing clinical thresholds at `0` (such as zero change from
+baseline) as well as upper/lower limits of normal:
+
+``` r
+
+data("linechart_clinical", package = "jjstatsplot")
+
+res_ref <- linechart(
+  data = linechart_clinical,
+  xvar = "week",
+  yvar = "tumor_marker",
+  groupby = "disease_stage",
+  showRefline = TRUE,
+  refline = 100,
+  reflineLabel = "Illustrative marker reference",
+  xlabel = "Follow-up Week",
+  ylabel = "Serum Tumor Marker (U/mL)",
+  title = "Tumor Marker Trajectory by Disease Stage",
+  theme = "minimal"
+)
+
+print(res_ref$plot)
+```
+
+![](30-linechart-comprehensive_files/figure-html/clinical-refline-1.png)
+
+Common clinical references:
+
+- **Laboratory normal ranges**: haemoglobin, liver enzymes, kidney
+  function
+- **Blood pressure**: a prespecified value appropriate for the setting
+  and measurement protocol
+- **Pain score thresholds**: \<=3/10 for adequate pain control
+- **Quality metrics**: infection rates, readmission benchmarks
+
+### 4. Categorical Visits (One-Way ANOVA) and LOESS Smoothing
+
+When `xvar` is a factor (for example ordered clinic visits), `linechart`
+preserves factor ordering (reordering numeric-label factors numerically
+while keeping `ordered` class), connects single-group levels cleanly,
+and reports a one-way ANOVA *F*-statistic with degrees of freedom when
+`trendline = TRUE`.
+
+``` r
+
+set.seed(2026)
+visit_df <- data.frame(
+  visit = factor(
+    rep(c("Baseline", "Month 3", "Month 6", "Month 12"), each = 12),
+    levels = c("Baseline", "Month 3", "Month 6", "Month 12"),
+    ordered = TRUE
+  ),
+  score = c(
+    rnorm(12, 42, 6),
+    rnorm(12, 50, 6),
+    rnorm(12, 58, 6),
+    rnorm(12, 64, 6)
+  )
+)
+
+res_cat <- linechart(
+  data = visit_df,
+  xvar = "visit",
+  yvar = "score",
+  trendline = TRUE
+)
+
+res_cat$correlation$asDF[, c("measure", "value", "pvalue", "interpretation")]
+#>                                 measure    value       pvalue
+#> "anova"    ANOVA F-statistic (df 3, 44) 53.35758 1.050721e-14
+#> "validity"         Statistical Validity       NA           NA
+#>                                                                                                                                                                                                                                                                                                                                                             interpretation
+#> "anova"                                                                                                                                                                                                                           Significant differences between groups were detected (p < 0.05). Post-hoc testing is recommended to identify specific group differences.
+#> "validity" IMPORTANT LIMITATION: these statistics assume independent observations and pool across any groups. For longitudinal data with repeated measures or grouped cohorts they may overstate significance or mask within-group patterns (Simpson's paradox). Consider patient-level summaries, group-specific models, or mixed-effects models in specialised software.
+```
+
+For nonlinear continuous trajectories, enable `smooth = TRUE` (with
+optional `confidence = TRUE` so the shaded ribbon matches the LOESS
+curve):
+
+``` r
+
+data("linechart_long", package = "jjstatsplot")
+
+res_smooth <- linechart(
+  data = linechart_long,
+  xvar = "day",
+  yvar = "seasonal_value",
+  points = FALSE,
+  smooth = TRUE,
+  confidence = TRUE,
+  colorPalette = "viridis",
+  theme = "classic"
+)
+
+print(res_smooth$plot)
+```
+
+![](30-linechart-comprehensive_files/figure-html/smooth-loess-1.png)
+
+**Linear trend or smoothed line?**
+
+- **Linear trend (`trendline = TRUE`)**: constant rate of change,
+  dose-response relationships
+- **Smoothed line (`smooth = TRUE`)**: complex patterns, seasonal
+  effects, non-linear responses
+
+**Reading the confidence band:**
+
+- It shows the precision of the fitted line or group means; it is wider
+  with smaller groups.
+- Overlap of two 95% CIs is *not* a test - CIs can overlap while the
+  difference is significant, so do not read overlap as “no difference”.
+
+### 5. Data Quality Notices and Assumption Diagnostics
+
+`linechart` surfaces actionable single-line
+[`jmvcore::Notice`](https://rdrr.io/pkg/jmvcore/man/Analysis.html)
+banners in priority order (`STRONG_WARNING` and `WARNING` at the top;
+`INFO` at the bottom):
+
+``` r
+
+d_warn <- data.frame(
+  time = c(1, 2, 5, 10, NA, 12),
+  biomarker = c(10, 14, 20, 32, 18, Inf)
+)
+
+res_warn <- linechart(
+  data = d_warn,
+  xvar = "time",
+  yvar = "biomarker",
+  trendline = TRUE,
+  confidence = TRUE
+)
+
+notices <- Filter(function(item) inherits(item, "Notice"), res_warn$items)
+data.frame(
+  name = names(notices),
+  content = vapply(notices, function(x) as.character(x$content), character(1)),
+  row.names = NULL
+)
+#>                 name
+#> 1   smallSampleTrend
+#> 2      smallSampleCI
+#> 3    excludedMissing
+#> 4  excludedNonFinite
+#> 5   unequalIntervals
+#> 6 confidenceBandInfo
+#>                                                                                                                                                                                                                                                                             content
+#> 1                                                                                                                                                                                          Less than 5 data points available for trend analysis (n = 4). Results may be unreliable.
+#> 2                                                                                                                                                                                         Small sample size (< 10 observations; n = 4) may produce unreliable confidence intervals.
+#> 3                                                                                                                                                                                                           1 row(s) were excluded because of missing values; 4 rows were analyzed.
+#> 4                                                                                        1 row(s) held infinite values (Inf or -Inf) and were excluded; 4 rows were analyzed. Infinite values are usually a division by zero or a log of zero upstream - check the source variable.
+#> 5                                                                                                                                                                                       Unequal time intervals detected. Trend interpretation should account for irregular spacing.
+#> 6 The shaded band is the 95% confidence interval of a straight-line (linear regression) fit, while the plotted line connects the observed values. The band therefore describes a linear trend, not the line you see; enable Smooth line if you want the band and the line to match.
+```
+
+## Clinical Examples (Simulated Data)
+
+The three cohorts below are simulated, so the numbers you see are
+illustrations, not findings. Each patient is measured at several visits,
+so the pooled correlation and *p*-values in these examples carry the
+repeated-measures caveat above.
+
+### Example 1: Haemoglobin Monitoring During Cancer Treatment
+
+Monitoring anaemia treatment in cancer patients receiving erythropoietin
+(EPO) therapy.
+
+``` r
+
 set.seed(123)
 n_patients <- 90
-n_visits <- 6
 visit_weeks <- c(0, 2, 4, 8, 12, 16)
 
-# Generate patient data
 hemoglobin_data <- expand.grid(
   patient_id = paste0("P", sprintf("%03d", 1:n_patients)),
   visit_week = visit_weeks
@@ -154,44 +467,18 @@ hemoglobin_data <- expand.grid(
   ) %>%
   arrange(patient_id, visit_week)
 
-# Generate hemoglobin trajectories
-hemoglobin_data$hemoglobin_g_dl <- NA
+# Treatment-specific trajectories
+slope <- c(Control = -0.03, EPO_Low = 0.08, EPO_High = 0.12)
+noise <- c(Control = 0.3, EPO_Low = 0.25, EPO_High = 0.2)
+hemoglobin_data$hemoglobin_g_dl <- with(
+  hemoglobin_data,
+  baseline_hgb + slope[treatment_group] * visit_week +
+    rnorm(nrow(hemoglobin_data), 0, noise[treatment_group])
+)
 
-for (i in 1:nrow(hemoglobin_data)) {
-  week <- hemoglobin_data$visit_week[i]
-  treatment <- hemoglobin_data$treatment_group[i]
-  baseline <- hemoglobin_data$baseline_hgb[i]
+# Keep values in a realistic range
+hemoglobin_data$hemoglobin_g_dl <- round(pmax(6, pmin(16, hemoglobin_data$hemoglobin_g_dl)), 1)
 
-  # Treatment-specific trends
-  if (treatment == "Control") {
-    trend <- -0.03 * week + rnorm(1, 0, 0.3)
-  } else if (treatment == "EPO_Low") {
-    trend <- 0.08 * week + rnorm(1, 0, 0.25)
-  } else {
-    trend <- 0.12 * week + rnorm(1, 0, 0.2)
-  }
-
-  hemoglobin_data$hemoglobin_g_dl[i] <- baseline + trend
-}
-
-# Ensure realistic ranges
-hemoglobin_data$hemoglobin_g_dl <- pmax(6, pmin(16, hemoglobin_data$hemoglobin_g_dl))
-hemoglobin_data$hemoglobin_g_dl <- round(hemoglobin_data$hemoglobin_g_dl, 1)
-
-# Display data structure
-str(hemoglobin_data)
-#> 'data.frame':    540 obs. of  5 variables:
-#>  $ patient_id     : chr  "P001" "P001" "P001" "P001" ...
-#>  $ visit_week     : num  0 2 4 8 12 16 0 2 4 8 ...
-#>  $ treatment_group: chr  "EPO_Low" "EPO_Low" "EPO_Low" "EPO_Low" ...
-#>  $ baseline_hgb   : num  8.15 8.15 8.15 8.15 8.15 ...
-#>  $ hemoglobin_g_dl: num  8.4 7.9 8.7 9.3 8.8 9.6 8.9 8.5 8.4 8.3 ...
-#>  - attr(*, "out.attrs")=List of 2
-#>   ..$ dim     : Named int [1:2] 90 6
-#>   .. ..- attr(*, "names")= chr [1:2] "patient_id" "visit_week"
-#>   ..$ dimnames:List of 2
-#>   .. ..$ patient_id: chr [1:90] "patient_id=P001" "patient_id=P002" "patient_id=P003" "patient_id=P004" ...
-#>   .. ..$ visit_week: chr [1:6] "visit_week= 0" "visit_week= 2" "visit_week= 4" "visit_week= 8" ...
 head(hemoglobin_data, 12)
 #>    patient_id visit_week treatment_group baseline_hgb hemoglobin_g_dl
 #> 1        P001          0         EPO_Low     8.152270             8.4
@@ -208,14 +495,10 @@ head(hemoglobin_data, 12)
 #> 12       P002         16         Control     9.016538             8.1
 ```
 
-#### Running Line Chart Analysis
+In jamovi: `JJStatsPlot` -\> `Lines` -\> `Line Chart`. In R:
 
 ``` r
 
-# In jamovi, you would select:
-# Analyses → JJStatsPlot → Line Chart
-
-# Programmatically (if running in R):
 hemoglobin_result <- linechart(
   data = hemoglobin_data,
   xvar = "visit_week",
@@ -226,41 +509,63 @@ hemoglobin_result <- linechart(
   points = TRUE,
   showRefline = TRUE,
   refline = 12,
-  reflineLabel = "Normal Lower Limit",
+  reflineLabel = "Illustrative hemoglobin reference",
   xlabel = "Weeks Since Treatment Start",
   ylabel = "Hemoglobin (g/dL)",
   title = "Hemoglobin Response to EPO Treatment",
   colorPalette = "clinical"
 )
+
+hemoglobin_result$correlation$asDF[, c("measure", "value", "ci_lower", "ci_upper", "pvalue")]
+#>                                      measure       value   ci_lower   ci_upper
+#> "pearson"                Pearson Correlation  0.28936711  0.2101198 0.36483680
+#> "r2"                 R-squared (Effect Size)  0.08373332         NA         NA
+#> "slope"                     Regression Slope  0.06247368         NA         NA
+#> "copy"                    Copy-Ready Summary          NA         NA         NA
+#> "spearman" Spearman Correlation (Rank-based)  0.27527330         NA         NA
+#> "group_1"   Group Trend: Control (Pearson r) -0.09352260 -0.2415125 0.05871866
+#> "group_2"  Group Trend: EPO_High (Pearson r)  0.48801220  0.3634583 0.59542606
+#> "group_3"   Group Trend: EPO_Low (Pearson r)  0.43036611  0.3114052 0.53604629
+#> "validity"              Statistical Validity          NA         NA         NA
+#>                  pvalue
+#> "pearson"  7.085841e-12
+#> "r2"                 NA
+#> "slope"    7.085841e-12
+#> "copy"               NA
+#> "spearman" 7.610757e-11
+#> "group_1"  2.279001e-01
+#> "group_2"  1.948836e-11
+#> "group_3"  1.322279e-10
+#> "validity"           NA
+print(hemoglobin_result$plot)
 ```
 
-#### Expected Clinical Results
+![](30-linechart-comprehensive_files/figure-html/hemoglobin-analysis-1.png)
 
-1.  **Visual Patterns**:
-    - Control group: Slight decline or stable low values
-    - EPO Low dose: Gradual improvement over time
-    - EPO High dose: Steeper improvement, reaching normal range
-2.  **Statistical Analysis**:
-    - Strong positive correlation for EPO groups (r \> 0.7)
-    - Weak negative correlation for control group
-    - Significant trend p-values for treatment groups
-3.  **Clinical Interpretation**:
-    - EPO therapy effectively treats cancer-related anemia
-    - Higher doses provide faster hemoglobin recovery
-    - Reference line helps identify patients reaching normal range
+**Interpretation:**
+
+1.  **Visual patterns**: the control group declines slightly or stays
+    low; EPO low dose improves gradually; EPO high dose rises more
+    steeply, crossing the illustrative reference line.
+2.  **Statistics** (simulated data; your values will differ): positive
+    per-group slopes for the EPO groups, a small negative slope for
+    control. Pooled correlation and *p*-values assume independent rows.
+3.  **Clinical reading**: in this simulated example the EPO groups rise
+    faster than control; a real claim that EPO *causes* recovery needs a
+    randomised design and a longitudinal model, not a line chart. The
+    reference line helps identify where group means cross the specified
+    reference.
 
 ### Example 2: Blood Pressure Response to Interventions
 
-This example shows hypertension management comparing lifestyle
-interventions, medications, and combined therapy.
+Hypertension management comparing lifestyle interventions, medication,
+and combined therapy.
 
 ``` r
 
-# Create blood pressure monitoring data
 set.seed(456)
 n_subjects <- 75
-n_months <- 8
-months <- 0:(n_months - 1)
+months <- 0:7
 
 bp_data <- expand.grid(
   subject_id = paste0("BP", sprintf("%03d", 1:n_subjects)),
@@ -278,50 +583,31 @@ bp_data <- expand.grid(
   ) %>%
   arrange(subject_id, month)
 
-# Generate systolic BP trajectories
-bp_data$systolic_bp <- NA
+# Intervention-specific reductions
+bp_data <- bp_data %>%
+  mutate(
+    reduction = case_when(
+      intervention == "Lifestyle" ~ 2 * sqrt(month) + rnorm(n(), 0, 2),
+      intervention == "Medication" ~ ifelse(month <= 3, 8 * (month / 3), 8 + 2 * ((month - 3) / 5)) + rnorm(n(), 0, 3),
+      TRUE ~ ifelse(month <= 2, 6 * (month / 2), 6 + 8 * ((month - 2) / 6)) + rnorm(n(), 0, 2)
+    ),
+    systolic_bp = round(pmax(90, pmin(200, baseline_sbp - reduction)))
+  )
 
-for (i in 1:nrow(bp_data)) {
-  month <- bp_data$month[i]
-  intervention <- bp_data$intervention[i]
-  baseline <- bp_data$baseline_sbp[i]
-
-  # Intervention-specific effects
-  if (intervention == "Lifestyle") {
-    reduction <- 2 * sqrt(month) + rnorm(1, 0, 2)
-  } else if (intervention == "Medication") {
-    reduction <- ifelse(month <= 3, 8 * (month / 3), 8 + 2 * ((month - 3) / 5)) + rnorm(1, 0, 3)
-  } else {
-    reduction <- ifelse(month <= 2, 6 * (month / 2), 6 + 8 * ((month - 2) / 6)) + rnorm(1, 0, 2)
-  }
-
-  bp_data$systolic_bp[i] <- baseline - reduction
-}
-
-# Ensure realistic ranges
-bp_data$systolic_bp <- pmax(90, pmin(200, bp_data$systolic_bp))
-bp_data$systolic_bp <- round(bp_data$systolic_bp)
-
-# Display summary
-cat("Blood Pressure Study Summary:\n")
-#> Blood Pressure Study Summary:
-cat("Subjects:", length(unique(bp_data$subject_id)), "\n")
-#> Subjects: 75
-cat("Interventions:", paste(unique(bp_data$intervention), collapse = ", "), "\n")
-#> Interventions: Medication, Combined, Lifestyle
-cat(
-  "Baseline SBP range:", min(bp_data[bp_data$month == 0, "systolic_bp"]), "-",
-  max(bp_data[bp_data$month == 0, "systolic_bp"]), "mmHg\n"
-)
-#> Baseline SBP range: 113 - 192 mmHg
-cat(
-  "Final SBP range:", min(bp_data[bp_data$month == max(bp_data$month), "systolic_bp"]), "-",
-  max(bp_data[bp_data$month == max(bp_data$month), "systolic_bp"]), "mmHg\n"
-)
-#> Final SBP range: 101 - 187 mmHg
+bp_data %>%
+  filter(month %in% range(month)) %>%
+  group_by(intervention, month) %>%
+  summarise(mean_sbp = round(mean(systolic_bp), 1), .groups = "drop")
+#> # A tibble: 6 × 3
+#>   intervention month mean_sbp
+#>   <chr>        <int>    <dbl>
+#> 1 Combined         0     162.
+#> 2 Combined         7     149.
+#> 3 Lifestyle        0     155.
+#> 4 Lifestyle        7     150.
+#> 5 Medication       0     156.
+#> 6 Medication       7     146.
 ```
-
-#### Blood Pressure Analysis Setup
 
 ``` r
 
@@ -334,34 +620,34 @@ bp_result <- linechart(
   trendline = TRUE,
   showRefline = TRUE,
   refline = 140,
-  reflineLabel = "Hypertension Threshold",
+  reflineLabel = "Illustrative blood pressure reference",
   xlabel = "Months Since Intervention Start",
   ylabel = "Systolic Blood Pressure (mmHg)",
   title = "Blood Pressure Response to Different Interventions",
   colorPalette = "colorblind",
   theme = "publication"
 )
+
+print(bp_result$plot)
 ```
 
-#### Expected Clinical Findings
+![](30-linechart-comprehensive_files/figure-html/bp-analysis-1.png)
 
-1.  **Intervention Comparisons**:
-    - **Lifestyle**: Gradual, sustained reduction
-    - **Medication**: Rapid initial improvement, then plateau
-    - **Combined**: Best overall reduction combining both benefits
-2.  **Clinical Milestones**:
-    - Time to reach target BP (\<140 mmHg)
-    - Magnitude of reduction from baseline
-    - Sustainability of improvements
+**What to look for:**
+
+1.  **Intervention comparisons**: lifestyle - gradual, sustained
+    reduction; medication - rapid initial improvement, then plateau;
+    combined - the largest overall reduction in this simulation.
+2.  **Clinical milestones**: time to reach target BP (\<140 mmHg),
+    magnitude of reduction from baseline, sustainability of
+    improvements.
 
 ### Example 3: Biomarker Response to Immunotherapy
 
-This example tracks inflammatory biomarkers (IL-6, TNF-α) during cancer
-immunotherapy to assess treatment response.
+Tracking an inflammatory biomarker (IL-6) during cancer immunotherapy.
 
 ``` r
 
-# Create biomarker immunotherapy data
 set.seed(789)
 n_patients <- 45
 visit_days <- c(0, 21, 42, 84, 126, 168)
@@ -382,55 +668,38 @@ biomarker_data <- expand.grid(
   ) %>%
   arrange(patient_id, visit_day)
 
-# Generate IL-6 trajectories
-biomarker_data$il6_pg_ml <- NA
+# Response-specific patterns
+biomarker_data <- biomarker_data %>%
+  mutate(
+    factor = case_when(
+      response_type == "Responder" ~ exp(-0.003 * visit_day) * (1 + rnorm(n(), 0, 0.2)),
+      response_type == "Non_Responder" ~ 1 + 0.1 * sin(visit_day / 50) * (1 + rnorm(n(), 0, 0.3)),
+      TRUE ~ 1 + 0.002 * visit_day * (1 + rnorm(n(), 0, 0.4))
+    ),
+    il6_pg_ml = round(pmax(0.1, pmin(100, baseline_il6 * factor)), 2)
+  )
 
-for (i in 1:nrow(biomarker_data)) {
-  day <- biomarker_data$visit_day[i]
-  response <- biomarker_data$response_type[i]
-  baseline <- biomarker_data$baseline_il6[i]
-
-  # Response-specific patterns
-  if (response == "Responder") {
-    factor <- exp(-0.003 * day) * (1 + rnorm(1, 0, 0.2))
-  } else if (response == "Non_Responder") {
-    factor <- 1 + 0.1 * sin(day / 50) * (1 + rnorm(1, 0, 0.3))
-  } else {
-    factor <- 1 + 0.002 * day * (1 + rnorm(1, 0, 0.4))
-  }
-
-  biomarker_data$il6_pg_ml[i] <- baseline * factor
-}
-
-# Ensure positive values
-biomarker_data$il6_pg_ml <- pmax(0.1, pmin(100, biomarker_data$il6_pg_ml))
-biomarker_data$il6_pg_ml <- round(biomarker_data$il6_pg_ml, 2)
-
-# Calculate summary by response type
-response_summary <- biomarker_data %>%
+# Mean IL-6 and percent change from day 0 to day 168 by response type
+biomarker_data %>%
   filter(visit_day %in% c(0, 168)) %>%
   select(patient_id, response_type, visit_day, il6_pg_ml) %>%
   tidyr::pivot_wider(names_from = visit_day, values_from = il6_pg_ml, names_prefix = "day_") %>%
-  mutate(percent_change = round(100 * (day_168 - day_0) / day_0, 1)) %>%
+  mutate(percent_change = 100 * (day_168 - day_0) / day_0) %>%
   group_by(response_type) %>%
   summarise(
     n = n(),
-    mean_baseline = round(mean(day_0, na.rm = TRUE), 1),
-    mean_final = round(mean(day_168, na.rm = TRUE), 1),
-    mean_change = round(mean(percent_change, na.rm = TRUE), 1),
+    mean_baseline = round(mean(day_0), 1),
+    mean_final = round(mean(day_168), 1),
+    mean_change = round(mean(percent_change), 1),
     .groups = "drop"
   )
-
-print(response_summary)
 #> # A tibble: 3 × 5
 #>   response_type     n mean_baseline mean_final mean_change
 #>   <chr>         <int>         <dbl>      <dbl>       <dbl>
-#> 1 Non_Responder    18           9.4        9.2        -2.3
-#> 2 Progressive       5           8         10.8        37.2
+#> 1 Non_Responder    18           9.4        9.2        -2  
+#> 2 Progressive       5           8         10.2        31.7
 #> 3 Responder        22           9.6        7.4       -29
 ```
-
-#### Biomarker Analysis
 
 ``` r
 
@@ -440,110 +709,27 @@ biomarker_result <- linechart(
   yvar = "il6_pg_ml",
   groupby = "response_type",
   confidence = TRUE,
-  smooth = TRUE, # Use smoothed lines for biomarker data
+  smooth = TRUE, # smoothed lines for biomarker data
   xlabel = "Days Since Treatment Start",
   ylabel = "IL-6 (pg/mL)",
   title = "IL-6 Response Patterns During Immunotherapy",
   colorPalette = "viridis"
 )
+
+print(biomarker_result$plot)
 ```
 
-#### Clinical Biomarker Interpretation
+![](30-linechart-comprehensive_files/figure-html/biomarker-analysis-1.png)
 
-1.  **Response Patterns**:
-    - **Responders**: Progressive decline in inflammatory markers
-    - **Non-responders**: Stable levels with minimal change  
-    - **Progressive disease**: Increasing inflammatory activity
-2.  **Predictive Value**:
-    - Early biomarker changes may predict long-term response
-    - Useful for treatment modification decisions
-    - Complement to imaging and clinical assessments
-
-## Advanced Line Chart Features
-
-### Confidence Intervals and Uncertainty
-
-#### Standard Error vs. Confidence Intervals
-
-``` r
-
-# Line chart with confidence intervals
-result <- linechart(
-  data = clinical_data,
-  xvar = "time_point",
-  yvar = "biomarker_level",
-  groupby = "treatment",
-  confidence = TRUE, # Shows 95% CI around lines
-  smooth = FALSE, # Linear vs. smoothed confidence bands
-  theme = "publication"
-)
-```
-
-**Clinical Applications**: - **Uncertainty quantification**: Show
-precision of measurements - **Group comparisons**: Overlapping CI
-suggests similar trends - **Sample size effects**: Wider CI with smaller
-groups - **Statistical significance**: Non-overlapping CI indicates
-differences
-
-### Reference Lines and Clinical Thresholds
-
-#### Normal Ranges and Target Values
-
-``` r
-
-# Add clinical reference lines
-result <- linechart(
-  data = lab_data,
-  xvar = "visit_week",
-  yvar = "hemoglobin_g_dl",
-  showRefline = TRUE,
-  refline = 12, # Normal hemoglobin threshold
-  reflineLabel = "Normal Range", # Clear clinical labeling
-  title = "Hemoglobin Monitoring with Clinical Targets"
-)
-```
-
-**Common Clinical References**: - **Laboratory normal ranges**:
-Hemoglobin, liver enzymes, kidney function - **Blood pressure targets**:
-\<140/90 mmHg for hypertension - **Pain score thresholds**: \<=3/10 for
-adequate pain control - **Quality metrics**: Infection rates,
-readmission benchmarks
-
-### Statistical Trend Analysis
-
-#### Linear vs. Non-linear Trends
-
-``` r
-
-# Compare linear and smoothed trends
-linear_result <- linechart(
-  data = longitudinal_data,
-  xvar = "time",
-  yvar = "outcome",
-  trendline = TRUE, # Linear regression line
-  smooth = FALSE # Straight line connections
-)
-
-smooth_result <- linechart(
-  data = longitudinal_data,
-  xvar = "time",
-  yvar = "outcome",
-  smooth = TRUE, # LOESS smoothing
-  confidence = TRUE # Smoothed confidence bands
-)
-```
-
-**When to Use Each**: - **Linear trends**: Constant rate of change,
-dose-response relationships - **Smoothed trends**: Complex patterns,
-seasonal effects, non-linear responses
+**Response patterns** in this simulation: responders show a progressive
+decline in the inflammatory marker, non-responders stable levels with
+minimal change, and progressive disease increasing inflammatory
+activity. Early biomarker changes may predict long-term response and can
+complement imaging and clinical assessments.
 
 ## Clinical Applications by Specialty
 
-### Oncology Applications
-
-#### Treatment Response Monitoring
-
-| Clinical.Scenario | X.axis.Variable | Y.axis.Variable | Grouping.Variable |
+| Clinical Scenario | X-axis Variable | Y-axis Variable | Grouping Variable |
 |:---|:---|:---|:---|
 | Tumor marker trends | Months since diagnosis | PSA, CA-125, CEA levels | Tumor stage/grade |
 | Chemotherapy response | Treatment cycles | Tumor size (RECIST) | Treatment regimen |
@@ -553,18 +739,7 @@ seasonal effects, non-linear responses
 
 Oncology Line Chart Applications {.table}
 
-#### Key Clinical Insights
-
-- **Early response prediction**: Biomarker changes predict long-term
-  outcomes
-- **Treatment optimization**: Adjust therapy based on trends
-- **Quality of life**: Balance efficacy with patient-reported outcomes
-
-### Cardiology Applications
-
-#### Cardiovascular Risk Management
-
-| Clinical.Scenario | Outcome.Measures | Clinical.Targets | Typical.Timeline |
+| Clinical Scenario | Outcome Measures | Clinical Targets | Typical Timeline |
 |:---|:---|:---|:---|
 | Blood pressure management | SBP/DBP (mmHg) | \<140/90 mmHg | Months to years |
 | Lipid control monitoring | LDL cholesterol (mg/dL) | \<70 mg/dL (high risk) | 3-6 month intervals |
@@ -574,11 +749,7 @@ Oncology Line Chart Applications {.table}
 
 Cardiology Monitoring Applications {.table}
 
-### Critical Care Applications
-
-#### ICU Monitoring and Outcomes
-
-| Monitoring.Domain | Key.Variables | Time.Resolution | Clinical.Goals |
+| Monitoring Domain | Key Variables | Time Resolution | Clinical Goals |
 |:---|:---|:---|:---|
 | Hemodynamic stability | MAP, cardiac output | Hours to days | Hemodynamic optimization |
 | Respiratory function | P/F ratio, PEEP levels | Hourly to daily | Weaning from ventilator |
@@ -588,201 +759,123 @@ Cardiology Monitoring Applications {.table}
 
 Critical Care Line Chart Applications {.table}
 
-## Best Practices for Clinical Line Charts
+## Best Practices
 
-### Data Preparation Guidelines
+### Missing Data
 
-#### 1. Time Variable Standardization
-
-``` r
-
-# Standardize time points for multi-site studies
-clinical_data <- clinical_data %>%
-  mutate(
-    # Convert visit dates to study days
-    study_day = as.numeric(visit_date - enrollment_date),
-
-    # Group irregular visits into windows
-    visit_window = case_when(
-      study_day <= 7 ~ "Week 1",
-      study_day <= 28 ~ "Month 1",
-      study_day <= 84 ~ "Month 3",
-      study_day <= 168 ~ "Month 6",
-      TRUE ~ "Later"
-    ),
-
-    # Handle missing values appropriately
-    outcome_clean = ifelse(is.na(lab_value), NA, lab_value)
-  )
-```
-
-#### 2. Missing Data Strategies
+`linechart` drops rows with a missing or infinite X, Y or group value
+and says how many in a Notice (section 5). Before plotting, look at who
+is missing - for example by comparing outcomes across dropout patterns:
 
 ``` r
 
-# Handle missing data patterns
+# Synthetic scheduled visits. NA marks a missing outcome at a scheduled visit.
+clinical_data <- data.frame(
+  patient_id = rep(1:6, each = 4),
+  study_day = rep(c(0, 28, 84, 168), times = 6),
+  primary_outcome = c(14, 13, 12, 12, 10, NA, 9, 8, 17, 15, NA, NA,
+                      18, 16, 13, 12, 11, NA, 11, 9, 15, 14, 12, NA)
+)
+
 missing_analysis <- clinical_data %>%
-  group_by(patient_id) %>%
-  summarise(
-    n_visits = n(),
-    n_missing = sum(is.na(primary_outcome)),
-    last_visit = max(study_day, na.rm = TRUE),
-    dropout_pattern = case_when(
-      n_missing == 0 ~ "Complete",
-      n_missing < n_visits / 2 ~ "Sporadic missing",
-      last_visit < 168 ~ "Early dropout",
-      TRUE ~ "Late dropout"
-    )
+  dplyr::group_by(patient_id) %>%
+  dplyr::summarise(
+    pattern = dplyr::case_when(
+      all(is.na(primary_outcome)) ~ "No recorded outcomes",
+      all(!is.na(primary_outcome)) ~ "Complete",
+      is.na(primary_outcome[which.max(study_day)]) ~ "Final visit missing",
+      TRUE ~ "Earlier visit missing"
+    ),
+    .groups = "drop"
   )
 
-# Visualize missing patterns
 missing_plot <- linechart(
-  data = clinical_data,
+  data = dplyr::left_join(clinical_data, missing_analysis, by = "patient_id"),
   xvar = "study_day",
   yvar = "primary_outcome",
-  groupby = "dropout_pattern",
-  title = "Outcome by Missing Data Pattern"
+  groupby = "pattern",
+  title = "Recorded Outcomes by Visit Availability"
 )
 ```
 
-#### 3. Outlier Management
+### Colour, Theme and Labels
 
 ``` r
 
-# Identify and handle outliers
-clinical_data <- clinical_data %>%
-  group_by(visit_week) %>%
-  mutate(
-    # Calculate z-scores within time points
-    z_score = abs(scale(lab_value)[, 1]),
-
-    # Flag extreme outliers
-    outlier_flag = z_score > 3,
-
-    # Winsorize extreme values
-    lab_value_winsorized = case_when(
-      z_score > 3 ~ quantile(lab_value, 0.95, na.rm = TRUE),
-      z_score < -3 ~ quantile(lab_value, 0.05, na.rm = TRUE),
-      TRUE ~ lab_value
-    )
-  ) %>%
-  ungroup()
-```
-
-### Visualization Design Principles
-
-#### 1. Color and Theme Selection
-
-``` r
-
-# Clinical publication-ready themes
 publication_chart <- linechart(
-  data = clinical_data,
-  xvar = "time_point",
-  yvar = "biomarker",
-  groupby = "treatment",
-  colorPalette = "colorblind", # Accessible to colorblind readers
-  theme = "publication", # Clean, professional appearance
-  xlabel = "Time (weeks)",
-  ylabel = "Biomarker Level (units)",
-  title = "Treatment Response Over Time"
-)
-
-# Specialty-specific color schemes
-cardiology_chart <- linechart(
-  data = bp_data,
-  colorPalette = "clinical", # Red/blue for medical contexts
-  showRefline = TRUE,
-  refline = 140,
-  reflineLabel = "Hypertension Threshold"
-)
-```
-
-#### 2. Axis and Label Optimization
-
-``` r
-
-# Optimize for clinical communication
-optimized_chart <- linechart(
-  data = clinical_data,
-  xvar = "visit_month",
+  data = hemoglobin_data,
+  xvar = "visit_week",
   yvar = "hemoglobin_g_dl",
-
-  # Clear, clinical labels
-  xlabel = "Months Since Treatment Initiation",
+  groupby = "treatment_group",
+  colorPalette = "colorblind", # accessible to colourblind readers
+  theme = "publication",       # clean, high-contrast appearance
+  xlabel = "Weeks Since Treatment Initiation", # clear labels with units
   ylabel = "Hemoglobin (g/dL)",
-  title = "Hemoglobin Response to Iron Supplementation",
-
-  # Reference lines for clinical context
-  showRefline = TRUE,
+  title = "Hemoglobin Response Over Time",
+  showRefline = TRUE,          # clinical context
   refline = 12,
-  reflineLabel = "Normal Lower Limit (Women)",
-
-  # Appropriate size for presentations
-  width = 800,
-  height = 600
+  reflineLabel = "Illustrative reference",
+  width = 800,                 # 300-1200 px
+  height = 600                 # 300-1000 px
 )
 ```
 
-### Statistical Reporting Standards
+### Statistical Reporting
 
-#### 1. Correlation and Trend Reporting
+With `trendline = TRUE` the correlation table gives Pearson *r* with its
+95% CI and *p*-value, *R*-squared, the regression slope with its
+*p*-value, and a Copy-Ready Summary sentence. A typical report:
+
+    "Hemoglobin levels showed a significant positive correlation with time
+    (r = 0.78, 95% CI: 0.65-0.87, p < 0.001), with an average increase
+    of 0.45 g/dL per month."
+
+When the same patients contribute several visits, say that these
+statistics treat the observations as independent.
+
+For groups, report the per-group slopes from the `Group Trend` rows:
+
+    "Pain scores decreased in both treatment groups over 12 weeks (experimental
+    slope = -0.8 points/week; control slope = -0.3 points/week)."
+
+Two separate significant slopes do **not** show that the slopes differ:
+that needs a test of the group x time interaction in a longitudinal
+(e.g. mixed-effects) model, which `linechart` does not fit.
+
+## Troubleshooting
+
+### Irregular Time Points
+
+**Problem**: clinical visits don’t occur at regular intervals
+(`linechart` flags this with an “Unequal time intervals” Notice).
+
+**Option 1 - use actual visit times** as a numeric X (days since
+enrolment), with smoothing over the irregular intervals:
 
 ``` r
 
-# Extract statistical results for reporting
-trend_analysis <- linechart(
-  data = longitudinal_data,
-  xvar = "time",
-  yvar = "outcome",
-  trendline = TRUE
+start <- as.Date("2026-01-01")
+visit_data <- data.frame(
+  enrollment_date = start,
+  visit_date = start + c(1, 4, 7, 30, 32, 35, 80, 88, 92, 165, 170, 178),
+  lab_result = c(14, 12, 13, 13, 12, 10, 10, 11, 9, 8, 9, 7)
 )
+visit_data <- visit_data %>%
+  mutate(actual_visit_day = as.numeric(visit_date - enrollment_date))
 
-# Report format for publications:
-# "Hemoglobin levels showed a significant positive correlation with time
-# (r = 0.78, 95% CI: 0.65-0.87, p < 0.001), with an average increase
-# of 0.45 g/dL per month (95% CI: 0.32-0.58)."
-```
-
-#### 2. Group Comparison Reporting
-
-``` r
-
-# Compare trends between groups
-group_analysis <- linechart(
-  data = treatment_data,
-  xvar = "weeks",
-  yvar = "pain_score",
-  groupby = "treatment_arm",
-  trendline = TRUE
-)
-
-# Report format:
-# "Pain scores decreased significantly in both treatment groups over 12 weeks.
-# The experimental group showed a steeper decline (slope = -0.8 points/week,
-# r = -0.85, p < 0.001) compared to control (slope = -0.3 points/week,
-# r = -0.62, p = 0.003)."
-```
-
-## Troubleshooting Common Issues
-
-### 1. Irregular Time Points
-
-**Problem**: Clinical visits don’t occur at regular intervals
-
-**Solutions**:
-
-``` r
-
-# Option 1: Use actual visit times
 irregular_chart <- linechart(
   data = visit_data,
-  xvar = "actual_visit_day", # Use actual times
+  xvar = "actual_visit_day",
   yvar = "lab_result",
-  smooth = TRUE # Smooth over irregular intervals
+  smooth = TRUE
 )
+```
 
-# Option 2: Standardize to visit windows
+**Option 2 - standardise to visit windows.** Text categories are ordered
+alphabetically, so give the windows an explicit level order:
+
+``` r
+
 standardized_data <- visit_data %>%
   mutate(
     visit_period = case_when(
@@ -790,7 +883,9 @@ standardized_data <- visit_data %>%
       actual_visit_day <= 35 ~ "Month 1",
       actual_visit_day <= 95 ~ "Month 3",
       TRUE ~ "Month 6"
-    )
+    ),
+    visit_period = factor(visit_period,
+      levels = c("Baseline", "Month 1", "Month 3", "Month 6"), ordered = TRUE)
   )
 
 window_chart <- linechart(
@@ -800,232 +895,200 @@ window_chart <- linechart(
 )
 ```
 
-### 2. Highly Variable Data
+### Dates Read as Categories
 
-**Problem**: Large fluctuations obscure underlying trends
+**Problem**: visits are equally spaced on the plot, and the correlation
+table shows an ANOVA row instead of a trend. The X column holds dates as
+text, which `linechart` treats as categories. Convert it to a numeric
+time (as in Option 1 above) or, in R, to a `Date`; a `Date` X gives a
+slope per day.
 
-**Solutions**:
+### Highly Variable Data
+
+**Problem**: large fluctuations obscure underlying trends.
 
 ``` r
 
-# Use smoothed lines for noisy data
+set.seed(311)
+noisy_data <- data.frame(
+  time = 1:25,
+  variable_outcome = 10 + 0.3 * (1:25) + rnorm(25, sd = 2)
+)
+
+# Smoothed line with its uncertainty, individual points hidden
 smooth_chart <- linechart(
   data = noisy_data,
   xvar = "time",
   yvar = "variable_outcome",
-  smooth = TRUE, # LOESS smoothing
-  confidence = TRUE, # Show uncertainty
-  points = FALSE # Hide individual points
+  smooth = TRUE,
+  confidence = TRUE,
+  points = FALSE
 )
 
-# Alternative: Moving averages
-smoothed_data <- noisy_data %>%
-  arrange(patient_id, time_point) %>%
-  group_by(patient_id) %>%
-  mutate(
-    moving_avg = zoo::rollmean(outcome, k = 3, fill = NA, align = "center")
+# For repeated visits, per-patient moving averages are descriptive.
+smoothed_data <- clinical_data %>%
+  dplyr::arrange(patient_id, study_day) %>%
+  dplyr::group_by(patient_id) %>%
+  dplyr::mutate(
+    moving_avg = (dplyr::lag(primary_outcome) + primary_outcome +
+                  dplyr::lead(primary_outcome)) / 3
   ) %>%
-  ungroup()
+  dplyr::ungroup()
 ```
 
-### 3. Multiple Y-Variables
+### Multiple Y Variables
 
-**Problem**: Want to show multiple related outcomes
-
-**Solutions**:
+**Problem**: you want to show several related outcomes. `linechart`
+takes one `yvar`. If you stack measurements from the same people, use
+the combined chart descriptively and account for within-person
+dependence in the analysis.
 
 ``` r
 
-# Option 1: Standardize to z-scores
-standardized_data <- clinical_data %>%
-  mutate(
+# Option 1: use bp_data from the grouped blood pressure example above.
+# Add a synthetic second outcome for this illustration.
+set.seed(312)
+two_outcomes <- dplyr::mutate(
+  bp_data, diastolic_bp = round(0.55 * systolic_bp + rnorm(dplyr::n(), sd = 3))
+)
+# Standardize and stack the two outcomes for descriptive comparison.
+standardized_data <- two_outcomes %>%
+  dplyr::mutate(
     sbp_z = as.numeric(scale(systolic_bp)),
     dbp_z = as.numeric(scale(diastolic_bp))
   ) %>%
-  tidyr::pivot_longer(
-    cols = c(sbp_z, dbp_z),
-    names_to = "bp_type",
-    values_to = "z_score"
-  )
+  tidyr::pivot_longer(cols = c(sbp_z, dbp_z), names_to = "bp_type", values_to = "z_score")
 
 multi_outcome_chart <- linechart(
   data = standardized_data,
-  xvar = "visit_month",
+  xvar = "month",
   yvar = "z_score",
   groupby = "bp_type",
   ylabel = "Standardized Blood Pressure (Z-score)"
 )
 
-# Option 2: Separate charts with same scale
-sbp_chart <- linechart(data = bp_data, xvar = "month", yvar = "systolic_bp")
-dbp_chart <- linechart(data = bp_data, xvar = "month", yvar = "diastolic_bp")
+# Option 2: separate charts
+sbp_chart <- linechart(data = two_outcomes, xvar = "month", yvar = "systolic_bp")
+dbp_chart <- linechart(data = two_outcomes, xvar = "month", yvar = "diastolic_bp")
 ```
 
-### 4. Small Sample Sizes
+### Small Sample Sizes
 
-**Problem**: Few patients or time points
-
-**Solutions**:
+**Problem**: few patients or time points. `linechart` warns when the
+trend analysis has fewer than 5 points, the confidence band fewer than
+10, or a group fewer than 3.
 
 ``` r
 
-# Emphasize individual trajectories
+pilot_data <- data.frame(
+  patient_id = rep(c("A", "B"), each = 4),
+  time = rep(c(0, 1, 3, 6), times = 2),
+  outcome = c(15, 14, 13, 13, 12, 11, 10, 8)
+)
+
+# Emphasize the data points without a confidence band.
 small_sample_chart <- linechart(
   data = pilot_data,
   xvar = "time",
   yvar = "outcome",
-  points = TRUE, # Show all data points
-  confidence = FALSE, # Don't show CI with small n
-  smooth = FALSE, # Use straight lines
-  title = "Individual Patient Trajectories (n=8)"
+  points = TRUE,
+  confidence = FALSE,
+  smooth = FALSE,
+  title = "Eight Measurements from Two Patients"
 )
 
-# Consider spaghetti plots for individual patients
+# Spaghetti plot: each patient as a separate line
 individual_chart <- linechart(
   data = pilot_data,
   xvar = "time",
   yvar = "outcome",
-  groupby = "patient_id", # Each patient as separate line
+  groupby = "patient_id",
   theme = "minimal"
 )
 ```
 
-## Publication and Presentation Guidelines
+### Lines Join Means, Not Patients
 
-### Journal Submission Standards
+When several observations share an X value (and `smooth = FALSE`), the
+line joins the mean at each X and the points show the individual values,
+so the line is not an individual trajectory. Use
+`groupby = "patient_id"` (above) to draw individual trajectories.
 
-#### Figure Preparation Checklist
+## Publication and Presentation
 
-``` r
+### Essential Figure Elements
 
-# Publication-ready line chart
-publication_figure <- linechart(
-  data = study_data,
-  xvar = "time_weeks",
-  yvar = "primary_endpoint",
-  groupby = "treatment_arm",
-
-  # Professional appearance
-  theme = "publication",
-  colorPalette = "colorblind",
-
-  # Appropriate sizing
-  width = 800, # Suitable for 2-column format
-  height = 600,
-
-  # Clear labeling
-  xlabel = "Time (weeks)",
-  ylabel = "Primary Endpoint (units)",
-  title = "", # Usually caption provides title
-
-  # Statistical elements
-  confidence = TRUE,
-  trendline = TRUE
-)
-```
-
-#### Essential Figure Elements
-
-1.  **Clear axes labels** with units
+1.  **Clear axis labels** with units
 2.  **Legible font sizes** (minimum 10pt)
-3.  **Colorblind-friendly palettes**
-4.  **Statistical information** (p-values, confidence intervals)
+3.  **Colourblind-friendly palettes** (`colorPalette = "colorblind"`)
+4.  **Statistical information** (*p*-values, confidence intervals)
 5.  **Sample sizes** for each group and time point
 6.  **Reference lines** for clinical thresholds
 
-#### Caption Writing Guidelines
+For a journal figure, `theme = "publication"`,
+`colorPalette = "colorblind"`, an empty `title` (the caption carries it)
+and `confidence = TRUE` are a good start; for projection, increase
+`width`/`height` and use a clear reference line.
 
-    Figure 1. Treatment response over time by intervention group. 
-    Line chart showing mean (±95% CI) primary endpoint values over 
-    24 weeks of follow-up. Control group (n=45, blue), Intervention 
-    group (n=43, red). Dotted horizontal line indicates clinical 
-    significance threshold (threshold value). P-values from linear 
-    mixed-effects models comparing slopes between groups.
+### Caption Template
 
-### Presentation Best Practices
+    Figure 1. Treatment response over time by intervention group.
+    Lines join the mean primary endpoint value at each visit over 24 weeks of
+    follow-up; the shaded band is the 95% CI. Control group (n=45, blue),
+    Intervention group (n=43, red). Dotted horizontal line indicates clinical
+    significance threshold (threshold value). [If slopes are compared,
+    name the model used, e.g. a linear mixed-effects model fitted
+    outside linechart.]
 
-#### 1. Audience-Specific Design
+State which band is shown: with a continuous time axis it is the 95% CI
+of the fitted linear (or LOESS) line, with categorical visits the
+pointwise 95% CI of the mean.
 
-``` r
+### Interactive Elements
 
-# For clinical audiences
-clinical_presentation <- linechart(
-  data = clinical_data,
-  colorPalette = "clinical",
-  theme = "classic",
+`linechart` produces static plots; hover information, group toggles,
+time-range selection and toggled overlays need a separate interactive
+tool (e.g. plotly).
 
-  # Larger fonts for projection
-  width = 1000,
-  height = 700,
+## Options and Results Reference
 
-  # Clear reference lines
-  showRefline = TRUE,
-  refline = clinical_threshold,
-  reflineLabel = "Clinical Target"
-)
+### Options
 
-# For research conferences
-research_presentation <- linechart(
-  data = research_data,
-  theme = "publication",
-  confidence = TRUE, # Show statistical rigor
-  trendline = TRUE,
-  colorPalette = "viridis" # Professional color scheme
-)
-```
+| Option | Type | Default | Description |
+|:---|:---|:---|:---|
+| `data` | `Data` | — | Input data frame |
+| `xvar` | `Variable` | `NULL` | X-axis variable (numeric time/sequence, `Date`, or ordered factor) |
+| `yvar` | `Variable` | `NULL` | Y-axis continuous numeric outcome |
+| `groupby` | `Variable` | `NULL` | Optional grouping factor for multiple series and stratified trends |
+| `points` | `Bool` | `TRUE` | Display individual data points |
+| `smooth` | `Bool` | `FALSE` | Apply LOESS smoothing to series |
+| `confidence` | `Bool` | `FALSE` | Display 95% confidence ribbon (LOESS when `smooth = TRUE`; linear fit for a continuous X; pointwise mean ± *t* CI for repeated categorical X) |
+| `trendline` | `Bool` | `FALSE` | Add linear regression trend overlay, correlation/stratified trend table, and assumption checks |
+| `showRefline` | `Bool` | `FALSE` | Enable horizontal clinical reference line |
+| `refline` | `Number` | `0` | Reference line value (drawn when `showRefline = TRUE`, including `0`) |
+| `reflineLabel` | `String` | `"Reference"` | Annotation label for the reference line |
+| `colorPalette` | `List` | `"default"` | `"default"` (honors jamovi palette), `"colorblind"` (Okabe-Ito), `"viridis"`, `"clinical"` (Tableau 10) |
+| `theme` | `List` | `"jamovi"` | `"jamovi"` (active jamovi theme), `"minimal"`, `"classic"`, `"publication"` |
+| `xlabel`, `ylabel`, `title` | `String` | `""` | Custom axis labels and chart title |
+| `width`, `height` | `Integer` | `800`, `600` | Plot width (300–1200 px) and height (300–1000 px) |
 
-#### 2. Interactive Elements
+### Results
 
-For presentations where interaction is possible:
+| Result ID | Type | Visibility | Description |
+|:---|:---|:---|:---|
+| `todo` | `Html` | Empty state only | Onboarding Quick Start Guide when `xvar` or `yvar` is unset |
+| `naturalSummary` | `Html` | `(xvar && yvar)` | Plain-language summary of dataset, groups, Y range, and trend |
+| `summary` | `Table` | `(xvar && yvar)` | Observation count, unique X count, group counts/names, Y mean, median, SD, and range |
+| `correlation` | `Table` | `(xvar && yvar && trendline)` | Pearson *r* (95% CI, *p*), *R*-squared, slope, Copy-Ready Summary, Spearman *r*, per-group stratified trends, ANOVA *F* (categorical X), and Statistical Validity caveat |
+| `assumptions` | `Html` | `(xvar && yvar && trendline)` | Linearity (polynomial partial *F*-test), residual normality (Shapiro-Wilk with *n* \<= 5,000 guard), homoscedasticity (Spearman $`|e|`$), and clinical interpretation guidelines |
+| `plot` | `Image` | `(xvar && yvar)` | Line chart re-rendered from the dataset (`requiresData: true`) |
 
-- **Hover information**: Display exact values and sample sizes
-- **Group toggle**: Allow showing/hiding specific treatment groups
-- **Time range selection**: Focus on specific periods of interest
-- **Statistical overlay**: Toggle trend lines and confidence intervals
+## Summary
 
-## Conclusion
-
-Line charts are powerful tools for clinical research visualization that
-enable:
-
-### Key Clinical Applications
-
-- **Longitudinal Analysis**: Track patient outcomes over time
-- **Treatment Monitoring**: Assess intervention effectiveness  
-- **Biomarker Evolution**: Follow disease progression markers
-- **Quality Improvement**: Monitor healthcare performance metrics
-- **Comparative Research**: Compare treatments or populations
-
-### Statistical Capabilities
-
-- **Trend Analysis**: Linear and non-linear pattern detection
-- **Correlation Assessment**: Quantify time-outcome relationships
-- **Confidence Intervals**: Display uncertainty and precision
-- **Group Comparisons**: Statistical comparison of trends
-
-### Best Practices Summary
-
-1.  **Design for audience**: Clinical vs. research presentations
-2.  **Include clinical context**: Reference lines and thresholds  
-3.  **Handle missing data**: Transparent reporting of dropout patterns
-4.  **Statistical rigor**: Report correlations, confidence intervals,
-    and p-values
-5.  **Professional appearance**: Publication-ready formatting
-
-### Future Directions
-
-- **Real-time monitoring**: Integration with electronic health records
-- **Predictive modeling**: Combine trends with machine learning
-- **Patient-specific trajectories**: Personalized medicine applications
-- **Multi-outcome visualization**: Simultaneous monitoring of related
-  endpoints
-
-The `linechart` function in ClinicoPath provides researchers and
-clinicians with a comprehensive tool for creating publication-quality
-visualizations that effectively communicate temporal patterns and
-treatment effects in clinical data.
-
-------------------------------------------------------------------------
-
-*For more information about ClinicoPath visualization tools and clinical
-data analysis, visit the package documentation and tutorials.*
+`linechart` supports longitudinal analysis, treatment monitoring,
+biomarker evolution, quality improvement and comparative research.
+Design for your audience, include clinical context with reference lines,
+report how missing data were handled, report correlations with
+confidence intervals and *p*-values, and remember that its trend
+statistics treat repeated measurements as independent and that a formal
+comparison of slopes needs a longitudinal model.

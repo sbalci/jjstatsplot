@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,8 +21,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -35,22 +34,20 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -60,9 +57,64 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.7" id="jjstatsplot-117-2026-11-30">jjstatsplot 1.1.7 (2026-11-30)<a class="anchor" aria-label="anchor" href="#jjstatsplot-117-2026-11-30"></a></h2>
+<p>Pre-release review of the 19 analyses for the jamovi library. These notes describe changes that can affect a saved analysis when it is rerun.</p>
+<div class="section level3">
+<h3 id="results-that-were-wrong-and-are-now-corrected-1-1-7">Results that were wrong and are now corrected<a class="anchor" aria-label="anchor" href="#results-that-were-wrong-and-are-now-corrected-1-1-7"></a></h3>
+<ul><li><p><strong><code>jjbarstats</code> (paired McNemar):</strong> with differently labelled variables (for example <code>No/Yes</code> before and <code>Positive/Negative</code> after), the two variables were paired by level position, and the test could be wrong (chi-squared = 2, p = 0.157 where the correct McNemar test gives chi-squared = 4, p = 0.046). Paired data now have to carry the same categories in both variables. Otherwise the analysis stops with an explicit message, as <code>jjpiestats</code> already did.</p></li>
+<li><p><strong><code>jjbarstats</code>, <code>jjpiestats</code> (expected proportions):</strong> valid probabilities are normalized before testing and matched in factor-level order. The notice names the probabilities used for each category. Pie Charts rescale accepted roundoff and keep prescribed categories in one-way split goodness-of-fit tests even when a panel has no observations in a category. In two-way split charts, a panel that lacks a prescribed outcome category keeps its contingency analysis and identifies the omitted within-group custom proportion tests. Bar Charts accepts finite, positive relative weights and reports when it uses equal probabilities for invalid input.</p></li>
+<li><p><strong><code>statsplot2</code>:</strong> when a Subject ID was supplied and repeated under the default Independent design, the ID was ignored and paired data were analysed with an independent Welch test, reported as successful. This combination now stops and tells you to choose the Repeated design.</p></li>
+<li><p><strong><code>advancedraincloud</code> (change from baseline):</strong> each subject contributes their last available visit after baseline in factor order. The output lists the visits used and their counts. Order the levels chronologically before analysis. If all subjects should contribute the same planned endpoint, restrict the data to baseline and that visit.</p></li>
+<li><p><strong><code>jjbetweenstats</code> (Bayesian, 3 or more groups):</strong> the plot showed no Bayes-factor subtitle at all, in single and split-by plots, while the summary pointed to it. The subtitle is now built directly from <code><a href="https://rdrr.io/pkg/BayesFactor/man/anovaBF.html" class="external-link">BayesFactor::anovaBF</a></code>. The Methods text now says the reported credible interval is equal-tailed (ETI), not HDI.</p></li>
+<li><p><strong><code>jjwithinstats</code> (constant paired differences):</strong> when every subject changed by exactly the same amount, the robust test printed t = -Inf, and the nonparametric effect size printed r = +1.00 although every value increased (an upstream <code>effectsize</code> sign error). The main plot omits the subtitle for all test types. For two measurements, the notice points to the Wilcoxon signed-rank p-value when it is reported in Paired Changes.</p></li>
+<li><p><strong><code>jjdotchart</code> (2 groups):</strong> the one-sample test on two group summaries printed t(1) with Hedges’ g = 0.00 [0.00, 0.00]; the small-sample correction is exactly zero at df = 1. It now stands down with the reason. When the rank-biserial r is 1.00, its confidence interval no longer excludes the estimate.</p></li>
+<li><p><strong><code>jjarcdiagram</code>:</strong> hub ties were detected with an absolute tolerance, so with small weights (for example dissociation constants in molar) every node was reported as a tied “most connected hub” with strength 0. Ties are now relative to the data scale, and the network interpretation and copy-ready summary show small strengths with significant digits.</p></li>
+<li><p><strong><code>jjcorrmat</code> (robust partial correlations):</strong> the bootstrap interval now uses the same variables as the point estimate after Winsorization. A selected variable that becomes constant no longer suppresses intervals for otherwise estimable correlations. Bayesian results now mark perfectly or nearly collinear pairs as unavailable. The guide labels selected variables and possible pairs separately from the computed correlations.</p></li>
+<li><p><strong><code>advancedraincloud</code> (change analysis):</strong> subject identifiers that share names with internal fields no longer alter pair matching. Response percentages exclude exact zero baselines and retain small nonzero baselines in the denominator. The numeric change summary keeps full precision.</p></li>
+<li><p><strong><code>jjwithinstats</code>, <code>jjdotchart</code> (small units):</strong> valid numerical differences on small measurement scales can produce paired tests or benchmark intervals. The zero-variation checks no longer classify such data as constant merely because of their units.</p></li>
+<li><p><strong><code>jjwithinstats</code> (companion plots):</strong> the optional ggpubr companion uses the main analysis’s complete cases. Paired plots can connect individuals across two to four visits, and line plots show the visit means for those complete cases.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="clearer-or-more-accurate-reporting-1-1-7">Clearer or more accurate reporting<a class="anchor" aria-label="anchor" href="#clearer-or-more-accurate-reporting-1-1-7"></a></h3>
+<ul><li>
+<strong><code>jjbarstats</code> (diagnostic preset):</strong> the rare-category notice identifies the observed level and its count or frequency weight. Disease prevalence requires a defined reference standard and an appropriate sample.</li>
+<li>
+<strong><code>jjbetweenstats</code>, <code>jjdotplotstats</code>:</strong> verdict sentences print p to 3 decimals when p &gt;= 0.01, so p = 0.0548 no longer reads “p = 0.05, not significant”. The ggpubr companion panels in <code>jjbetweenstats</code> and <code>jjwithinstats</code> write <code>p &lt; 0.001</code>, like the rest of the module. The note on the normal-approximation Wilcoxon p-value now says it can differ several-fold from the exact test in small or completely separated samples.</li>
+<li>
+<strong><code>jjhistostats</code>:</strong> guidance now explains the symmetry condition for a Wilcoxon signed-rank location interpretation and distinguishes descriptive medians from the quantities tested or estimated.</li>
+<li>
+<strong><code>jjpiestats</code>:</strong> choosing “Nonparametric” or “Robust” runs the same contingency test as “Parametric” (there is no rank-based or robust test for counts). A notice now says which test was run.</li>
+<li>
+<strong><code>jjscatterstats</code>, <code>jjcorrmat</code>:</strong> Spearman p-values for untied data are described accurately: R’s AS 89 algorithm is exact for n &lt; 10 and an Edgeworth-series approximation for 10 &lt;= n &lt; 1290. The earlier text called them exact up to n = 1290. Scatter Plot now identifies exact permutation inference for perfectly aligned tied ranks, including in the optional ggpubr Spearman annotation, and explains when its interval is unavailable.</li>
+<li>
+<strong><code>raincloud</code>, <code>advancedraincloud</code>:</strong> when the outcome takes a single value, the statistics say that no test was run, instead of showing p = 1.000 and a “not significant” sentence.</li>
+<li>
+<strong><code>hullplot</code>:</strong> the “Key Findings” panel printed blank group names; the discrimination-index note now says it uses the pooled within-group SD.</li>
+<li>
+<strong><code>linechart</code>:</strong> with a <code>Date</code> x-axis the slope is per day (per second for date-time), and the table now says so instead of “per unit”.</li>
+<li>
+<strong><code>jjsegmentedtotalbar</code>:</strong> the Set1, Dark2 and Paired palettes no longer draw every segment beyond the palette size in the same grey; extra colours are interpolated.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-1-1-7">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-1-7"></a></h3>
+<ul><li><p>The README and user guides now explain variable roles, the unit of analysis, and when the selected method applies. The examples cover ordered visit factors, matched categorical outcomes, independent group comparisons, reference-value settings, and interpretation of intervals and effect sizes.</p></li>
+<li><p>Eight new synthetic jamovi workbooks cover all 19 analyses, and the original histopathology workbook has been refreshed. Open the workbooks from the Data Library to inspect saved options and try the exercises in the accompanying note.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="known-limitations-1-1-7">Known limitations<a class="anchor" aria-label="anchor" href="#known-limitations-1-1-7"></a></h3>
+<ul><li>
+<code>raincloud</code> and <code>jjridges</code> treat every row as an independent observation. Use <code>jjwithinstats</code> or <code>advancedraincloud</code> for repeated measures.</li>
+<li>In <code>jjbetweenstats</code> and <code>jjdotplotstats</code>, the parametric post-hoc test for 3 or more groups is always Games-Howell, whatever adjustment method is chosen; the plot labels it.</li>
+<li>
+<code>linechart</code> treats a jamovi text column holding dates as categories (equally spaced, compared by ANOVA rather than as a trend). Convert it to a date or numeric variable for a trend analysis.</li>
+<li>
+<code>jjscatterstats</code> (Bonett-Wright) and <code>jjcorrmat</code> (Fieller) use different approximations for the Spearman confidence interval. The optional Scatter Plot ggpubr panel has its own Pearson or Spearman selector. Choose the same method in both panels when comparing the annotations.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.6" id="jjstatsplot-116-2026-11-29">jjstatsplot 1.1.6 (2026-11-29)<a class="anchor" aria-label="anchor" href="#jjstatsplot-116-2026-11-29"></a></h2>
 <p>Comprehensive pre-release audit and maintenance release addressing statistical accuracy, numerical stability, clinical reporting, plot export reliability, saved-file size, table stability, option naming, translation strings, documentation, and package metadata:</p>
@@ -71,7 +123,7 @@
 <ul><li>
 <strong><code>jjhistostats</code></strong>: Replaced unstable directional Bayes-factor numerical integration with exact closed-form JZS g-mixture log-space quadrature (eliminating sign-flip cancellation at large opposite-tail <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|t|</annotation></semantics></math>), restricted the two-sided BF caption to two-sided tests, patched zero-rounded p-values on one-sided tests, guarded all-missing grouping columns in diagnostic plots, fixed multi-variable grouped plot height, and ensured non-pathology presets do not retain manual bin widths.</li>
 <li>
-<strong><code>jjbetweenstats</code></strong>: Fixed unconditional failure of Bayesian one-way ANOVA on <code>statsExpressions 2.1.1</code> via a direct <code><a href="https://rdrr.io/pkg/BayesFactor/man/anovaBF.html" class="external-link">BayesFactor::anovaBF</a></code> + Gelman Bayesian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math> fallback reading log-BFs without overflow; enabled 3+-group parametric BF captions; clamped 3+-group robust <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ξ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\xi}</annotation></semantics></math> and its confidence interval to <code>[0, 1]</code>; fixed Games-Howell secondary axis notation (<code>p_GH-adj.</code>) and unadjusted (<code>none</code>) axis labels; gated 2-group variance-assumption notes and mixed 2-/3+-group summaries accurately.</li>
+<strong><code>jjbetweenstats</code></strong>: Fixed the failing Bayes-factor caption for one-way ANOVA on <code>statsExpressions 2.1.1</code> (the Bayesian-only 3+-group subtitle was fixed in 1.1.7) via a direct <code><a href="https://rdrr.io/pkg/BayesFactor/man/anovaBF.html" class="external-link">BayesFactor::anovaBF</a></code> + Gelman Bayesian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math> fallback reading log-BFs without overflow; enabled 3+-group parametric BF captions; clamped 3+-group robust <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ξ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\xi}</annotation></semantics></math> and its confidence interval to <code>[0, 1]</code>; fixed Games-Howell secondary axis notation (<code>p_GH-adj.</code>) and unadjusted (<code>none</code>) axis labels; gated 2-group variance-assumption notes and mixed 2-/3+-group summaries accurately.</li>
 <li>
 <strong><code>jjwithinstats</code></strong>: Hardened paired-effect skewness and constant-difference checks with relative floating-point tolerance; gated Bayes-factor stand-down and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>η</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\eta^2</annotation></semantics></math>/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ω</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\omega^2</annotation></semantics></math> notices to parametric tests; validated missing variable names before subsetting; prevented spurious BF/seed captions on zero-change pairs; fixed ggpubr paired line plots, validation, title, and responsive plot sizing.</li>
 <li>
@@ -81,7 +133,7 @@
 <li>
 <strong><code>jjscatterstats</code></strong>: Synchronized per-stratum random seeds and factor ordering between single and grouped robust/Bayesian panels; extended exact log-space permutation p-values for tied perfect Spearman correlations to any sample size; aligned Bayesian clinical summaries with both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log_e(\mathrm{BF}_{01})</annotation></semantics></math> and HDI exclusion of zero; guarded zero-variance Winsorized collapse; respected user-chosen confidence levels in significance wording and fixed grouped loess overlays.</li>
 <li>
-<strong><code>jjcorrmat</code></strong>: Added seeded percentile bootstrap confidence intervals for robust (percentage-bend) correlations in both zero-order and partial modes; computed exact Spearman p-values and marked boundary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|r| = 1</annotation></semantics></math> intervals as <code>NA</code>; fixed false pairwise missing-data warnings and minimum pairwise <code>effective_n</code> reporting; corrected the Bayesian prior description (<code>shifted Beta(1.414, 1.414), rscale = 0.707</code>); aligned strict <code>p &lt; siglevel</code> cross-out boundary; guarded Winsorized collapse and per-group partial fallback tracking.</li>
+<strong><code>jjcorrmat</code></strong>: Added seeded percentile bootstrap confidence intervals for robust (20% Winsorized Pearson) correlations in both zero-order and partial modes; computed exact permutation Spearman p-values for tied perfect correlations and marked boundary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|r| = 1</annotation></semantics></math> intervals as <code>NA</code>; fixed false pairwise missing-data warnings and minimum pairwise <code>effective_n</code> reporting; corrected the Bayesian prior description (<code>shifted Beta(1.414, 1.414), rscale = 0.707</code>); aligned strict <code>p &lt; siglevel</code> cross-out boundary; guarded Winsorized collapse and per-group partial fallback tracking.</li>
 <li>
 <strong><code>jjbarstats</code> &amp; <code>jjpiestats</code></strong>: Preserved <code>theme_pie()</code> blank grids/axes under jamovi themes in <code>jjpiestats</code>; aligned test-name labels with Fisher exact swaps across all panels; allowed valid 2x2 paired tables with a zero row or column (union of levels = 2); fixed double-operator <code>p_Fisher = &lt; 0.001</code> formatting; prioritized Bayesian mode over McNemar 2x2 rejection; extended discrete palettes cleanly beyond 8–9 categories; expanded clinical interpretation guides to branch cleanly across Bayesian, McNemar (Cohen’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>), 1-way (Pearson’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>), and 2-way (Cramér’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>) analyses; aligned <code>jjpiestats</code> <code>biomarker</code> preset to parametric.</li>
 <li>
@@ -99,7 +151,7 @@
 <li>
 <strong><code>jwaffle</code></strong>: Normalized empty string option values cleanly; required at least two positive-count categories; evaluated sample-size and rare-category notices per facet panel; preserved factor-level order in summaries; wrapped multi-panel facets into balanced 2D grids; bounded <code>rows</code> to <code>&lt;= 50</code> and prevented duplicated legacy warning output.</li>
 <li>
-<strong><code>linechart</code></strong>: Added full <code>Date</code>/<code>POSIXt</code> X-axis support across cleaning, trendlines, correlations, and reference lines; rejected duplicate variable roles; fitted group-interaction models when <code>groupby</code> is active; rendered pointwise mean ± 95% <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>-CI ribbons for repeated categorical X values (<code>confidence = TRUE, smooth = FALSE</code>); guarded sparse/categorical smoothers with clean fallbacks and added pooled-slope caveats.</li>
+<strong><code>linechart</code></strong>: Added <code>Date</code>/<code>POSIXt</code> X-axis support (for R date columns; a jamovi text column of dates is treated as categorical) across cleaning, trendlines, correlations, and reference lines; rejected duplicate variable roles; fitted group-interaction models when <code>groupby</code> is active; rendered pointwise mean ± 95% <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>-CI ribbons for repeated categorical X values (<code>confidence = TRUE, smooth = FALSE</code>); guarded sparse/categorical smoothers with clean fallbacks and added pooled-slope caveats.</li>
 <li>
 <strong><code>lollipop</code></strong>: Added finite validation for <code>baseline</code> and <code>colorThreshold</code>; scaled tie and threshold tolerances to data magnitude (preventing false ties on small-scale biomarkers); gated log-scale outlier suggestions on strictly positive data; fixed <code>aggregation = "sum"</code> spread and mean-line disclosures; stabilized sorting of duplicate groups when <code>aggregation = "none"</code>; honored jamovi’s host <code>ggtheme</code> under <code>theme = "default"</code>.</li>
 <li>

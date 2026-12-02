@@ -4,7 +4,7 @@
 
 The
 [`jjarcdiagram()`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)
-function in ClinicoPath provides elegant network visualization using arc
+function in jjstatsplot provides elegant network visualization using arc
 diagrams. Arc diagrams are particularly effective for displaying
 hierarchical relationships, sequential connections, and network
 structures with minimal visual clutter.
@@ -17,14 +17,16 @@ structures with minimal visual clutter.
 - **Dynamic Sizing**: Nodes sized by degree centrality or fixed values
 - **Group Coloring**: Automatic color assignment based on categorical
   variables
-- **Weight Visualization**: Arc thickness proportional to connection
-  strength
-- **Network Analytics**: Built-in calculation of network metrics and
-  centrality measures
-- **Interactive Customization**: Extensive styling and layout options
+- **Weight Visualization**: With `arcWidth = "weight"`, arc widths are
+  linearly rescaled from the edge weights into a fixed width range (not
+  strictly proportional); in distance mode the rescaling uses 1/weight,
+  so shorter distances draw thicker arcs
+- **Network Analytics**: Optional network statistics (density,
+  connectivity, degree/strength and betweenness centrality)
+- **Customization**: Styling and layout options
 
-This vignette demonstrates all features of the jjarcdiagram function
-using various real-world network datasets.
+The first examples use a synthetic edge list. Later examples load
+teaching datasets that ship with jjstatsplot.
 
 ## Loading Required Libraries and Data
 
@@ -32,8 +34,12 @@ using various real-world network datasets.
 
 library(jjstatsplot)
 
-# Load the original arc diagram dataset
-data("arcDiagram")
+arcDiagram <- data.frame(
+  source = c("A", "A", "B", "C", "D", "E"),
+  target = c("B", "C", "D", "D", "E", "F"),
+  weight = c(4, 2, 3, 5, 1, 2),
+  group = c("Blue", "Blue", "Blue", "Orange", "Orange", "Orange")
+)
 
 # Preview the data structure
 str(arcDiagram)
@@ -59,7 +65,10 @@ connections:
 
 - Each row represents one edge/connection
 - Source and target can be any identifiers (names, IDs, etc.)
-- Weights should be positive numeric values
+- Weights should be non-negative numeric values; zero-weight edges are
+  drawn but excluded from shortest-path betweenness
+- Self-loops (source = target) are removed before plotting and
+  statistics
 - Groups can be any categorical variable
 
 ## Basic Arc Diagram
@@ -118,12 +127,14 @@ jjarcdiagram(
 
 ## Advanced Network Datasets
 
+These examples load teaching datasets that ship with jjstatsplot.
+
 ### Social Network Analysis
 
 ``` r
 
 # Load social network test data
-data("jjarcdiagram_social_network")
+data("jjarcdiagram_social_network", package = "jjstatsplot")
 
 # Preview the social network data
 str(social_network_data)
@@ -151,7 +162,7 @@ jjarcdiagram(
 ``` r
 
 # Load academic collaboration data
-data("jjarcdiagram_academic_network")
+data("jjarcdiagram_academic_network", package = "jjstatsplot")
 
 # Preview the academic network data
 str(academic_network_data)
@@ -179,7 +190,7 @@ jjarcdiagram(
 ``` r
 
 # Load organizational hierarchy data
-data("jjarcdiagram_org_hierarchy")
+data("jjarcdiagram_org_hierarchy", package = "jjstatsplot")
 
 # Preview the organizational data
 str(org_hierarchy_data)
@@ -208,7 +219,9 @@ jjarcdiagram(
 ``` r
 
 # Load gene regulatory network data
-data("jjarcdiagram_gene_network")
+data("jjarcdiagram_gene_network", package = "jjstatsplot")
+# The object is named jjarcdiagram_gene_network; keep a short alias
+gene_network_data <- jjarcdiagram_gene_network
 
 # Preview the gene network data
 str(gene_network_data)
@@ -217,9 +230,9 @@ head(gene_network_data)
 # Create gene regulatory network visualization
 jjarcdiagram(
   data = gene_network_data,
-  source = "regulator",
+  source = "source",
   target = "target",
-  weight = "regulation_score",
+  weight = "weight",
   group = "pathway",
   colorByGroup = TRUE,
   showLegend = TRUE,
@@ -237,7 +250,7 @@ jjarcdiagram(
 ``` r
 
 # Load supply chain data
-data("jjarcdiagram_supply_chain")
+data("jjarcdiagram_supply_chain", package = "jjstatsplot")
 
 # Preview the supply chain data
 str(supply_chain_data)
@@ -266,6 +279,9 @@ jjarcdiagram(
 ### Horizontal vs Vertical Layouts
 
 ``` r
+
+# Load the simple weighted network (object: simple_weighted_network)
+data("jjarcdiagram_simple_weighted", package = "jjstatsplot")
 
 # Horizontal layout
 jjarcdiagram(
@@ -335,7 +351,7 @@ jjarcdiagram(
   plotTitle = "Fixed Arc Width"
 )
 
-# Weight-proportional arc width
+# Weight-scaled arc width (linearly rescaled, not proportional)
 jjarcdiagram(
   data = supply_chain_data,
   source = "supplier",
@@ -378,9 +394,9 @@ for(alpha in transparency_levels) {
 # Sort by node names
 jjarcdiagram(
   data = gene_network_data,
-  source = "regulator",
+  source = "source",
   target = "target",
-  weight = "regulation_score",
+  weight = "weight",
   group = "pathway",
   sortNodes = "name",
   colorByGroup = TRUE,
@@ -390,9 +406,9 @@ jjarcdiagram(
 # Sort by degree centrality
 jjarcdiagram(
   data = gene_network_data,
-  source = "regulator",
+  source = "source",
   target = "target",
-  weight = "regulation_score",
+  weight = "weight",
   group = "pathway",
   sortNodes = "degree",
   sortDecreasing = TRUE,
@@ -403,9 +419,9 @@ jjarcdiagram(
 # Sort by groups
 jjarcdiagram(
   data = gene_network_data,
-  source = "regulator",
+  source = "source",
   target = "target",
-  weight = "regulation_score",
+  weight = "weight",
   group = "pathway",
   sortNodes = "group",
   colorByGroup = TRUE,
@@ -420,7 +436,7 @@ jjarcdiagram(
 
 ``` r
 
-# Directed network (default for hierarchical data)
+# Directed network (directed = FALSE is the default; set TRUE for hierarchical data)
 jjarcdiagram(
   data = org_hierarchy_data,
   source = "employee",
@@ -452,7 +468,7 @@ jjarcdiagram(
 ``` r
 
 # Load minimal test data
-data("jjarcdiagram_minimal_network")
+data("jjarcdiagram_minimal_network", package = "jjstatsplot")
 
 # Visualize minimal network
 jjarcdiagram(
@@ -472,9 +488,9 @@ jjarcdiagram(
 ``` r
 
 # Load self-loop test data
-data("jjarcdiagram_selfloop_network")
+data("jjarcdiagram_selfloop_network", package = "jjstatsplot")
 
-# Visualize network with self-loops
+# Visualize network with self-loops (self-loops are removed and reported in a notice)
 jjarcdiagram(
   data = selfloop_network_data,
   source = "node1",
@@ -493,7 +509,7 @@ jjarcdiagram(
 ``` r
 
 # Load large network test data
-data("jjarcdiagram_large_network")
+data("jjarcdiagram_large_network", package = "jjstatsplot")
 
 # Preview large network
 cat("Large network size:", nrow(large_network_data), "edges\n")
@@ -544,7 +560,9 @@ The network statistics provide valuable insights:
 - **Network Density**: Ratio of actual to possible connections (0-1
   scale)
 - **Connectivity**: Whether all nodes can reach each other
-- **Degree Centrality**: Number of connections per node
+- **Degree / Strength Centrality**: Number of connections per node; when
+  edges are weighted the app reports strength (sum of edge weights;
+  summed distances in distance mode)
 - **Betweenness Centrality**: Nodes that act as bridges between others
 
 ## Customization and Styling
@@ -603,16 +621,16 @@ jjarcdiagram(
 # Gene regulation network analysis
 jjarcdiagram(
   data = gene_network_data,
-  source = "regulator",
+  source = "source",
   target = "target",
-  weight = "regulation_score",
-  group = "effect_type",
+  weight = "weight",
+  group = "edge_type",
   colorByGroup = TRUE,
   showLegend = TRUE,
   nodeSize = "degree",
   sortNodes = "degree",
   showStats = TRUE,
-  plotTitle = "Gene Regulatory Network by Effect Type"
+  plotTitle = "Gene Regulatory Network by Edge Type"
 )
 ```
 
@@ -687,7 +705,9 @@ for(size_name in names(network_sizes)) {
 ### Data Preparation Guidelines
 
 1.  **Data Quality**: Ensure clean source and target identifiers
-2.  **Weight Scaling**: Normalize weights for better visualization
+2.  **Weight Meaning**: Use `weightMode = "distance"` when larger
+    weights mean longer paths (e.g. distances); the default `"strength"`
+    treats larger weights as stronger ties
 3.  **Group Selection**: Choose meaningful categorical variables
 4.  **Edge Validation**: Remove duplicate or invalid connections
 
@@ -777,7 +797,8 @@ visualization that is particularly well-suited for:
   plots
 - **Scalability**: Handles networks from 3 to 100+ nodes effectively
 - **Flexibility**: Supports various network types and data formats
-- **Analytics**: Built-in network metrics and centrality measures
+- **Analytics**: Optional network metrics and centrality measures
+  (descriptive; they do not establish causation or biological pathways)
 - **Customization**: Extensive styling and layout options
 
 ### Ideal Use Cases:
@@ -796,5 +817,5 @@ visualization that is particularly well-suited for:
 - Networks where edge overlap is problematic in traditional layouts
 
 For additional resources and advanced network analysis techniques, see
-the ClinicoPath documentation and other visualization vignettes in this
-package.
+<https://www.serdarbalci.com/jjstatsplot/> and the other vignettes in
+this package.

@@ -5,20 +5,23 @@
 **jjstatsplot** (part of the ClinicoPath ecosystem) brings
 publication-ready statistical visualizations based on `ggstatsplot` and
 modern ggplot2 extensions to jamovi and R. It integrates hypothesis
-tests, effect sizes, confidence intervals, sample sizes, and clinical
-diagnostics directly into figures through a point-and-click interface or
-reproducible R calls.
+tests, effect sizes, confidence intervals, sample sizes, and
+distribution diagnostics directly into figures through a point-and-click
+interface or reproducible R calls.
 
 ### Module Overview (19 Shipped Analyses)
 
 All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi,
-organized into six subgroups:
+organized into seven submenus (Distribution, Categorical vs Continuous,
+Continuous vs Continuous, Categorical vs Categorical, Lines, Network,
+All-In-One):
 
 #### 1. Distribution
 
-- **Histogram** (`jjhistostats`): One-sample parametric, nonparametric,
-  robust, or Bayesian distribution tests with centrality lines and
-  optional ggpubr diagnostic panels.
+- **Histogram** (`jjhistostats`): Optional one-sample location test
+  against a test value (Student’s t, Wilcoxon signed-rank, trimmed-mean
+  bootstrap, or Bayesian t) with centrality lines and optional ggpubr
+  diagnostic panels.
 - **Advanced Ridge Plot** (`jjridges`): Multi-group density ridgeline
   plots with quantiles, summary indicators, and pairwise tests.
 - **Waffle Charts** (`jwaffle`): Proportions displayed as unit-square
@@ -37,8 +40,8 @@ organized into six subgroups:
   group comparisons with one-way statistical annotations and effect
   sizes.
 - **Dot Chart (Summary vs Reference Value)** (`jjdotchart`): Cleveland
-  dot charts with Student-t, Yuen trimmed-mean, or bootstrap confidence
-  intervals against a benchmark line.
+  dot charts with within-group intervals. The benchmark test uses one
+  summary per group and gives each group equal weight.
 - **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and
   jittered raw observations with normality, Brown-Forsythe variance
   homogeneity, and outlier diagnostics.
@@ -52,8 +55,8 @@ organized into six subgroups:
 #### 3. Continuous vs Continuous
 
 - **Scatter Plot** (`jjscatterstats`): Bivariate scatter plots with
-  Pearson, Spearman, percentage-bend robust, or Bayesian correlation and
-  optional marginal histograms.
+  Pearson, Spearman, robust (20% Winsorized), or Bayesian correlation
+  and optional marginal histograms.
 - **Correlation Matrix** (`jjcorrmat`): Zero-order or partial
   correlation matrices with significance cross-outs and confidence
   intervals.
@@ -70,19 +73,19 @@ organized into six subgroups:
 - **Pie Charts** (`jjpiestats`): Pie and optional donut charts with
   goodness-of-fit, independence, paired McNemar, or Bayesian tests.
 - **Segmented Total Bar Charts** (`jjsegmentedtotalbar`): 100% stacked
-  composition charts (plus Flerlage style) with count-affirmed
-  chi-squared, Fisher’s exact, and CMH testing.
+  composition charts (plus Flerlage style) with optional chi-squared,
+  Fisher’s exact, or stratified CMH tests for counts.
 
 #### 5. Lines, Network & All-In-One
 
 - **Line Chart** (`linechart`): Time-series and trend plots supporting
-  numeric, categorical, and Date/POSIXt x-axes, confidence ribbons, and
-  smoothers.
+  numeric, categorical, and R `Date`/`POSIXct` x-axes (jamovi text date
+  columns are treated as categories), confidence ribbons, and smoothers.
 - **Arc Diagram** (`jjarcdiagram`): Weighted or unweighted network arc
   diagrams with degree/strength and betweenness centrality.
-- **Automatic Plot Selection** (`statsplot2`): Automatically chooses an
-  appropriate visualization and statistical test from the types of the
-  selected variables.
+- **Automatic Plot Selection** (`statsplot2`): Selects a visualization
+  by variable types and the design you choose. Check the displayed
+  method and unit of analysis.
 
 ### Getting Started in R
 
@@ -127,7 +130,7 @@ jjbarstats(
 # In jamovi: JJStatsPlot -> Categorical vs Categorical -> Pie Charts
 jjpiestats(
   data = clinical_data,
-  dep = "Grade_Level",
+  dep = "Grade_Factor",
   group = "Group",
   typestatistics = "parametric",
   resultssubtitle = TRUE
@@ -159,6 +162,7 @@ jjbetweenstats(
 jjhistostats(
   data = clinical_data,
   dep = "Age",
+  enableOneSampleTest = TRUE,   # without this, testValue is ignored and the test is against 0
   testValue = 50,
   typestatistics = "parametric",
   resultssubtitle = TRUE,
@@ -222,15 +226,22 @@ hullplot(
 ### Choosing a Statistical Paradigm
 
 Most statistical plot analyses in `jjstatsplot` let you choose among
-four paradigms:
+four paradigms (the categorical analyses `jjbarstats`/`jjpiestats` offer
+only frequentist and Bayesian tests):
 
 - **Parametric**: Classical mean-based tests (Welch’s $`t`$, one-way
   ANOVA, Pearson $`r`$, Pearson $`\chi^2`$).
 - **Nonparametric**: Rank-based tests (Mann-Whitney $`U`$,
   Kruskal-Wallis, Friedman, Spearman $`\rho`$).
 - **Robust**: Trimmed-mean / Winsorized procedures (Yuen’s $`t`$,
-  heteroscedastic one-way trimmed ANOVA, percentage-bend correlation)
-  that resist outliers.
-- **Bayesian**: Bayes factors ($`\mathrm{BF}_{01}`$ /
-  $`\mathrm{BF}_{10}`$) and credible intervals (HDI) with explicit
-  random seeds for reproducibility.
+  heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that
+  resist outliers.
+- **Bayesian**: Bayes factors ($`\mathrm{BF}_{10}`$ = evidence for the
+  alternative relative to the null;
+  $`\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}`$) and credible intervals,
+  with explicit random seeds for reproducibility.
+
+Choose the method for the study design and the quantity you want to
+estimate. A non-significant difference or association leaves uncertainty
+about its magnitude. Interpret observational associations alongside the
+design and possible confounding.

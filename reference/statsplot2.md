@@ -144,7 +144,7 @@ A results object containing:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # Continuous outcome across groups: Grade is stored as the numbers
 # 1-3, so it is read as categorical (a notice says so) and a violin
 # plot with a nonparametric comparison is drawn.
@@ -155,26 +155,6 @@ statsplot2(
     distribution = "np",
     showSummary = TRUE
 )
-#> 
-#>  AUTOMATIC PLOT SELECTION BASED ON VARIABLE TYPES
-#> WARNING: Numeric variable analysed as categorical
-#> 'Grade' has 3 distinct whole-number values and is analysed as categorical, which changes the plot type and the test. Enable 'Treat all numeric variables as continuous' to compare it as a continuous measure.
-#> 
-#> Analysis Summary
-#> Analysis completed successfully.
-#>  - Plot type: independent_factor_continuous
-#>  - Observations used: 248 of 250
-#>  - 2 row(s) carried a missing value in the analysed variables and are omitted from the statistics.
-#>  - Statistical approach: np
-#>  - Study design: independent
-#>  <div style='padding: 12px; border-left: 4px solid #1976d2;
-#>  background-color: rgba(33, 152, 239, 0.08); color: inherit;'><p
-#>  style='margin-top: 0;'>Result sentence
-#> 
-#>  Age by Grade: Kruskal-Wallis rank sum test; test statistic = 1.81 (df
-#>  = 2), p = 0.405; Epsilon2 (rank) = 0.00732 (95% CI 0.000975 to 1); n =
-#>  248.
-
 
 # One panel per level of a third variable
 statsplot2(
@@ -183,25 +163,9 @@ statsplot2(
     group = "Grade",
     grvar = "Sex"
 )
-#> 
-#>  AUTOMATIC PLOT SELECTION BASED ON VARIABLE TYPES
-#> WARNING: Numeric variable analysed as categorical
-#> 'Grade' has 3 distinct whole-number values and is analysed as categorical, which changes the plot type and the test. Enable 'Treat all numeric variables as continuous' to compare it as a continuous measure.
-#> 
-#> Multi-panel multiplicity adjustment
-#> Across 2 split panels, Holm-Bonferroni and Benjamini-Hochberg FDR adjusted p-values are: Female (p_Holm = 1.000, p_FDR = 0.566); Male (p_Holm = 1.000, p_FDR = 0.566).
-#> 
-#> Analysis Summary
-#> Analysis completed successfully.
-#>  - Plot type: independent_factor_continuous
-#>  - Observations used: 247 of 250
-#>  - 3 row(s) carried a missing value in the analysed variables and are omitted from the statistics.
-#>  - Statistical approach: p
-#>  - Study design: independent
-
 
 # Long-format repeated continuous outcomes need a Subject ID:
 # statsplot2(data = long, dep = "score", group = "visit",
 #            subjectID = "patient_id", direction = "repeated")
-# }
+} # }
 ```

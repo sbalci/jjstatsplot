@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -88,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/05-correlations-scatterplots.Rmd" class="external-link"><code>vignettes/05-correlations-scatterplots.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/05-correlations-scatterplots.Rmd" class="external-link"><code>vignettes/05-correlations-scatterplots.Rmd</code></a></small>
       <div class="d-none name"><code>05-correlations-scatterplots.Rmd</code></div>
     </div>
 
@@ -111,12 +108,12 @@ and stratified by study group (<code>Group</code>).</p>
 <li>Load <code>histopathology</code> into jamovi.</li>
 <li>From the ribbon, select <strong>JJStatsPlot -&gt; Continuous vs
 Continuous -&gt; Scatter Plot</strong>.</li>
-<li>Assign <code>MeasurementA</code> to <strong>X-Axis Variable
-(<code>dep</code>)</strong> and <code>MeasurementB</code> to
-<strong>Y-Axis Variable (<code>group</code>)</strong>.</li>
+<li>Assign <code>MeasurementA</code> to <strong>X-Axis</strong>
+(<code>dep</code>) and <code>MeasurementB</code> to
+<strong>Y-Axis</strong> (<code>group</code>).</li>
 <li>Optionally assign <code>Group</code> to <strong>Split By
-(<code>grvar</code>)</strong> to evaluate the association separately
-within each subgroup.</li>
+(Optional)</strong> (<code>grvar</code>) to evaluate the association
+separately within each subgroup.</li>
 </ol>
 </div>
 <div class="section level2">
@@ -139,7 +136,7 @@ within each subgroup.</li>
 <span>  ytitle <span class="op">=</span> <span class="st">"Measurement B"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Grouped robust (percentage-bend) correlation by study group</span></span>
+<span><span class="co"># Grouped robust (20% Winsorized) correlation by study group</span></span>
 <span><span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"MeasurementA"</span>,</span>
@@ -156,9 +153,10 @@ within each subgroup.</li>
 <li>
 <strong>Parametric</strong>: Pearson product-moment correlation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-with
+with a
 Fisher-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
-confidence interval and OLS regression line.</li>
+confidence interval. The optional fitted line uses a separate regression
+setting.</li>
 <li>
 <strong>Nonparametric</strong>: Spearman rank correlation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
@@ -166,9 +164,9 @@ confidence interval and OLS regression line.</li>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
 for tied perfect correlations).</li>
 <li>
-<strong>Robust</strong>: Percentage-bend correlation resistant to
-bivariate outliers, with seeded bootstrap confidence intervals
-synchronized across single and grouped panels.</li>
+<strong>Robust</strong>: 20% Winsorized Pearson correlation,
+resistant to marginal outliers, with seeded bootstrap confidence
+intervals synchronized across single and grouped panels.</li>
 <li>
 <strong>Bayesian</strong>: Bayesian Pearson correlation reporting
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log_e(\mathrm{BF}_{01})</annotation></semantics></math>,
@@ -176,6 +174,16 @@ posterior median
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ρ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\rho}</annotation></semantics></math>,
 and highest density credible interval (HDI).</li>
 </ul>
+<p>The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.</p>
+<p>Use the scatter plot and interval to assess the direction, possible
+nonlinearity, and uncertainty of the association. If you split by a
+group, the panel tests address association within each group. Comparing
+those separate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
+does not test a difference between correlations.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

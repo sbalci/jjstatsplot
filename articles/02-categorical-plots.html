@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -88,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/02-categorical-plots.Rmd" class="external-link"><code>vignettes/02-categorical-plots.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/02-categorical-plots.Rmd" class="external-link"><code>vignettes/02-categorical-plots.Rmd</code></a></small>
       <div class="d-none name"><code>02-categorical-plots.Rmd</code></div>
     </div>
 
@@ -99,10 +96,10 @@ groups with <code>jjbarstats</code>.</p>
 <div class="section level2">
 <h2 id="clinical-scenario">Clinical Scenario<a class="anchor" aria-label="anchor" href="#clinical-scenario"></a>
 </h2>
-<p>Using the bundled <code>histopathology</code> dataset, we evaluate
-whether lymphovascular invasion (<code>LVI</code>: Present vs Absent) is
-associated with study group (<code>Group</code>: Control vs
-Treatment).</p>
+<p>Using the bundled teaching dataset <code>histopathology</code>, we
+demonstrate how to check whether lymphovascular invasion
+(<code>LVI</code>: Present vs Absent) is associated with study group
+(<code>Group</code>: Control vs Treatment).</p>
 </div>
 <div class="section level2">
 <h2 id="step-1-run-the-analysis-in-jamovi">Step 1: Run the Analysis in jamovi<a class="anchor" aria-label="anchor" href="#step-1-run-the-analysis-in-jamovi"></a>
@@ -111,14 +108,11 @@ Treatment).</p>
 <li>Open the <code>histopathology</code> dataset in jamovi.</li>
 <li>From the ribbon, select <strong>JJStatsPlot -&gt; Categorical vs
 Categorical -&gt; Bar Charts</strong>.</li>
-<li>Assign <code>LVI</code> to <strong>Dependent Variable</strong> and
-<code>Group</code> to <strong>Grouping Variable</strong>.</li>
-<li>Keep <strong>Statistical Test</strong> at
-<strong>Parametric</strong> for Pearson’s
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>
-test (or switch to <strong>Bayesian</strong> for a contingency Bayes
-factor; enable <strong>Paired Data</strong> for McNemar’s test on
-matched 2x2 outcomes).</li>
+<li>Assign <code>LVI</code> to <strong>Outcome Variable</strong> and
+<code>Group</code> to <strong>Group Variable</strong>.</li>
+<li>Keep <strong>Test type</strong> at <strong>Frequentist
+(chi-squared)</strong> and enable <strong>Statistics in plot
+subtitle</strong>. Study groups in this example are independent.</li>
 </ol>
 </div>
 <div class="section level2">
@@ -148,22 +142,30 @@ matched 2x2 outcomes).</li>
 (bias-corrected) with confidence intervals.</li>
 <li>
 <strong>Sparse 2x2 tables</strong>: When any expected cell count in
-a 2x2 table is below 5, <code>jjbarstats</code> automatically switches
-to <strong>Fisher’s exact test</strong> and discloses the switch in the
-notices and interpretation panels.</li>
+an unpaired 2x2 table is below 5, the subtitle reports <strong>Fisher’s
+exact test</strong> instead of Pearson’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>,
+and the assumptions panel explains why.</li>
 <li>
-<strong>Paired 2x2 tables</strong>: Enable
-<code>paired = TRUE</code> for matched-pair outcomes (McNemar’s test
-with Cohen’s
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
-effect size; exact binomial McNemar warning when discordant pairs &lt;
-25).</li>
+<strong>Paired 2x2 tables</strong>: Enable <strong>Paired/matched
+data (McNemar’s test)</strong> (<code>paired = TRUE</code>) only when
+each row contains a genuine pair and both measurements use the same two
+category labels. McNemar’s test uses the two discordant cell counts.
+With few discordant pairs, check the method named in the output before
+interpreting the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.</li>
 <li>
-<strong>Split-by faceting</strong>: Assigning a <strong>Split
-By</strong> variable (<code>grvar</code>) creates multi-panel bar charts
-with a multiplicity notice reminding readers that per-panel
+<strong>Split-by faceting</strong>: Assigning a <strong>Subgroup
+Analysis (Optional)</strong> variable (<code>grvar</code>) creates
+multi-panel bar charts with a multiplicity notice reminding readers that
+per-panel
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
 are unadjusted across panels.</li>
+<li>
+<strong>Interpretation</strong>: Interpret the association in the
+context of the study design, cell counts, and effect size. The test
+addresses independence in the population under its sampling
+assumptions.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

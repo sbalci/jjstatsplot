@@ -6,7 +6,6 @@ articles:
   01-jamovi-user-guide: 01-jamovi-user-guide.html
   02-categorical-plots: 02-categorical-plots.html
   03-continuous-comparisons: 03-continuous-comparisons.html
-  04-continuous-comparisons-alt: 04-continuous-comparisons-alt.html
   05-correlations-scatterplots: 05-correlations-scatterplots.html
   06-use-in-r: 06-use-in-r.html
   08-advancedraincloud: 08-advancedraincloud.html
@@ -28,9 +27,7 @@ articles:
   34-jjwithinstats-comprehensive: 34-jjwithinstats-comprehensive.html
   36-jwaffle-comprehensive: 36-jwaffle-comprehensive.html
   jjstatsplot-01-oncodatasets-examples: jjstatsplot-01-oncodatasets-examples.html
-  jjstatsplot-jjhistostats-comprehensive: jjstatsplot-jjhistostats-comprehensive.html
-  jjstatsplot-linechart-comprehensive: jjstatsplot-linechart-comprehensive.html
-last_built: 2026-11-29T13:57Z
+last_built: 2026-12-02T17:22Z
 urls:
   reference: https://www.serdarbalci.com/jjstatsplot/reference
   article: https://www.serdarbalci.com/jjstatsplot/articles

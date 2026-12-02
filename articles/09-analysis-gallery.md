@@ -2,9 +2,13 @@
 
 ## Complete jjstatsplot Analysis Gallery
 
-This comprehensive guide demonstrates every analysis type available in
+This guide demonstrates nine of the core ggstatsplot-style analyses in
 jjstatsplot with practical examples, use cases, and statistical
-interpretations.
+interpretations. The other analyses of the 19 (raincloud, advanced
+raincloud, ridge, hull, arc diagram, line chart, lollipop, dot chart,
+segmented total bar, automatic plot selection) have their own vignettes.
+Most analyses show the statistical test in the plot subtitle only when
+`resultssubtitle = TRUE` (off by default).
 
 ``` r
 
@@ -31,8 +35,8 @@ iris_clean <- iris %>%
 
 #### Purpose
 
-Explore the distribution of continuous variables with automatic
-normality testing and descriptive statistics.
+Explore the distribution of continuous variables, optionally with a
+one-sample test of location against a reference value.
 
 #### When to Use
 
@@ -85,13 +89,20 @@ hist_grouped$plot2
 
 #### Statistical Output
 
-- Shapiro-Wilk normality test
-- Descriptive statistics (mean, median, SD)
+- Optional one-sample location test against `testValue` (Student’s t,
+  Wilcoxon signed-rank, trimmed-mean bootstrap, or Bayesian t) in the
+  subtitle (`resultssubtitle = TRUE`; set `enableOneSampleTest = TRUE`,
+  otherwise the test is against 0)
+- Optional centrality line (mean, median, trimmed mean, or MAP estimate)
+- Optional distribution diagnostics (density, Q-Q and ECDF plots;
+  `addDistributionDiagnostics = TRUE`)
 - Sample size information
 
 #### Interpretation Tips
 
-- **Normal distribution**: p \> 0.05 in normality test
+- **Normality**: judge it from the shape and the Q-Q plot; a
+  non-significant normality test does not prove normality, and in large
+  samples trivial departures become significant
 - **Skewness**: Asymmetric distribution patterns
 - **Outliers**: Points far from main distribution
 
@@ -145,15 +156,16 @@ scatter_grouped$plot2
 
 - Pearson/Spearman correlation coefficient
 - Confidence intervals
-- Regression equation
-- R-squared value
+- Fitted regression line (linear, loess, or GAM smoother)
 
 #### Interpretation Tips
 
-- **Strong correlation**: \|r\| \> 0.7
-- **Moderate correlation**: 0.3 \< \|r\| \< 0.7
-- **Weak correlation**: \|r\| \< 0.3
+- **Strength**: rough conventions are \|r\| \< 0.3 weak, 0.3–0.7
+  moderate, \> 0.7 strong; these bands are field-dependent rules of
+  thumb
 - **Linear relationship**: Points follow straight line pattern
+- **Causation**: correlation alone does not establish a causal
+  relationship
 
 ------------------------------------------------------------------------
 
@@ -204,14 +216,18 @@ between_multi$plot
 - ANOVA or Kruskal-Wallis test
 - Post-hoc pairwise comparisons
 - Effect size measures (eta-squared, Cohen’s d)
-- Homogeneity of variance tests
+- Notes on the variance assumption (Welch’s test, the default, does not
+  assume equal variances)
 
 #### Interpretation Tips
 
-- **Significant difference**: p \< 0.05
-- **Large effect**: η² \> 0.14 or d \> 0.8
-- **Medium effect**: η² \> 0.06 or d \> 0.5
-- **Small effect**: η² \> 0.01 or d \> 0.2
+- **Significant difference**: p \< 0.05; a non-significant result is not
+  evidence that the groups are equal
+- Cohen’s conventional benchmarks (rules of thumb, not clinical
+  thresholds):
+- **Large effect**: η² ≥ 0.14 or d ≥ 0.8
+- **Medium effect**: η² ≥ 0.06 or d ≥ 0.5
+- **Small effect**: η² ≥ 0.01 or d ≥ 0.2
 
 ------------------------------------------------------------------------
 
@@ -261,28 +277,32 @@ corrmat_grouped$plot2
 
 - Correlation coefficients matrix
 - Significance testing for each correlation
-- Confidence intervals
+- Confidence intervals (in the correlation table)
 
 #### Interpretation Tips
 
 - **High correlation**: \|r\| \> 0.8 (consider multicollinearity)
 - **Pattern recognition**: Look for clusters of correlated variables
-- **Significance**: Starred values indicate p \< 0.05
+- **Significance**: Cells whose correlation is not significant at
+  `siglevel` (after the `padjustmethod` adjustment, Holm by default) are
+  crossed out
 
 ------------------------------------------------------------------------
 
-### 5. Dot Charts - `jjdotplotstats()`
+### 5. Horizontal Box-Violin Comparison - `jjdotplotstats()`
 
 #### Purpose
 
-Display group means with confidence intervals and statistical
-comparisons.
+Compare a continuous variable across groups with a horizontal box-violin
+plot and statistical comparisons. (For Cleveland dot charts of group
+summaries against a reference value, use
+[`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md).)
 
 #### When to Use
 
-- Present group means clearly
-- Show uncertainty (confidence intervals)
-- Compare multiple groups
+- Compare multiple groups with long group labels
+- Show distributions and group centres
+- Mark a reference value (`testvalueline`)
 - Publication-ready group comparisons
 
 #### Basic Usage
@@ -317,15 +337,19 @@ dot_multi$plot
 
 #### Statistical Output
 
-- Group means and standard errors
-- Confidence intervals
-- Statistical test results
+- Group distributions and optional centrality markers
+- Omnibus test (Welch ANOVA / t-test, Kruskal-Wallis, trimmed-means, or
+  Bayesian)
+- Optional pairwise comparisons
 - Effect sizes
 
 #### Interpretation Tips
 
-- **Non-overlapping CIs**: Likely significant difference
-- **Large separation**: Meaningful group differences
+- **Confidence intervals**: non-overlapping 95% CIs imply a significant
+  difference, but overlapping CIs do not imply a non-significant one;
+  rely on the test
+- **Large separation**: judge practical importance with the effect size
+  and clinical context
 - **Consistent patterns**: Across multiple variables
 
 ------------------------------------------------------------------------
@@ -352,7 +376,7 @@ tests.
 bar_basic <- jjbarstats(
   data = mtcars_clean,
   dep = "cyl",
-  group = NULL,  # No grouping variable
+  group = "vs",  # jjbarstats needs a group variable; for one variable use jjpiestats()
   grvar = NULL  # No grouping variable
 )
 
@@ -378,12 +402,16 @@ bar_twoway$plot
 
 - Chi-square test of independence
 - Cramér’s V (effect size)
-- Expected vs observed frequencies
-- Standardized residuals
+- Fisher’s exact test for sparse unpaired 2×2 tables; McNemar’s test for
+  paired data
+- Expected-count check in the assumptions panel
 
 #### Interpretation Tips
 
-- **Significant association**: p \< 0.05 in chi-square test
+- **Significant association**: p \< 0.05; a non-significant test does
+  not show independence
+- Conventional Cramér’s V benchmarks (rules of thumb that depend on
+  table size):
 - **Strong association**: Cramér’s V \> 0.5
 - **Moderate association**: Cramér’s V \> 0.3
 - **Weak association**: Cramér’s V \> 0.1
@@ -436,8 +464,9 @@ pie_grouped$plot2
 
 #### Statistical Output
 
-- Goodness-of-fit tests
-- Frequency and percentage tables
+- Goodness-of-fit test (one variable) or test of association (with a
+  grouping variable)
+- Percentage/count labels on slices
 - Chi-square statistics
 
 #### Interpretation Tips
@@ -491,8 +520,11 @@ within_basic$plot
 
 #### Statistical Output
 
-- Paired t-test or Wilcoxon signed-rank test
-- Effect size (Cohen’s d for paired data)
+- Paired t-test, Wilcoxon signed-rank, Yuen paired trimmed-means, or
+  Bayesian paired t-test (repeated-measures ANOVA / Friedman for 3–4
+  measurements)
+- Effect size (Cohen’s d or Hedges’ g for paired data; rank-biserial
+  correlation for Wilcoxon)
 - Confidence intervals for differences
 
 #### Interpretation Tips
@@ -563,14 +595,17 @@ if (data_type == "one_continuous") {
   } else if (display_preference == "pie") {
     use_jjpiestats()
   } else if (display_preference == "waffle") {
-    use_waffle()
+    use_jwaffle()
   }
-} else if (data_type == "group_means") {
-  use_jjdotplotstats()
+} else if (data_type == "group_summaries_vs_reference") {
+  use_jjdotchart()
 }
 ```
 
 #### Data Type Requirements
+
+The sample sizes below are practical rules of thumb, not limits enforced
+by the functions.
 
 | Analysis | Dependent Variable | Grouping Variable | Sample Size |
 |----|----|----|----|
@@ -578,10 +613,10 @@ if (data_type == "one_continuous") {
 | Scatter | 2 × Continuous | Optional categorical | n \>= 10 |
 | Box-Violin | Continuous | Categorical (2+ levels) | n \>= 5 per group |
 | Correlation Matrix | 2+ × Continuous | Optional categorical | n \>= 10 |
-| Dot Chart | Continuous | Categorical (2+ levels) | n \>= 3 per group |
-| Bar Chart | Categorical | Optional categorical | n \>= 5 |
+| Horizontal Box-Violin | Continuous | Categorical (2+ levels) | n \>= 3 per group |
+| Bar Chart | Categorical | Categorical (required) | n \>= 5 |
 | Pie Chart | Categorical | Optional categorical | n \>= 5 |
-| Within-Subjects | 2+ × Continuous | Optional categorical | n \>= 5 pairs |
+| Within-Subjects | 2–4 × Continuous (wide format) | None | n \>= 5 pairs |
 | Waffle Chart | Categorical | Optional categorical | n \>= 10 |
 
 ### Best Practices Summary
@@ -607,7 +642,7 @@ if (data_type == "one_continuous") {
 3.  **Use grouped analyses** to explore interactions
 4.  **Combine multiple approaches** for comprehensive understanding
 
-This gallery provides a complete reference for all jjstatsplot analyses.
+This gallery is a quick reference for the core jjstatsplot analyses.
 Each function offers extensive customization options - explore the
 jamovi interface or function documentation for additional parameters and
 settings.

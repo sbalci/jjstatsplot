@@ -14,10 +14,10 @@ both overall and stratified by study group (`Group`).
 1.  Load `histopathology` into jamovi.
 2.  From the ribbon, select **JJStatsPlot -\> Continuous vs Continuous
     -\> Scatter Plot**.
-3.  Assign `MeasurementA` to **X-Axis Variable (`dep`)** and
-    `MeasurementB` to **Y-Axis Variable (`group`)**.
-4.  Optionally assign `Group` to **Split By (`grvar`)** to evaluate the
-    association separately within each subgroup.
+3.  Assign `MeasurementA` to **X-Axis** (`dep`) and `MeasurementB` to
+    **Y-Axis** (`group`).
+4.  Optionally assign `Group` to **Split By (Optional)** (`grvar`) to
+    evaluate the association separately within each subgroup.
 
 ## Step 2: Equivalent R Code
 
@@ -39,7 +39,7 @@ jjscatterstats(
   ytitle = "Measurement B"
 )
 
-# Grouped robust (percentage-bend) correlation by study group
+# Grouped robust (20% Winsorized) correlation by study group
 jjscatterstats(
   data = histopathology,
   dep = "MeasurementA",
@@ -52,13 +52,25 @@ jjscatterstats(
 
 ## Interpreting the Statistical Paradigm
 
-- **Parametric**: Pearson product-moment correlation $`r`$ with
-  Fisher-$`z`$ confidence interval and OLS regression line.
+- **Parametric**: Pearson product-moment correlation $`r`$ with a
+  Fisher-$`z`$ confidence interval. The optional fitted line uses a
+  separate regression setting.
 - **Nonparametric**: Spearman rank correlation $`\rho`$ (including exact
   log-space permutation $`p`$-values for tied perfect correlations).
-- **Robust**: Percentage-bend correlation resistant to bivariate
+- **Robust**: 20% Winsorized Pearson correlation, resistant to marginal
   outliers, with seeded bootstrap confidence intervals synchronized
   across single and grouped panels.
 - **Bayesian**: Bayesian Pearson correlation reporting
   $`\log_e(\mathrm{BF}_{01})`$, posterior median $`\hat{\rho}`$, and
   highest density credible interval (HDI).
+
+The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.
+
+Use the scatter plot and interval to assess the direction, possible
+nonlinearity, and uncertainty of the association. If you split by a
+group, the panel tests address association within each group. Comparing
+those separate $`p`$-values does not test a difference between
+correlations.

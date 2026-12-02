@@ -1,34 +1,60 @@
 # Comprehensive Bar Chart Analysis with jjbarstats
 
+``` r
+
+# Load required packages
+library(jjstatsplot)
+library(ggplot2)
+library(dplyr)
+
+# Teaching datasets that ship with jjstatsplot:
+data("medical_study_data", package = "jjstatsplot")
+data("patient_satisfaction_data", package = "jjstatsplot")
+data("clinical_trial_data", package = "jjstatsplot")
+data("diagnostic_test_data", package = "jjstatsplot")
+data("quality_improvement_data", package = "jjstatsplot")
+data("histopathology", package = "jjstatsplot")
+```
+
 ## Introduction to jjbarstats
 
-The `jjbarstats` function is a powerful wrapper around the `ggstatsplot`
-package that creates publication-ready bar charts with automatic
-statistical testing. This function is designed specifically for
-analyzing categorical data relationships in clinical and research
-settings.
+The `jjbarstats` function wraps
+[`ggstatsplot::ggbarstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbarstats.html)
+(and `grouped_ggbarstats()` for split plots) to create stacked bar
+charts of one categorical variable across the levels of another, with an
+optional statistical test in the plot subtitle. In jamovi it is found
+under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
 
 ### Key Features
 
-- **Automatic Statistical Testing**: Performs chi-squared tests,
-  Fisher’s exact tests, or other appropriate tests based on your data
-- **Multiple Variable Support**: Handle single or multiple dependent
-  variables simultaneously
-- **Grouped Analysis**: Split analysis by additional grouping variables
-- **Flexible Statistical Methods**: Choose from parametric,
-  non-parametric, robust, or Bayesian approaches
-- **Pairwise Comparisons**: Automatic post-hoc testing with multiple
-  comparison correction
-- **Professional Visualization**: Publication-ready plots with
-  statistical annotations
+- **Statistical testing (optional)**: with `resultssubtitle = TRUE` the
+  subtitle reports Pearson’s chi-squared test of independence with
+  Cramér’s V. On an unpaired 2×2 table with any expected count below 5
+  the subtitle reports Fisher’s exact test instead. With `paired = TRUE`
+  it reports McNemar’s test with Cohen’s g. With
+  `typestatistics = "bayes"` it reports a Bayesian contingency-table
+  analysis. The subtitle is **off by default**.
+- **Multiple Variable Support**: select one or more outcome variables
+  (`dep`); each gets its own chart
+- **Grouped Analysis**: repeat the chart for each level of a split
+  variable (`grvar`)
+- **Two statistical approaches**: frequentist (`"parametric"`, the
+  default) or Bayesian (`"bayes"`)
+- **Proportion tests**: optional goodness-of-fit test of the outcome
+  within each group (`proportiontest`), against equal or user-specified
+  proportions (`ratio`)
+- **Pre-aggregated data**: supply a `counts` variable when each row is a
+  cell count rather than one observation
+- **Clinical presets and report panels**: summary, assumptions and
+  interpretation panels, plus an optional ggpubr balloon plot
 
 ### When to Use jjbarstats
 
 Use `jjbarstats` when you need to:
 
 - Compare proportions across different groups
-- Analyze treatment effectiveness in clinical trials
-- Examine relationships between categorical variables
+- Analyze treatment response in clinical trials
+- Examine associations between categorical variables
 - Create publication-ready visualizations with statistical tests
 - Perform quality improvement analysis
 - Analyze survey responses and patient feedback
@@ -47,14 +73,16 @@ jjbarstats(
   data = medical_study_data,
   dep = response,
   group = treatment_group,
-  grvar = NULL
+  grvar = NULL,
+  resultssubtitle = TRUE
 )
 ```
 
 This creates a bar chart showing the distribution of treatment responses
-(Complete Response, Partial Response, No Response) across different
-treatment groups (Control, Treatment A, Treatment B), along with
-chi-squared test results.
+(Complete Response, Partial Response, No Response) across the treatment
+groups (Control, Treatment A, Treatment B). Because
+`resultssubtitle = TRUE`, the subtitle reports Pearson’s chi-squared
+test of independence and Cramér’s V.
 
 ### Multiple Dependent Variables
 
@@ -73,11 +101,13 @@ You can analyze multiple dependent variables simultaneously:
 
 ## Advanced Statistical Options
 
-### Different Statistical Methods
+### Statistical Methods
 
-The function supports four different statistical approaches:
+`typestatistics` takes two values. (Unlike the continuous-variable
+analyses, there are no “nonparametric” or “robust” choices for
+contingency tables.)
 
-#### Parametric Analysis (Default)
+#### Frequentist Analysis (Default)
 
 ``` r
 
@@ -85,33 +115,14 @@ jjbarstats(
   data = patient_satisfaction_data,
   dep = satisfaction_level,
   group = service_type,
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
 )
 ```
 
-#### Non-parametric Analysis
-
-``` r
-
-jjbarstats(
-  data = diagnostic_test_data,
-  dep = test_result,
-  group = test_method,
-  typestatistics = "nonparametric"
-)
-```
-
-#### Robust Analysis
-
-``` r
-
-jjbarstats(
-  data = quality_improvement_data,
-  dep = implementation_status,
-  group = improvement_category,
-  typestatistics = "robust"
-)
-```
+Pearson’s chi-squared test with Cramér’s V; Fisher’s exact test replaces
+it in the subtitle on an unpaired 2×2 table with an expected count below
+5.
 
 #### Bayesian Analysis
 
@@ -121,9 +132,33 @@ jjbarstats(
   data = medical_study_data,
   dep = severity,
   group = treatment_group,
-  typestatistics = "bayes"
+  typestatistics = "bayes",
+  resultssubtitle = TRUE,
+  seed = 20250101
 )
 ```
+
+The Bayesian contingency-table analysis reports a Bayes factor and a
+posterior estimate of Cramér’s V with its credible interval. These are
+computed by posterior sampling, so the `seed` makes them reproducible;
+the caption names the seed when it affected the numbers.
+
+#### Bayes Factor Caption for the Frequentist Test
+
+``` r
+
+jjbarstats(
+  data = medical_study_data,
+  dep = response,
+  group = treatment_group,
+  resultssubtitle = TRUE,
+  bfmessage = TRUE
+)
+```
+
+`bfmessage = TRUE` adds a caption with the Bayes factor in favour of the
+null hypothesis (BF01). BF01 \> 1 means the data are more likely under
+independence than under association; BF01 \< 1 favours association.
 
 ## Grouped Analysis with Splitting Variables
 
@@ -139,12 +174,16 @@ jjbarstats(
   data = medical_study_data,
   dep = response,
   group = treatment_group,
-  grvar = gender
+  grvar = gender,
+  resultssubtitle = TRUE
 )
 ```
 
-This creates separate bar charts for male and female patients, allowing
-you to examine whether treatment effects differ by gender.
+This creates separate bar charts for male and female patients. Note that
+a significant test in one panel and a non-significant test in the other
+is **not** evidence that the treatment effect differs by gender; that
+question needs a formal test of interaction (e.g. a log-linear or
+logistic model).
 
 ### Complex Grouped Analysis
 
@@ -159,78 +198,89 @@ jjbarstats(
 )
 ```
 
-## Pairwise Comparisons and Multiple Testing
+## Paired Data, Proportion Tests and Labels
 
-### Enabling Pairwise Comparisons
+### Paired / Matched Data (McNemar’s Test)
 
-When you have more than two groups, pairwise comparisons help identify
-which specific groups differ:
-
-``` r
-
-# jjbarstats(
-#   data = clinical_trial_data,
-#   dep = primary_outcome,
-#   group = drug_dosage,
-#   pairwisecomparisons = TRUE,
-#   padjustmethod = "holm"
-# )
-```
-
-### Multiple Comparison Correction Methods
-
-Different correction methods are available to control for multiple
-testing:
+When the same subjects are classified twice (before/after, two raters,
+matched case-control pairs), set `paired = TRUE`. The outcome and the
+group variable must then be the two paired classifications in wide
+format (one row per pair). Use the same two category labels in both
+measurements. McNemar’s test uses only the discordant pairs and is
+reported without continuity correction; the effect size is Cohen’s g.
 
 ``` r
 
-# Bonferroni correction (most conservative)
+# Hypothetical paired data: test result before and after re-staining
+paired_df <- data.frame(
+  before = factor(c(rep("Positive", 30), rep("Negative", 70))),
+  after  = factor(c(rep("Positive", 25), rep("Negative", 5),
+                    rep("Positive", 15), rep("Negative", 55)))
+)
+
 jjbarstats(
-  data = diagnostic_test_data,
-  dep = test_result,
-  group = laboratory,
-  pairwisecomparisons = TRUE,
-  padjustmethod = "bonferroni"
+  data = paired_df,
+  dep = after,
+  group = before,
+  paired = TRUE,
+  resultssubtitle = TRUE
 )
 ```
 
+### Proportion Tests Within Each Group
+
+`proportiontest = TRUE` adds a goodness-of-fit test of the outcome
+distribution inside each bar. By default the expected proportions are
+equal; `ratio` takes a comma-separated set of expected proportions (one
+positive value per outcome level). The entries can be probabilities,
+such as `0.5,0.3,0.2`, or relative weights, such as `5,3,2`. The
+analysis normalizes the values and matches them in factor-level order.
+Compare the named category-to-probability mapping in the output with
+your prespecified null distribution.
+
 ``` r
 
-# Benjamini-Hochberg correction (controls false discovery rate)
+jjbarstats(
+  data = diagnostic_test_data,
+  dep = test_result,            # 3 levels
+  group = laboratory,
+  proportiontest = TRUE,
+  ratio = "0.45,0.45,0.10",
+  resultssubtitle = TRUE
+)
+```
+
+### Bar Labels, Digits and Confidence Level
+
+``` r
+
 jjbarstats(
   data = quality_improvement_data,
   dep = priority_level,
   group = department_involved,
-  pairwisecomparisons = TRUE,
-  padjustmethod = "BH"
+  label = "both",        # "percentage" (default), "counts" or "both"
+  digits = 3,            # decimals for statistics
+  digitsperc = 1,        # decimals for percentage labels
+  conflevel = 0.90,      # level of the CI for Cramér's V
+  resultssubtitle = TRUE
 )
 ```
 
-### Controlling Pairwise Display
-
-You can control which pairwise comparisons are displayed:
+### Pre-aggregated Counts
 
 ``` r
 
-# Show only significant comparisons
+agg <- as.data.frame(table(
+  treatment = medical_study_data$treatment_group,
+  response = medical_study_data$response
+))
+
 jjbarstats(
-  data = medical_study_data,
+  data = agg,
   dep = response,
-  group = treatment_group,
-  pairwisecomparisons = TRUE,
-  pairwisedisplay = "significant"
-)
-```
-
-``` r
-
-# Show all comparisons
-jjbarstats(
-  data = patient_satisfaction_data,
-  dep = staff_rating,
-  group = service_type,
-  pairwisecomparisons = TRUE,
-  pairwisedisplay = "everything"
+  group = treatment,
+  counts = Freq,
+  resultssubtitle = TRUE
 )
 ```
 
@@ -248,9 +298,9 @@ jjbarstats(
   dep = response,
   group = treatment_group,
   grvar = severity,
-  typestatistics = "nonparametric",
-  pairwisecomparisons = TRUE,
-  padjustmethod = "BH"
+  clinicalpreset = "treatment",
+  resultssubtitle = TRUE,
+  showInterpretation = TRUE
 )
 ```
 
@@ -265,13 +315,13 @@ jjbarstats(
   dep = c(implementation_status, priority_level),
   group = improvement_category,
   typestatistics = "parametric",
-  pairwisecomparisons = TRUE
+  resultssubtitle = TRUE
 )
 ```
 
 ### Diagnostic Test Evaluation
 
-Comparing test performance across different methods and laboratories:
+Comparing test results across different methods and laboratories:
 
 ``` r
 
@@ -280,9 +330,8 @@ jjbarstats(
   dep = test_result,
   group = test_method,
   grvar = laboratory,
-  typestatistics = "robust",
-  pairwisecomparisons = TRUE,
-  pairwisedisplay = "significant"
+  clinicalpreset = "diagnostic",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -298,15 +347,14 @@ jjbarstats(
   dep = satisfaction_level,
   group = service_type,
   grvar = department,
-  typestatistics = "nonparametric",
-  pairwisecomparisons = TRUE,
-  padjustmethod = "holm"
+  resultssubtitle = TRUE,
+  addGGPubrBalloon = TRUE
 )
 ```
 
 ## Working with Real Histopathology Data
 
-Using the histopathology dataset that comes with ClinicoPath:
+Using the histopathology dataset that comes with jjstatsplot:
 
 ``` r
 
@@ -315,8 +363,7 @@ jjbarstats(
   data = histopathology,
   dep = LVI,
   group = Group,
-  typestatistics = "nonparametric",
-  pairwisecomparisons = TRUE
+  resultssubtitle = TRUE
 )
 ```
 
@@ -327,7 +374,8 @@ jjbarstats(
   data = histopathology,
   dep = c(LVI, PNI),
   group = Grade_Level,
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -339,8 +387,8 @@ jjbarstats(
   dep = LymphNodeMetastasis,
   group = Grade_Level,
   grvar = Sex,
-  typestatistics = "robust",
-  pairwisecomparisons = TRUE
+  typestatistics = "bayes",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -354,7 +402,8 @@ jjbarstats(
   data = medical_study_data,
   dep = response,
   group = treatment_group,
-  originaltheme = TRUE
+  originaltheme = TRUE,
+  palette = "Set2"     # "Dark2" (default), "Set2", "Paired" or "gdoc"
 )
 ```
 
@@ -368,27 +417,26 @@ across analyses.
 
 ### Statistical Method Selection
 
-1.  **Parametric**: Use when data meets assumptions (large sample sizes,
-    expected frequencies \>= 5)
-2.  **Non-parametric**: Default choice for categorical data, fewer
-    assumptions
-3.  **Robust**: Good middle ground, less sensitive to outliers
-4.  **Bayesian**: When you want to incorporate prior knowledge or report
-    Bayes factors
-
-### Multiple Comparison Correction
-
-1.  **Holm**: Good balance between power and Type I error control
-2.  **Bonferroni**: Most conservative, use when Type I error is critical
-3.  **BH (Benjamini-Hochberg)**: Controls false discovery rate, good for
-    exploratory analysis
-4.  **None**: Only when you have specific a priori hypotheses
+1.  **Frequentist (`"parametric"`)**: Pearson’s chi-squared test of
+    independence. Its approximation needs adequate expected counts (a
+    common rule: all expected counts ≥ 1 and no more than 20% below 5).
+    On an unpaired 2×2 table with an expected count below 5 the subtitle
+    reports Fisher’s exact test instead.
+2.  **Paired (`paired = TRUE`)**: McNemar’s test, for two matched
+    classifications of the same subjects.
+3.  **Bayesian (`"bayes"`)**: when you want a Bayes factor (evidence for
+    association versus independence) and a credible interval rather than
+    a p-value.
 
 ### Sample Size Considerations
 
-- Chi-squared tests require expected frequencies \>= 5 in each cell
-- Fisher’s exact test is automatically used for small samples
-- Consider effect sizes, not just p-values
+- The chi-squared approximation is unreliable when expected counts are
+  small; the assumptions panel (`showAssumptions`) reports how many
+  cells have expected counts below 5
+- Fisher’s exact test is substituted automatically only for unpaired 2×2
+  tables; for larger sparse tables consider combining categories
+- Consider effect sizes (Cramér’s V and its confidence interval), not
+  just p-values
 
 ### Data Preparation Tips
 
@@ -411,8 +459,10 @@ str(medical_study_clean[c("treatment_group", "response")])
 
 ### Issue 1: Empty Cells or Small Counts
 
-When you have empty cells or very small counts, the function
-automatically switches to appropriate tests:
+With small expected counts the chi-squared p-value is unreliable. For an
+unpaired 2×2 table the subtitle switches to Fisher’s exact test; for
+larger tables the assumptions panel warns you and you should consider
+combining sparse categories:
 
 ``` r
 
@@ -423,7 +473,8 @@ jjbarstats(
   data = small_sample,
   dep = response,
   group = treatment_group,
-  typestatistics = "nonparametric"
+  resultssubtitle = TRUE,
+  showAssumptions = TRUE
 )
 ```
 
@@ -438,15 +489,15 @@ visualization:
 jjbarstats(
   data = patient_satisfaction_data,
   dep = satisfaction_level,
-  group = department,
-  pairwisecomparisons = FALSE  # Disable pairwise for clarity
+  group = department
 )
 ```
 
 ### Issue 3: Missing Data
 
-The function automatically handles missing data when `excl = TRUE`
-(default):
+Rows with a missing value in any of the selected variables (outcomes,
+group, split variable, counts) are removed before analysis (listwise
+deletion), and the number of removed rows is reported in a notice:
 
 ``` r
 
@@ -457,8 +508,7 @@ data_with_na$response[1:5] <- NA
 jjbarstats(
   data = data_with_na,
   dep = response,
-  group = treatment_group,
-  excl = TRUE  # Exclude missing values
+  group = treatment_group
 )
 ```
 
@@ -466,13 +516,18 @@ jjbarstats(
 
 ### Understanding the Statistical Output
 
-1.  **Chi-squared test**: Tests independence between categorical
-    variables
-2.  **Effect size (Cramér’s V)**: Measures strength of association (0 =
-    no association, 1 = perfect association)
-3.  **Confidence intervals**: Provide range of plausible values for the
-    effect
-4.  **Pairwise comparisons**: Show which specific groups differ
+1.  **Chi-squared test**: Tests independence between the two categorical
+    variables. A small p-value indicates evidence of association; a
+    large p-value does **not** show that the variables are independent
+    (absence of evidence is not evidence of absence).
+2.  **Effect size (Cramér’s V)**: Strength of association, from 0 (no
+    association) to 1 (perfect association). Benchmarks such as
+    0.1/0.3/0.5 for small/medium/large are conventions and depend on the
+    table’s degrees of freedom.
+3.  **Confidence intervals**: Provide a range of values compatible with
+    the data for the effect size
+4.  **Association is not causation**: an observational association can
+    reflect confounding or selection
 
 ### Clinical Significance vs Statistical Significance
 
@@ -485,9 +540,11 @@ jjbarstats(
 When reporting results from jjbarstats:
 
 1.  Describe the statistical test used (chi-squared, Fisher’s exact,
-    etc.)
-2.  Report effect size (Cramér’s V) and confidence intervals
-3.  Mention multiple comparison correction if applicable
+    McNemar or Bayesian)
+2.  Report the effect size (Cramér’s V, or Cohen’s g for McNemar) with
+    its confidence interval
+3.  Mention any correction for multiple testing you applied yourself
+    across several outcomes
 4.  Provide sample sizes for each group
 5.  Include the actual plot in your publication
 
@@ -502,9 +559,7 @@ When reporting results from jjbarstats:
 #   data = clinical_trial_data,
 #   dep = primary_outcome,
 #   group = drug_dosage,
-#   typestatistics = "nonparametric",
-#   pairwisecomparisons = TRUE,
-#   padjustmethod = "BH"
+#   resultssubtitle = TRUE
 # )
 
 # Step 2: Subgroup analysis by study phase
@@ -513,8 +568,7 @@ When reporting results from jjbarstats:
 #   dep = primary_outcome,
 #   group = drug_dosage,
 #   grvar = study_phase,
-#   typestatistics = "nonparametric",
-#   pairwisecomparisons = TRUE
+#   resultssubtitle = TRUE
 # )
 ```
 
@@ -527,8 +581,8 @@ When reporting results from jjbarstats:
 #   data = clinical_trial_data,
 #   dep = c(primary_outcome, side_effects, baseline_condition),
 #   group = drug_dosage,
-#   typestatistics = "robust",
-#   pairwisecomparisons = FALSE
+#   typestatistics = "bayes",
+#   resultssubtitle = TRUE
 # )
 ```
 
@@ -545,16 +599,10 @@ rigor and visual appeal, making it an excellent choice for:
 - Diagnostic test evaluation
 - Healthcare outcomes research
 
-The function’s flexibility in statistical methods, multiple comparison
-corrections, and visualization options makes it suitable for both
-exploratory and confirmatory analysis phases of research projects.
-
 ### Further Resources
 
-- [ggstatsplot
-  documentation](https://indrajeetpatil.github.io/ggstatsplot/)
-- [ClinicoPath package
-  documentation](https://clinicopath.github.io/ClinicoPath/)
+- [ggstatsplot documentation](https://www.indrapatil.com/ggstatsplot/)
+- [jjstatsplot documentation](https://www.serdarbalci.com/jjstatsplot/)
 - Statistical methods references for categorical data analysis
 
 ### Session Information

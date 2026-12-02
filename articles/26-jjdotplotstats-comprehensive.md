@@ -4,23 +4,30 @@
 
 The `jjdotplotstats` function provides a powerful interface for creating
 statistical dot plots that compare continuous variables across different
-groups. This function is a wrapper around
-[`ggstatsplot::ggdotplotstats`](https://www.indrapatil.com/ggstatsplot/reference/ggdotplotstats.html)
-and
-[`ggstatsplot::grouped_ggdotplotstats`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggdotplotstats.html),
-offering both single and grouped dot plot visualizations with
-comprehensive statistical analysis.
+groups. Despite its name, it does not call
+[`ggstatsplot::ggdotplotstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggdotplotstats.html):
+it wraps ggstatsplot’s between-group comparison (`ggbetweenstats`) and
+draws it horizontally (values on the x axis, groups down the y axis)
+with violins, boxplots and individual observations (jamovi menu:
+JJStatsPlot \> Categorical vs Continuous \> Horizontal Box-Violin
+Comparison). For a Cleveland dot chart with one summary point per group
+tested against a reference value, use
+[`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md)
+instead.
 
 ## Key Features
 
-- **Multiple statistical methods**: Parametric (t-tests), nonparametric
-  (Mann-Whitney U), robust, and Bayesian
-- **Grouped analysis**: Create separate dot plots for different
-  subgroups
-- **Performance optimized**: Uses internal caching to eliminate
-  redundant computations
-- **Effect size calculations**: Multiple effect size options (Cohen’s d,
-  Hedge’s g, eta-squared, omega-squared)
+- **Multiple statistical methods**: Parametric (Welch’s t-test / Welch’s
+  ANOVA), nonparametric (Mann-Whitney U / Kruskal-Wallis), robust (Yuen
+  / 20% trimmed-means ANOVA), and Bayesian (Bayes factors)
+- **Grouped analysis**: Create separate plots for different subgroups
+  (`grvar`)
+- **Pairwise comparisons** for 3+ groups (`pairwisedisplay`,
+  `padjustmethod`)
+- **Optional reference line** (`testvalueline`, `testvalue`): draws a
+  threshold only; no test against it is performed
+- **Effect size calculations**: Cohen’s d / Hedges’ g (2 groups),
+  eta-squared / omega-squared (3+ groups)
 - **Centrality measures**: Optional display of mean, median, or robust
   centrality measures
 - **Comprehensive customization**: Titles, labels, themes, and
@@ -30,9 +37,7 @@ comprehensive statistical analysis.
 
 ``` r
 
-# Install ClinicoPath if not already installed
-library(jjstatsplot)
-
+# install.packages("remotes"); remotes::install_github("sbalci/jjstatsplot")
 library(jjstatsplot)
 library(ggplot2)
 ```
@@ -43,8 +48,22 @@ library(ggplot2)
 
 ``` r
 
-# Load test data
-data(jjdotplotstats_test_data)
+# Simulated example data used throughout this vignette
+set.seed(2026)
+n <- 240
+jjdotplotstats_test_data <- data.frame(
+  disease_severity = factor(sample(c("Healthy", "Mild", "Moderate", "Severe"), n, replace = TRUE),
+                            levels = c("Healthy", "Mild", "Moderate", "Severe")),
+  treatment_center = factor(sample(paste("Center", LETTERS[1:4]), n, replace = TRUE)),
+  gender = factor(sample(c("Male", "Female"), n, replace = TRUE)),
+  comorbidity_status = factor(sample(c("None", "Present"), n, replace = TRUE)),
+  treatment_response = factor(sample(c("Responder", "Non-responder", "N/A"), n, replace = TRUE))
+)
+sev <- as.integer(jjdotplotstats_test_data$disease_severity)
+jjdotplotstats_test_data$crp_level <- round(rlnorm(n, meanlog = 0.5 + 0.6 * sev, sdlog = 0.6), 1)
+jjdotplotstats_test_data$esr_level <- round(rnorm(n, 10 + 8 * sev, 6), 0)
+jjdotplotstats_test_data$platelet_count <- round(rnorm(n, 250 + 20 * sev, 50), 0)
+jjdotplotstats_test_data$hemoglobin_level <- round(rnorm(n, 14.5 - 0.6 * sev, 1.2), 1)
 
 # Basic dot plot comparing CRP levels across disease severity
 result <- jjdotplotstats(
@@ -91,31 +110,38 @@ result_grouped$plot2
 
 The `typestatistics` parameter supports four different approaches:
 
-1.  **“parametric”** (default): Independent t-tests or one-way ANOVA
-    - Assumes normality and equal variances
-    - Most powerful when assumptions are met
-    - Effect sizes: Cohen’s d or Hedge’s g
+1.  **“parametric”** (default): Welch’s t-test (2 groups) or Welch’s
+    one-way ANOVA (3+ groups)
+    - Compares means; does not assume equal variances
+    - Effect sizes: Cohen’s d / Hedges’ g (2 groups) or eta-squared /
+      omega-squared (3+ groups)
 2.  **“nonparametric”**: Mann-Whitney U test or Kruskal-Wallis test
-    - Distribution-free method
-    - Robust to outliers and non-normality
-    - Based on rank comparisons
-3.  **“robust”**: Robust statistical tests
-    - Robust to outliers and violations of normality
-    - Uses trimmed means and robust estimators
-    - Good compromise between parametric and nonparametric
-4.  **“bayes”**: Bayesian statistical analysis
-    - Provides Bayes factors for evidence assessment
-    - Incorporates prior beliefs
-    - Gives probabilistic interpretation of results
+    - Rank-based; no normality assumption
+    - Less sensitive to outliers
+    - Effect sizes: rank-biserial correlation (2 groups) or
+      epsilon-squared (3+ groups)
+3.  **“robust”**: Yuen’s trimmed-means test (2 groups) or
+    heteroscedastic one-way ANOVA on 20% trimmed means (3+ groups)
+    - Less influenced by outliers and heavy tails
+    - Effect size: explanatory measure of effect size (xi)
+4.  **“bayes”**: Bayesian t-test / ANOVA
+    - Reports Bayes factors (BF01 = evidence for the null relative to
+      the alternative; BF10 = 1/BF01)
+    - Uses ggstatsplot’s default JZS (Cauchy) prior; user priors are not
+      supported
 
 ### Effect Size Options
 
 The `effsizetype` parameter controls effect size calculations:
 
-- **“biased”**: Cohen’s d (default)
-- **“unbiased”**: Hedge’s g (small sample correction)
-- **“eta”**: Eta-squared (proportion of variance explained)
-- **“omega”**: Omega-squared (less biased than eta-squared)
+- **“biased”** (default): Cohen’s d with 2 groups, eta-squared with 3+
+  groups
+- **“unbiased”**: Hedges’ g with 2 groups (small-sample correction),
+  omega-squared with 3+ groups
+- **“eta”**: Eta-squared with 3+ groups (Cohen’s d with 2 groups)
+- **“omega”**: Omega-squared with 3+ groups (Hedges’ g with 2 groups)
+
+These apply to the parametric test only.
 
 ### Centrality Measures
 
@@ -125,41 +151,7 @@ controls the measure displayed:
 - **“parametric”**: Mean
 - **“nonparametric”**: Median
 - **“robust”**: Trimmed mean
-- **“bayes”**: MAP (Maximum A Posteriori) estimator
-
-## Performance Optimizations
-
-### Version History
-
-The function has been significantly optimized for performance:
-
-**Previous Issues:** - Redundant data processing in `.plot()` and
-`.plot2()` methods - No caching infrastructure - Repeated variable
-conversion and formula construction - Duplicated options processing
-
-**Current Optimizations:** - **Data Caching**: Uses `.prepareData()`
-method to cache processed data - **Options Caching**: Uses
-`.prepareOptions()` method to cache option processing - **Eliminated
-Redundancy**: Both plot methods now use cached results - **Better
-Progress Feedback**: Clear user messaging during processing -
-**Efficient Variable Conversion**: Numeric conversion done once and
-cached
-
-### Performance Benefits
-
-``` r
-
-# Performance comparison (conceptual)
-# Before optimization: 
-# - Data processed twice (once for each plot)
-# - Variable conversion repeated
-# - Options processing duplicated
-
-# After optimization:
-# - Data processed once and cached
-# - Variable conversion done once
-# - Significant speedup for large datasets
-```
+- **“bayes”**: MAP (Maximum A Posteriori) estimate
 
 ## Advanced Usage Examples
 
@@ -197,7 +189,7 @@ biomarkers <- c("crp_level", "esr_level", "platelet_count", "hemoglobin_level")
 biomarker_results <- list()
 
 for (biomarker in biomarkers) {
-  biomarker_results[[biomarker]] <- jjdotplotstats(
+  biomarker_results[[biomarker]] <- do.call(jjdotplotstats, list(
     data = jjdotplotstats_test_data,
     dep = biomarker,
     group = "disease_severity",
@@ -208,7 +200,7 @@ for (biomarker in biomarkers) {
     mytitle = paste("Distribution of", biomarker, "by Disease Severity"),
     xtitle = biomarker,
     ytitle = "Disease Severity"
-  )
+  ))
 }
 ```
 
@@ -266,13 +258,14 @@ The input data should be a data frame with:
   groups
 - **Optional grouping variable**: Additional factor for stratified
   analysis
-- **Complete cases**: Missing values are automatically excluded
+- **Complete cases**: Rows with missing values in the analysed variables
+  are excluded
 
 ### Example Data Structure
 
 ``` r
 
-# Structure of test data
+# Structure of the simulated data
 str(jjdotplotstats_test_data)
 
 # Key variables:
@@ -304,18 +297,21 @@ str(jjdotplotstats_test_data)
 
 ### Statistical Method Selection
 
-- **Use parametric** when data is approximately normal with equal
-  variances
-- **Use nonparametric** for ordinal data, non-normal distributions, or
-  small samples
-- **Use robust** when there are outliers but parametric interpretation
-  is desired
-- **Use Bayesian** when you want to quantify evidence and incorporate
-  prior knowledge
+- **Use parametric** when group distributions are roughly symmetric (the
+  Welch test does not need equal variances)
+- **Use nonparametric** for ordinal or skewed data (it compares ranks,
+  not means)
+- **Use robust** when there are outliers but a mean-like (trimmed-mean)
+  comparison is desired
+- **Use Bayesian** when you want to quantify relative evidence for the
+  null versus the alternative
 
 ### Effect Size Interpretation
 
-- **Cohen’s d / Hedge’s g**:
+Cohen’s benchmarks below are conventions, not facts; judge clinical
+relevance on the original scale.
+
+- **Cohen’s d / Hedges’ g**:
   - 0.2: Small effect
   - 0.5: Medium effect  
   - 0.8: Large effect
@@ -323,6 +319,8 @@ str(jjdotplotstats_test_data)
   - 0.01: Small effect (1% variance explained)
   - 0.06: Medium effect (6% variance explained)
   - 0.14: Large effect (14% variance explained)
+
+A non-significant p-value does not show that groups are equivalent.
 
 ### Customization Tips
 
@@ -358,7 +356,7 @@ custom_plot <- jjdotplotstats(
     - Check that variables exist in your dataset
     - Ensure proper variable types (numeric for dep, factor for group)
 3.  **Slow performance**
-    - The optimized version should be much faster
+    - Bayesian tests are slower
     - For very large datasets, consider sampling
     - Check for memory constraints
 
@@ -386,24 +384,9 @@ tryCatch({
 
 The `jjdotplotstats` function is built on:
 
-- **ggstatsplot::ggdotplotstats**: For single dot plots
-- **ggstatsplot::grouped_ggdotplotstats**: For grouped analyses
+- **ggstatsplot::ggbetweenstats**: Statistical engine for the group
+  comparison, drawn horizontally
 - **jmvcore**: For data handling and option processing
-
-### Caching Implementation
-
-``` r
-
-# Internal caching structure (conceptual)
-# private$.processedData: Cached cleaned data with converted variables
-# private$.processedOptions: Cached option processing and titles
-# 
-# Benefits:
-# - Eliminates redundant jmvcore::naOmit() calls
-# - Avoids repeated variable conversion
-# - Shares processed data between plot methods
-# - Reduces option processing overhead
-```
 
 ## Clinical Applications
 
@@ -413,7 +396,9 @@ Dot plots are particularly useful for:
 
 - **Diagnostic biomarker evaluation**: Comparing levels across disease
   groups
-- **Treatment monitoring**: Assessing biomarker changes over time
+- **Treatment monitoring**: Comparing independent groups (for repeated
+  measurements on the same patients use
+  [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md))
 - **Cohort comparisons**: Analyzing differences between study
   populations
 - **Quality control**: Identifying outliers and batch effects
@@ -429,9 +414,8 @@ Dot plots are particularly useful for:
 
 ## Conclusion
 
-The optimized `jjdotplotstats` function provides:
+The `jjdotplotstats` function provides:
 
-- **High performance**: Significant speed improvements through caching
 - **Statistical rigor**: Multiple statistical methods with effect sizes
 - **Flexibility**: Extensive customization and grouping options
 - **Clinical relevance**: Designed for biomarker and clinical research
@@ -471,7 +455,7 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.62         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+    ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
     ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
     ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.4
     ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     

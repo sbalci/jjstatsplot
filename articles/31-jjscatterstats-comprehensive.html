@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,9 +82,9 @@
       <h1>jjscatterstats: Comprehensive Scatter Plot Analysis</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/31-jjscatterstats-comprehensive.Rmd" class="external-link"><code>vignettes/31-jjscatterstats-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/31-jjscatterstats-comprehensive.Rmd" class="external-link"><code>vignettes/31-jjscatterstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>31-jjscatterstats-comprehensive.Rmd</code></div>
     </div>
 
@@ -120,8 +117,8 @@ non-parametric, robust, and Bayesian statistics</li>
 <strong>Customizable Visualization</strong>: Extensive theming and
 labeling options</li>
 <li>
-<strong>Performance Optimized</strong>: Enhanced caching and data
-preparation for faster rendering</li>
+<strong>Optional extras</strong>: marginal distributions, rug plots,
+ggpubr scatter plot, clinical presets and plain-language summaries</li>
 </ul>
 </div>
 <div class="section level3">
@@ -194,11 +191,8 @@ between sepal length and petal length in the iris dataset:</p>
 <span><span class="co">#&gt;  &lt;p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px</span></span>
 <span><span class="co">#&gt;  solid #ffc107; padding: 8px 12px; margin: 6px 0; color:</span></span>
 <span><span class="co">#&gt;  inherit;'&gt;Heavy ties in 'Petal.Width': only 22 distinct values across</span></span>
-<span><span class="co">#&gt;  150 observations. Spearman's p-value then uses a Student-t</span></span>
-<span><span class="co">#&gt;  approximation rather than an exact permutation test, and coarse</span></span>
-<span><span class="co">#&gt;  discretization attenuates the correlation. For a variable with this</span></span>
-<span><span class="co">#&gt;  few levels, a test designed for ordered categories is usually the</span></span>
-<span><span class="co">#&gt;  better choice.</span></span>
+<span><span class="co">#&gt;  150 observations. Spearman's p-value uses a Student-t approximation.</span></span>
+<span><span class="co">#&gt;  Coarse grouping can affect the correlation.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Completed Spearman correlation on 150 complete pairs.</span></span></code></pre></div>
 <p><img src="31-jjscatterstats-comprehensive_files/figure-html/nonparametric-1.png" class="r-plt" alt="" width="768"></p>
@@ -363,19 +357,20 @@ scatter plots:</p>
 <code class="sourceCode R"><span><span class="co"># Example with clinical data (if available)</span></span>
 <span><span class="co"># This demonstrates typical clinical research scenarios</span></span>
 <span></span>
-<span><span class="co"># Load clinical test data</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">jjscatterstats_clinical</span><span class="op">)</span></span>
+<span><span class="co"># Load clinical test data (ships with jjstatsplot)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"jjscatterstats_clinical"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze tumor size vs Ki67 percentage</span></span>
+<span><span class="co"># Examine two measurements of glycemia within diagnosis categories.</span></span>
 <span><span class="va">clinical_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">jjscatterstats_clinical</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"tumor_size_mm"</span>,</span>
-<span>  group <span class="op">=</span> <span class="st">"ki67_percentage"</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="st">"stage"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"glucose"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"hemoglobin_a1c"</span>,</span>
+<span>  grvar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
-<span>  mytitle <span class="op">=</span> <span class="st">"Tumor Size vs Ki67 by Cancer Stage"</span>,</span>
-<span>  xtitle <span class="op">=</span> <span class="st">"Tumor Size (mm)"</span>,</span>
-<span>  ytitle <span class="op">=</span> <span class="st">"Ki67 Percentage (%)"</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  mytitle <span class="op">=</span> <span class="st">"Glucose and HbA1c by Diagnosis"</span>,</span>
+<span>  xtitle <span class="op">=</span> <span class="st">"Glucose"</span>,</span>
+<span>  ytitle <span class="op">=</span> <span class="st">"HbA1c"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">clinical_result</span><span class="op">)</span></span></code></pre></div>
@@ -387,13 +382,14 @@ scatter plots:</p>
 <code class="sourceCode R"><span><span class="co"># Biomarker correlation analysis</span></span>
 <span><span class="va">biomarker_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">jjscatterstats_clinical</span>,</span>
-<span>  dep <span class="op">=</span> <span class="st">"mutation_count"</span>,</span>
-<span>  group <span class="op">=</span> <span class="st">"survival_months"</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="st">"histology"</span>,</span>
+<span>  dep <span class="op">=</span> <span class="st">"triglycerides"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"hdl_cholesterol"</span>,</span>
+<span>  grvar <span class="op">=</span> <span class="st">"diagnosis"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
-<span>  mytitle <span class="op">=</span> <span class="st">"Mutation Count vs Survival by Histology"</span>,</span>
-<span>  xtitle <span class="op">=</span> <span class="st">"Mutation Count"</span>,</span>
-<span>  ytitle <span class="op">=</span> <span class="st">"Survival (months)"</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  mytitle <span class="op">=</span> <span class="st">"Triglycerides and HDL Cholesterol by Diagnosis"</span>,</span>
+<span>  xtitle <span class="op">=</span> <span class="st">"Triglycerides"</span>,</span>
+<span>  ytitle <span class="op">=</span> <span class="st">"HDL cholesterol"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">biomarker_result</span><span class="op">)</span></span></code></pre></div>
@@ -491,12 +487,15 @@ scatter plots:</p>
 <div class="section level3">
 <h3 id="large-dataset-handling">Large Dataset Handling<a class="anchor" aria-label="anchor" href="#large-dataset-handling"></a>
 </h3>
-<p>The function includes several performance optimizations:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Performance test with larger dataset</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">jjscatterstats_performance</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># Performance test with a larger simulated dataset</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">jjscatterstats_performance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  measurement_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">5000</span><span class="op">)</span>,</span>
+<span>  lab_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Lab"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span>, <span class="fl">5000</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">jjscatterstats_performance</span><span class="op">$</span><span class="va">measurement_2</span> <span class="op">&lt;-</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">jjscatterstats_performance</span><span class="op">$</span><span class="va">measurement_1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">5000</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># This should render efficiently due to optimizations</span></span>
 <span><span class="va">start_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">performance_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">jjscatterstats_performance</span>,</span>
@@ -511,25 +510,6 @@ scatter plots:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Rendering time:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></span><span class="op">(</span><span class="va">end_time</span>, <span class="va">start_time</span>, units <span class="op">=</span> <span class="st">"secs"</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">performance_result</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="data-caching-and-optimization">Data Caching and Optimization<a class="anchor" aria-label="anchor" href="#data-caching-and-optimization"></a>
-</h3>
-<p>The function implements several performance enhancements:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Data Preparation Caching</strong>: Processed data is cached
-to avoid recomputation</li>
-<li>
-<strong>Option Preprocessing</strong>: Common option processing is
-done once and cached</li>
-<li>
-<strong>Hash-based Change Detection</strong>: Only reprocesses data
-when inputs change</li>
-<li>
-<strong>Efficient Memory Usage</strong>: Minimizes data copying and
-transformation overhead</li>
-</ol>
-</div>
 </div>
 <div class="section level2">
 <h2 id="edge-cases-and-data-validation">Edge Cases and Data Validation<a class="anchor" aria-label="anchor" href="#edge-cases-and-data-validation"></a>
@@ -543,7 +523,7 @@ transformation overhead</li>
 <span><span class="va">iris_with_na</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="st">"Sepal.Length"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span><span class="va">iris_with_na</span><span class="op">[</span><span class="fl">15</span><span class="op">:</span><span class="fl">20</span>, <span class="st">"Petal.Length"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span></span>
-<span><span class="co"># Function automatically handles missing values</span></span>
+<span><span class="co"># Rows with a missing value in either variable are excluded (complete pairs only)</span></span>
 <span><span class="va">result_na</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjscatterstats.html">jjscatterstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">iris_with_na</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"Sepal.Length"</span>,</span>
@@ -580,23 +560,32 @@ transformation overhead</li>
 <div class="section level2">
 <h2 id="best-practices-and-recommendations">Best Practices and Recommendations<a class="anchor" aria-label="anchor" href="#best-practices-and-recommendations"></a>
 </h2>
+<p>The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.</p>
 <div class="section level3">
 <h3 id="statistical-type-selection">Statistical Type Selection<a class="anchor" aria-label="anchor" href="#statistical-type-selection"></a>
 </h3>
 <ul>
 <li>
-<strong>Parametric</strong>: Use when data is normally distributed
-(Pearson correlation)</li>
+<strong>Parametric</strong>: Pearson correlation; assumes a linear
+relationship and is sensitive to outliers</li>
 <li>
-<strong>Non-parametric</strong>: Use for non-normal data or ordinal
-variables (Spearman correlation)</li>
+<strong>Non-parametric</strong>: Spearman’s rank correlation; for
+monotonic relationships, ordinal or skewed data</li>
 <li>
-<strong>Robust</strong>: Use when data has outliers (percentage bend
-correlation)</li>
+<strong>Robust</strong>: 20% Winsorized Pearson correlation; reduces
+the influence of outliers</li>
 <li>
-<strong>Bayesian</strong>: Use for incorporating prior knowledge or
-uncertainty quantification</li>
+<strong>Bayesian</strong>: Bayesian Pearson correlation with a
+default (not user-elicited) prior; reports a Bayes factor and posterior
+estimate with a credible interval</li>
 </ul>
+<p>A non-significant correlation does not show that the variables are
+unrelated (the study may be underpowered, or the relationship
+non-monotonic), and a correlation alone does not establish
+causation.</p>
 </div>
 <div class="section level3">
 <h3 id="visualization-guidelines">Visualization Guidelines<a class="anchor" aria-label="anchor" href="#visualization-guidelines"></a>
@@ -621,11 +610,8 @@ unless specifically hiding them</li>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Large datasets</strong>: The function is optimized for
-datasets up to several thousand rows</li>
-<li>
-<strong>Multiple analyses</strong>: Reuse data objects when possible
-to benefit from caching</li>
+<strong>Large datasets</strong>: Very large datasets render slowly
+(every point is drawn); consider sampling for exploration</li>
 <li>
 <strong>Grouping variables</strong>: Limit grouping variables to
 reasonable numbers of levels (&lt; 10)</li>
@@ -645,7 +631,7 @@ reasonable numbers of levels (&lt; 10)</li>
 <span><span class="co">#&gt;  $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...</span></span>
 <span><span class="co">#&gt;  $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...</span></span>
 <span></span>
-<span><span class="co"># The function automatically converts to numeric, but it's good practice to check</span></span></code></pre></div>
+<span><span class="co"># Both variables should be numeric (continuous); check types before the analysis</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="memory-and-performance">Memory and Performance<a class="anchor" aria-label="anchor" href="#memory-and-performance"></a>
@@ -681,7 +667,6 @@ solution for scatter plot analysis with:</p>
 <ul>
 <li>Multiple statistical testing approaches</li>
 <li>Flexible grouping capabilities</li>
-<li>Performance optimizations for larger datasets</li>
 <li>Extensive customization options</li>
 <li>Robust error handling and validation</li>
 </ul>
@@ -720,7 +705,7 @@ environment.</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] dplyr_1.2.1       ggplot2_4.0.4     jjstatsplot_1.1.6</span></span>
+<span><span class="co">#&gt; [1] dplyr_1.2.1       ggplot2_4.0.4     jjstatsplot_1.1.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;   [1] RColorBrewer_1.1-3        ggrain_0.1.2             </span></span>
@@ -775,7 +760,7 @@ environment.</p>
 <span><span class="co">#&gt;  [99] easyalluvial_0.4.1        miniUI_0.1.2             </span></span>
 <span><span class="co">#&gt; [101] pbapply_1.7-5             knitr_1.52               </span></span>
 <span><span class="co">#&gt; [103] gridExtra_2.3.1           waffle_1.0.2             </span></span>
-<span><span class="co">#&gt; [105] xfun_0.62                 hardhat_1.4.4            </span></span>
+<span><span class="co">#&gt; [105] xfun_0.63                 hardhat_1.4.4            </span></span>
 <span><span class="co">#&gt; [107] jmvcore_28.3              timeDate_4052.112        </span></span>
 <span><span class="co">#&gt; [109] DT_0.34.0                 stringi_1.8.9            </span></span>
 <span><span class="co">#&gt; [111] yaml_2.3.12               boot_1.3-32              </span></span>
@@ -783,7 +768,7 @@ environment.</p>
 <span><span class="co">#&gt; [115] extrafont_0.20            tibble_3.3.1             </span></span>
 <span><span class="co">#&gt; [117] cli_3.6.6                 RcppParallel_6.2.1       </span></span>
 <span><span class="co">#&gt; [119] rpart_4.1.27              xtable_1.8-8             </span></span>
-<span><span class="co">#&gt; [121] parameters_0.30.0         systemfonts_1.3.4        </span></span>
+<span><span class="co">#&gt; [121] parameters_0.31.0         systemfonts_1.3.4        </span></span>
 <span><span class="co">#&gt; [123] jquerylib_0.1.4           Rcpp_1.1.2               </span></span>
 <span><span class="co">#&gt; [125] globals_0.20.0            coda_0.19-4.1            </span></span>
 <span><span class="co">#&gt; [127] parallel_4.6.2            rstantools_2.7.1         </span></span>

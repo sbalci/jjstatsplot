@@ -20,8 +20,8 @@ settings.
 - **Multiple Statistical Types**: Parametric, non-parametric, robust,
   and Bayesian statistics
 - **Customizable Visualization**: Extensive theming and labeling options
-- **Performance Optimized**: Enhanced caching and data preparation for
-  faster rendering
+- **Optional extras**: marginal distributions, rug plots, ggpubr scatter
+  plot, clinical presets and plain-language summaries
 
 ### Loading Required Libraries
 
@@ -94,11 +94,8 @@ print(result_nonparam)
 #>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
 #>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color:
 #>  inherit;'>Heavy ties in 'Petal.Width': only 22 distinct values across
-#>  150 observations. Spearman's p-value then uses a Student-t
-#>  approximation rather than an exact permutation test, and coarse
-#>  discretization attenuates the correlation. For a variable with this
-#>  few levels, a test designed for ordered categories is usually the
-#>  better choice.
+#>  150 observations. Spearman's p-value uses a Student-t approximation.
+#>  Coarse grouping can affect the correlation.
 #> 
 #>  Completed Spearman correlation on 150 complete pairs.
 ```
@@ -269,19 +266,20 @@ print(result_mtcars)
 # Example with clinical data (if available)
 # This demonstrates typical clinical research scenarios
 
-# Load clinical test data
-data(jjscatterstats_clinical)
+# Load clinical test data (ships with jjstatsplot)
+data("jjscatterstats_clinical", package = "jjstatsplot")
 
-# Analyze tumor size vs Ki67 percentage
+# Examine two measurements of glycemia within diagnosis categories.
 clinical_result <- jjscatterstats(
   data = jjscatterstats_clinical,
-  dep = "tumor_size_mm",
-  group = "ki67_percentage",
-  grvar = "stage",
+  dep = "glucose",
+  group = "hemoglobin_a1c",
+  grvar = "diagnosis",
   typestatistics = "parametric",
-  mytitle = "Tumor Size vs Ki67 by Cancer Stage",
-  xtitle = "Tumor Size (mm)",
-  ytitle = "Ki67 Percentage (%)"
+  resultssubtitle = TRUE,
+  mytitle = "Glucose and HbA1c by Diagnosis",
+  xtitle = "Glucose",
+  ytitle = "HbA1c"
 )
 
 print(clinical_result)
@@ -294,13 +292,14 @@ print(clinical_result)
 # Biomarker correlation analysis
 biomarker_result <- jjscatterstats(
   data = jjscatterstats_clinical,
-  dep = "mutation_count",
-  group = "survival_months",
-  grvar = "histology",
+  dep = "triglycerides",
+  group = "hdl_cholesterol",
+  grvar = "diagnosis",
   typestatistics = "nonparametric",
-  mytitle = "Mutation Count vs Survival by Histology",
-  xtitle = "Mutation Count",
-  ytitle = "Survival (months)"
+  resultssubtitle = TRUE,
+  mytitle = "Triglycerides and HDL Cholesterol by Diagnosis",
+  xtitle = "Triglycerides",
+  ytitle = "HDL cholesterol"
 )
 
 print(biomarker_result)
@@ -400,14 +399,16 @@ print(result_no_stats)
 
 ### Large Dataset Handling
 
-The function includes several performance optimizations:
-
 ``` r
 
-# Performance test with larger dataset
-data(jjscatterstats_performance)
+# Performance test with a larger simulated dataset
+set.seed(1)
+jjscatterstats_performance <- data.frame(
+  measurement_1 = rnorm(5000),
+  lab_id = factor(sample(paste0("Lab", 1:5), 5000, replace = TRUE))
+)
+jjscatterstats_performance$measurement_2 <- 0.5 * jjscatterstats_performance$measurement_1 + rnorm(5000)
 
-# This should render efficiently due to optimizations
 start_time <- Sys.time()
 performance_result <- jjscatterstats(
   data = jjscatterstats_performance,
@@ -423,19 +424,6 @@ cat("Rendering time:", difftime(end_time, start_time, units = "secs"), "seconds\
 print(performance_result)
 ```
 
-### Data Caching and Optimization
-
-The function implements several performance enhancements:
-
-1.  **Data Preparation Caching**: Processed data is cached to avoid
-    recomputation
-2.  **Option Preprocessing**: Common option processing is done once and
-    cached
-3.  **Hash-based Change Detection**: Only reprocesses data when inputs
-    change
-4.  **Efficient Memory Usage**: Minimizes data copying and
-    transformation overhead
-
 ## Edge Cases and Data Validation
 
 ### Handling Missing Values
@@ -447,7 +435,7 @@ iris_with_na <- iris
 iris_with_na[1:10, "Sepal.Length"] <- NA
 iris_with_na[15:20, "Petal.Length"] <- NA
 
-# Function automatically handles missing values
+# Rows with a missing value in either variable are excluded (complete pairs only)
 result_na <- jjscatterstats(
   data = iris_with_na,
   dep = "Sepal.Length",
@@ -485,15 +473,26 @@ try({
 
 ## Best Practices and Recommendations
 
+The optional ggpubr panel has a separate correlation-method selector.
+When you choose Spearman in both panels, the annotations use the same
+inference for the same observations, including the exact permutation
+test for perfectly aligned tied ranks.
+
 ### Statistical Type Selection
 
-- **Parametric**: Use when data is normally distributed (Pearson
-  correlation)
-- **Non-parametric**: Use for non-normal data or ordinal variables
-  (Spearman correlation)
-- **Robust**: Use when data has outliers (percentage bend correlation)
-- **Bayesian**: Use for incorporating prior knowledge or uncertainty
-  quantification
+- **Parametric**: Pearson correlation; assumes a linear relationship and
+  is sensitive to outliers
+- **Non-parametric**: Spearman’s rank correlation; for monotonic
+  relationships, ordinal or skewed data
+- **Robust**: 20% Winsorized Pearson correlation; reduces the influence
+  of outliers
+- **Bayesian**: Bayesian Pearson correlation with a default (not
+  user-elicited) prior; reports a Bayes factor and posterior estimate
+  with a credible interval
+
+A non-significant correlation does not show that the variables are
+unrelated (the study may be underpowered, or the relationship
+non-monotonic), and a correlation alone does not establish causation.
 
 ### Visualization Guidelines
 
@@ -506,11 +505,9 @@ try({
 
 ### Performance Tips
 
-1.  **Large datasets**: The function is optimized for datasets up to
-    several thousand rows
-2.  **Multiple analyses**: Reuse data objects when possible to benefit
-    from caching
-3.  **Grouping variables**: Limit grouping variables to reasonable
+1.  **Large datasets**: Very large datasets render slowly (every point
+    is drawn); consider sampling for exploration
+2.  **Grouping variables**: Limit grouping variables to reasonable
     numbers of levels (\< 10)
 
 ## Troubleshooting Common Issues
@@ -525,7 +522,7 @@ str(iris[c("Sepal.Length", "Petal.Length")])
 #>  $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...
 #>  $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...
 
-# The function automatically converts to numeric, but it's good practice to check
+# Both variables should be numeric (continuous); check types before the analysis
 ```
 
 ### Memory and Performance
@@ -561,7 +558,6 @@ scatter plot analysis with:
 
 - Multiple statistical testing approaches
 - Flexible grouping capabilities
-- Performance optimizations for larger datasets
 - Extensive customization options
 - Robust error handling and validation
 
@@ -600,7 +596,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dplyr_1.2.1       ggplot2_4.0.4     jjstatsplot_1.1.6
+#> [1] dplyr_1.2.1       ggplot2_4.0.4     jjstatsplot_1.1.9
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] RColorBrewer_1.1-3        ggrain_0.1.2             
@@ -655,7 +651,7 @@ sessionInfo()
 #>  [99] easyalluvial_0.4.1        miniUI_0.1.2             
 #> [101] pbapply_1.7-5             knitr_1.52               
 #> [103] gridExtra_2.3.1           waffle_1.0.2             
-#> [105] xfun_0.62                 hardhat_1.4.4            
+#> [105] xfun_0.63                 hardhat_1.4.4            
 #> [107] jmvcore_28.3              timeDate_4052.112        
 #> [109] DT_0.34.0                 stringi_1.8.9            
 #> [111] yaml_2.3.12               boot_1.3-32              
@@ -663,7 +659,7 @@ sessionInfo()
 #> [115] extrafont_0.20            tibble_3.3.1             
 #> [117] cli_3.6.6                 RcppParallel_6.2.1       
 #> [119] rpart_4.1.27              xtable_1.8-8             
-#> [121] parameters_0.30.0         systemfonts_1.3.4        
+#> [121] parameters_0.31.0         systemfonts_1.3.4        
 #> [123] jquerylib_0.1.4           Rcpp_1.1.2               
 #> [125] globals_0.20.0            coda_0.19-4.1            
 #> [127] parallel_4.6.2            rstantools_2.7.1         

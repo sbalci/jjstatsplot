@@ -24,18 +24,19 @@ or directly from R.
 #### “I get an error about insufficient observations, zero variance, or sparse tables”
 
 - **Group size & variance**: Parametric tests require at least 2
-  observations per group and non-zero variance. Check group counts using
-  **Exploration -\> Descriptives** or switch to **Nonparametric** when
-  assumptions are violated.
-- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: McNemar’s test
-  requires a 2x2 table (two total distinct levels across the two paired
-  variables) and at least one discordant pair.
+  observations per group and non-zero variance. Check group counts and
+  distributions using **Exploration → Descriptives**. Choose another
+  method only if its assumptions and estimand fit your research
+  question.
+- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: Use one row per
+  matched pair and the same two category labels in each column. The test
+  uses only discordant pairs.
 - **Within-subjects format (`jjwithinstats`)**: Supply repeated
   measurements in **wide format** (one numeric column per timepoint in
   `dep1`, `dep2`, …), not stacked long format.
 - **Network weights (`jjarcdiagram`)**: Edge weights must be
-  non-negative; in **Distance** mode, zero-length edges are rejected
-  because path length 0 is undefined.
+  non-negative; in **Distance** mode, edge lengths must be strictly
+  positive for the weighted shortest-path calculation.
 
 #### “Labels are overlapping or text looks crowded”
 
@@ -43,15 +44,18 @@ or directly from R.
   explicit **Plot Width** and **Plot Height** controls (capped at 4096
   px per side). Increasing height for horizontal charts or width for
   many groups resolves most label collisions.
-- **Export vector graphics**: Right-click the figure and export to
-  **SVG** or **PDF** for crisp manuscript typography.
+- **Export vector graphics**: Right-click the figure and choose an
+  available export format. Check a PDF or SVG export for the resolution
+  and text quality required by your intended use.
 
 #### “Saved `.omv` file from an older `jjhistostats` version”
 
 In `jjstatsplot 1.1.6`, three dotted `jjhistostats` options were renamed
 to camelCase (`test.value` -\> `testValue`, `conf.level` -\>
-`confLevel`, `bf.message` -\> `bfMessage`). Re-selecting those values
-once in jamovi updates the saved analysis cleanly.
+`confLevel`, `bf.message` -\> `bfMessage`). Values saved under the old
+names are not carried over when an older `.omv` file is opened: the
+options return to their defaults, so re-enter the test value, confidence
+level and Bayes-factor setting once and re-save the file.
 
 ### Common Issues When Calling jjstatsplot in R
 
@@ -62,9 +66,9 @@ once in jamovi updates the saved analysis cleanly.
   multi-panel figure is stored in `result$plot2` while `result$plot`
   holds the ungrouped view (or is hidden).
 - **Reproducibility of resampled or Bayesian intervals**: Pass an
-  explicit integer `seed` (or `randomSeed`, depending on the analysis)
-  to verify that borderline intervals or Bayes factors are stable across
-  resamples.
+  explicit integer `seed` (named `bayesseed` in `jjcorrmat` and
+  `jitter_seed` in `advancedraincloud`) to verify that borderline
+  intervals or Bayes factors are stable across resamples.
 - **Required `highlight` argument in
   [`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)**:
   Because `highlight` is a jamovi `Level` option, pass

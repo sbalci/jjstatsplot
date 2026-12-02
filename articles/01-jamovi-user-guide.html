@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -88,7 +85,7 @@
             
             <h4 data-toc-skip class="date">2026-11-29</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/01-jamovi-user-guide.Rmd" class="external-link"><code>vignettes/01-jamovi-user-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/01-jamovi-user-guide.Rmd" class="external-link"><code>vignettes/01-jamovi-user-guide.Rmd</code></a></small>
       <div class="d-none name"><code>01-jamovi-user-guide.Rmd</code></div>
     </div>
 
@@ -117,6 +114,15 @@ main analysis ribbon.</li>
 </ol>
 </div>
 <div class="section level3">
+<h3 id="practice-with-the-data-library">Practice with the Data Library<a class="anchor" aria-label="anchor" href="#practice-with-the-data-library"></a>
+</h3>
+<p>Choose <strong>Open → Data Library → jjstatsplot</strong>. Open a
+workbook and click a saved result to inspect the assigned variables and
+settings. Change one option at a time and use <strong>Save As</strong>
+to keep your own copy. <a href="https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md" class="external-link">Guided
+workbook index</a></p>
+</div>
+<div class="section level3">
 <h3 id="complete-clinical-walkthrough">Complete Clinical Walkthrough<a class="anchor" aria-label="anchor" href="#complete-clinical-walkthrough"></a>
 </h3>
 <div class="section level4">
@@ -124,8 +130,8 @@ main analysis ribbon.</li>
 </h4>
 <p>Using the bundled <code>histopathology</code> dataset (also available
 as an example <code>.omv</code> workbook
-<code>histopathologyGraphsPlots.omv</code> inside the module), suppose
-we want to ask:</p>
+<code>histopathologyGraphsPlots.omv</code> inside the module), we can
+practice answering this descriptive research question:</p>
 <blockquote>
 <p><strong>Does patient age differ across tumor grade levels
 (<code>Grade_Level</code>: low, moderate, high)?</strong></p>
@@ -137,7 +143,8 @@ we want to ask:</p>
 <ol style="list-style-type: decimal">
 <li>Open the menu (☰) in the top-left corner and choose <strong>Open
 -&gt; Data Library -&gt; jjstatsplot</strong>.</li>
-<li>Open <strong>histopathologyGraphsPlots</strong> (or load your own
+<li>Open <strong>histopathology including analysis</strong> (the
+<code>histopathologyGraphsPlots.omv</code> workbook; or load your own
 <code>.csv</code>, <code>.xlsx</code>, or <code>.omv</code> file).</li>
 <li>Verify that continuous variables (<code>Age</code>,
 <code>OverallTime</code>, <code>MeasurementA</code>) have the
@@ -154,7 +161,8 @@ variables (<code>Group</code>, <code>Grade_Level</code>,
 <li>On the main ribbon, click <strong>JJStatsPlot -&gt; Categorical vs
 Continuous -&gt; Box-Violin Plots to Compare Between
 Groups</strong>.</li>
-<li>Drag <code>Age</code> into <strong>Dependent Variable</strong>.</li>
+<li>Drag <code>Age</code> into <strong>Dependent
+Variables</strong>.</li>
 <li>Drag <code>Grade_Level</code> into <strong>Grouping
 Variable</strong>.</li>
 <li>Under <strong>Statistical Analysis</strong>, select the test
@@ -164,19 +172,21 @@ paradigm:
 <strong>Parametric</strong> (Welch’s one-way ANOVA by default, or
 Fisher’s ANOVA if equal variances are assumed)</li>
 <li>
-<strong>Nonparametric</strong> (Kruskal-Wallis test with Dunn
-pairwise comparisons)</li>
+<strong>Nonparametric</strong> (Kruskal-Wallis omnibus test with
+Dunn pairwise comparisons)</li>
 <li>
-<strong>Robust</strong> (trimmed-means ANOVA with Yuen pairwise
-comparisons)</li>
+<strong>Robust</strong> (heteroscedastic trimmed-means ANOVA with
+trimmed-mean pairwise comparisons)</li>
 <li>
 <strong>Bayesian</strong> (Bayesian one-way ANOVA with Bayes factor
 and Bayesian
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>)</li>
 </ul>
 </li>
-<li>Enable <strong>Pairwise Comparisons</strong> to display
-multiplicity-adjusted post-hoc brackets between groups.</li>
+<li>Under <strong>Pairwise Comparisons</strong>, enable pairwise
+comparisons. For the parametric three-group comparison, the plot uses
+Games–Howell. The adjustment selector applies to methods that support a
+separate adjustment.</li>
 </ol>
 </div>
 <div class="section level4">
@@ -209,11 +219,14 @@ multiplicity-adjusted post-hoc brackets between groups.</li>
 <strong>Plot Elements</strong>: The violin shows the kernel density
 distribution, the embedded boxplot summarizes the median and
 interquartile range (IQR), raw jittered points show individual
-observations, and the red marker displays the group mean (or
-median/trimmed mean depending on test type).</li>
+observations, and, when <strong>Centrality markers</strong> is enabled,
+a marker displays the group mean (or median/trimmed mean/MAP estimate
+depending on the centrality type).</li>
 <li>
-<strong>Subtitle Statistics</strong>: The top subtitle reports the
-omnibus test statistic, degrees of freedom, exact
+<strong>Subtitle Statistics</strong>: When <strong>Statistical
+results</strong> (<code>resultssubtitle</code>, under Annotations and
+Guides) is enabled, the subtitle reports the omnibus test statistic,
+degrees of freedom,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value,
 effect size
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mover><mi>ω</mi><mo accent="true">̂</mo></mover><mi>p</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\hat{\omega}_p^2</annotation></semantics></math>
@@ -225,13 +238,15 @@ effect size
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ξ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\xi}</annotation></semantics></math>
 /
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mtext mathvariant="normal">Bayes</mtext><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{\text{Bayes}}</annotation></semantics></math>)
-with its confidence or credible interval, and complete-case sample
-size.</li>
+with its confidence or credible interval, and complete-case sample size.
+A non-significant omnibus test gives insufficient evidence for a
+difference under the stated test. Use a prespecified clinical difference
+and its interval to assess practical importance.</li>
 <li>
 <strong>Reproducibility Caption</strong>: Whenever resampling or
 Bayesian estimation affects displayed numbers, the plot caption prints
-<code>Random seed: &lt;N&gt;</code> so colleagues can reproduce
-identical intervals.</li>
+<code>Random seed: &lt;N&gt;</code> so colleagues can reproduce the
+calculation with the same data, settings, and software versions.</li>
 <li>
 <strong>Notices Panel</strong>: Any missing-data exclusions, small
 group sizes, or statistical assumption caveats are reported directly in

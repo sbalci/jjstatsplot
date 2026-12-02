@@ -74,14 +74,16 @@ print(result_basic)
 
 #### Key Concepts
 
-**Within-Subjects Design Advantages:** - Reduces individual differences
-as confounding variables - More statistical power with smaller sample
-sizes - Each participant serves as their own control - Ideal for
+**Within-Subjects Design Advantages:** - Removes stable between-subject
+differences from the comparison - Usually more statistical power for a
+given sample size (when the repeated measurements are positively
+correlated) - Each participant serves as their own control - Ideal for
 studying change over time
 
 **Data Requirements:** - Wide format: Each row represents one subject -
-Multiple columns for different time points/conditions - Complete cases
-(missing data is removed) - Numeric measurements only
+Multiple columns for different time points/conditions - Complete cases:
+subjects missing any selected measurement are excluded listwise (at
+least 3 complete subjects needed) - Numeric measurements only
 
 ## Three Time Points Analysis
 
@@ -169,8 +171,8 @@ print(result_clinical)
 # Create example data for statistical comparisons
 stat_data <- data.frame(
   measurement_1 = c(80, 85, 78, 82, 88, 75, 83, 79, 86, 81),
-  measurement_2 = c(70, 75, 68, 72, 78, 65, 73, 69, 76, 71),
-  measurement_3 = c(60, 65, 58, 62, 68, 55, 63, 59, 66, 61)
+  measurement_2 = c(70, 78, 71, 74, 83, 65, 75, 70, 76, 74),
+  measurement_3 = c(64, 70, 60, 68, 70, 63, 69, 65, 71, 68)
 )
 
 # Parametric analysis (assumes normality)
@@ -187,7 +189,7 @@ result_parametric <- jjwithinstats(
 
 print(result_parametric)
 
-# Nonparametric analysis (distribution-free)
+# Friedman test for complete blocks
 result_nonparam <- jjwithinstats(
   data = stat_data,
   dep1 = "measurement_1",
@@ -215,6 +217,7 @@ result_robust <- jjwithinstats(
   typestatistics = "robust",
   pairwisecomparisons = TRUE,
   mytitle = "Robust Analysis (Trimmed Means)",
+  resultssubtitle = TRUE,
   centralityplotting = TRUE,
   centralitytype = "robust"
 )
@@ -230,6 +233,7 @@ result_bayes <- jjwithinstats(
   typestatistics = "bayes",
   pairwisecomparisons = TRUE,
   mytitle = "Bayesian Analysis",
+  resultssubtitle = TRUE,
   centralityplotting = TRUE,
   centralitytype = "bayes"
 )
@@ -286,7 +290,8 @@ print(result_holm)
 
 ``` r
 
-# Unbiased effect sizes (Hedge's g)
+# Unbiased effect sizes: Hedges' g for two measurements; with 3+ measurements
+# the omnibus repeated-measures ANOVA reports partial omega-squared instead
 result_unbiased <- jjwithinstats(
   data = pairwise_data,
   dep1 = "time_1",
@@ -296,7 +301,7 @@ result_unbiased <- jjwithinstats(
   typestatistics = "parametric",
   effsizetype = "unbiased",
   pairwisecomparisons = TRUE,
-  mytitle = "Unbiased Effect Sizes (Hedge's g)"
+  mytitle = "Unbiased Effect Sizes (partial omega-squared for 4 time points)"
 )
 
 print(result_unbiased)
@@ -815,20 +820,26 @@ print(result_recovery)
 
 ### Design Guidelines
 
-1.  **Sample Size**: Minimum 8-10 subjects for reliable results
-2.  **Time Points**: 2-4 measurements work best (function limitation)
+1.  **Sample Size**: The analysis runs with 3 complete subjects, but
+    such small samples give very imprecise estimates; plan sample size
+    with a power analysis
+2.  **Time Points**: 2-4 measurements (the function accepts at most
+    four: `dep1`-`dep4`)
 3.  **Measurement Spacing**: Ensure sufficient time for meaningful
     change
-4.  **Data Quality**: Remove extreme outliers that may bias results
+4.  **Data Quality**: Investigate extreme values (data-entry error vs
+    genuine); do not delete them only because they are extreme -
+    consider `typestatistics = "robust"` instead
 5.  **Statistical Choice**: Use nonparametric tests for ordinal data or
-    small samples
+    clearly non-normal paired differences
 
 ### Statistical Considerations
 
 1.  **Sphericity**: For parametric tests with \>2 time points, consider
     sphericity assumptions
-2.  **Effect Sizes**: Report effect sizes alongside p-values for
-    practical significance
+2.  **Effect Sizes**: Report effect sizes with confidence intervals
+    alongside p-values; a non-significant p-value does not show that the
+    measurements are equal
 3.  **Multiple Comparisons**: Use appropriate corrections for pairwise
     comparisons
 4.  **Missing Data**: Understand that complete case analysis is used
@@ -886,10 +897,11 @@ within-subjects analysis with:
 clinical trials - Educational assessment progressions - Therapy
 effectiveness research - Dose-response studies - Recovery time analysis
 
-**Key Advantages:** - Reduces individual differences as confounding
-variables - Higher statistical power with smaller samples -
-Comprehensive statistical output with effect sizes - Publication-ready
-visualizations - Robust error handling and optimization
+**Key Advantages:** - Removes stable between-subject differences from
+the comparison - Usually higher statistical power for a given sample
+size - Comprehensive statistical output with effect sizes -
+Publication-ready visualizations - Robust error handling and
+optimization
 
 ### Function Reference
 

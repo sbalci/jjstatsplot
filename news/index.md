@@ -1,5 +1,164 @@
 # Changelog
 
+## jjstatsplot 1.1.7 (2026-11-30)
+
+Pre-release review of the 19 analyses for the jamovi library. These
+notes describe changes that can affect a saved analysis when it is
+rerun.
+
+### Results that were wrong and are now corrected
+
+- **`jjbarstats` (paired McNemar):** with differently labelled variables
+  (for example `No/Yes` before and `Positive/Negative` after), the two
+  variables were paired by level position, and the test could be wrong
+  (chi-squared = 2, p = 0.157 where the correct McNemar test gives
+  chi-squared = 4, p = 0.046). Paired data now have to carry the same
+  categories in both variables. Otherwise the analysis stops with an
+  explicit message, as `jjpiestats` already did.
+
+- **`jjbarstats`, `jjpiestats` (expected proportions):** valid
+  probabilities are normalized before testing and matched in
+  factor-level order. The notice names the probabilities used for each
+  category. Pie Charts rescale accepted roundoff and keep prescribed
+  categories in one-way split goodness-of-fit tests even when a panel
+  has no observations in a category. In two-way split charts, a panel
+  that lacks a prescribed outcome category keeps its contingency
+  analysis and identifies the omitted within-group custom proportion
+  tests. Bar Charts accepts finite, positive relative weights and
+  reports when it uses equal probabilities for invalid input.
+
+- **`statsplot2`:** when a Subject ID was supplied and repeated under
+  the default Independent design, the ID was ignored and paired data
+  were analysed with an independent Welch test, reported as successful.
+  This combination now stops and tells you to choose the Repeated
+  design.
+
+- **`advancedraincloud` (change from baseline):** each subject
+  contributes their last available visit after baseline in factor order.
+  The output lists the visits used and their counts. Order the levels
+  chronologically before analysis. If all subjects should contribute the
+  same planned endpoint, restrict the data to baseline and that visit.
+
+- **`jjbetweenstats` (Bayesian, 3 or more groups):** the plot showed no
+  Bayes-factor subtitle at all, in single and split-by plots, while the
+  summary pointed to it. The subtitle is now built directly from
+  [`BayesFactor::anovaBF`](https://rdrr.io/pkg/BayesFactor/man/anovaBF.html).
+  The Methods text now says the reported credible interval is
+  equal-tailed (ETI), not HDI.
+
+- **`jjwithinstats` (constant paired differences):** when every subject
+  changed by exactly the same amount, the robust test printed t = -Inf,
+  and the nonparametric effect size printed r = +1.00 although every
+  value increased (an upstream `effectsize` sign error). The main plot
+  omits the subtitle for all test types. For two measurements, the
+  notice points to the Wilcoxon signed-rank p-value when it is reported
+  in Paired Changes.
+
+- **`jjdotchart` (2 groups):** the one-sample test on two group
+  summaries printed t(1) with Hedges’ g = 0.00 \[0.00, 0.00\]; the
+  small-sample correction is exactly zero at df = 1. It now stands down
+  with the reason. When the rank-biserial r is 1.00, its confidence
+  interval no longer excludes the estimate.
+
+- **`jjarcdiagram`:** hub ties were detected with an absolute tolerance,
+  so with small weights (for example dissociation constants in molar)
+  every node was reported as a tied “most connected hub” with
+  strength 0. Ties are now relative to the data scale, and the network
+  interpretation and copy-ready summary show small strengths with
+  significant digits.
+
+- **`jjcorrmat` (robust partial correlations):** the bootstrap interval
+  now uses the same variables as the point estimate after Winsorization.
+  A selected variable that becomes constant no longer suppresses
+  intervals for otherwise estimable correlations. Bayesian results now
+  mark perfectly or nearly collinear pairs as unavailable. The guide
+  labels selected variables and possible pairs separately from the
+  computed correlations.
+
+- **`advancedraincloud` (change analysis):** subject identifiers that
+  share names with internal fields no longer alter pair matching.
+  Response percentages exclude exact zero baselines and retain small
+  nonzero baselines in the denominator. The numeric change summary keeps
+  full precision.
+
+- **`jjwithinstats`, `jjdotchart` (small units):** valid numerical
+  differences on small measurement scales can produce paired tests or
+  benchmark intervals. The zero-variation checks no longer classify such
+  data as constant merely because of their units.
+
+- **`jjwithinstats` (companion plots):** the optional ggpubr companion
+  uses the main analysis’s complete cases. Paired plots can connect
+  individuals across two to four visits, and line plots show the visit
+  means for those complete cases.
+
+### Clearer or more accurate reporting
+
+- **`jjbarstats` (diagnostic preset):** the rare-category notice
+  identifies the observed level and its count or frequency weight.
+  Disease prevalence requires a defined reference standard and an
+  appropriate sample.
+- **`jjbetweenstats`, `jjdotplotstats`:** verdict sentences print p to 3
+  decimals when p \>= 0.01, so p = 0.0548 no longer reads “p = 0.05, not
+  significant”. The ggpubr companion panels in `jjbetweenstats` and
+  `jjwithinstats` write `p < 0.001`, like the rest of the module. The
+  note on the normal-approximation Wilcoxon p-value now says it can
+  differ several-fold from the exact test in small or completely
+  separated samples.
+- **`jjhistostats`:** guidance now explains the symmetry condition for a
+  Wilcoxon signed-rank location interpretation and distinguishes
+  descriptive medians from the quantities tested or estimated.
+- **`jjpiestats`:** choosing “Nonparametric” or “Robust” runs the same
+  contingency test as “Parametric” (there is no rank-based or robust
+  test for counts). A notice now says which test was run.
+- **`jjscatterstats`, `jjcorrmat`:** Spearman p-values for untied data
+  are described accurately: R’s AS 89 algorithm is exact for n \< 10 and
+  an Edgeworth-series approximation for 10 \<= n \< 1290. The earlier
+  text called them exact up to n = 1290. Scatter Plot now identifies
+  exact permutation inference for perfectly aligned tied ranks,
+  including in the optional ggpubr Spearman annotation, and explains
+  when its interval is unavailable.
+- **`raincloud`, `advancedraincloud`:** when the outcome takes a single
+  value, the statistics say that no test was run, instead of showing p =
+  1.000 and a “not significant” sentence.
+- **`hullplot`:** the “Key Findings” panel printed blank group names;
+  the discrimination-index note now says it uses the pooled within-group
+  SD.
+- **`linechart`:** with a `Date` x-axis the slope is per day (per second
+  for date-time), and the table now says so instead of “per unit”.
+- **`jjsegmentedtotalbar`:** the Set1, Dark2 and Paired palettes no
+  longer draw every segment beyond the palette size in the same grey;
+  extra colours are interpolated.
+
+### Documentation
+
+- The README and user guides now explain variable roles, the unit of
+  analysis, and when the selected method applies. The examples cover
+  ordered visit factors, matched categorical outcomes, independent group
+  comparisons, reference-value settings, and interpretation of intervals
+  and effect sizes.
+
+- Eight new synthetic jamovi workbooks cover all 19 analyses, and the
+  original histopathology workbook has been refreshed. Open the
+  workbooks from the Data Library to inspect saved options and try the
+  exercises in the accompanying note.
+
+### Known limitations
+
+- `raincloud` and `jjridges` treat every row as an independent
+  observation. Use `jjwithinstats` or `advancedraincloud` for repeated
+  measures.
+- In `jjbetweenstats` and `jjdotplotstats`, the parametric post-hoc test
+  for 3 or more groups is always Games-Howell, whatever adjustment
+  method is chosen; the plot labels it.
+- `linechart` treats a jamovi text column holding dates as categories
+  (equally spaced, compared by ANOVA rather than as a trend). Convert it
+  to a date or numeric variable for a trend analysis.
+- `jjscatterstats` (Bonett-Wright) and `jjcorrmat` (Fieller) use
+  different approximations for the Spearman confidence interval. The
+  optional Scatter Plot ggpubr panel has its own Pearson or Spearman
+  selector. Choose the same method in both panels when comparing the
+  annotations.
+
 ## jjstatsplot 1.1.6 (2026-11-29)
 
 Comprehensive pre-release audit and maintenance release addressing
@@ -17,8 +176,9 @@ translation strings, documentation, and package metadata:
   grouping columns in diagnostic plots, fixed multi-variable grouped
   plot height, and ensured non-pathology presets do not retain manual
   bin widths.
-- **`jjbetweenstats`**: Fixed unconditional failure of Bayesian one-way
-  ANOVA on `statsExpressions 2.1.1` via a direct
+- **`jjbetweenstats`**: Fixed the failing Bayes-factor caption for
+  one-way ANOVA on `statsExpressions 2.1.1` (the Bayesian-only 3+-group
+  subtitle was fixed in 1.1.7) via a direct
   [`BayesFactor::anovaBF`](https://rdrr.io/pkg/BayesFactor/man/anovaBF.html) +
   Gelman Bayesian $`R^2`$ fallback reading log-BFs without overflow;
   enabled 3+-group parametric BF captions; clamped 3+-group robust
@@ -56,14 +216,14 @@ translation strings, documentation, and package metadata:
   confidence levels in significance wording and fixed grouped loess
   overlays.
 - **`jjcorrmat`**: Added seeded percentile bootstrap confidence
-  intervals for robust (percentage-bend) correlations in both zero-order
-  and partial modes; computed exact Spearman p-values and marked
-  boundary $`|r| = 1`$ intervals as `NA`; fixed false pairwise
-  missing-data warnings and minimum pairwise `effective_n` reporting;
-  corrected the Bayesian prior description
-  (`shifted Beta(1.414, 1.414), rscale = 0.707`); aligned strict
-  `p < siglevel` cross-out boundary; guarded Winsorized collapse and
-  per-group partial fallback tracking.
+  intervals for robust (20% Winsorized Pearson) correlations in both
+  zero-order and partial modes; computed exact permutation Spearman
+  p-values for tied perfect correlations and marked boundary $`|r| = 1`$
+  intervals as `NA`; fixed false pairwise missing-data warnings and
+  minimum pairwise `effective_n` reporting; corrected the Bayesian prior
+  description (`shifted Beta(1.414, 1.414), rscale = 0.707`); aligned
+  strict `p < siglevel` cross-out boundary; guarded Winsorized collapse
+  and per-group partial fallback tracking.
 - **`jjbarstats` & `jjpiestats`**: Preserved `theme_pie()` blank
   grids/axes under jamovi themes in `jjpiestats`; aligned test-name
   labels with Fisher exact swaps across all panels; allowed valid 2x2
@@ -128,11 +288,12 @@ translation strings, documentation, and package metadata:
   rare-category notices per facet panel; preserved factor-level order in
   summaries; wrapped multi-panel facets into balanced 2D grids; bounded
   `rows` to `<= 50` and prevented duplicated legacy warning output.
-- **`linechart`**: Added full `Date`/`POSIXt` X-axis support across
-  cleaning, trendlines, correlations, and reference lines; rejected
-  duplicate variable roles; fitted group-interaction models when
-  `groupby` is active; rendered pointwise mean ± 95% $`t`$-CI ribbons
-  for repeated categorical X values
+- **`linechart`**: Added `Date`/`POSIXt` X-axis support (for R date
+  columns; a jamovi text column of dates is treated as categorical)
+  across cleaning, trendlines, correlations, and reference lines;
+  rejected duplicate variable roles; fitted group-interaction models
+  when `groupby` is active; rendered pointwise mean ± 95% $`t`$-CI
+  ribbons for repeated categorical X values
   (`confidence = TRUE, smooth = FALSE`); guarded sparse/categorical
   smoothers with clean fallbacks and added pooled-slope caveats.
 - **`lollipop`**: Added finite validation for `baseline` and

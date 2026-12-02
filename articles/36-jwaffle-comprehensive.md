@@ -14,10 +14,11 @@ Waffle charts are a powerful alternative to traditional pie charts that
 offer several advantages:
 
 - **Easy to read**: Grid-based layout is more intuitive than pie slices
-- **Precise comparison**: Individual squares make exact proportions
-  clear
-- **Flexible scaling**: Can represent different scales (each square =
-  1%, 10 cases, etc.)
+- **Approximate proportions**: Treat the grid as a visual summary and
+  use the reported counts or percentages for exact comparisons
+- **Fixed scaling**: In `jwaffle` the grid always holds 100 squares, so
+  each square = 1% of the (panel) total, apportioned by the
+  largest-remainder method
 - **Professional appearance**: Clean, modern aesthetic suitable for
   presentations
 - **Accessible design**: Color patterns are easier to distinguish than
@@ -31,8 +32,9 @@ offer several advantages:
   styling options
 - **Faceting Support**: Create multi-panel charts for complex data
   comparison
-- **Performance Optimized**: Intelligent caching for large datasets and
-  repeated analyses
+- **Performance Optimized**: Within one analysis, prepared data,
+  palettes and the plot are cached and reused when only unrelated
+  options change
 - **Professional Styling**: Publication-ready output with customizable
   themes
 
@@ -189,8 +191,9 @@ A waffle chart consists of:
 - **Squares**: Individual units that make up the grid
 - **Colors**: Different colors represent different categories
 - **Legend**: Explains what each color represents
-- **Caption**: Shows what each square represents (e.g., “Each square
-  represents 5 cases”)
+- **Scale**: Each square represents 1% of the panel total (100 squares
+  per panel); with fewer than 100 cases one case spans more than one
+  square
 
 ### Customizing Rows and Layout
 
@@ -206,7 +209,7 @@ waffle_5x20 <- jwaffle(
 waffle_8x12 <- jwaffle(
   data = market_data,
   groups = "preferred_brand", 
-  rows = 8  # Creates 8x12 grid (approximately 100 squares)
+  rows = 8  # 100 squares in 8 rows (13 columns, last column partly filled)
 )
 
 # Flipped orientation
@@ -662,7 +665,8 @@ system.time({
   )
 })
 
-# Second run should be faster due to caching
+# Each jwaffle() call is a new analysis object, so this second call starts with an
+# empty cache; caching speeds up re-runs inside one jamovi analysis
 system.time({
   large_chart2 <- jwaffle(
     data = large_data,
@@ -676,8 +680,10 @@ print("Large dataset analysis completed")
 
 ### Caching Performance Benefits
 
-The jwaffle function includes intelligent caching that provides several
-performance benefits:
+Within a single analysis (e.g. when you change an option in jamovi),
+jwaffle caches intermediate results. Separate
+[`jwaffle()`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md)
+calls in R do not share a cache.
 
 - **Data Caching**: Prepared data is cached to avoid reprocessing
 - **Plot Caching**: Generated plots are cached for identical parameters
@@ -688,7 +694,7 @@ performance benefits:
 
 ``` r
 
-# Demonstrate caching with repeated calls
+# Repeated independent calls (each builds a new analysis, so timings are similar)
 for (i in 1:3) {
   start_time <- Sys.time()
   
@@ -845,7 +851,10 @@ if (requireNamespace("stats", quietly = TRUE)) {
   cat("Chi-square test results:\n")
   cat("Chi-square =", round(chi_test$statistic, 3), "\n")
   cat("p-value =", round(chi_test$p.value, 4), "\n")
-  cat("Significant association:", ifelse(chi_test$p.value < 0.05, "Yes", "No"), "\n")
+  cat("Statistically significant association (alpha = 0.05):",
+      ifelse(chi_test$p.value < 0.05, "Yes", "No (not evidence of independence)"), "\n")
+  # chisq.test() warns when expected counts are small (< 5); then prefer
+  # fisher.test(contingency_table, simulate.p.value = TRUE)
 }
 
 # Combine with waffle visualization
@@ -869,30 +878,32 @@ print("Statistical analysis with waffle chart created")
 # Function to generate waffle chart reports
 generate_waffle_report <- function(data, group_var, facet_var = NULL, title_prefix = "") {
   
-  # Basic summary statistics
-  summary_stats <- data %>%
-    group_by(.data[[group_var]]) %>%
-    summarise(
-      count = n(),
-      percentage = round(n() / nrow(data) * 100, 1),
-      .groups = "drop"
-    )
-  
-  # Create waffle chart
-  chart <- jwaffle(
-    data = data,
+  # Summarize the complete observations shown in the chart.
+  columns <- c(group_var, facet_var)
+  complete_data <- data[stats::complete.cases(data[columns]), , drop = FALSE]
+  summary_stats <- complete_data %>%
+    dplyr::count(dplyr::across(dplyr::all_of(columns)), name = "count")
+  if (!is.null(facet_var)) {
+    summary_stats <- dplyr::group_by(summary_stats, .data[[facet_var]])
+  }
+  summary_stats <- summary_stats %>%
+    dplyr::mutate(percentage = round(100 * count / sum(count), 1)) %>%
+    dplyr::ungroup()
+
+  chart <- do.call(jwaffle, list(
+    data = complete_data,
     groups = group_var,
     facet = facet_var,
     mytitle = paste(title_prefix, "Distribution of", gsub("_", " ", group_var)),
     legendtitle = gsub("_", " ", group_var),
     color_palette = "professional"
-  )
-  
+  ))
+
   # Return summary and chart
   return(list(
     summary = summary_stats,
     chart = chart,
-    total_n = nrow(data)
+    total_n = nrow(complete_data)
   ))
 }
 
@@ -1029,14 +1040,14 @@ perf_tips <- data.frame(
     "Presentation mode"
   ),
   Recommendation = c(
-    "Use caching, avoid unnecessary recalculation",
+    "Filter or aggregate before plotting",
     "Consider grouping rare categories",
     "Minimize data changes between calls",
     "Limit number of facet levels",
     "Use high-contrast palettes"
   ),
   Implementation = c(
-    "Keep same data object, change options only",
+    "Pass pre-aggregated counts via `counts`",
     "Create 'Other' category for small groups",
     "Batch process multiple charts",
     "Filter data to key comparisons",
@@ -1067,7 +1078,8 @@ professional waffle charts. Key advantages include:
 
 - **Faceting Support**: Multi-panel comparisons across subgroups
 - **Custom Styling**: Multiple color palettes and theme options
-- **Performance Optimization**: Intelligent caching for large datasets
+- **Performance Optimization**: Within-analysis caching of prepared
+  data, palettes and plots
 - **Error Handling**: Graceful handling of edge cases and missing data
 
 ### Real-World Applications
@@ -1083,10 +1095,11 @@ professional waffle charts. Key advantages include:
 
 ### Integration Benefits
 
-- **Statistical Workflow**: Seamless integration with statistical
-  testing
+- **Statistical Workflow**: Descriptive only (no tests are run); combine
+  with separate tests such as chi-square
 - **Report Generation**: Automated chart creation for regular reporting
-- **Data Validation**: Built-in checks for data quality and completeness
+- **Data Validation**: Built-in checks (missing rows excluded and
+  reported, at least two positive-count categories required)
 - **Accessibility**: Support for inclusive design and universal access
 
 ### Next Steps

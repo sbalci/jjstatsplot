@@ -17,7 +17,7 @@ plots, bar charts, and alluvial diagrams."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,8 +31,7 @@ plots, bar charts, and alluvial diagrams."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -45,22 +44,20 @@ plots, bar charts, and alluvial diagrams."></head><body>
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -70,7 +67,7 @@ plots, bar charts, and alluvial diagrams."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Automatic Plot Selection</h1>
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/R/statsplot2.h.R" class="external-link"><code>R/statsplot2.h.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/R/statsplot2.h.R" class="external-link"><code>R/statsplot2.h.R</code></a></small>
       <div class="d-none name"><code>statsplot2.Rd</code></div>
     </div>
 
@@ -212,7 +209,7 @@ jamovi's default.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Continuous outcome across groups: Grade is stored as the numbers</span></span></span>
 <span class="r-in"><span><span class="co"># 1-3, so it is read as categorical (a notice says so) and a violin</span></span></span>
 <span class="r-in"><span><span class="co"># plot with a nonparametric comparison is drawn.</span></span></span>
@@ -223,26 +220,6 @@ jamovi's default.</p></dd>
 <span class="r-in"><span>    distribution <span class="op">=</span> <span class="st">"np"</span>,</span></span>
 <span class="r-in"><span>    showSummary <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  AUTOMATIC PLOT SELECTION BASED ON VARIABLE TYPES</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> WARNING: Numeric variable analysed as categorical</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 'Grade' has 3 distinct whole-number values and is analysed as categorical, which changes the plot type and the test. Enable 'Treat all numeric variables as continuous' to compare it as a continuous measure.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analysis Summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analysis completed successfully.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Plot type: independent_factor_continuous</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Observations used: 248 of 250</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - 2 row(s) carried a missing value in the analysed variables and are omitted from the statistics.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Statistical approach: np</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Study design: independent</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='padding: 12px; border-left: 4px solid #1976d2;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  background-color: rgba(33, 152, 239, 0.08); color: inherit;'&gt;&lt;p</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  style='margin-top: 0;'&gt;Result sentence</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Age by Grade: Kruskal-Wallis rank sum test; test statistic = 1.81 (df</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  = 2), p = 0.405; Epsilon2 (rank) = 0.00732 (95% CI 0.000975 to 1); n =</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  248.</span>
-<span class="r-plt img"><img src="statsplot2-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># One panel per level of a third variable</span></span></span>
 <span class="r-in"><span><span class="fu">statsplot2</span><span class="op">(</span></span></span>
@@ -251,27 +228,11 @@ jamovi's default.</p></dd>
 <span class="r-in"><span>    group <span class="op">=</span> <span class="st">"Grade"</span>,</span></span>
 <span class="r-in"><span>    grvar <span class="op">=</span> <span class="st">"Sex"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  AUTOMATIC PLOT SELECTION BASED ON VARIABLE TYPES</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> WARNING: Numeric variable analysed as categorical</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 'Grade' has 3 distinct whole-number values and is analysed as categorical, which changes the plot type and the test. Enable 'Treat all numeric variables as continuous' to compare it as a continuous measure.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Multi-panel multiplicity adjustment</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Across 2 split panels, Holm-Bonferroni and Benjamini-Hochberg FDR adjusted p-values are: Female (p_Holm = 1.000, p_FDR = 0.566); Male (p_Holm = 1.000, p_FDR = 0.566).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analysis Summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analysis completed successfully.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Plot type: independent_factor_continuous</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Observations used: 247 of 250</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - 3 row(s) carried a missing value in the analysed variables and are omitted from the statistics.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Statistical approach: p</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  - Study design: independent</span>
-<span class="r-plt img"><img src="statsplot2-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Long-format repeated continuous outcomes need a Subject ID:</span></span></span>
 <span class="r-in"><span><span class="co"># statsplot2(data = long, dep = "score", group = "visit",</span></span></span>
 <span class="r-in"><span><span class="co">#            subjectID = "patient_id", direction = "repeated")</span></span></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

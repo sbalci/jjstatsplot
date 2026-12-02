@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,9 +82,9 @@
       <h1>jjwithinstats: Comprehensive Within-Subjects Analysis</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/34-jjwithinstats-comprehensive.Rmd" class="external-link"><code>vignettes/34-jjwithinstats-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/34-jjwithinstats-comprehensive.Rmd" class="external-link"><code>vignettes/34-jjwithinstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>34-jjwithinstats-comprehensive.Rmd</code></div>
     </div>
 
@@ -176,14 +173,16 @@ and after an intervention:</p>
 <div class="section level4">
 <h4 id="key-concepts">Key Concepts<a class="anchor" aria-label="anchor" href="#key-concepts"></a>
 </h4>
-<p><strong>Within-Subjects Design Advantages:</strong> - Reduces
-individual differences as confounding variables - More statistical power
-with smaller sample sizes - Each participant serves as their own control
-- Ideal for studying change over time</p>
+<p><strong>Within-Subjects Design Advantages:</strong> - Removes stable
+between-subject differences from the comparison - Usually more
+statistical power for a given sample size (when the repeated
+measurements are positively correlated) - Each participant serves as
+their own control - Ideal for studying change over time</p>
 <p><strong>Data Requirements:</strong> - Wide format: Each row
 represents one subject - Multiple columns for different time
-points/conditions - Complete cases (missing data is removed) - Numeric
-measurements only</p>
+points/conditions - Complete cases: subjects missing any selected
+measurement are excluded listwise (at least 3 complete subjects needed)
+- Numeric measurements only</p>
 </div>
 </div>
 </div>
@@ -276,8 +275,8 @@ measurements only</p>
 <code class="sourceCode R"><span><span class="co"># Create example data for statistical comparisons</span></span>
 <span><span class="va">stat_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  measurement_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">85</span>, <span class="fl">78</span>, <span class="fl">82</span>, <span class="fl">88</span>, <span class="fl">75</span>, <span class="fl">83</span>, <span class="fl">79</span>, <span class="fl">86</span>, <span class="fl">81</span><span class="op">)</span>,</span>
-<span>  measurement_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">70</span>, <span class="fl">75</span>, <span class="fl">68</span>, <span class="fl">72</span>, <span class="fl">78</span>, <span class="fl">65</span>, <span class="fl">73</span>, <span class="fl">69</span>, <span class="fl">76</span>, <span class="fl">71</span><span class="op">)</span>,</span>
-<span>  measurement_3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">60</span>, <span class="fl">65</span>, <span class="fl">58</span>, <span class="fl">62</span>, <span class="fl">68</span>, <span class="fl">55</span>, <span class="fl">63</span>, <span class="fl">59</span>, <span class="fl">66</span>, <span class="fl">61</span><span class="op">)</span></span>
+<span>  measurement_2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">70</span>, <span class="fl">78</span>, <span class="fl">71</span>, <span class="fl">74</span>, <span class="fl">83</span>, <span class="fl">65</span>, <span class="fl">75</span>, <span class="fl">70</span>, <span class="fl">76</span>, <span class="fl">74</span><span class="op">)</span>,</span>
+<span>  measurement_3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">64</span>, <span class="fl">70</span>, <span class="fl">60</span>, <span class="fl">68</span>, <span class="fl">70</span>, <span class="fl">63</span>, <span class="fl">69</span>, <span class="fl">65</span>, <span class="fl">71</span>, <span class="fl">68</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Parametric analysis (assumes normality)</span></span>
@@ -294,7 +293,7 @@ measurements only</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result_parametric</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Nonparametric analysis (distribution-free)</span></span>
+<span><span class="co"># Friedman test for complete blocks</span></span>
 <span><span class="va">result_nonparam</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjwithinstats.html">jjwithinstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">stat_data</span>,</span>
 <span>  dep1 <span class="op">=</span> <span class="st">"measurement_1"</span>,</span>
@@ -321,6 +320,7 @@ measurements only</p>
 <span>  typestatistics <span class="op">=</span> <span class="st">"robust"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  mytitle <span class="op">=</span> <span class="st">"Robust Analysis (Trimmed Means)"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralitytype <span class="op">=</span> <span class="st">"robust"</span></span>
 <span><span class="op">)</span></span>
@@ -336,6 +336,7 @@ measurements only</p>
 <span>  typestatistics <span class="op">=</span> <span class="st">"bayes"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  mytitle <span class="op">=</span> <span class="st">"Bayesian Analysis"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  centralitytype <span class="op">=</span> <span class="st">"bayes"</span></span>
 <span><span class="op">)</span></span>
@@ -392,7 +393,8 @@ measurements only</p>
 <h3 id="effect-size-calculations">Effect Size Calculations<a class="anchor" aria-label="anchor" href="#effect-size-calculations"></a>
 </h3>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Unbiased effect sizes (Hedge's g)</span></span>
+<code class="sourceCode R"><span><span class="co"># Unbiased effect sizes: Hedges' g for two measurements; with 3+ measurements</span></span>
+<span><span class="co"># the omnibus repeated-measures ANOVA reports partial omega-squared instead</span></span>
 <span><span class="va">result_unbiased</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jjwithinstats.html">jjwithinstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pairwise_data</span>,</span>
 <span>  dep1 <span class="op">=</span> <span class="st">"time_1"</span>,</span>
@@ -402,7 +404,7 @@ measurements only</p>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  effsizetype <span class="op">=</span> <span class="st">"unbiased"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  mytitle <span class="op">=</span> <span class="st">"Unbiased Effect Sizes (Hedge's g)"</span></span>
+<span>  mytitle <span class="op">=</span> <span class="st">"Unbiased Effect Sizes (partial omega-squared for 4 time points)"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result_unbiased</span><span class="op">)</span></span>
@@ -930,20 +932,22 @@ relevant options change</li>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Sample Size</strong>: Minimum 8-10 subjects for reliable
-results</li>
+<strong>Sample Size</strong>: The analysis runs with 3 complete
+subjects, but such small samples give very imprecise estimates; plan
+sample size with a power analysis</li>
 <li>
-<strong>Time Points</strong>: 2-4 measurements work best (function
-limitation)</li>
+<strong>Time Points</strong>: 2-4 measurements (the function accepts
+at most four: <code>dep1</code>-<code>dep4</code>)</li>
 <li>
 <strong>Measurement Spacing</strong>: Ensure sufficient time for
 meaningful change</li>
 <li>
-<strong>Data Quality</strong>: Remove extreme outliers that may bias
-results</li>
+<strong>Data Quality</strong>: Investigate extreme values
+(data-entry error vs genuine); do not delete them only because they are
+extreme - consider <code>typestatistics = "robust"</code> instead</li>
 <li>
 <strong>Statistical Choice</strong>: Use nonparametric tests for
-ordinal data or small samples</li>
+ordinal data or clearly non-normal paired differences</li>
 </ol>
 </div>
 <div class="section level3">
@@ -954,8 +958,9 @@ ordinal data or small samples</li>
 <strong>Sphericity</strong>: For parametric tests with &gt;2 time
 points, consider sphericity assumptions</li>
 <li>
-<strong>Effect Sizes</strong>: Report effect sizes alongside
-p-values for practical significance</li>
+<strong>Effect Sizes</strong>: Report effect sizes with confidence
+intervals alongside p-values; a non-significant p-value does not show
+that the measurements are equal</li>
 <li>
 <strong>Multiple Comparisons</strong>: Use appropriate corrections
 for pairwise comparisons</li>
@@ -1029,10 +1034,11 @@ intervention studies</li>
 - Longitudinal clinical trials - Educational assessment progressions -
 Therapy effectiveness research - Dose-response studies - Recovery time
 analysis</p>
-<p><strong>Key Advantages:</strong> - Reduces individual differences as
-confounding variables - Higher statistical power with smaller samples -
-Comprehensive statistical output with effect sizes - Publication-ready
-visualizations - Robust error handling and optimization</p>
+<p><strong>Key Advantages:</strong> - Removes stable between-subject
+differences from the comparison - Usually higher statistical power for a
+given sample size - Comprehensive statistical output with effect sizes -
+Publication-ready visualizations - Robust error handling and
+optimization</p>
 </div>
 <div class="section level3">
 <h3 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>

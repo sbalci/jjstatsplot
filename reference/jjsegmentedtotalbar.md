@@ -248,7 +248,7 @@ example:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # Basic 100 percent stacked bar chart of clinical response counts
 response_df <- data.frame(
     treatment = rep(c("Control", "Drug A", "Drug B"), each = 3),
@@ -263,72 +263,6 @@ jjsegmentedtotalbar(
     show_plot = TRUE,
     show_percentages = TRUE
 )
-#> 
-#>  SEGMENTED TOTAL BAR CHARTS
-#> 
-#>  <div style='margin: 10px 0; color: inherit;'><div role='status'
-#>  style='background-color: rgba(234, 88, 12, 0.08); border-left: 4px
-#>  solid #ea580c; padding: 12px; margin: 8px 0; border-radius: 4px;
-#>  color: inherit;'><strong style='color: inherit;'>Important: Small
-#>  Sample Size
-#>  <span style='color: inherit;'>Some categories have fewer than 5
-#>  observations. Results may be unreliable for small groups: Control,
-#>  Drug A, Drug B<div role='status' style='background-color: rgba(37, 99,
-#>  235, 0.08); border-left: 4px solid #2563eb; padding: 12px; margin: 8px
-#>  0; border-radius: 4px; color: inherit;'><strong style='color:
-#>  inherit;'>Note: Analysis Info
-#>  <span style='color: inherit;'>Analyzed 9 rows across 3 categories and
-#>  3 segments. The bars total 150 of 'patients' - a summed quantity,
-#>  which is the sample size only if that variable counts cases.
-#> 
-#>  Chart Summary                                                                                     
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Categories    Segments    Rows Analyzed    Summed Value    Chart Type                           
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>             3           3                9           150.0    Segmented Total Bar (100% Stacked)   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Note. Summed Value is the total of 'patients' across all bars. It equals the number of
-#>    cases only when that variable counts cases.
-#> 
-#> 
-#>  Composition Analysis                                                                              
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Category    Segment        Count     Group Percentage    Overall Percentage    Category Total   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Control     Complete        8.000             16.00 %                5.33 %             50.00   
-#>    Control     No Response    25.000             50.00 %               16.67 %             50.00   
-#>    Control     Partial        17.000             34.00 %               11.33 %             50.00   
-#>    Drug A      Complete       22.000             44.00 %               14.67 %             50.00   
-#>    Drug A      No Response    10.000             20.00 %                6.67 %             50.00   
-#>    Drug A      Partial        18.000             36.00 %               12.00 %             50.00   
-#>    Drug B      Complete       28.000             56.00 %               18.67 %             50.00   
-#>    Drug B      No Response     7.000             14.00 %                4.67 %             50.00   
-#>    Drug B      Partial        15.000             30.00 %               10.00 %             50.00   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#> 
-#> 
-#>  Detailed Statistics                   
-#>  ───────────────────────────────────── 
-#>    Measure                  Value      
-#>  ───────────────────────────────────── 
-#>    Total Categories         3          
-#>    Total Segments           3          
-#>    Total Summed Value       150        
-#>    Min Percentage           14%        
-#>    Max Percentage           56%        
-#>    Mean Percentage          33.3%      
-#>    Most Variable Segment    Complete   
-#>  ───────────────────────────────────── 
-#>    Note. Most Variable Segment is
-#>    ranked by the across-category
-#>    standard deviation (SD) of
-#>    within-category percentages
-#>    (including 0% cells); reported
-#>    as N/A when fewer than two
-#>    non-empty categories are
-#>    present.
-#> 
-
 
 # Count-affirmed contingency chi-square test on the same counts
 jjsegmentedtotalbar(
@@ -339,76 +273,5 @@ jjsegmentedtotalbar(
     y_is_count = TRUE,
     show_statistical_tests = TRUE
 )
-#> 
-#>  SEGMENTED TOTAL BAR CHARTS
-#> 
-#>  <div style='margin: 10px 0; color: inherit;'><div role='status'
-#>  style='background-color: rgba(37, 99, 235, 0.08); border-left: 4px
-#>  solid #2563eb; padding: 12px; margin: 8px 0; border-radius: 4px;
-#>  color: inherit;'><strong style='color: inherit;'>Note: Analysis Info
-#>  <span style='color: inherit;'>Analyzed 9 rows across 3 categories and
-#>  3 segments. The bars total 150 of 'patients' - a summed quantity,
-#>  which is the sample size only if that variable counts cases.
-#> 
-#>  Chart Summary                                                                                     
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Categories    Segments    Rows Analyzed    Summed Value    Chart Type                           
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>             3           3                9           150.0    Segmented Total Bar (100% Stacked)   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Note. Summed Value is the total of 'patients' across all bars. It equals the number of
-#>    cases only when that variable counts cases.
-#> 
-#> 
-#>  Composition Analysis                                                                              
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Category    Segment        Count     Group Percentage    Overall Percentage    Category Total   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Control     Complete        8.000             16.00 %                5.33 %             50.00   
-#>    Control     No Response    25.000             50.00 %               16.67 %             50.00   
-#>    Control     Partial        17.000             34.00 %               11.33 %             50.00   
-#>    Drug A      Complete       22.000             44.00 %               14.67 %             50.00   
-#>    Drug A      No Response    10.000             20.00 %                6.67 %             50.00   
-#>    Drug A      Partial        18.000             36.00 %               12.00 %             50.00   
-#>    Drug B      Complete       28.000             56.00 %               18.67 %             50.00   
-#>    Drug B      No Response     7.000             14.00 %                4.67 %             50.00   
-#>    Drug B      Partial        15.000             30.00 %               10.00 %             50.00   
-#>  ───────────────────────────────────────────────────────────────────────────────────────────────── 
-#> 
-#> 
-#>  Detailed Statistics                   
-#>  ───────────────────────────────────── 
-#>    Measure                  Value      
-#>  ───────────────────────────────────── 
-#>    Total Categories         3          
-#>    Total Segments           3          
-#>    Total Summed Value       150        
-#>    Min Percentage           14%        
-#>    Max Percentage           56%        
-#>    Mean Percentage          33.3%      
-#>    Most Variable Segment    Complete   
-#>  ───────────────────────────────────── 
-#>    Note. Most Variable Segment is
-#>    ranked by the across-category
-#>    standard deviation (SD) of
-#>    within-category percentages
-#>    (including 0% cells); reported
-#>    as N/A when fewer than two
-#>    non-empty categories are
-#>    present.
-#> 
-#> 
-#>  Statistical Tests                                                                                                                           
-#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Test                      Statistic    df    p-value    Cramer's V    Interpretation                                                      
-#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Pearson's Chi-square         24.462     4     < .001        0.2856    Significant association between treatment and response (p < 0.05)   
-#>    Standardized Residuals        4.243                                   Highest positive association: Control → No Response                 
-#>  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-#>    Note. Cells are the summed Value Variable, treated as independent case frequencies. Valid only if that variable counts cases; on a
-#>    measurement the statistic scales with the unit of measurement and <b>overstates</b> significance.
-#>    Note. Standardized Residuals reports the largest Haberman (1973) adjusted residual (chisq.test()$stdres), asymptotically N(0, 1)
-#>    under independence (Bonferroni-adjusted critical |z| = 2.77 across 9 cells).
-#> 
-# }
+} # }
 ```

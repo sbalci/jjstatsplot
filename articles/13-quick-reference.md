@@ -18,6 +18,7 @@ data("histopathology", package = "jjstatsplot")
 jjhistostats(
   data = histopathology,
   dep = "Age",
+  enableOneSampleTest = TRUE,  # required for testValue to be used
   testValue = 50,
   resultssubtitle = TRUE,
   title = "Distribution of Patient Age",

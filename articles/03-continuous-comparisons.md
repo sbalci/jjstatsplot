@@ -1,9 +1,123 @@
-# Comparing Paired Data with Within-Subject Plots
+# Continuous Variable Comparisons: Between Groups, Distributions and Paired Data
 
-This guide explains how to analyze paired or repeated-measures data
-using `jjwithinstats` (**Box-Violin Plots to Compare Within Groups**).
+This vignette demonstrates functions for analyzing and visualizing
+continuous variables in the jjstatsplot package. These functions provide
+comprehensive statistical analyses alongside publication-ready plots:
 
-## Important Data Format Requirement: Wide Format
+- [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
+  compares independent groups,
+- [`jjhistostats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)
+  shows the distribution of a single variable,
+- [`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
+  compares paired or repeated measurements on the same subjects,
+- [`jjdotplotstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)
+  draws a horizontal between-groups comparison.
+
+Each function has its own in-depth article:
+`24-jjbetweenstats-comprehensive`, `27-jjhistostats-comprehensive`,
+`34-jjwithinstats-comprehensive` and `26-jjdotplotstats-comprehensive`.
+
+## Between-group comparisons with `jjbetweenstats()`
+
+The
+[`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
+function creates box-violin plots to compare continuous variables
+between independent groups. Select a parametric, rank-based, robust, or
+Bayesian method based on the study design and the quantity you want to
+estimate.
+
+``` r
+
+# Underlying function that jjbetweenstats() wraps
+ggstatsplot::ggbetweenstats(
+  data = mtcars,
+  x = cyl,
+  y = mpg,
+  type = "parametric",
+  pairwise.display = "significant",
+  centrality.plotting = TRUE,
+  title = "Fuel Efficiency by Number of Cylinders",
+  xlab = "Number of Cylinders",
+  ylab = "Miles per Gallon"
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/between-parametric-1.png)
+
+### Customizing the analysis type
+
+You can choose different types of statistical analyses:
+
+``` r
+
+# Non-parametric analysis with Kruskal-Wallis test
+ggstatsplot::ggbetweenstats(
+  data = mtcars,
+  x = gear,
+  y = hp,
+  type = "nonparametric",
+  centrality.plotting = TRUE,
+  centrality.type = "nonparametric",
+  title = "Horsepower Distribution by Number of Gears (Non-parametric)",
+  xlab = "Number of Gears",
+  ylab = "Horsepower"
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/between-nonparametric-1.png)
+
+## Histograms with `jjhistostats()`
+
+The
+[`jjhistostats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjhistostats.md)
+function creates histograms with an optional one-sample test of location
+against a specified test value (shown in the subtitle). A density
+overlay is available in jjhistostats through its optional ggpubr
+companion plot.
+
+``` r
+
+# Underlying function that jjhistostats() wraps
+ggstatsplot::gghistostats(
+  data = mtcars,
+  x = mpg,
+  type = "parametric",
+  test.value = 20,
+  binwidth = 2,
+  title = "Distribution of Fuel Efficiency",
+  xlab = "Miles per Gallon"
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/histogram-1.png)
+
+### Grouped histograms
+
+You can also create histograms split by a grouping variable:
+
+``` r
+
+# Grouped histogram
+ggstatsplot::grouped_gghistostats(
+  data = mtcars,
+  x = mpg,
+  grouping.var = am,
+  binwidth = 3
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/histogram-grouped-1.png)
+
+## Within-group comparisons with `jjwithinstats()`
+
+The
+[`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
+function (**Box-Violin Plots to Compare Within Groups**) is designed for
+repeated measures or paired comparisons. It reshapes the data
+internally, can show individual trajectories, and runs the selected
+paired or repeated-measures method.
+
+### Data format requirement: wide format
 
 `jjwithinstats` expects **wide-format** data where each row is one
 subject/patient and each repeated measurement is its own numeric column
@@ -14,13 +128,13 @@ ID and timepoint column), either pivot it to wide format first or use
 **Advanced Raincloud Plot** (`advancedraincloud`) / **Automatic Plot
 Selection** (`statsplot2`).
 
-## Clinical Scenario
+### Clinical scenario
 
 We compare two paired measurements (`Measurement1` and `Measurement2`)
 recorded on the same patients in the bundled `histopathology` dataset,
 as well as a simulated before-and-after biomarker study.
 
-## Example 1: Using the Bundled `histopathology` Dataset
+### Example 1: two paired measurements (`histopathology`)
 
 ``` r
 
@@ -38,7 +152,7 @@ jjwithinstats(
 )
 ```
 
-## Example 2: Simulated 3-Timepoint Repeated Measures (Wide Format)
+### Example 2: simulated three-timepoint repeated measures (wide format)
 
 ``` r
 
@@ -64,23 +178,39 @@ jjwithinstats(
 )
 ```
 
-## Step-by-Step in jamovi
+### The underlying `ggwithinstats()` call (long format)
 
-1.  Load your wide-format dataset into jamovi (one row per subject).
-2.  Click **JJStatsPlot -\> Categorical vs Continuous -\> Box-Violin
-    Plots to Compare Within Groups**.
-3.  Place the first measurement column in **1st Measurement (`dep1`)**
-    and the second in **2nd Measurement (`dep2`)** (and optionally
-    3rd/4th measurements in `dep3`/`dep4`).
-4.  Choose **Parametric** (paired $`t`$-test / repeated-measures ANOVA),
-    **Nonparametric** (Wilcoxon signed-rank / Friedman test), **Robust**
-    (Yuen trimmed-means), or **Bayesian** (Bayesian paired $`t`$ /
-    RM-ANOVA).
-5.  Enable **Display Individual Trajectories** (`pointpath`) and
-    **Mean/Centrality Path** (`centralitypath`) to inspect subject-level
-    changes.
+The underlying `ggwithinstats()` call below uses long format with a
+subject identifier;
+[`jjwithinstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjwithinstats.md)
+builds this structure from the wide columns for you.
 
-## Statistical & Clinical Notes
+``` r
+
+# Simulate paired measurements (e.g., before and after treatment)
+set.seed(20250101)
+paired_data <- data.frame(
+  id = rep(1:16, 2),
+  condition = rep(c("Before", "After"), each = 16),
+  value = c(mtcars$mpg[1:16], mtcars$mpg[1:16] + rnorm(16, mean = 2, sd = 1))
+)
+
+# Underlying function that jjwithinstats() wraps
+ggstatsplot::ggwithinstats(
+  data = paired_data,
+  x = condition,
+  y = value,
+  subject.id = id,
+  type = "parametric",
+  title = "Paired Comparison of Fuel Efficiency",
+  xlab = "Measurement Time",
+  ylab = "Miles per Gallon"
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/within-ggwithinstats-1.png)
+
+### Notes for paired data
 
 - **Complete cases**: Only subjects with finite observations across all
   selected measurements enter the paired comparison; excluded rows are
@@ -89,6 +219,147 @@ jjwithinstats(
   (or zero), `jjwithinstats` handles the degenerate variance cleanly and
   reports the exact status without printing misleading test statistics
   or Bayes factors.
-- **Additional diagnostic plot**: Enabling `addGGPubrPlot` provides a
-  companion paired boxplot or line plot synchronized with the selected
-  statistical paradigm.
+- **Additional diagnostic plot**: Enable `addGGPubrPlot` for a companion
+  view of the same complete cases. The paired style shows subject-level
+  points and can connect visits with `ggpubrShowLines`. The line style
+  displays the mean at each visit.
+
+## Horizontal comparisons with `jjdotplotstats()`
+
+Despite its name,
+[`jjdotplotstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotplotstats.md)
+(jamovi: **Horizontal Box-Violin Comparison**) does not wrap
+`ggdotplotstats()`. It draws a between-groups box-violin comparison (the
+same statistics as `ggbetweenstats()`) with the axes flipped, so long
+group labels read horizontally, and it can add a reference line at a
+test value. For Cleveland dot charts of group summaries against a
+reference value, use
+[`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md)
+(**Dot Chart (Summary vs Reference Value)**).
+
+``` r
+
+# Roughly what jjdotplotstats() draws
+ggstatsplot::ggbetweenstats(
+  data = transform(mtcars, cyl = factor(cyl)),
+  x = cyl,
+  y = hp,
+  type = "parametric",
+  centrality.plotting = TRUE,
+  title = "Horsepower by Number of Cylinders",
+  xlab = "Number of Cylinders",
+  ylab = "Horsepower"
+) + ggplot2::coord_flip()
+```
+
+![](03-continuous-comparisons_files/figure-html/dotplot-horizontal-1.png)
+
+## Statistical details
+
+All these functions provide:
+
+1.  **Automatic statistical testing**: The `typestatistics` setting
+    selects the test family. Within each family, the number of groups or
+    measurements determines the method:
+    - Parametric: Welch’s t-test / Welch’s ANOVA by default
+      (Student’s/Fisher’s when equal variances are assumed), paired
+      t-test, repeated-measures ANOVA
+    - Non-parametric: Mann-Whitney U, Kruskal-Wallis, Wilcoxon
+      signed-rank, Friedman
+    - Robust: Yuen’s trimmed-means test, heteroscedastic one-way ANOVA
+      for trimmed means; for paired data, Yuen’s paired trimmed-means
+      test / trimmed-means repeated-measures ANOVA
+    - Bayesian: Bayes factors with posterior estimates and credible
+      intervals
+2.  **Effect sizes**: Appropriate effect size measures are computed and
+    displayed:
+    - Cohen’s d or Hedges’ g (for t-tests)
+    - (Partial) eta-squared or omega-squared (for ANOVA)
+    - Rank-biserial correlation (Mann-Whitney, Wilcoxon),
+      epsilon-squared (Kruskal-Wallis), Kendall’s W (Friedman)
+    - Trimmed-mean-based robust effect sizes (robust tests)
+3.  **Pairwise comparisons**: When comparing multiple groups, post-hoc
+    pairwise comparisons are available with p-value adjustment methods.
+
+## Usage in jamovi
+
+These functions are integrated into the jamovi interface where they
+provide:
+
+- Point-and-click variable selection
+- Interactive options for customizing plots
+- Automatic handling of missing data
+- Export options for plots and results
+
+To use these in jamovi:
+
+1.  Install the jjstatsplot module from the jamovi library
+2.  Load your dataset
+3.  Navigate to JJStatsPlot → Categorical vs Continuous (group
+    comparisons) or JJStatsPlot → Distribution (histograms)
+4.  Select the appropriate analysis
+5.  Configure options through the user-friendly interface
+
+### Step by step: paired data with Box-Violin Plots to Compare Within Groups
+
+1.  Load your wide-format dataset into jamovi (one row per subject).
+2.  Click **JJStatsPlot -\> Categorical vs Continuous -\> Box-Violin
+    Plots to Compare Within Groups**.
+3.  Place the first measurement column in **First Measurement** (`dep1`)
+    and the second in **Second Measurement** (`dep2`) (and optionally
+    **Third/Fourth Measurement** in `dep3`/`dep4`).
+4.  Choose **Parametric** (paired $`t`$-test / repeated-measures ANOVA),
+    **Nonparametric** (Wilcoxon signed-rank / Friedman test), **Robust**
+    (Yuen paired trimmed-means test / trimmed-means repeated-measures
+    ANOVA), or **Bayesian** (Bayesian paired $`t`$ / RM-ANOVA).
+5.  Enable **Point path** (`pointpath`) to connect each subject’s
+    measurements, and **Average values** (`centralityplotting`) with its
+    child **Centrality path** (`centralitypath`) to connect the group
+    centres. Tick **Statistical results** (`resultssubtitle`) to show
+    the test in the subtitle (off by default).
+
+## Advanced customization
+
+While the jamovi interface provides the most common options, R users can
+access additional customization through the underlying ggstatsplot
+functions:
+
+``` r
+
+# Example with extensive customization
+ggstatsplot::ggbetweenstats(
+  data = mtcars,
+  x = am,
+  y = mpg,
+  type = "parametric",
+  # Visual customization
+  violin.args = list(width = 0.5, alpha = 0.2),
+  boxplot.args = list(width = 0.2, alpha = 0.5),
+  point.args = list(alpha = 0.5, size = 3, position = ggplot2::position_jitter(width = 0.1)),
+  # Statistical options
+  conf.level = 0.99,
+  # Theming
+  ggtheme = ggplot2::theme_minimal(),
+  # Labels
+  title = "Fuel Efficiency: Manual vs Automatic Transmission",
+  xlab = "Transmission Type",
+  ylab = "Miles per Gallon",
+  caption = "Data: Motor Trend Car Road Tests"
+)
+```
+
+![](03-continuous-comparisons_files/figure-html/advanced-customization-1.png)
+
+## Summary
+
+The continuous comparison functions in jjstatsplot provide:
+
+- Comprehensive statistical analyses with minimal code
+- Publication-ready visualizations
+- Selection among methods for independent or repeated measurements
+- Integration with jamovi’s graphical interface
+- Flexibility for advanced R users
+
+These tools make it easy to perform rigorous statistical comparisons
+while creating informative visualizations suitable for both exploration
+and presentation.

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,8 +35,7 @@
 <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
-    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Comparing Paired Data with Within-Subject Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/04-continuous-comparisons-alt.html">Continuous Variable Comparisons</a></li>
+    <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
     <li><a class="dropdown-item" href="../articles/05-correlations-scatterplots.html">Exploring Relationships with Scatter Plots</a></li>
     <li><a class="dropdown-item" href="../articles/06-use-in-r.html">Using jjstatsplot in R</a></li>
     <li><a class="dropdown-item" href="../articles/08-advancedraincloud.html">Advanced Distribution Visualization with Raincloud Plots</a></li>
@@ -49,17 +48,15 @@
     <li><a class="dropdown-item" href="../articles/24-jjbetweenstats-comprehensive.html">High-Performance Violin Plot Analysis with jjbetweenstats</a></li>
     <li><a class="dropdown-item" href="../articles/25-jjcorrmat-comprehensive.html">jjcorrmat: Comprehensive Correlation Matrix Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/26-jjdotplotstats-comprehensive.html">jjdotplotstats: Comprehensive Dot Plot Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Comprehensive Histogram Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/27-jjhistostats-comprehensive.html">jjhistostats: Histograms with One-Sample Tests, Clinical Presets and Distribution Diagnostics</a></li>
     <li><a class="dropdown-item" href="../articles/28-jjpiestats-comprehensive.html">jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</a></li>
     <li><a class="dropdown-item" href="../articles/29-jjridges-comprehensive.html">jjridges: Ridgeline Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/30-linechart-comprehensive.html">Line Charts for Clinical Time Series and Trend Analysis (linechart)</a></li>
     <li><a class="dropdown-item" href="../articles/31-jjscatterstats-comprehensive.html">jjscatterstats: Comprehensive Scatter Plot Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-jjhistostats-comprehensive.html">Histogram (jjhistostats) - Comprehensive Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/jjstatsplot-linechart-comprehensive.html">Line Chart (linechart) - Comprehensive Guide</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +65,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/ClinicoPathJamoviModule/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/sbalci/jjstatsplot/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -85,32 +82,33 @@
       <h1>jjridges: Ridgeline Plots</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/vignettes/29-jjridges-comprehensive.Rmd" class="external-link"><code>vignettes/29-jjridges-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/29-jjridges-comprehensive.Rmd" class="external-link"><code>vignettes/29-jjridges-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>29-jjridges-comprehensive.Rmd</code></div>
     </div>
 
     
     
-<blockquote>
-<p><strong>Rewritten for 1.0.52.</strong> The previous version of this
-vignette documented the option names of <code>jjridgestats</code>, an
-earlier analysis that no longer exists (<code>dep</code>,
-<code>group</code>, <code>plotStyle</code>, <code>scaling</code>,
-<code>colorscheme</code>, <code>mytitle</code>). None of those arguments
-works with <code><a href="../reference/jjridges.html">jjridges()</a></code>, so every example on the page failed.
-The API below is taken from <code>jamovi/jjridges.a.yaml</code> in this
-release.</p>
-</blockquote>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/jjstatsplot/">jjstatsplot</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">mydata</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  biomarker_expression <span class="op">=</span> <span class="va">histopathology</span><span class="op">$</span><span class="va">MeasurementA</span>,</span>
+<span>  disease_stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">TStage</span><span class="op">)</span>,</span>
+<span>  treatment_arm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">Group</span><span class="op">)</span>,</span>
+<span>  sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">Sex</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
 </h2>
 <p><code><a href="../reference/jjridges.html">jjridges()</a></code> draws ridgeline plots — overlapping density
 curves, one per group — so distributions can be compared by shape rather
 than by summary statistic alone. It is well suited to biomarker values
-across disease stages, lab results across time points, or any case where
-you want to see bimodality and skew that a box plot would hide.</p>
+across disease stages, lab results across independent cohorts, or
+whenever you want to inspect bimodality and skew that a box plot would
+hide.</p>
 </div>
 <div class="section level2">
 <h2 id="the-two-required-variables">The two required variables<a class="anchor" aria-label="anchor" href="#the-two-required-variables"></a>
@@ -125,7 +123,7 @@ reverse of what a box plot uses:</p>
 <strong><code>y_var</code></strong> — the <strong>grouping</strong>
 variable; one ridge per level.</li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data  <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var <span class="op">=</span> <span class="st">"biomarker_expression"</span>,   <span class="co"># continuous - the distribution</span></span>
@@ -154,9 +152,17 @@ variable; one ridge per level.</li>
 <td><code>"density_ridges_gradient"</code></td>
 <td>Density ridges with a fill gradient</td>
 </tr>
+<tr class="even">
+<td><code>"histogram_ridges"</code></td>
+<td>Histogram-style ridges (uses <code>binwidth</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>"violin_ridges"</code></td>
+<td>Violin-style ridges</td>
+</tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data      <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var     <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
@@ -174,7 +180,7 @@ neighbouring ridges overlap). Density estimation is governed by
 <code>bandwidth</code> with <code>bandwidth_value</code> for a manual
 setting; <code>binwidth</code> applies when a histogram-style ridge is
 drawn.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var           <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
@@ -191,7 +197,7 @@ real bimodality. If a second mode matters clinically, vary
 <div class="section level2">
 <h2 id="adding-summaries-on-top-of-the-ridges">Adding summaries on top of the ridges<a class="anchor" aria-label="anchor" href="#adding-summaries-on-top-of-the-ridges"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data          <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var         <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
@@ -207,23 +213,35 @@ real bimodality. If a second mode matters clinically, vary
 <div class="section level2">
 <h2 id="statistics">Statistics<a class="anchor" aria-label="anchor" href="#statistics"></a>
 </h2>
-<p><code>show_stats = TRUE</code> adds a group-comparison test. Pick the
-test with <code>test_type</code>, the multiplicity correction with
-<code>p_adjust_method</code>, and the effect size with
-<code>effsize_type</code>.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p><code>show_stats = TRUE</code> adds a Statistical Tests table of
+<strong>pairwise</strong> two-group comparisons (every pair of ridges;
+no omnibus ANOVA/Kruskal-Wallis is computed). Pick the test with
+<code>test_type</code> (<code>parametric</code> = Welch t-test,
+<code>nonparametric</code> = Wilcoxon rank-sum, <code>robust</code> =
+Yuen trimmed-means test, <code>bayes</code> = Bayes factor t-test), the
+multiplicity correction with <code>p_adjust_method</code>, and the
+effect size with <code>effsize_type</code> (<code>d</code>,
+<code>g</code>, <code>eta</code>, <code>omega</code> for mean-based
+tests; <code>cliff_delta</code>, <code>hodges_lehmann</code> for the
+rank-based test). <code>seed</code> fixes any resampling.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var           <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
 <span>  y_var           <span class="op">=</span> <span class="st">"disease_stage"</span>,</span>
 <span>  show_stats      <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  test_type       <span class="op">=</span> <span class="st">"kruskal"</span>,</span>
+<span>  test_type       <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
 <span>  p_adjust_method <span class="op">=</span> <span class="st">"holm"</span>,</span>
-<span>  effsize_type    <span class="op">=</span> <span class="st">"eta"</span></span>
+<span>  effsize_type    <span class="op">=</span> <span class="st">"cliff_delta"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>A ridgeline plot compares <em>distributions</em>; a single omnibus
-p-value does not describe which pair differs, so read it alongside the
-pairwise output rather than as a conclusion on its own.</p>
+<p>A ridgeline plot compares <em>distributions</em>; read the pairwise
+p-values (adjusted for multiplicity when there are three or more groups)
+together with the effect sizes and the plot itself. A non-significant
+pair is not evidence that the two distributions are the same. All tests
+treat the observations as independent. For formal paired inference use
+<code>jjwithinstats</code> with one column per visit or a
+repeated-measures model. Advanced Raincloud Plot with a longitudinal ID
+can visualize individual trajectories.</p>
 </div>
 <div class="section level2">
 <h2 id="splitting-and-colouring">Splitting and colouring<a class="anchor" aria-label="anchor" href="#splitting-and-colouring"></a>
@@ -231,13 +249,13 @@ pairwise output rather than as a conclusion on its own.</p>
 <p><code>fill_var</code> colours the ridges by a second variable,
 <code>facet_var</code> splits into panels, and
 <code>reverse_order</code> flips the y ordering.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data          <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var         <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
 <span>  y_var         <span class="op">=</span> <span class="st">"disease_stage"</span>,</span>
 <span>  fill_var      <span class="op">=</span> <span class="st">"treatment_arm"</span>,</span>
-<span>  facet_var     <span class="op">=</span> <span class="st">"hospital_site"</span>,</span>
+<span>  facet_var     <span class="op">=</span> <span class="st">"sex"</span>,</span>
 <span>  color_palette <span class="op">=</span> <span class="st">"clinical_colorblind"</span>,</span>
 <span>  reverse_order <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -248,7 +266,7 @@ palette for anything destined for publication.</p>
 <div class="section level2">
 <h2 id="labels-and-output-size">Labels and output size<a class="anchor" aria-label="anchor" href="#labels-and-output-size"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data          <span class="op">=</span> <span class="va">mydata</span>,</span>
 <span>  x_var         <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
@@ -278,7 +296,7 @@ the same way as one built from four hundred.</p>
 <code>quantiles</code>, <code>add_mean</code>, <code>add_median</code>,
 <code>show_stats</code>, <code>test_type</code>,
 <code>p_adjust_method</code>, <code>effsize_type</code>,
-<code>alpha</code>, <code>color_palette</code>,
+<code>seed</code>, <code>alpha</code>, <code>color_palette</code>,
 <code>custom_colors</code>, <code>gradient_low</code>,
 <code>gradient_high</code>, <code>fill_ridges</code>,
 <code>reverse_order</code>, <code>show_fill_legend</code>,
@@ -289,8 +307,10 @@ the same way as one built from four hundred.</p>
 <code>x_label</code>, <code>y_label</code>,
 <code>add_sample_size</code>, <code>add_density_values</code>,
 <code>custom_annotations</code>, <code>width</code>,
-<code>height</code>, <code>dpi</code>, <code>clinicalPreset</code>,
-<code>showAboutPanel</code>, <code>showAssumptions</code>.</p>
+<code>height</code>, <code>clinicalPreset</code>,
+<code>showClinicalSummary</code>, <code>showReportSummary</code>,
+<code>showInterpretation</code>, <code>showAboutPanel</code>,
+<code>showAssumptions</code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
