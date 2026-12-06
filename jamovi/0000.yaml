@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-02'
+date: '2026-12-06'
 type: R
 description: >
   Comprehensive statistical visualization module for jamovi featuring 19
@@ -393,6 +393,8 @@ datasets:
       - Fisher exact test
       - Teaching
 usesNative: true
-minApp: 2.7.27
+minApp: 28.0.0
+menuIcons:
+  JJStatsPlot: icon.svg
 
 ...

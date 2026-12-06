@@ -1,3 +1,13 @@
+# jjstatsplot 1.1.9 (2026-12-06)
+
+- **Native tables in Raincloud Plot (`raincloud`) & unrounded summary precision (`advancedraincloud`):** Summary Statistics, Normality Tests, Group Comparison Tests, and Post-hoc Pairwise Comparisons in `raincloud` now render as native jamovi tables with unrounded numeric columns and native `p`-value formatting, with explanatory prose in a dedicated report panel; `advancedraincloud` Summary Statistics now also passes unrounded numeric values to jamovi for formatting.
+- **Unified native notices:** All 19 analyses (including `jjhistostats` clinical and performance warnings) now report warnings, notes, and fallback details exclusively through native jamovi `Notice` banners ordered by severity, replacing legacy plain-text and styled HTML warning panels.
+- **Typed summary columns (`linechart`, `lollipop`, `jjsegmentedtotalbar`):** Data Summary and Detailed Statistics tables now place integer counts, unrounded numeric and percentage statistics, and text details in separate typed columns so jamovi applies your global decimal-place and alignment settings.
+- **Analyses ribbon icon:** Declared the `JJStatsPlot` ribbon icon under `menuIcons` in `jamovi/0000.yaml` and removed the duplicate `inst/jamovi/icon.svg` copy.
+- **UI labels and typography:** Standardised individual control labels across 10 analyses to sentence case (keeping section headings in Title Case), removed R package and function names from user-facing control and result titles, and spelled `Cramér's V` with its acute accent in `jjsegmentedtotalbar` and `statsplot2`.
+- **Translation-ready text and input/rendering hardening:** Completed translation wrapping across all 19 analyses using whole-sentence templates (`0` untranslated backend prose functions), replaced `parse(text = ...)` plotmath calls in `jjbarstats` and `jjpiestats` with `bquote()`, and migrated remaining raw numeric coercions and plot-path `stop()` errors to `jmvcore::toNumeric()` and `jmvcore::reject()`.
+- **Minimum jamovi version:** Raised `minApp` to `28.0.0` (and updated installation instructions) to match the `ggforce (>= 0.5.0)` dependency required for concave hulls.
+
 # jjstatsplot 1.1.7 (2026-11-30)
 
 Pre-release review of the 19 analyses for the jamovi library. These notes describe changes that can affect a saved analysis when it is rerun.

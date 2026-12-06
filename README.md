@@ -56,7 +56,7 @@ Check the unit of analysis before interpreting a result. Use independent-group c
 
 ### In jamovi (Recommended)
 
-1. Open **jamovi** (>= 2.7.27).
+1. Open **jamovi** (>= 28.0.0).
 2. Click **Modules** (top right) → **jamovi library**.
 3. Search for **jjstatsplot**.
 4. Click **Install**.

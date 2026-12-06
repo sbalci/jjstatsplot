@@ -23,7 +23,7 @@ This guide introduces statistical visualization in jamovi using **jjstatsplot** 
 
 ## Installation in jamovi
 
-1. Open **jamovi** (>= 2.7.27).
+1. Open **jamovi** (>= 28.0.0).
 2. Click the **Modules** button (`+`) in the top-right corner of the ribbon.
 3. Select **jamovi library**.
 4. Search for **jjstatsplot** and click **Install**.
