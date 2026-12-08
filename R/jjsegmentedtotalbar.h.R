@@ -700,7 +700,7 @@ jjsegmentedtotalbarBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6
             super$initialize(
                 package = "jjstatsplot",
                 name = "jjsegmentedtotalbar",
-                version = c(1,1,9),
+                version = c(1,2,0),
                 options = options,
                 results = jjsegmentedtotalbarResults$new(options=options),
                 data = data,
@@ -722,7 +722,7 @@ jjsegmentedtotalbarBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6
 #' 
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' # Basic 100 percent stacked bar chart of clinical response counts
 #' response_df <- data.frame(
 #'     treatment = rep(c("Control", "Drug A", "Drug B"), each = 3),
