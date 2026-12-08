@@ -94,6 +94,17 @@ refs:
         doi: 10.3102/10769986006002107
         url: "https://doi.org/10.3102/10769986006002107"
 
+    Mukaka2012:
+        type: article
+        author: "Mukaka, M. M."
+        year: 2012
+        title: "Statistics corner: A guide to appropriate use of correlation coefficient in medical research"
+        publisher: Malawi Medical Journal
+        volume: 24
+        issue: 3
+        pages: 69-71
+        url: "https://pubmed.ncbi.nlm.nih.gov/23638278/"
+
     PMCMRplus:
         type: software
         author: Thorsten Pohlert
