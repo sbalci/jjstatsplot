@@ -296,8 +296,9 @@ datasets:
   - name: Distributions and independent groups
     path: jjstatsplot_distributions.omv
     description: >-
-      Explore synthetic specimen measurements with histograms, independent
-      comparisons, ridges and rainclouds.
+      Explore synthetic specimen measurements with histograms and ridgelines.
+      Read Raincloud summary, normality, Welch ANOVA and Holm-adjusted pairwise
+      tables.
     tags:
       - Histogram
       - Independent groups
@@ -323,8 +324,8 @@ datasets:
   - name: Long-format trajectories and changes
     path: jjstatsplot_longitudinal.omv
     description: >-
-      Use specimen IDs to connect visits, estimate changes from baseline and
-      display group means.
+      Connect visits by specimen ID, compare changes from baseline by workflow
+      and display group means with confidence intervals.
     tags:
       - Longitudinal
       - Raincloud
@@ -333,7 +334,7 @@ datasets:
     path: jjstatsplot_category_counts.omv
     description: >-
       Compare bar, pie, donut, segmented and waffle displays of the same
-      synthetic counts.
+      synthetic counts. Inspect the composition, count and proportion tables.
     tags:
       - Categorical
       - Frequencies
@@ -348,8 +349,8 @@ datasets:
   - name: Laboratory benchmarks and ranked summaries
     path: jjstatsplot_lab_benchmark.omv
     description: >-
-      Compare equally weighted laboratory summaries with a reference and display
-      ranked medians.
+      Compare equally weighted laboratory summaries with a reference and rank
+      laboratories by specimen-level medians or means.
     tags:
       - Dot chart
       - Benchmarking
@@ -367,8 +368,8 @@ datasets:
     path: jjstatsplot_automatic_designs.omv
     description: >-
       Synthetic slide quality data. Compare a split scatter plot, a horizontal
-      rank comparison, independent rating frequencies and paired rating
-      transitions.
+      rank comparison, independent rating frequencies and two alluvial displays
+      of paired rating transitions.
     tags:
       - Automatic plot
       - Study design
@@ -377,7 +378,8 @@ datasets:
     path: jjstatsplot_independent_methods.omv
     description: >-
       Synthetic specimen turnaround times. Compare Welch’s t-test, Mann–Whitney
-      and Yuen’s trimmed-mean test on the same rows.
+      and Yuen’s trimmed-mean test on the same rows. Read the Raincloud effect
+      size table for Cohen’s d.
     tags:
       - Independent groups
       - Robust statistics
@@ -386,8 +388,8 @@ datasets:
     path: jjstatsplot_sparse_tables.omv
     description: >-
       Synthetic repeat-stain counts. Compare pooled and site-specific bar and
-      pie charts, including a sparse table with Fisher’s exact test in the pie
-      panel.
+      pie charts. Read the stratified Segmented Total Bar tests and Fisher’s
+      exact test for a sparse site.
     tags:
       - Categorical
       - Fisher exact test
