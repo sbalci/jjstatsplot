@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/01-jamovi-user-guide.Rmd" class="external-link"><code>vignettes/01-jamovi-user-guide.Rmd</code></a></small>
       <div class="d-none name"><code>01-jamovi-user-guide.Rmd</code></div>
@@ -103,7 +103,7 @@ options.</p>
 <h3 id="installation-in-jamovi">Installation in jamovi<a class="anchor" aria-label="anchor" href="#installation-in-jamovi"></a>
 </h3>
 <ol style="list-style-type: decimal">
-<li>Open <strong>jamovi</strong> (&gt;= 2.7.27).</li>
+<li>Open <strong>jamovi</strong> (&gt;= 28.0.0).</li>
 <li>Click the <strong>Modules</strong> button (<code>+</code>) in the
 top-right corner of the ribbon.</li>
 <li>Select <strong>jamovi library</strong>.</li>
@@ -143,9 +143,10 @@ practice answering this descriptive research question:</p>
 <ol style="list-style-type: decimal">
 <li>Open the menu (☰) in the top-left corner and choose <strong>Open
 -&gt; Data Library -&gt; jjstatsplot</strong>.</li>
-<li>Open <strong>histopathology including analysis</strong> (the
-<code>histopathologyGraphsPlots.omv</code> workbook; or load your own
-<code>.csv</code>, <code>.xlsx</code>, or <code>.omv</code> file).</li>
+<li>Open <strong>Histopathology graph examples</strong>
+(<code>histopathologyGraphsPlots.omv</code>). For the guided synthetic
+independent-group examples, open <strong>Independent groups with skew
+and outliers</strong>.</li>
 <li>Verify that continuous variables (<code>Age</code>,
 <code>OverallTime</code>, <code>MeasurementA</code>) have the
 <strong>Continuous</strong> (ruler) measure type and categorical
@@ -186,7 +187,9 @@ and Bayesian
 <li>Under <strong>Pairwise Comparisons</strong>, enable pairwise
 comparisons. For the parametric three-group comparison, the plot uses
 Games–Howell. The adjustment selector applies to methods that support a
-separate adjustment.</li>
+separate adjustment. If you compare several outcomes or split the data
+into panels, identify which tests belong to the same family before
+interpreting the p-values.</li>
 </ol>
 </div>
 <div class="section level4">
@@ -266,6 +269,27 @@ manuscripts.</li>
 Dimensions</strong> options if labels need more room.</li>
 </ol>
 </div>
+</div>
+<div class="section level3">
+<h3 id="before-reporting-results-from-clinical-data">Before reporting results from clinical data<a class="anchor" aria-label="anchor" href="#before-reporting-results-from-clinical-data"></a>
+</h3>
+<p>Check the sampling unit and the case counts after filtering. Two
+readings of the same specimen require pairing. Several specimens from
+one patient can still be dependent. A point or line in a figure does not
+account for this dependence by itself. The <strong>Lines</strong> menu
+summarizes trends under its stated model assumptions, while Advanced
+Raincloud can connect subject IDs and summarize observed changes. For a
+fixed follow-up estimand, restrict the comparison to the intended
+baseline and follow-up and report the number of complete pairs.</p>
+<p>Identify the comparison and units in any caption or report. Separate
+observed differences from claims about diagnostic performance or
+treatment effects. An odds ratio depends on the outcome and reference
+categories. A correlation between assays addresses association. Use an
+agreement analysis to evaluate interchangeability. Keep outcome,
+category, and reference labels with exported figures and report any
+exclusions, multiplicity adjustments, and user-supplied clinical
+cutoffs. <a href="https://pubmed.ncbi.nlm.nih.gov/2868172/" class="external-link">Bland and
+Altman on method agreement</a></p>
 </div>
 <div class="section level3">
 <h3 id="getting-help">Getting Help<a class="anchor" aria-label="anchor" href="#getting-help"></a>

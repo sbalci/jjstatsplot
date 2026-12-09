@@ -64,6 +64,13 @@ jjscatterstats(
   $`\log_e(\mathrm{BF}_{01})`$, posterior median $`\hat{\rho}`$, and
   highest density credible interval (HDI).
 
+The Bayesian test compares a zero-correlation model with a two-sided
+alternative. Negative values of $`\log_e(\mathrm{BF}_{01})`$ favor the
+alternative. Read the sign and uncertainty of the association from the
+posterior estimate and its HDI. When quoting a p-value near a reporting
+threshold, retain enough digits to show which side of the threshold it
+falls on.
+
 The optional ggpubr panel has a separate correlation-method selector.
 When you choose Spearman in both panels, the annotations use the same
 inference for the same observations, including the exact permutation
@@ -74,3 +81,10 @@ nonlinearity, and uncertainty of the association. If you split by a
 group, the panel tests address association within each group. Comparing
 those separate $`p`$-values does not test a difference between
 correlations.
+
+Use one independent observation per unit for these inference methods.
+Repeated measurements from the same patient or multiple specimens from a
+patient require an analysis that accounts for the dependence. Use
+agreement or diagnostic accuracy methods for those questions. Judge
+clinical importance against a criterion justified for the outcome and
+population.

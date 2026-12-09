@@ -226,7 +226,6 @@ A results object containing:
 |                             |     |     |     |     |          |
 |-----------------------------|-----|-----|-----|-----|----------|
 | `results$instructions`      |     |     |     |     | a html   |
-| `results$warnings`          |     |     |     |     | a html   |
 | `results$plot`              |     |     |     |     | an image |
 | `results$summary`           |     |     |     |     | a table  |
 | `results$composition_table` |     |     |     |     | a table  |

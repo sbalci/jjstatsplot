@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Package</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/30-linechart-comprehensive.Rmd" class="external-link"><code>vignettes/30-linechart-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>30-linechart-comprehensive.Rmd</code></div>
@@ -254,8 +254,11 @@ X</li>
 fitted linear regression (<code>lm</code>) line;</li>
 <li>with <code>smooth = TRUE</code>: the 95% CI band of the LOESS
 smoother;</li>
-<li>with several observations per categorical X value: a pointwise mean
-± 95% <em>t</em> CI ribbon.</li>
+<li>with categorical X, a ribbon for the pointwise 95% <em>t</em>
+confidence intervals of the mean where each category has at least two
+observations within its group. A category with one observation leaves a
+gap in that group’s ribbon while the line still shows the observed
+value.</li>
 </ul>
 <p>Prediction intervals (bounds for future individual observations) are
 not drawn.</p>
@@ -364,14 +367,14 @@ thresholds)</caption>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res_basic</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                          statistic      value</span></span>
-<span><span class="co">#&gt; "n_obs"     Number of Observations        100</span></span>
-<span><span class="co">#&gt; "n_x"      Number of X-axis Points        100</span></span>
-<span><span class="co">#&gt; "n_groups"        Number of Groups          1</span></span>
-<span><span class="co">#&gt; "y_mean"                    Y Mean       75.4</span></span>
-<span><span class="co">#&gt; "y_median"                Y Median       76.2</span></span>
-<span><span class="co">#&gt; "y_sd"        Y Standard Deviation       15.3</span></span>
-<span><span class="co">#&gt; "y_range"                  Y Range 45.7 - 104</span></span></code></pre></div>
+<span><span class="co">#&gt;                          statistic count    value    details</span></span>
+<span><span class="co">#&gt; "n_obs"     Number of Observations   100       NA       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "n_x"      Number of X-axis Points   100       NA       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "n_groups"        Number of Groups     1       NA       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_mean"                    Y Mean    NA 75.41257       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_median"                Y Median    NA 76.20022       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_sd"        Y Standard Deviation    NA 15.31314       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_range"                  Y Range    NA       NA 45.7 - 104</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res_basic</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
@@ -406,15 +409,24 @@ compare within-arm trajectories directly.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res_grouped</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                             statistic                             value</span></span>
-<span><span class="co">#&gt; "n_obs"        Number of Observations                               146</span></span>
-<span><span class="co">#&gt; "n_x"         Number of X-axis Points                                50</span></span>
-<span><span class="co">#&gt; "n_groups"           Number of Groups                                 3</span></span>
-<span><span class="co">#&gt; "group_names"             Group Names Control, Treatment A, Treatment B</span></span>
-<span><span class="co">#&gt; "y_mean"                       Y Mean                              82.6</span></span>
-<span><span class="co">#&gt; "y_median"                   Y Median                              87.2</span></span>
-<span><span class="co">#&gt; "y_sd"           Y Standard Deviation                              25.3</span></span>
-<span><span class="co">#&gt; "y_range"                     Y Range                        14.5 - 130</span></span>
+<span><span class="co">#&gt;                             statistic count    value</span></span>
+<span><span class="co">#&gt; "n_obs"        Number of Observations   146       NA</span></span>
+<span><span class="co">#&gt; "n_x"         Number of X-axis Points    50       NA</span></span>
+<span><span class="co">#&gt; "n_groups"           Number of Groups     3       NA</span></span>
+<span><span class="co">#&gt; "group_names"             Group Names    NA       NA</span></span>
+<span><span class="co">#&gt; "y_mean"                       Y Mean    NA 82.58692</span></span>
+<span><span class="co">#&gt; "y_median"                   Y Median    NA 87.24852</span></span>
+<span><span class="co">#&gt; "y_sd"           Y Standard Deviation    NA 25.25776</span></span>
+<span><span class="co">#&gt; "y_range"                     Y Range    NA       NA</span></span>
+<span><span class="co">#&gt;                                         details</span></span>
+<span><span class="co">#&gt; "n_obs"                                    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "n_x"                                      &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "n_groups"                                 &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "group_names" Control, Treatment A, Treatment B</span></span>
+<span><span class="co">#&gt; "y_mean"                                   &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_median"                                 &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_sd"                                     &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "y_range"                            14.5 - 130</span></span>
 <span><span class="va">res_grouped</span><span class="op">$</span><span class="va">correlation</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"measure"</span>, <span class="st">"value"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span>, <span class="st">"pvalue"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                                         measure      value   ci_lower</span></span>
 <span><span class="co">#&gt; "pearson"                   Pearson Correlation -0.3725785 -0.5044926</span></span>

@@ -267,7 +267,6 @@ A results object containing:
 |                              |     |     |     |     |          |
 |------------------------------|-----|-----|-----|-----|----------|
 | `results$todo`               |     |     |     |     | a html   |
-| `results$analysisNotes`      |     |     |     |     | a html   |
 | `results$plot`               |     |     |     |     | an image |
 | `results$summaryTable`       |     |     |     |     | a table  |
 | `results$comparisonTable`    |     |     |     |     | a table  |

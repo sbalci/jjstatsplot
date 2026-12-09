@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/23-jjbarstats-comprehensive.Rmd" class="external-link"><code>vignettes/23-jjbarstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>23-jjbarstats-comprehensive.Rmd</code></div>
@@ -119,14 +119,14 @@ Charts</strong>.</p>
 </h3>
 <ul>
 <li>
-<strong>Statistical testing (optional)</strong>: with
-<code>resultssubtitle = TRUE</code> the subtitle reports Pearson’s
-chi-squared test of independence with Cramér’s V. On an unpaired 2×2
-table with any expected count below 5 the subtitle reports Fisher’s
-exact test instead. With <code>paired = TRUE</code> it reports McNemar’s
-test with Cohen’s g. With <code>typestatistics = "bayes"</code> it
-reports a Bayesian contingency-table analysis. The subtitle is
-<strong>off by default</strong>.</li>
+<strong>Statistical testing (optional).</strong> With
+<code>resultssubtitle = TRUE</code> the overall subtitle reports
+Pearson’s chi-squared test of independence with Cramér’s V, or Fisher’s
+exact test for an unpaired 2 × 2 table with an expected count below 5.
+Eligible paired data use McNemar’s test with Cohen’s g. With
+<code>typestatistics = "bayes"</code> the subtitle reports a Bayesian
+contingency-table analysis. The subtitle is <strong>off by
+default</strong>.</li>
 <li>
 <strong>Multiple Variable Support</strong>: select one or more
 outcome variables (<code>dep</code>); each gets its own chart</li>
@@ -221,9 +221,10 @@ choices for contingency tables.)</p>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Pearson’s chi-squared test with Cramér’s V; Fisher’s exact test
-replaces it in the subtitle on an unpaired 2×2 table with an expected
-count below 5.</p>
+<p>The overall subtitle gives Pearson’s chi-squared test with Cramér’s
+V. An unpaired 2 × 2 table with an expected count below 5 gives a Fisher
+subtitle, with a conditional odds ratio and confidence interval where
+estimable.</p>
 </div>
 <div class="section level4">
 <h4 id="bayesian-analysis">Bayesian Analysis<a class="anchor" aria-label="anchor" href="#bayesian-analysis"></a>
@@ -279,11 +280,12 @@ level:</p>
 <span>  grvar <span class="op">=</span> <span class="va">gender</span>,</span>
 <span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>This creates separate bar charts for male and female patients. Note
-that a significant test in one panel and a non-significant test in the
-other is <strong>not</strong> evidence that the treatment effect differs
-by gender; that question needs a formal test of interaction (e.g. a
-log-linear or logistic model).</p>
+<p>This creates separate bar charts for male and female patients. For
+unpaired frequentist analyses, split panels use Pearson’s test, which
+can be unreliable for sparse tables. The assumptions panel flags sparse
+strata. Panel tests are unadjusted for multiplicity. To assess whether a
+treatment association differs by gender, use a model with an interaction
+term.</p>
 </div>
 <div class="section level3">
 <h3 id="complex-grouped-analysis">Complex Grouped Analysis<a class="anchor" aria-label="anchor" href="#complex-grouped-analysis"></a>
@@ -304,13 +306,13 @@ log-linear or logistic model).</p>
 <div class="section level3">
 <h3 id="paired-matched-data-mcnemars-test">Paired / Matched Data (McNemar’s Test)<a class="anchor" aria-label="anchor" href="#paired-matched-data-mcnemars-test"></a>
 </h3>
-<p>When the same subjects are classified twice (before/after, two
-raters, matched case-control pairs), set <code>paired = TRUE</code>. The
-outcome and the group variable must then be the two paired
-classifications in wide format (one row per pair). Use the same two
-category labels in both measurements. McNemar’s test uses only the
-discordant pairs and is reported without continuity correction; the
-effect size is Cohen’s g.</p>
+<p>For paired binary classifications, such as before and after
+re-staining or two ratings of the same specimen, set
+<code>paired = TRUE</code>. Use one row per pair and the same two
+category labels in both variables. McNemar’s test uses the discordant
+pairs without continuity correction and reports Cohen’s g. The test is
+unavailable with fewer than ten pairs or with no discordant pairs. An
+ineligible split panel can still show descriptive bars.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Hypothetical paired data: test result before and after re-staining</span></span>
 <span><span class="va">paired_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -509,11 +511,11 @@ styling across analyses.</p>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Frequentist (<code>"parametric"</code>)</strong>: Pearson’s
+<strong>Frequentist (<code>"parametric"</code>).</strong> Pearson’s
 chi-squared test of independence. Its approximation needs adequate
-expected counts (a common rule: all expected counts ≥ 1 and no more than
-20% below 5). On an unpaired 2×2 table with an expected count below 5
-the subtitle reports Fisher’s exact test instead.</li>
+expected counts (a common rule is all expected counts ≥ 1 and no more
+than 20% below 5). The overall subtitle gives Fisher’s exact test for an
+unpaired 2 × 2 table with an expected count below 5.</li>
 <li>
 <strong>Paired (<code>paired = TRUE</code>)</strong>: McNemar’s
 test, for two matched classifications of the same subjects.</li>
@@ -530,10 +532,11 @@ credible interval rather than a p-value.</li>
 <li>The chi-squared approximation is unreliable when expected counts are
 small; the assumptions panel (<code>showAssumptions</code>) reports how
 many cells have expected counts below 5</li>
-<li>Fisher’s exact test is substituted automatically only for unpaired
-2×2 tables; for larger sparse tables consider combining categories</li>
-<li>Consider effect sizes (Cramér’s V and its confidence interval), not
-just p-values</li>
+<li>The automatic Fisher subtitle applies to the overall unpaired 2 × 2
+chart. For larger or stratified sparse tables, use an analysis suited to
+the table and study design.</li>
+<li>Read the effect size and interval that appear with the specific
+test.</li>
 </ul>
 </div>
 <div class="section level3">
@@ -560,9 +563,8 @@ just p-values</li>
 <h3 id="issue-1-empty-cells-or-small-counts">Issue 1: Empty Cells or Small Counts<a class="anchor" aria-label="anchor" href="#issue-1-empty-cells-or-small-counts"></a>
 </h3>
 <p>With small expected counts the chi-squared p-value is unreliable. For
-an unpaired 2×2 table the subtitle switches to Fisher’s exact test; for
-larger tables the assumptions panel warns you and you should consider
-combining sparse categories:</p>
+an overall unpaired 2 × 2 table the subtitle gives Fisher’s exact test.
+The assumptions panel identifies sparse tables and strata:</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create data with small counts</span></span>
 <span><span class="va">small_sample</span> <span class="op">&lt;-</span> <span class="va">medical_study_data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, <span class="op">]</span></span>
@@ -649,8 +651,9 @@ significance</li>
 <ol style="list-style-type: decimal">
 <li>Describe the statistical test used (chi-squared, Fisher’s exact,
 McNemar or Bayesian)</li>
-<li>Report the effect size (Cramér’s V, or Cohen’s g for McNemar) with
-its confidence interval</li>
+<li>Report the estimate and interval produced by your method. These may
+be Cramér’s V, Cohen’s g, or the conditional odds ratio from Fisher’s
+exact test.</li>
 <li>Mention any correction for multiple testing you applied yourself
 across several outcomes</li>
 <li>Provide sample sizes for each group</li>

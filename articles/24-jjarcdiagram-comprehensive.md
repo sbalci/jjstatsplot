@@ -705,17 +705,25 @@ for(size_name in names(network_sizes)) {
 ### Data Preparation Guidelines
 
 1.  **Data Quality**: Ensure clean source and target identifiers
-2.  **Weight Meaning**: Use `weightMode = "distance"` when larger
-    weights mean longer paths (e.g. distances); the default `"strength"`
-    treats larger weights as stronger ties
+2.  **Weight meaning.** Select `weightMode = "distance"` when larger
+    weights mean longer paths, or `"strength"` for stronger ties. In
+    Strength mode, zero-weight edges appear in the layout and edge
+    counts but contribute no path to betweenness. Distance mode requires
+    positive edge lengths.
 3.  **Group Selection**: Choose meaningful categorical variables
-4.  **Edge Validation**: Remove duplicate or invalid connections
+4.  **Edge validation.** Decide what repeated rows represent.
+    Duplicate-edge aggregation sums strengths and keeps the shortest
+    distance in Distance mode. Row orientation matters for directed
+    edges.
 
 ### Visualization Guidelines
 
 1.  **Layout Choice**: Use horizontal for wide networks, vertical for
     tall ones
-2.  **Node Sizing**: Use degree-based sizing for centrality emphasis
+2.  **Node sizing.** In Strength mode, degree-based sizing uses summed
+    tie strengths. Distance mode uses the number of links for
+    degree-based sizing and sorting. Betweenness uses the specified path
+    lengths.
 3.  **Color Coding**: Limit groups to 8-10 for clarity
 4.  **Arc Transparency**: Use 0.5-0.7 for overlapping connections
 

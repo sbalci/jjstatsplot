@@ -103,10 +103,14 @@ With **Change analysis** enabled, each participant contributes the last
 available visit after baseline in factor order. In this example, the
 participant missing Week12 contributes Week4. The table note lists the
 visits used and their counts. If the intended endpoint is Week12 for
-everyone, filter to Baseline and Week12 before calculating change. The
-response threshold of −15% illustrates a decrease of at least 15%;
-choose a threshold justified for your outcome and study. Percent change
-is unavailable when the baseline is zero.
+everyone, filter to Baseline and Week12 before calculating change.
+
+The response threshold of −15% illustrates a decrease of at least 15% of
+the baseline magnitude. The analysis calculates signed percentage change
+as `(follow-up − baseline) / abs(baseline) × 100`. Participants with a
+zero baseline contribute to absolute change and direction counts, and
+are excluded from the percentage change and responder denominator.
+Choose a threshold justified for your outcome and study.
 
 ## Step 4: Reporting the Results
 

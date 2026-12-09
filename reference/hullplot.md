@@ -164,7 +164,6 @@ A results object containing:
 
 |                          |     |     |     |     |          |
 |--------------------------|-----|-----|-----|-----|----------|
-| `results$notices`        |     |     |     |     | a html   |
 | `results$todo`           |     |     |     |     | a html   |
 | `results$plot`           |     |     |     |     | an image |
 | `results$statistics`     |     |     |     |     | a table  |

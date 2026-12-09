@@ -115,8 +115,11 @@ The relationship between time and outcome is quantified by:
 - with a continuous X and `smooth = FALSE`: the 95% CI of a fitted
   linear regression (`lm`) line;
 - with `smooth = TRUE`: the 95% CI band of the LOESS smoother;
-- with several observations per categorical X value: a pointwise mean ±
-  95% *t* CI ribbon.
+- with categorical X, a ribbon for the pointwise 95% *t* confidence
+  intervals of the mean where each category has at least two
+  observations within its group. A category with one observation leaves
+  a gap in that group’s ribbon while the line still shows the observed
+  value.
 
 Prediction intervals (bounds for future individual observations) are not
 drawn.
@@ -183,14 +186,14 @@ res_basic <- linechart(
 )
 
 res_basic$summary$asDF
-#>                          statistic      value
-#> "n_obs"     Number of Observations        100
-#> "n_x"      Number of X-axis Points        100
-#> "n_groups"        Number of Groups          1
-#> "y_mean"                    Y Mean       75.4
-#> "y_median"                Y Median       76.2
-#> "y_sd"        Y Standard Deviation       15.3
-#> "y_range"                  Y Range 45.7 - 104
+#>                          statistic count    value    details
+#> "n_obs"     Number of Observations   100       NA       <NA>
+#> "n_x"      Number of X-axis Points   100       NA       <NA>
+#> "n_groups"        Number of Groups     1       NA       <NA>
+#> "y_mean"                    Y Mean    NA 75.41257       <NA>
+#> "y_median"                Y Median    NA 76.20022       <NA>
+#> "y_sd"        Y Standard Deviation    NA 15.31314       <NA>
+#> "y_range"                  Y Range    NA       NA 45.7 - 104
 ```
 
 ``` r
@@ -228,15 +231,24 @@ res_grouped <- linechart(
 )
 
 res_grouped$summary$asDF
-#>                             statistic                             value
-#> "n_obs"        Number of Observations                               146
-#> "n_x"         Number of X-axis Points                                50
-#> "n_groups"           Number of Groups                                 3
-#> "group_names"             Group Names Control, Treatment A, Treatment B
-#> "y_mean"                       Y Mean                              82.6
-#> "y_median"                   Y Median                              87.2
-#> "y_sd"           Y Standard Deviation                              25.3
-#> "y_range"                     Y Range                        14.5 - 130
+#>                             statistic count    value
+#> "n_obs"        Number of Observations   146       NA
+#> "n_x"         Number of X-axis Points    50       NA
+#> "n_groups"           Number of Groups     3       NA
+#> "group_names"             Group Names    NA       NA
+#> "y_mean"                       Y Mean    NA 82.58692
+#> "y_median"                   Y Median    NA 87.24852
+#> "y_sd"           Y Standard Deviation    NA 25.25776
+#> "y_range"                     Y Range    NA       NA
+#>                                         details
+#> "n_obs"                                    <NA>
+#> "n_x"                                      <NA>
+#> "n_groups"                                 <NA>
+#> "group_names" Control, Treatment A, Treatment B
+#> "y_mean"                                   <NA>
+#> "y_median"                                 <NA>
+#> "y_sd"                                     <NA>
+#> "y_range"                            14.5 - 130
 res_grouped$correlation$asDF[, c("measure", "value", "ci_lower", "ci_upper", "pvalue")]
 #>                                         measure      value   ci_lower
 #> "pearson"                   Pearson Correlation -0.3725785 -0.5044926

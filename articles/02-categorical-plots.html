@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -134,38 +134,39 @@ subtitle</strong>. Study groups in this example are independent.</li>
 </h2>
 <ul>
 <li>
-<strong>Contingency test</strong>: For standard 2-way tables,
-<code>jjbarstats</code> reports Pearson’s
+<strong>Contingency test.</strong> With statistical subtitles
+enabled, standard two-way tables show Pearson’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>
-(without continuity correction) and Cramér’s
+without continuity correction and bias-corrected Cramér’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
-(bias-corrected) with confidence intervals.</li>
+with its confidence interval.</li>
 <li>
-<strong>Sparse 2x2 tables</strong>: When any expected cell count in
-an unpaired 2x2 table is below 5, the subtitle reports <strong>Fisher’s
-exact test</strong> instead of Pearson’s
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>,
-and the assumptions panel explains why.</li>
+<strong>Sparse counts.</strong> For an unpaired 2 × 2 table with an
+expected count below 5, the overall chart subtitle gives Fisher’s exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+and, where estimable, a conditional odds ratio with its confidence
+interval. Split panels retain Pearson’s test and flag sparse expected
+counts.</li>
 <li>
-<strong>Paired 2x2 tables</strong>: Enable <strong>Paired/matched
-data (McNemar’s test)</strong> (<code>paired = TRUE</code>) only when
-each row contains a genuine pair and both measurements use the same two
-category labels. McNemar’s test uses the two discordant cell counts.
-With few discordant pairs, check the method named in the output before
-interpreting the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.</li>
+<strong>Paired data.</strong> Enable <strong>Paired/matched data
+(McNemar’s test)</strong> (<code>paired = TRUE</code>) for paired binary
+classifications with the same category labels. A counts column, if used,
+must tally whole pairs in each agreement or disagreement cell. The test
+uses only discordant pairs. It is unavailable with fewer than ten pairs
+or when no pairs are discordant.</li>
 <li>
-<strong>Split-by faceting</strong>: Assigning a <strong>Subgroup
-Analysis (Optional)</strong> variable (<code>grvar</code>) creates
-multi-panel bar charts with a multiplicity notice reminding readers that
-per-panel
+<strong>Split panels.</strong> <strong>Subgroup Analysis
+(Optional)</strong> (<code>grvar</code>) repeats the analysis for each
+subgroup. Any per-panel
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
-are unadjusted across panels.</li>
+are unadjusted across panels. Use a formal interaction test to compare
+associations across panels.</li>
 <li>
-<strong>Interpretation</strong>: Interpret the association in the
-context of the study design, cell counts, and effect size. The test
-addresses independence in the population under its sampling
-assumptions.</li>
+<strong>Interpretation.</strong> Report the effect size and
+uncertainty produced by the displayed method. The association test
+addresses independence under its sampling assumptions. Clinical benefit
+requires evidence from the study design and a clinically meaningful
+contrast.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

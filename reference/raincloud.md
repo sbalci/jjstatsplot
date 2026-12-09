@@ -174,12 +174,22 @@ raincloud(
 
 A results object containing:
 
-|                          |     |     |     |     |          |
-|--------------------------|-----|-----|-----|-----|----------|
-| `results$todo`           |     |     |     |     | a html   |
-| `results$plot`           |     |     |     |     | an image |
-| `results$statistics`     |     |     |     |     | a html   |
-| `results$outliers`       |     |     |     |     | a html   |
-| `results$normality`      |     |     |     |     | a html   |
-| `results$comparison`     |     |     |     |     | a html   |
-| `results$interpretation` |     |     |     |     | a html   |
+|                            |     |     |     |     |          |
+|----------------------------|-----|-----|-----|-----|----------|
+| `results$todo`             |     |     |     |     | a html   |
+| `results$plot`             |     |     |     |     | an image |
+| `results$statistics`       |     |     |     |     | a table  |
+| `results$outliers`         |     |     |     |     | a html   |
+| `results$normality`        |     |     |     |     | a table  |
+| `results$comparison`       |     |     |     |     | a table  |
+| `results$pairwise`         |     |     |     |     | a table  |
+| `results$comparisonReport` |     |     |     |     | a html   |
+| `results$interpretation`   |     |     |     |     | a html   |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$statistics$asDF`
+
+`as.data.frame(results$statistics)`

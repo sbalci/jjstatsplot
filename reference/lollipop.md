@@ -142,12 +142,11 @@ lollipop(
 
 A results object containing:
 
-|                   |     |     |     |     |                |
-|-------------------|-----|-----|-----|-----|----------------|
-| `results$notices` |     |     |     |     | a preformatted |
-| `results$todo`    |     |     |     |     | a html         |
-| `results$summary` |     |     |     |     | a table        |
-| `results$plot`    |     |     |     |     | an image       |
+|                   |     |     |     |     |          |
+|-------------------|-----|-----|-----|-----|----------|
+| `results$todo`    |     |     |     |     | a html   |
+| `results$summary` |     |     |     |     | a table  |
+| `results$plot`    |     |     |     |     | an image |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

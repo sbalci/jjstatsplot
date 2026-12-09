@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <h1>jjpiestats: Pie Charts with Performance Optimization and Visualization Best Practices</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/28-jjpiestats-comprehensive.Rmd" class="external-link"><code>vignettes/28-jjpiestats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>28-jjpiestats-comprehensive.Rmd</code></div>
@@ -253,8 +253,10 @@ compute the same frequentist test
 independence (dep + <code>group</code>)</li>
 <li>Fisher’s exact test is substituted automatically on sparse unpaired
 2x2 tables when statistical results are shown</li>
-<li>With <code>paired = TRUE</code>: McNemar’s test (2x2 paired
-data)</li>
+<li>With <code>paired = TRUE</code>: McNemar’s test without continuity
+correction for eligible paired binary classifications. Use the same two
+labels in both variables. The test is unavailable with fewer than ten
+pairs or no discordant pairs.</li>
 <li>Chi-squared p-values rely on adequate expected cell counts
 (conventionally &gt;= 5)</li>
 </ul>
@@ -300,10 +302,12 @@ category proportions against the supplied distribution. Set the factor
 levels explicitly and enter the probabilities in that order. Check the
 named mapping in the notice before using the test result. Pie Charts
 rescales accepted rounded probabilities whose sum is within 0.001 of
-one. In a one-way split analysis, the null distribution still includes a
-category absent from an individual panel. In a two-way panel missing an
-entire outcome category, the custom within-group proportion tests are
-omitted for that panel and a notice identifies it.</p>
+one. Each one-way split test uses the outcome levels observed in the
+pooled analysis, with zero counts for any of those levels absent from a
+panel. This applies to both the equal-proportions default and supplied
+probabilities. In a two-way panel missing an entire outcome category,
+the custom within-group proportion tests are omitted for that panel and
+a notice identifies it.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
@@ -536,13 +540,26 @@ Chi-square tests</li>
 <strong>Multiple testing</strong>: Consider correction for multiple
 comparisons</li>
 <li>
-<strong>Effect size</strong>: Report Cramér’s V (or Cohen’s g /
-Pearson’s C) with its CI, not just p-values</li>
+<strong>Effect size.</strong> Report the estimate and interval shown
+for the test. One-way goodness-of-fit gives Pearson’s C, Pearson’s
+association test gives bias-corrected Cramér’s V, and McNemar’s test
+gives Cohen’s g. For Fisher’s exact test, report the conditional odds
+ratio and its interval where estimable. The interpretation panel
+explains the Fisher subtitle when it is used.</li>
 <li>
 <strong>Interpretation</strong>: A significant chi-squared test
 shows an association, not causation; a non-significant one does not
 prove independence</li>
 </ul>
+<p>Fisher’s two-sided exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+and the equal-tailed exact confidence interval can cross their
+conventional cutoffs differently. For example, the Satellite panel in
+the Sparse Categorical Tables workbook gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.034</mn></mrow><annotation encoding="application/x-tex">p = 0.034</annotation></semantics></math>
+and an odds ratio interval of approximately 0.0012 to 1.1543 at 95%
+confidence. Report both quantities. Increase the decimal places if a
+small positive limit rounds to zero.</p>
 </div>
 <div class="section level3">
 <h3 id="visualization-guidelines">Visualization Guidelines<a class="anchor" aria-label="anchor" href="#visualization-guidelines"></a>
@@ -614,7 +631,7 @@ processing</li>
 <span><span class="co"># Parametric, nonparametric and robust (identical for count data):</span></span>
 <span><span class="co"># - Pearson's chi-squared goodness-of-fit test (dep only)</span></span>
 <span><span class="co"># - Pearson's chi-squared test of independence (dep + group)</span></span>
-<span><span class="co"># - Fisher's exact test substituted on sparse unpaired 2x2 tables</span></span>
+<span><span class="co"># - Fisher's exact subtitle on sparse unpaired 2x2 tables when enabled</span></span>
 <span><span class="co"># - McNemar's test when paired = TRUE</span></span>
 <span></span>
 <span><span class="co"># Bayesian:</span></span>
@@ -811,7 +828,7 @@ bar chart alternatives when possible.</p>
 <span><span class="co">##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0</span></span>
 <span><span class="co">##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9</span></span>
 <span><span class="co">##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0</span></span>
-<span><span class="co">## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.4</span></span>
+<span><span class="co">## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5</span></span>
 <span><span class="co">## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0</span></span>
 <span><span class="co">## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0</span></span>
 <span><span class="co">## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4</span></span></code></pre>

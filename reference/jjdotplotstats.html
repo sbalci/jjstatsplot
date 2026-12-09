@@ -25,7 +25,7 @@ Value) instead."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -259,14 +259,14 @@ ticked.</p></dd>
 <dt id="arg-bfmessage">bfmessage<a class="anchor" aria-label="anchor" href="#arg-bfmessage"></a></dt>
 <dd><p>Add a caption reporting the natural logarithm of the JZS
 Bayes factor for the null over the alternative hypothesis, log_e(BF_01),
-with Cauchy prior scale r = 0.707 alongside a two-group parametric test. On
+with Cauchy prior scale r = 0.707 alongside a parametric test (a Bayesian
+t-test for two groups, a JZS Bayesian one-way ANOVA for three or more). On
 the log_e(BF_01) scale, 0 indicates equal support (BF_01 = 1), negative
 values favor a group difference (below -1.10 moderate evidence, BF_10 &gt; 3;
 below -2.30 strong evidence, BF_10 &gt; 10), and positive values favor the
 null hypothesis of no difference (above +1.10 moderate; above +2.30 strong;
 Jeffreys, 1961; Lee &amp; Wagenmakers, 2014). Applies only when Statistical
-Test Type is parametric, Statistical results in plot is enabled, and
-exactly two groups are compared.</p></dd>
+Test Type is parametric and Statistical results in plot is enabled.</p></dd>
 
 
 <dt id="arg-conflevel">conflevel<a class="anchor" aria-label="anchor" href="#arg-conflevel"></a></dt>
@@ -333,7 +333,7 @@ groups to ensure readability. Default: 450 pixels.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot2</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table></div>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot2</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

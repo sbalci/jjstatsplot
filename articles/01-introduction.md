@@ -225,9 +225,11 @@ hullplot(
 
 ### Choosing a Statistical Paradigm
 
-Most statistical plot analyses in `jjstatsplot` let you choose among
-four paradigms (the categorical analyses `jjbarstats`/`jjpiestats` offer
-only frequentist and Bayesian tests):
+Several analyses in `jjstatsplot` let you choose among four approaches.
+Check the test named in the results. In categorical analyses, the
+frequentist test depends on the design, counts and expected frequencies,
+regardless of whether a generic statistical approach selector also
+appears.
 
 - **Parametric**: Classical mean-based tests (Welch’s $`t`$, one-way
   ANOVA, Pearson $`r`$, Pearson $`\chi^2`$).
@@ -236,12 +238,17 @@ only frequentist and Bayesian tests):
 - **Robust**: Trimmed-mean / Winsorized procedures (Yuen’s $`t`$,
   heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that
   resist outliers.
-- **Bayesian**: Bayes factors ($`\mathrm{BF}_{10}`$ = evidence for the
-  alternative relative to the null;
-  $`\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}`$) and credible intervals,
-  with explicit random seeds for reproducibility.
+- **Bayesian**: Bayes factors compare the specified alternative and null
+  models ($`\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}`$). A two-sided Bayes
+  factor concerns a difference or association in either direction. Read
+  the estimate and posterior interval separately to discuss direction
+  under the specified model and prior. Record the random seed when
+  posterior sampling affects a displayed result.
 
 Choose the method for the study design and the quantity you want to
-estimate. A non-significant difference or association leaves uncertainty
-about its magnitude. Interpret observational associations alongside the
-design and possible confounding.
+estimate. A non-significant result can leave considerable uncertainty
+about the effect. Read the comparison, units, effect estimate, interval
+and analyzed sample size before drawing conclusions. Clinical
+interpretation also requires thresholds and claims supported for the
+assay, population and intended use. [ASA statement on
+p-values](https://doi.org/10.1080/00031305.2016.1154108)

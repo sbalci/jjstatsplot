@@ -122,7 +122,10 @@ counts only two analyses exist:
       independence (dep + `group`)
     - Fisher’s exact test is substituted automatically on sparse
       unpaired 2x2 tables when statistical results are shown
-    - With `paired = TRUE`: McNemar’s test (2x2 paired data)
+    - With `paired = TRUE`: McNemar’s test without continuity correction
+      for eligible paired binary classifications. Use the same two
+      labels in both variables. The test is unavailable with fewer than
+      ten pairs or no discordant pairs.
     - Chi-squared p-values rely on adequate expected cell counts
       (conventionally \>= 5)
 2.  **“bayes”**: Bayesian contingency-table / proportion analysis
@@ -158,10 +161,12 @@ category proportions against the supplied distribution. Set the factor
 levels explicitly and enter the probabilities in that order. Check the
 named mapping in the notice before using the test result. Pie Charts
 rescales accepted rounded probabilities whose sum is within 0.001 of
-one. In a one-way split analysis, the null distribution still includes a
-category absent from an individual panel. In a two-way panel missing an
-entire outcome category, the custom within-group proportion tests are
-omitted for that panel and a notice identifies it.
+one. Each one-way split test uses the outcome levels observed in the
+pooled analysis, with zero counts for any of those levels absent from a
+panel. This applies to both the equal-proportions default and supplied
+probabilities. In a two-way panel missing an entire outcome category,
+the custom within-group proportion tests are omitted for that panel and
+a notice identifies it.
 
 ``` r
 
@@ -371,11 +376,22 @@ str(jjpiestats_test_data)
 - **Sample size**: Ensure adequate power for detecting associations
 - **Expected cell counts**: Check assumptions for Chi-square tests
 - **Multiple testing**: Consider correction for multiple comparisons
-- **Effect size**: Report Cramér’s V (or Cohen’s g / Pearson’s C) with
-  its CI, not just p-values
+- **Effect size.** Report the estimate and interval shown for the test.
+  One-way goodness-of-fit gives Pearson’s C, Pearson’s association test
+  gives bias-corrected Cramér’s V, and McNemar’s test gives Cohen’s g.
+  For Fisher’s exact test, report the conditional odds ratio and its
+  interval where estimable. The interpretation panel explains the Fisher
+  subtitle when it is used.
 - **Interpretation**: A significant chi-squared test shows an
   association, not causation; a non-significant one does not prove
   independence
+
+Fisher’s two-sided exact $`p`$-value and the equal-tailed exact
+confidence interval can cross their conventional cutoffs differently.
+For example, the Satellite panel in the Sparse Categorical Tables
+workbook gives $`p = 0.034`$ and an odds ratio interval of approximately
+0.0012 to 1.1543 at 95% confidence. Report both quantities. Increase the
+decimal places if a small positive limit rounds to zero.
 
 ### Visualization Guidelines
 
@@ -441,7 +457,7 @@ The `jjpiestats` function is built on:
 # Parametric, nonparametric and robust (identical for count data):
 # - Pearson's chi-squared goodness-of-fit test (dep only)
 # - Pearson's chi-squared test of independence (dep + group)
-# - Fisher's exact test substituted on sparse unpaired 2x2 tables
+# - Fisher's exact subtitle on sparse unpaired 2x2 tables when enabled
 # - McNemar's test when paired = TRUE
 
 # Bayesian:
@@ -601,7 +617,7 @@ cat(trimws(capture.output(sessionInfo()), which = "right"), sep = "\n")
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0
     ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9
     ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0
-    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.4
+    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5
     ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0
     ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0
     ## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4

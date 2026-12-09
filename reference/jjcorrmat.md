@@ -153,7 +153,6 @@ A results object containing:
 |                          |     |     |     |     |          |
 |--------------------------|-----|-----|-----|-----|----------|
 | `results$todo`           |     |     |     |     | a html   |
-| `results$warnings`       |     |     |     |     | a html   |
 | `results$interpretation` |     |     |     |     | a html   |
 | `results$about`          |     |     |     |     | a html   |
 | `results$summary`        |     |     |     |     | a html   |

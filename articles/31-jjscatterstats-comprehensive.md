@@ -86,16 +86,11 @@ print(result_nonparam)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  Methodological notes apply to this scatter plot; review the Warnings
-#>  section below for details.
+#>  Heavy ties in 'Petal.Width': only 22 distinct values across 150
+#>  observations. Spearman's p-value uses a Student-t approximation.
+#>  Coarse grouping can affect the correlation.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color:
-#>  inherit;'>Heavy ties in 'Petal.Width': only 22 distinct values across
-#>  150 observations. Spearman's p-value uses a Student-t approximation.
-#>  Coarse grouping can affect the correlation.
 #> 
 #>  Completed Spearman correlation on 150 complete pairs.
 ```
@@ -119,19 +114,13 @@ print(result_robust)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
+#>  The relationship is not a straight line: a curved fit explains 38% of
+#>  the variation where a straight one explains 18%. This correlation
+#>  measures only the linear part, so it understates a real association
+#>  here - a coefficient near zero does NOT mean the two variables are
+#>  unrelated. Read the scatter plot itself before concluding anything.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
-#>  relationship is not a straight line: a curved fit explains 38% of the
-#>  variation where a straight one explains 18%. This correlation measures
-#>  only the linear part, so it understates a real association here - a
-#>  coefficient near zero does NOT mean the two variables are unrelated.
-#>  Read the scatter plot itself before concluding anything.
 #> 
 #>  Completed Winsorized Pearson correlation on 150 complete pairs.
 ```
@@ -185,20 +174,15 @@ print(result_grouped)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  Methodological notes apply to this scatter plot; review the Warnings
-#>  section below for details.
+#>  One test per group, unadjusted. Frequentist results in the split plots
+#>  report raw p-values for 3 groups. If you are screening groups rather
+#>  than testing one pre-specified comparison, adjust the p-values (Holm
+#>  or FDR) before drawing conclusions.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
 #> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>One
-#>  test per group, unadjusted. Each of the 3 panels shows its own
-#>  correlation tested at the nominal level, with no correction for the
-#>  fact that 3 tests are being read together. If you are screening groups
-#>  rather than testing one pre-specified comparison, adjust the p-values
-#>  yourself (Holm or FDR over the 3 values) before drawing conclusions.
-#> 
-#>  Completed Pearson correlation on 150 complete pairs across 3 groups.
+#>  Completed pooled Pearson correlation on 150 complete pairs. The split
+#>  plots have 150 complete pairs across 3 groups.
 ```
 
 ![](31-jjscatterstats-comprehensive_files/figure-html/grouped-analysis-1.png)![](31-jjscatterstats-comprehensive_files/figure-html/grouped-analysis-2.png)
@@ -230,29 +214,21 @@ print(result_mtcars)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
+#>  One test per group, unadjusted. Frequentist results in the split plots
+#>  report raw p-values for 2 groups. If you are screening groups rather
+#>  than testing one pre-specified comparison, adjust the p-values (Holm
+#>  or FDR) before drawing conclusions.
+#> 
+#>  The relationship is not a straight line: a curved fit explains 76% of
+#>  the variation where a straight one explains 60%. This correlation
+#>  measures only the linear part, so it understates a real association
+#>  here - a coefficient near zero does NOT mean the two variables are
+#>  unrelated. Read the scatter plot itself before concluding anything.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
 #> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>One
-#>  test per group, unadjusted. Each of the 2 panels shows its own
-#>  correlation tested at the nominal level, with no correction for the
-#>  fact that 2 tests are being read together. If you are screening groups
-#>  rather than testing one pre-specified comparison, adjust the p-values
-#>  yourself (Holm or FDR over the 2 values) before drawing conclusions.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
-#>  relationship is not a straight line: a curved fit explains 76% of the
-#>  variation where a straight one explains 60%. This correlation measures
-#>  only the linear part, so it understates a real association here - a
-#>  coefficient near zero does NOT mean the two variables are unrelated.
-#>  Read the scatter plot itself before concluding anything.
-#> 
-#>  Completed Pearson correlation on 32 complete pairs across 2 groups.
+#>  Completed pooled Pearson correlation on 32 complete pairs. The split
+#>  plots have 32 complete pairs across 2 groups.
 ```
 
 ![](31-jjscatterstats-comprehensive_files/figure-html/mtcars-grouped-1.png)![](31-jjscatterstats-comprehensive_files/figure-html/mtcars-grouped-2.png)
@@ -376,21 +352,13 @@ print(result_no_stats)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  Important data or statistical assumption cautions were detected for
-#>  this correlation; review the Warnings section below before
-#>  interpreting the coefficient.
+#>  The relationship is not a straight line: a curved fit explains 38% of
+#>  the variation where a straight one explains 13%. This correlation
+#>  measures only the linear part, so it understates a real association
+#>  here - a coefficient near zero does NOT mean the two variables are
+#>  unrelated. Read the scatter plot itself before concluding anything.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
-#> 
-#>  <p style='background-color: rgba(255, 193, 7, 0.14); border-left: 4px
-#>  solid #ffc107; padding: 8px 12px; margin: 6px 0; color: inherit;'>The
-#>  relationship is not a straight line: a curved fit explains 38% of the
-#>  variation where a straight one explains 13%. This correlation measures
-#>  only the linear part, so it understates a real association here - a
-#>  coefficient near zero does NOT mean the two variables are unrelated.
-#>  Read the scatter plot itself before concluding anything.
-#> 
-#>  Completed Pearson correlation on 150 complete pairs.
 ```
 
 ![](31-jjscatterstats-comprehensive_files/figure-html/results-control-1.png)
@@ -596,7 +564,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dplyr_1.2.1       ggplot2_4.0.4     jjstatsplot_1.1.9
+#> [1] dplyr_1.2.1       ggplot2_4.0.5     jjstatsplot_1.2.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] RColorBrewer_1.1-3        ggrain_0.1.2             
@@ -608,7 +576,7 @@ sessionInfo()
 #>  [13] rstatix_1.1.0             htmltools_0.5.9          
 #>  [15] forcats_1.0.1             polynom_1.4-1            
 #>  [17] curl_8.2.0                distributional_0.9.0     
-#>  [19] haven_2.5.5               broom_1.0.13             
+#>  [19] haven_2.6.0               broom_1.0.13             
 #>  [21] Formula_1.2-6             sass_0.5.0               
 #>  [23] parallelly_1.50.0         bslib_0.12.0             
 #>  [25] htmlwidgets_1.6.4         desc_1.4.3               
@@ -617,7 +585,7 @@ sessionInfo()
 #>  [31] mime_0.13                 lifecycle_1.0.5          
 #>  [33] pkgconfig_2.0.3           Matrix_1.7-6             
 #>  [35] R6_2.6.1                  fastmap_1.2.0            
-#>  [37] future_1.82.0             shiny_1.15.0             
+#>  [37] future_1.83.0             shiny_1.15.0             
 #>  [39] BayesFactor_0.9.12-4.8    digest_0.6.39            
 #>  [41] reshape_0.8.10            patchwork_1.3.2          
 #>  [43] textshaping_1.1.0         ggpubr_1.0.0             
@@ -625,7 +593,7 @@ sessionInfo()
 #>  [47] WRS2_1.1-7                timechange_0.4.0         
 #>  [49] mgcv_1.9-4                polyclip_1.10-7          
 #>  [51] abind_1.4-8               compiler_4.6.2           
-#>  [53] withr_3.0.3               S7_1.0.0                 
+#>  [53] withr_3.0.3               S7_1.0.1                 
 #>  [55] backports_1.5.1           ggcorrplot_0.3.0         
 #>  [57] viridis_0.6.5             carData_3.0-6            
 #>  [59] Rttf2pt1_1.3.14           ggforce_0.6.0            
@@ -659,7 +627,7 @@ sessionInfo()
 #> [115] extrafont_0.20            tibble_3.3.1             
 #> [117] cli_3.6.6                 RcppParallel_6.2.1       
 #> [119] rpart_4.1.27              xtable_1.8-8             
-#> [121] parameters_0.31.0         systemfonts_1.3.4        
+#> [121] parameters_0.31.0         systemfonts_1.3.5        
 #> [123] jquerylib_0.1.4           Rcpp_1.1.2               
 #> [125] globals_0.20.0            coda_0.19-4.1            
 #> [127] parallel_4.6.2            rstantools_2.7.1         

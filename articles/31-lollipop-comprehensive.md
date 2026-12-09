@@ -86,8 +86,12 @@ can draw one reference line, the overall **mean** (`showMean = TRUE`):
 
 When a category has several rows, `aggregation` decides what each
 lollipop shows (`"mean"` by default, or `"median"`, `"sum"`, or `"none"`
-for one lollipop per row). Stems start at `baseline` (default 0), and
-`conditionalColor = TRUE` colours points above/below `colorThreshold`.
+for one lollipop per row). Stems start at `baseline` (default 0). With
+`conditionalColor = TRUE`, each point is compared with `colorThreshold`.
+When aggregation is enabled, this comparison uses the plotted group
+summary. The table and reference line also describe the plotted values.
+Use the original observations for a comparison that requires
+within-group variation or uncertainty.
 
 #### Variability Measures
 

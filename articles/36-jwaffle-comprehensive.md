@@ -195,6 +195,13 @@ A waffle chart consists of:
   per panel); with fewer than 100 cases one case spans more than one
   square
 
+Each panel rounds its proportions independently. A category may occupy
+no squares even when its count is positive. Use the reported counts or
+proportions for rare categories and keep panel totals visible when
+comparing panels of different sizes. For arbitrary weights, label their
+sum as a weighted total and report the number of observed cases
+separately.
+
 ### Customizing Rows and Layout
 
 ``` r

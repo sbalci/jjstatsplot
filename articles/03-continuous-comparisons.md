@@ -219,10 +219,17 @@ ggstatsplot::ggwithinstats(
   (or zero), `jjwithinstats` handles the degenerate variance cleanly and
   reports the exact status without printing misleading test statistics
   or Bayes factors.
+- **Effect direction**: Signed quantities in the two-measurement plot
+  subtitle use First minus Second. The optional Paired Changes table
+  uses Later minus Earlier and can display the geometric mean of
+  within-case ratios for positive measurements. Report the contrast
+  direction and units with the estimate.
 - **Additional diagnostic plot**: Enable `addGGPubrPlot` for a companion
-  view of the same complete cases. The paired style shows subject-level
-  points and can connect visits with `ggpubrShowLines`. The line style
-  displays the mean at each visit.
+  view of the same complete cases. In the paired style,
+  `ggpubrAddPoints` controls subject-level points and `ggpubrShowLines`
+  controls connections independently. The line style displays the mean
+  at each visit with marginal standard errors. Those bars do not
+  describe the uncertainty of within-person changes.
 
 ## Horizontal comparisons with `jjdotplotstats()`
 
@@ -278,8 +285,28 @@ All these functions provide:
     - Rank-biserial correlation (Mann-Whitney, Wilcoxon),
       epsilon-squared (Kruskal-Wallis), Kendall’s W (Friedman)
     - Trimmed-mean-based robust effect sizes (robust tests)
-3.  **Pairwise comparisons**: When comparing multiple groups, post-hoc
-    pairwise comparisons are available with p-value adjustment methods.
+3.  **Pairwise comparisons**: Post-hoc labels depend on the method and
+    options. For parametric comparisons of three or more groups,
+    [`jjbetweenstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjbetweenstats.md)
+    uses the Games–Howell single-step adjustment unless
+    `padjustmethod = "none"`. The horizontal comparison uses
+    Games–Howell for its default option and uses adjusted Welch t-tests
+    for the Bonferroni and Benjamini–Hochberg options. Pairwise tests
+    share observations. Report the actual procedure printed on the
+    figure and consider multiplicity across endpoints and separate
+    panels as well as across group pairs.
+
+## Benchmarking group summaries with `jjdotchart()`
+
+Each plotted point represents one group summary, such as one
+laboratory’s mean. The main reference-value test treats the groups as
+the independent units and weights each group equally. Report the number
+of groups and the case counts used to estimate their summaries. The
+optional weighting table addresses alternative benchmark weightings,
+which can give different estimates when group sizes differ. If the
+scientific question concerns change within patients or a difference
+between patient groups, choose the corresponding paired or
+between-groups comparison.
 
 ## Usage in jamovi
 

@@ -96,11 +96,9 @@ jwaffle(
 
 A results object containing:
 
-|                             |     |     |     |     |                |
-|-----------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`           |     |     |     |     | a preformatted |
-| `results$todo`              |     |     |     |     | a html         |
-| `results$warnings`          |     |     |     |     | a html         |
-| `results$analysisSummary`   |     |     |     |     | a html         |
-| `results$plot`              |     |     |     |     | an image       |
-| `results$methodExplanation` |     |     |     |     | a html         |
+|                             |     |     |     |     |          |
+|-----------------------------|-----|-----|-----|-----|----------|
+| `results$todo`              |     |     |     |     | a html   |
+| `results$analysisSummary`   |     |     |     |     | a html   |
+| `results$plot`              |     |     |     |     | an image |
+| `results$methodExplanation` |     |     |     |     | a html   |

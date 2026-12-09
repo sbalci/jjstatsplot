@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/24-jjarcdiagram-comprehensive.Rmd" class="external-link"><code>vignettes/24-jjarcdiagram-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>24-jjarcdiagram-comprehensive.Rmd</code></div>
@@ -834,16 +834,19 @@ between others</li>
 <strong>Data Quality</strong>: Ensure clean source and target
 identifiers</li>
 <li>
-<strong>Weight Meaning</strong>: Use
+<strong>Weight meaning.</strong> Select
 <code>weightMode = "distance"</code> when larger weights mean longer
-paths (e.g. distances); the default <code>"strength"</code> treats
-larger weights as stronger ties</li>
+paths, or <code>"strength"</code> for stronger ties. In Strength mode,
+zero-weight edges appear in the layout and edge counts but contribute no
+path to betweenness. Distance mode requires positive edge lengths.</li>
 <li>
 <strong>Group Selection</strong>: Choose meaningful categorical
 variables</li>
 <li>
-<strong>Edge Validation</strong>: Remove duplicate or invalid
-connections</li>
+<strong>Edge validation.</strong> Decide what repeated rows
+represent. Duplicate-edge aggregation sums strengths and keeps the
+shortest distance in Distance mode. Row orientation matters for directed
+edges.</li>
 </ol>
 </div>
 <div class="section level3">
@@ -854,8 +857,10 @@ connections</li>
 <strong>Layout Choice</strong>: Use horizontal for wide networks,
 vertical for tall ones</li>
 <li>
-<strong>Node Sizing</strong>: Use degree-based sizing for centrality
-emphasis</li>
+<strong>Node sizing.</strong> In Strength mode, degree-based sizing
+uses summed tie strengths. Distance mode uses the number of links for
+degree-based sizing and sorting. Betweenness uses the specified path
+lengths.</li>
 <li>
 <strong>Color Coding</strong>: Limit groups to 8-10 for clarity</li>
 <li>

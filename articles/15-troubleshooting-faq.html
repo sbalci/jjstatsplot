@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/15-troubleshooting-faq.Rmd" class="external-link"><code>vignettes/15-troubleshooting-faq.Rmd</code></a></small>
       <div class="d-none name"><code>15-troubleshooting-faq.Rmd</code></div>
@@ -116,9 +116,16 @@ or <code>Ordinal</code> for categorical factors). A numeric column
 imported as <code>Text</code> will be rejected by continuous
 analyses.</li>
 <li>
-<strong>Filtered or missing rows</strong>: If active row filters or
-missing values (<code>NA</code>) remove all complete cases, the analysis
-displays a validation message rather than an empty plot.</li>
+<strong>Filtered or missing rows</strong>: Check the notices and the
+sample size. A valid pair needs both selected measurements on the same
+retained row. If no complete pairs remain, Scatter Plot shows a notice
+and leaves the figure and correlation empty.</li>
+<li>
+<strong>Detection-limit labels</strong>: A category labelled
+<code>&lt;LOD</code> is still a label. The module does not interpret it
+as a quantitative measurement or automatically substitute a limit.
+Decide how to handle censored measurements before fitting a test and
+document that choice.</li>
 </ol>
 </div>
 <div class="section level4">
@@ -127,11 +134,12 @@ sparse tables”<a class="anchor" aria-label="anchor" href="#i-get-an-error-abou
 </h4>
 <ul>
 <li>
-<strong>Group size &amp; variance</strong>: Parametric tests require
-at least 2 observations per group and non-zero variance. Check group
-counts and distributions using <strong>Exploration →
-Descriptives</strong>. Choose another method only if its assumptions and
-estimand fit your research question.</li>
+<strong>Group size &amp; variance</strong>: The minimum sample size
+and variance requirements depend on the selected method. For example,
+the Welch one-way ANOVA is undefined when a group has zero variance. The
+plot can still show its descriptive distribution. A single observation
+at a Line Chart visit has a value but supplies no within-visit
+variability for a confidence interval.</li>
 <li>
 <strong>Paired 2x2 tests (<code>jjbarstats</code>,
 <code>jjpiestats</code>)</strong>: Use one row per matched pair and the
@@ -190,10 +198,10 @@ the file.</p>
 pass column names as character strings (e.g.,
 <code>dep = "Age"</code>).</li>
 <li>
-<strong>Grouped plots (<code>grvar</code>)</strong>: When
-<code>grvar</code> is set, the grouped multi-panel figure is stored in
-<code>result$plot2</code> while <code>result$plot</code> holds the
-ungrouped view (or is hidden).</li>
+<strong>Split plots</strong>: Result names vary by analysis. Use the
+exported call from <strong>Syntax Mode</strong> and inspect the returned
+object or the R help for the relevant plot name. Compare the displayed
+sample sizes before interpreting pooled and split results.</li>
 <li>
 <strong>Reproducibility of resampled or Bayesian intervals</strong>:
 Pass an explicit integer <code>seed</code> (named <code>bayesseed</code>
@@ -218,8 +226,10 @@ when highlighting is disabled in R scripts.</li>
 <code>R.version.string</code>.</li>
 <li>Your <code>jjstatsplot</code> version
 (<code>packageVersion("jjstatsplot")</code>).</li>
-<li>A minimal reproducible dataset and the exact options selected
-(jamovi <strong>Syntax Mode</strong> output is ideal).</li>
+<li>A minimal reproducible synthetic dataset and the exact options
+selected (jamovi <strong>Syntax Mode</strong> output is ideal). Remove
+patient identifiers and replace sensitive labels before sharing a
+workbook or screenshot.</li>
 <li>The exact error or notice message displayed.</li>
 </ol>
 </div>

@@ -27,13 +27,13 @@ under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
 
 ### Key Features
 
-- **Statistical testing (optional)**: with `resultssubtitle = TRUE` the
-  subtitle reports Pearson’s chi-squared test of independence with
-  Cramér’s V. On an unpaired 2×2 table with any expected count below 5
-  the subtitle reports Fisher’s exact test instead. With `paired = TRUE`
-  it reports McNemar’s test with Cohen’s g. With
-  `typestatistics = "bayes"` it reports a Bayesian contingency-table
-  analysis. The subtitle is **off by default**.
+- **Statistical testing (optional).** With `resultssubtitle = TRUE` the
+  overall subtitle reports Pearson’s chi-squared test of independence
+  with Cramér’s V, or Fisher’s exact test for an unpaired 2 × 2 table
+  with an expected count below 5. Eligible paired data use McNemar’s
+  test with Cohen’s g. With `typestatistics = "bayes"` the subtitle
+  reports a Bayesian contingency-table analysis. The subtitle is **off
+  by default**.
 - **Multiple Variable Support**: select one or more outcome variables
   (`dep`); each gets its own chart
 - **Grouped Analysis**: repeat the chart for each level of a split
@@ -120,9 +120,10 @@ jjbarstats(
 )
 ```
 
-Pearson’s chi-squared test with Cramér’s V; Fisher’s exact test replaces
-it in the subtitle on an unpaired 2×2 table with an expected count below
-5.
+The overall subtitle gives Pearson’s chi-squared test with Cramér’s V.
+An unpaired 2 × 2 table with an expected count below 5 gives a Fisher
+subtitle, with a conditional odds ratio and confidence interval where
+estimable.
 
 #### Bayesian Analysis
 
@@ -179,11 +180,12 @@ jjbarstats(
 )
 ```
 
-This creates separate bar charts for male and female patients. Note that
-a significant test in one panel and a non-significant test in the other
-is **not** evidence that the treatment effect differs by gender; that
-question needs a formal test of interaction (e.g. a log-linear or
-logistic model).
+This creates separate bar charts for male and female patients. For
+unpaired frequentist analyses, split panels use Pearson’s test, which
+can be unreliable for sparse tables. The assumptions panel flags sparse
+strata. Panel tests are unadjusted for multiplicity. To assess whether a
+treatment association differs by gender, use a model with an interaction
+term.
 
 ### Complex Grouped Analysis
 
@@ -202,12 +204,13 @@ jjbarstats(
 
 ### Paired / Matched Data (McNemar’s Test)
 
-When the same subjects are classified twice (before/after, two raters,
-matched case-control pairs), set `paired = TRUE`. The outcome and the
-group variable must then be the two paired classifications in wide
-format (one row per pair). Use the same two category labels in both
-measurements. McNemar’s test uses only the discordant pairs and is
-reported without continuity correction; the effect size is Cohen’s g.
+For paired binary classifications, such as before and after re-staining
+or two ratings of the same specimen, set `paired = TRUE`. Use one row
+per pair and the same two category labels in both variables. McNemar’s
+test uses the discordant pairs without continuity correction and reports
+Cohen’s g. The test is unavailable with fewer than ten pairs or with no
+discordant pairs. An ineligible split panel can still show descriptive
+bars.
 
 ``` r
 
@@ -417,11 +420,11 @@ across analyses.
 
 ### Statistical Method Selection
 
-1.  **Frequentist (`"parametric"`)**: Pearson’s chi-squared test of
+1.  **Frequentist (`"parametric"`).** Pearson’s chi-squared test of
     independence. Its approximation needs adequate expected counts (a
-    common rule: all expected counts ≥ 1 and no more than 20% below 5).
-    On an unpaired 2×2 table with an expected count below 5 the subtitle
-    reports Fisher’s exact test instead.
+    common rule is all expected counts ≥ 1 and no more than 20% below
+    5). The overall subtitle gives Fisher’s exact test for an unpaired 2
+    × 2 table with an expected count below 5.
 2.  **Paired (`paired = TRUE`)**: McNemar’s test, for two matched
     classifications of the same subjects.
 3.  **Bayesian (`"bayes"`)**: when you want a Bayes factor (evidence for
@@ -433,10 +436,10 @@ across analyses.
 - The chi-squared approximation is unreliable when expected counts are
   small; the assumptions panel (`showAssumptions`) reports how many
   cells have expected counts below 5
-- Fisher’s exact test is substituted automatically only for unpaired 2×2
-  tables; for larger sparse tables consider combining categories
-- Consider effect sizes (Cramér’s V and its confidence interval), not
-  just p-values
+- The automatic Fisher subtitle applies to the overall unpaired 2 × 2
+  chart. For larger or stratified sparse tables, use an analysis suited
+  to the table and study design.
+- Read the effect size and interval that appear with the specific test.
 
 ### Data Preparation Tips
 
@@ -460,9 +463,8 @@ str(medical_study_clean[c("treatment_group", "response")])
 ### Issue 1: Empty Cells or Small Counts
 
 With small expected counts the chi-squared p-value is unreliable. For an
-unpaired 2×2 table the subtitle switches to Fisher’s exact test; for
-larger tables the assumptions panel warns you and you should consider
-combining sparse categories:
+overall unpaired 2 × 2 table the subtitle gives Fisher’s exact test. The
+assumptions panel identifies sparse tables and strata:
 
 ``` r
 
@@ -541,8 +543,9 @@ When reporting results from jjbarstats:
 
 1.  Describe the statistical test used (chi-squared, Fisher’s exact,
     McNemar or Bayesian)
-2.  Report the effect size (Cramér’s V, or Cohen’s g for McNemar) with
-    its confidence interval
+2.  Report the estimate and interval produced by your method. These may
+    be Cramér’s V, Cohen’s g, or the conditional odds ratio from
+    Fisher’s exact test.
 3.  Mention any correction for multiple testing you applied yourself
     across several outcomes
 4.  Provide sample sizes for each group

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -201,9 +201,14 @@ contributes the last available visit after baseline in factor order. In
 this example, the participant missing Week12 contributes Week4. The
 table note lists the visits used and their counts. If the intended
 endpoint is Week12 for everyone, filter to Baseline and Week12 before
-calculating change. The response threshold of −15% illustrates a
-decrease of at least 15%; choose a threshold justified for your outcome
-and study. Percent change is unavailable when the baseline is zero.</p>
+calculating change.</p>
+<p>The response threshold of −15% illustrates a decrease of at least 15%
+of the baseline magnitude. The analysis calculates signed percentage
+change as <code>(follow-up − baseline) / abs(baseline) × 100</code>.
+Participants with a zero baseline contribute to absolute change and
+direction counts, and are excluded from the percentage change and
+responder denominator. Choose a threshold justified for your outcome and
+study.</p>
 </div>
 <div class="section level2">
 <h2 id="step-4-reporting-the-results">Step 4: Reporting the Results<a class="anchor" aria-label="anchor" href="#step-4-reporting-the-results"></a>

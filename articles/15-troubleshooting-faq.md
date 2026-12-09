@@ -17,17 +17,24 @@ or directly from R.
     measurements, `Nominal` or `Ordinal` for categorical factors). A
     numeric column imported as `Text` will be rejected by continuous
     analyses.
-3.  **Filtered or missing rows**: If active row filters or missing
-    values (`NA`) remove all complete cases, the analysis displays a
-    validation message rather than an empty plot.
+3.  **Filtered or missing rows**: Check the notices and the sample size.
+    A valid pair needs both selected measurements on the same retained
+    row. If no complete pairs remain, Scatter Plot shows a notice and
+    leaves the figure and correlation empty.
+4.  **Detection-limit labels**: A category labelled `<LOD` is still a
+    label. The module does not interpret it as a quantitative
+    measurement or automatically substitute a limit. Decide how to
+    handle censored measurements before fitting a test and document that
+    choice.
 
 #### “I get an error about insufficient observations, zero variance, or sparse tables”
 
-- **Group size & variance**: Parametric tests require at least 2
-  observations per group and non-zero variance. Check group counts and
-  distributions using **Exploration → Descriptives**. Choose another
-  method only if its assumptions and estimand fit your research
-  question.
+- **Group size & variance**: The minimum sample size and variance
+  requirements depend on the selected method. For example, the Welch
+  one-way ANOVA is undefined when a group has zero variance. The plot
+  can still show its descriptive distribution. A single observation at a
+  Line Chart visit has a value but supplies no within-visit variability
+  for a confidence interval.
 - **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: Use one row per
   matched pair and the same two category labels in each column. The test
   uses only discordant pairs.
@@ -62,9 +69,10 @@ level and Bayes-factor setting once and re-save the file.
 - **`object '...' not found`**: Check `names(your_data)` for exact
   capitalization and spaces, and pass column names as character strings
   (e.g., `dep = "Age"`).
-- **Grouped plots (`grvar`)**: When `grvar` is set, the grouped
-  multi-panel figure is stored in `result$plot2` while `result$plot`
-  holds the ungrouped view (or is hidden).
+- **Split plots**: Result names vary by analysis. Use the exported call
+  from **Syntax Mode** and inspect the returned object or the R help for
+  the relevant plot name. Compare the displayed sample sizes before
+  interpreting pooled and split results.
 - **Reproducibility of resampled or Bayesian intervals**: Pass an
   explicit integer `seed` (named `bayesseed` in `jjcorrmat` and
   `jitter_seed` in `advancedraincloud`) to verify that borderline
@@ -84,6 +92,8 @@ Please include:
 
 1.  Your jamovi version (**Help -\> About**) or `R.version.string`.
 2.  Your `jjstatsplot` version (`packageVersion("jjstatsplot")`).
-3.  A minimal reproducible dataset and the exact options selected
-    (jamovi **Syntax Mode** output is ideal).
+3.  A minimal reproducible synthetic dataset and the exact options
+    selected (jamovi **Syntax Mode** output is ideal). Remove patient
+    identifiers and replace sensitive labels before sharing a workbook
+    or screenshot.
 4.  The exact error or notice message displayed.

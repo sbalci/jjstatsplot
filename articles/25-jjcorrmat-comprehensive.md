@@ -208,21 +208,25 @@ str(jjcorrmat_test)
 
 ### Interpretation Guidelines
 
-- **Correlation strength** (a rough convention, not a fixed rule; bands
-  vary by field):
-  - \|r\| \< 0.30: weak
-
-  - 0.30-0.70: moderate
-
-  - > 0.70: strong
-- **Statistical significance**: Consider both p-values and the size/CI
-  of r; a non-significant r is not evidence of no association
-- **Clinical significance**: A statistically significant correlation may
-  be too weak to be clinically meaningful
-- **Association is not causation**: correlations may reflect confounding
-  (consider `partial = TRUE`)
-- **Multiple testing**: matrix p-values are adjusted with
-  `padjustmethod` (Holm by default)
+- **Correlation magnitude**: The output uses the descriptive Mukaka
+  bands for $`|r|`$. Values below 0.30 are negligible, 0.30 to below
+  0.50 are weak, 0.50 to below 0.70 are moderate, 0.70 to below 0.90 are
+  strong, and 0.90 or above are very strong.
+- **Evidence and clinical importance**: Assess the coefficient and its
+  interval alongside the adjusted p-value or the Bayes factor. Clinical
+  importance requires a criterion justified for the outcome and
+  population. With a Bayesian analysis, the Bayes factor addresses zero
+  correlation versus a two-sided alternative. The posterior and its
+  interval describe direction and magnitude.
+- **Covariates**: `partial = TRUE` adjusts each pair for the other
+  retained variables. The result may still reflect omitted or
+  mismeasured confounders and does not establish causation.
+- **Sample and multiplicity**: Listwise deletion uses common complete
+  rows. Pairwise deletion can give a different sample size for each
+  pair. Partial correlations require complete cases across all selected
+  variables. Matrix p-values are adjusted with `padjustmethod` (Holm by
+  default) within each displayed group. A direct contrast is needed to
+  infer that correlations differ between groups.
 
 ## Troubleshooting
 
@@ -309,7 +313,7 @@ sessionInfo()
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
     ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
     ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
-    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.4
+    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5
     ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     
     ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   
     ## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4

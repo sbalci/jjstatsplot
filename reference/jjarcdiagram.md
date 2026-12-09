@@ -219,13 +219,12 @@ jjarcdiagram(
 
 A results object containing:
 
-|                          |     |     |     |     |                |
-|--------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`        |     |     |     |     | a preformatted |
-| `results$instructions`   |     |     |     |     | a html         |
-| `results$todo`           |     |     |     |     | a html         |
-| `results$plot`           |     |     |     |     | an image       |
-| `results$networkStats`   |     |     |     |     | a html         |
-| `results$assumptions`    |     |     |     |     | a html         |
-| `results$reportSentence` |     |     |     |     | a html         |
-| `results$glossary`       |     |     |     |     | a html         |
+|                          |     |     |     |     |          |
+|--------------------------|-----|-----|-----|-----|----------|
+| `results$instructions`   |     |     |     |     | a html   |
+| `results$todo`           |     |     |     |     | a html   |
+| `results$plot`           |     |     |     |     | an image |
+| `results$networkStats`   |     |     |     |     | a html   |
+| `results$assumptions`    |     |     |     |     | a html   |
+| `results$reportSentence` |     |     |     |     | a html   |
+| `results$glossary`       |     |     |     |     | a html   |

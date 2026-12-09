@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,106 +62,117 @@
 
 <div id="guided-jamovi-workbooks" class="section level1">
 
-<p>In jamovi with jjstatsplot installed, open <strong>File → Open → Data Library</strong> and search for the workbook title below. You can also download the linked <code>.omv</code> file and open it directly. Click an analysis heading in the results to open its settings, then expand the section with the option you want to change. The note at the top of each workbook explains the data layout and the saved analyses. Save a copy before experimenting.</p>
+<p>In jamovi with jjstatsplot installed, open <strong>File → Open → Data Library</strong> and search for the workbook title below. The links open each <code>.omv</code> on GitHub, where you can download it and open it directly in jamovi. Click an analysis heading in the results to open its settings, then expand the section with the option you want to change. The note at the top of each workbook explains the data layout and the saved analyses. Save a copy before experimenting.</p>
 <div class="section level2">
 <h2 id="choose-a-workbook">Choose a workbook<a class="anchor" aria-label="anchor" href="#choose-a-workbook"></a></h2>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Workbook</th>
 <th>Saved analyses and options</th>
-</tr></thead><tbody><tr><td><a href="data/jjstatsplot_distributions.omv">Distributions and independent groups</a></td>
-<td>Compare a descriptive histogram with a one-sided one-sample test against 30 hours. Inspect bin width, split panels, density, Q–Q and ECDF. Explore Welch tests and Games–Howell brackets, a horizontal comparison with a reference line, ridges, rainclouds, and Automatic Plot Selection.</td>
-</tr><tr><td><a href="data/jjstatsplot_independent_methods.omv">Independent groups with skew and outliers</a></td>
-<td>Compare Welch, Mann–Whitney, and Yuen tests on the same 44 specimens, including two delayed by repeat testing. Change a displayed group summary without changing the test.</td>
-</tr><tr><td><a href="data/jjstatsplot_relationships.omv">Scatter plots and correlation matrices</a></td>
+</tr></thead><tbody><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions and independent groups</a></td>
+<td>Compare a descriptive histogram with a one-sided one-sample test against 30 hours. Inspect bin width, split panels, density, Q–Q and ECDF. Explore Games–Howell brackets, a horizontal comparison with a reference line, and Automatic Plot Selection. Compare the native Ridge and Raincloud test tables and their Holm adjustments.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_independent_methods.omv" class="external-link">Independent groups with skew and outliers</a></td>
+<td>Compare Welch, Mann–Whitney, and Yuen tests on the same 44 specimens, including two delayed by repeat testing. In Raincloud, compare the two workflow means with Welch’s t-test and read Cohen’s d in the native test table.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_relationships.omv" class="external-link">Scatter plots and correlation matrices</a></td>
 <td>Add marginal histograms to a scatter plot. Compare a zero-order Pearson matrix with a 20% Winsorized partial matrix and see how a sparse variable can drop out. Inspect group hulls and their concavity.</td>
-</tr><tr><td><a href="data/jjstatsplot_automatic_designs.omv">Automatic Plot Selection by data type and design</a></td>
-<td>Explore a split scatter plot, a horizontal group comparison, a bar chart, and an alluvial chart of paired quality-control ratings using one dataset of 144 slides.</td>
-</tr><tr><td><a href="data/jjstatsplot_repeated_measurements.omv">Paired and repeated measurements</a></td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_automatic_designs.omv" class="external-link">Automatic Plot Selection by data type and design</a></td>
+<td>Use one dataset of 144 slides to explore a split scatter plot, a horizontal group comparison, and a bar chart. Compare detailed and simplified flow diagrams of the same paired quality-control ratings.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_repeated_measurements.omv" class="external-link">Paired and repeated measurements</a></td>
 <td>Use one row per specimen. Compare two visits with paired mean changes and three visits with Friedman tests, Holm-adjusted pairwise comparisons and bootstrap median changes.</td>
-</tr><tr><td><a href="data/jjstatsplot_longitudinal.omv">Long-format trajectories and changes</a></td>
-<td>Use one row per specimen and visit. Connect observations by specimen ID, choose the baseline and a fictional responder threshold, then compare visit-mean intervals with a fitted trend band.</td>
-</tr><tr><td><a href="data/jjstatsplot_category_counts.omv">Categorical displays with frequency counts</a></td>
-<td>Use the same frequency table for bar, pie, donut, segmented bar and waffle plots. Compare counts with percentages and try a goodness-of-fit null with equal thirds.</td>
-</tr><tr><td><a href="data/jjstatsplot_sparse_tables.omv">Sparse categorical tables by laboratory site</a></td>
-<td>Compare pooled and site-specific displays of repeat-stain counts. Inspect the balloon plot and see where Pearson’s chi-square and Fisher’s exact test appear.</td>
-</tr><tr><td><a href="data/jjstatsplot_paired_categories.omv">Paired categorical readings</a></td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_longitudinal.omv" class="external-link">Long-format trajectories and changes</a></td>
+<td>Use one row per specimen and visit. Connect observations by specimen ID. Compare pooled and workflow-specific changes from baseline using a fictional responder threshold. Compare the two Line Chart bands and their native Data Summary tables.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays with frequency counts</a></td>
+<td>Compare bar, pie, donut, segmented bar and waffle plots of the same frequency data. Read the count and percentage columns in the native Segmented Total Bar tables. Try a goodness-of-fit null with equal thirds.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv" class="external-link">Sparse categorical tables by laboratory site</a></td>
+<td>Compare pooled and site-specific displays of repeat-stain counts. Inspect the balloon plot and use the Segmented Total Bar test table to compare stratified, Pearson and Fisher results.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_paired_categories.omv" class="external-link">Paired categorical readings</a></td>
 <td>Set the initial and repeat readings and frequency counts. Inspect the discordant pairs used by McNemar’s test.</td>
-</tr><tr><td><a href="data/jjstatsplot_lab_benchmark.omv">Laboratory benchmarks and ranked summaries</a></td>
-<td>Compare equally weighted laboratory means with a fictional benchmark, inspect the weighted sensitivity table, and compare with a lollipop ranking of medians.</td>
-</tr><tr><td><a href="data/jjstatsplot_transfer_network.omv">Workflow transfer network</a></td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_lab_benchmark.omv" class="external-link">Laboratory benchmarks and ranked summaries</a></td>
+<td>Compare equally weighted laboratory means with a fictional benchmark and inspect the weighted sensitivity table. Compare the lollipop rankings of means and medians at the same threshold.</td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_transfer_network.omv" class="external-link">Workflow transfer network</a></td>
 <td>Set source, target and transfer counts for a directed arc diagram. Compare degree with betweenness and see how connection strength differs from path distance.</td>
-</tr><tr><td><a href="data/histopathologyGraphsPlots.omv">Histopathology graph examples</a></td>
+</tr><tr><td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/histopathologyGraphsPlots.omv" class="external-link">Histopathology graph examples</a></td>
 <td>Revisit the legacy dataset with saved examples of histograms, correlations, scatter, horizontal comparison, paired measurements, independent groups, pie, bar and automatic plots.</td>
-</tr></tbody></table><p>The focused workbooks use synthetic data. Their thresholds are fictional. The independent-group examples use one observation per case. The repeated examples preserve the pairing through either columns on the same row or a specimen ID. In the frequency examples, the count column has the <strong>Continuous</strong> measure type and contains whole-number case counts.</p>
+</tr></tbody></table><p>The workbooks use synthetic teaching data. Their thresholds are fictional. The independent-group examples use one observation per case. The repeated examples preserve the pairing through either columns on the same row or a specimen ID. In the frequency examples, the count column has the <strong>Continuous</strong> measure type and contains whole-number case counts.</p>
+<p>Use these workbooks to compare methods and practice reading sample sizes, references, and uncertainty. Keep the initial and follow-up measurements paired when changing a repeated analysis. A result from a single workbook is an illustration of that configuration and its data, so check the assumptions for your own study separately.</p>
 </div>
+<div class="section level2">
+<h2 id="use-the-native-result-tables">Use the native result tables<a class="anchor" aria-label="anchor" href="#use-the-native-result-tables"></a></h2>
+<ol style="list-style-type: decimal"><li>In <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions and independent groups</a>, open <strong>Horizontal rainclouds by workflow</strong> and expand <strong>Statistical Analysis</strong>. <strong>Summary statistics</strong>, <strong>Test for normality</strong>, and <strong>Group comparison test</strong> each display a table. <strong>Comparison method</strong> is <strong>Welch’s ANOVA</strong>. <strong>P-value adjustment</strong> is <strong>Holm</strong>, which displays the <strong>Pairwise Comparisons</strong> table with adjusted p-values. Try <strong>None</strong> to hide the pairwise table, then restore <strong>Holm</strong>.</li>
+<li>Open a table’s context menu and choose <strong>Copy</strong> to paste its grid into a spreadsheet or document. Read the column headings and footnotes before using the numbers. A blank cell can mark an inapplicable statistic. In <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv" class="external-link">Sparse categorical tables</a>, for example, the Fisher rows leave Cramér’s V blank.</li>
+<li>Compare the integer counts, numeric values, percentages, and text columns where they appear. In <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays</a>, <strong>Composition Analysis</strong> shows category counts and proportions. In <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_longitudinal.omv" class="external-link">Long-format trajectories</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_lab_benchmark.omv" class="external-link">Laboratory benchmarks</a>, <strong>Data Summary</strong> puts counts and numeric summaries in separate columns.</li>
+</ol></div>
 <div class="section level2">
 <h2 id="find-an-analysis">Find an analysis<a class="anchor" aria-label="anchor" href="#find-an-analysis"></a></h2>
 <table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Analysis</th>
 <th>Workbook</th>
 <th>Variables and settings to inspect</th>
 </tr></thead><tbody><tr><td>Advanced Raincloud Plot</td>
-<td><a href="data/jjstatsplot_longitudinal.omv">Long-format trajectories</a></td>
-<td>Set <strong>Y-Axis</strong> to <code>Score</code>, <strong>X-Axis</strong> to <code>Visit</code>, and <strong>Longitudinal ID</strong> to <code>Specimen</code>. Toggle <strong>Longitudinal connections</strong> to see how the same specimen is tracked. Under <strong>Longitudinal Change Analysis</strong>, inspect the <code>Baseline</code> reference and the fictional 10% response threshold.</td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_longitudinal.omv" class="external-link">Long-format trajectories</a></td>
+<td>Assign <code>Score</code> to <strong>Y-Axis</strong>, <code>Visit</code> to <strong>X-Axis</strong>, <code>Specimen</code> to <strong>Longitudinal ID</strong>, and <code>Workflow</code> to <strong>Fill Variable</strong>. <strong>Longitudinal connections</strong> tracks the same specimen and <strong>Sample sizes</strong> labels groups on the plot. Under <strong>Longitudinal Change Analysis</strong>, inspect <strong>Baseline group identifier</strong> (<code>Baseline</code>) and the fictional <strong>Response threshold (%)</strong> (<code>10</code>). In <strong>Change Score Summary</strong> and <strong>Response Categories</strong>, compare <strong>All</strong> with the workflow rows. The paired change uses each specimen’s last available visit after baseline in the <strong>Visit</strong> level order. Read the reported visit and denominator alongside the change. The response categories describe changes in the teaching scores.</td>
 </tr><tr><td>Advanced Ridge Plot</td>
-<td><a href="data/jjstatsplot_distributions.omv">Distributions</a></td>
-<td>Set the <strong>X Variable</strong> to <code>Turnaround hours</code> and the <strong>Y Variable</strong> to <code>Workflow</code>. Under <strong>Advanced Features</strong>, toggle <strong>Quantile lines</strong> and <strong>Data points</strong> to compare the density with the observed values.</td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a></td>
+<td>Set <strong>X Variable</strong> to <code>Turnaround hours</code> and <strong>Y Variable</strong> to <code>Workflow</code>. Under <strong>Statistical Analysis</strong>, inspect <strong>Statistics</strong>, <strong>Statistical test</strong> (<strong>Parametric</strong>) and <strong>P-value adjustment</strong> (<strong>Holm</strong>). Compare the <strong>Statistical Tests</strong> table with the densities. Under <strong>Advanced Features</strong>, toggle <strong>Quantile lines</strong> and <strong>Data points</strong> to compare the density with the observations.</td>
 </tr><tr><td>Arc Diagram</td>
-<td><a href="data/jjstatsplot_transfer_network.omv">Workflow transfer network</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_transfer_network.omv" class="external-link">Workflow transfer network</a></td>
 <td>Assign <code>Source</code>, <code>Target</code>, <code>Transfers</code>, and <code>Source phase</code> to <strong>Source node</strong>, <strong>Target node</strong>, <strong>Edge weight</strong>, and <strong>Node categories</strong>. The example treats counts as connection strength. Compare degree and betweenness under <strong>Network statistics</strong>.</td>
 </tr><tr><td>Automatic Plot Selection</td>
 <td>
-<a href="data/jjstatsplot_distributions.omv">Distributions</a> and <a href="data/jjstatsplot_automatic_designs.omv">Automatic plots</a>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_automatic_designs.omv" class="external-link">Automatic plots</a>
 </td>
-<td>The distributions workbook uses a continuous outcome and a grouping category to produce a violin plot. In the slide workbook compare <code>Focus score</code> by <code>Scan minutes</code> with the categorical examples. Inspect <strong>Study Design</strong> and <strong>Alluvial Plot Style</strong> for <code>Review QC rating</code> and <code>Initial QC rating</code> on the same row.</td>
+<td>The distributions workbook uses a continuous outcome and a grouping category to produce a violin plot. In the slide workbook, inspect the complete rows in eligible <strong>Split By (Optional)</strong> panels for <code>Focus score</code> by <code>Scan minutes</code> across <code>Site</code>. Compare the two saved alluvial diagrams using <code>Review QC rating</code> and <code>Initial QC rating</code> as paired columns. Both use <strong>Repeated Measures (Within-Subjects)</strong> under <strong>Study design</strong>. <strong>Alluvial plot style</strong> switches between <strong>Detailed flow diagram</strong> and <strong>Simplified flow diagram</strong>. Both layouts describe the same transitions.</td>
 </tr><tr><td>Bar Charts</td>
 <td>
-<a href="data/jjstatsplot_category_counts.omv">Categorical displays</a>, <a href="data/jjstatsplot_paired_categories.omv">Paired readings</a>, and <a href="data/jjstatsplot_sparse_tables.omv">Sparse tables</a>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays</a>, <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_paired_categories.omv" class="external-link">Paired readings</a>, and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv" class="external-link">Sparse tables</a>
 </td>
 <td>Assign <strong>Frequency Counts</strong> and compare count and percentage labels with <strong>Bar label type</strong>. The paired workbook uses <strong>Paired/matched data (McNemar’s test)</strong>. The sparse workbook uses <strong>Subgroup Analysis</strong> by <code>Laboratory site</code> and adds a balloon plot. Read the expected-count warning alongside the subgroup subtitles.</td>
 </tr><tr><td>Box-Violin Plots to Compare Between Groups</td>
 <td>
-<a href="data/jjstatsplot_distributions.omv">Distributions</a> and <a href="data/jjstatsplot_independent_methods.omv">Independent methods</a>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_independent_methods.omv" class="external-link">Independent methods</a>
 </td>
 <td>Assign the measurements to <strong>Dependent Variables</strong> and <code>Workflow</code> to <strong>Grouping Variable</strong>. The distributions workbook shows Welch tests, Games–Howell brackets, and manual Holm guidance across two outcomes. In the independent methods workbook change <strong>Centrality type</strong> and <strong>Statistical approach</strong> separately to see which affects the test.</td>
 </tr><tr><td>Box-Violin Plots to Compare Within Groups</td>
-<td><a href="data/jjstatsplot_repeated_measurements.omv">Paired and repeated measurements</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_repeated_measurements.omv" class="external-link">Paired and repeated measurements</a></td>
 <td>Match <code>Baseline</code>, <code>Week 4</code>, and optionally <code>Week 8</code> to the measurement slots. Under <strong>Paired Changes</strong>, compare a paired mean change and its t interval with a paired median change and its bootstrap interval. The three-visit example also displays Friedman and Holm-adjusted pairwise tests.</td>
 </tr><tr><td>Correlation Matrix</td>
-<td><a href="data/jjstatsplot_relationships.omv">Scatter and correlations</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_relationships.omv" class="external-link">Scatter and correlations</a></td>
 <td>Place the continuous measurements under <strong>Dependent Variables</strong>. Compare the Pearson matrix with the <strong>Robust</strong> matrix with <strong>Partial correlations</strong> enabled. Inspect which pairs have estimates and what happens to <code>Sparse score</code> after Winsorizing.</td>
 </tr><tr><td>Dot Chart (Summary vs Reference Value)</td>
-<td><a href="data/jjstatsplot_lab_benchmark.omv">Laboratory benchmarks</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_lab_benchmark.omv" class="external-link">Laboratory benchmarks</a></td>
 <td>Use <code>Turnaround hours</code> as <strong>Measurement</strong>, <code>Laboratory</code> as <strong>Groups (One Point Each)</strong>, and 30 as <strong>Reference value</strong>. The one-sample test gives each laboratory mean equal weight. Inspect <strong>Weighted sensitivity table</strong> to compare with caseload and precision weighting.</td>
 </tr><tr><td>Histogram</td>
-<td><a href="data/jjstatsplot_distributions.omv">Distributions</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a></td>
 <td>Put <code>Turnaround hours</code> in <strong>Variables</strong>. In the descriptive example change <strong>Bin width</strong> and examine <strong>Distribution diagnostics</strong>. In the one-sample example inspect <strong>Custom null value</strong>, <strong>Test direction</strong>, and the panels by <code>Region</code>.</td>
 </tr><tr><td>Horizontal Box-Violin Comparison</td>
-<td><a href="data/jjstatsplot_distributions.omv">Distributions</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a></td>
 <td>Set the dependent variable to <code>Turnaround hours</code> and the grouping variable to <code>Workflow</code>. Toggle <strong>Reference value line</strong> at 30 hours. It marks a value on the horizontal axis while the test compares the workflows.</td>
 </tr><tr><td>Hull Plot</td>
-<td><a href="data/jjstatsplot_relationships.omv">Scatter and correlations</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_relationships.omv" class="external-link">Scatter and correlations</a></td>
 <td>Set X to <code>Marker score</code>, Y to <code>Specimen volume</code>, and the grouping variable to <code>Workflow</code>. Try a different <strong>Hull shape</strong> value and compare how tightly the outline follows the points.</td>
 </tr><tr><td>Line Chart</td>
-<td><a href="data/jjstatsplot_longitudinal.omv">Long-format trajectories</a></td>
-<td>Set the <strong>Y-axis Variable</strong> to <code>Score</code> and <strong>Group By</strong> to <code>Workflow</code>. The lines join group means. With categorical <code>Visit</code> on the X-axis, <strong>Confidence intervals</strong> shows a pointwise interval at each visit. With numeric <code>Week</code>, the shaded band describes a fitted linear trend. Toggle <strong>Reference line</strong> to show the fictional score reference of 50.</td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_longitudinal.omv" class="external-link">Long-format trajectories</a></td>
+<td>Set <strong>Y-axis Variable (Outcome)</strong> to <code>Score</code> and <strong>Group By (Optional)</strong> to <code>Workflow</code>. The lines join group means. With categorical <code>Visit</code> on the X-axis, <strong>Confidence intervals</strong> shows a pointwise mean interval at each visit with enough observations. With numeric <code>Week</code>, the band describes a fitted linear trend. Inspect the native <strong>Data Summary</strong> in each example. <strong>Linear trend analysis</strong> is off in both examples. Use these figures to describe the repeated observations. <strong>Reference line</strong> marks a fictional score of 50.</td>
 </tr><tr><td>Lollipop Chart</td>
-<td><a href="data/jjstatsplot_lab_benchmark.omv">Laboratory benchmarks</a></td>
-<td>Set the dependent variable to <code>Turnaround hours</code> and the grouping variable to <code>Laboratory</code>. Inspect <strong>Data aggregation</strong> (median), <strong>Sort order</strong>, and <strong>Conditional coloring</strong> at the fictional 30-hour threshold. Switch aggregation to mean and see whether the ranking changes.</td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_lab_benchmark.omv" class="external-link">Laboratory benchmarks</a></td>
+<td>Use <code>Turnaround hours</code> by <code>Laboratory</code>. Open <strong>Ranked laboratory medians</strong> and <strong>Ranked laboratory means for comparison</strong>. Compare <strong>Data aggregation</strong>, <strong>Sort order</strong>, and the native <strong>Data Summary</strong>. Match <strong>Chart orientation</strong> to compare the layouts directly. <strong>Conditional coloring</strong> applies the fictional 30-hour threshold to the selected group summary.</td>
 </tr><tr><td>Pie Charts</td>
 <td>
-<a href="data/jjstatsplot_category_counts.omv">Categorical displays</a> and <a href="data/jjstatsplot_sparse_tables.omv">Sparse tables</a>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv" class="external-link">Sparse tables</a>
 </td>
 <td>In the first workbook, <strong>Expected proportions</strong> gives the one-way test its null distribution and the donut displays the same totals. In the sparse workbook, set <strong>Split By</strong> to <code>Laboratory site</code>. Compare the site panel that displays Pearson’s chi-square with the sparse panel that displays Fisher’s exact test.</td>
 </tr><tr><td>Raincloud Plot</td>
-<td><a href="data/jjstatsplot_distributions.omv">Distributions</a></td>
-<td>Set the dependent variable to <code>Turnaround hours</code> and the grouping variable to <code>Workflow</code>. Toggle <strong>Half-violin (density)</strong>, <strong>Box plot</strong>, and <strong>Data points</strong> under <strong>Plot Components</strong> to see what information each layer adds.</td>
+<td>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv" class="external-link">Distributions</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_independent_methods.omv" class="external-link">Independent methods</a>
+</td>
+<td>Use <code>Turnaround hours</code> by <code>Workflow</code>. The three-group example saves <strong>Welch’s ANOVA</strong> with <strong>Holm</strong> and all four native statistics tables. Open <strong>Raincloud comparison with Cohen’s d</strong> in the two-group workbook and inspect <strong>Comparison method</strong> (<strong>t-test</strong>) and <strong>Effect size (2 groups)</strong>. Read the Welch’s t-test and Cohen’s d in <strong>Group Comparison Test</strong>. Use <strong>Half-violin (density)</strong>, <strong>Box plot</strong>, and <strong>Data points</strong> under <strong>Plot Components</strong> to compare the display layers.</td>
 </tr><tr><td>Scatter Plot</td>
-<td><a href="data/jjstatsplot_relationships.omv">Scatter and correlations</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_relationships.omv" class="external-link">Scatter and correlations</a></td>
 <td>Set X to <code>Marker score</code> and Y to <code>Specimen volume</code>. Explore <strong>Marginal Histograms</strong> on the main plot and the separate <strong>Plot with Aesthetics</strong> colored by <code>Workflow</code>. The companion plot has its own marginal distribution control.</td>
 </tr><tr><td>Segmented Total Bar Charts</td>
-<td><a href="data/jjstatsplot_category_counts.omv">Categorical displays</a></td>
-<td>Assign <code>Workflow</code> to the category, <code>Count</code> to the value, and <code>Outcome</code> to the segment. Keep <strong>Value variable counts cases</strong> selected for the chi-square test. Toggle <strong>Percentages</strong> and <strong>Raw counts</strong> to compare each workflow’s composition and totals.</td>
+<td>
+<a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays</a> and <a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv" class="external-link">Sparse categorical tables</a>
+</td>
+<td>In the first workbook, assign <code>Workflow</code> to the category, <code>Count</code> to the value, and <code>Outcome</code> to the segment. Keep <strong>Value variable counts cases</strong> selected to interpret the counts and run the test. Toggle <strong>Percentages</strong> and <strong>Raw counts</strong> to compare the composition and totals. In <strong>Stratified proportions with exact tests</strong>, assign <code>Review route</code> to the category, <code>Count</code> to the value, <code>Repeat stain</code> to the segment, and <code>Laboratory site</code> to <strong>Panel Variable (Optional)</strong>. <strong>Chi-square test</strong> and <strong>Fisher’s exact test (for sparse counts)</strong> are enabled. The native <strong>Statistical Tests</strong> table gives the site-stratified Cochran–Mantel–Haenszel test and the Pearson and Fisher rows for each site. Check the expected-count warning and the Fisher odds ratio and interval.</td>
 </tr><tr><td>Waffle Charts</td>
-<td><a href="data/jjstatsplot_category_counts.omv">Categorical displays</a></td>
+<td><a href="https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv" class="external-link">Categorical displays</a></td>
 <td>Set <code>Outcome</code> as <strong>Groups</strong>, <code>Workflow</code> as <strong>Facet By</strong>, and <code>Count</code> as <strong>Counts</strong>. Change <strong>Number of rows</strong> and compare the grid with the counts and percentages in the summary.</td>
 </tr></tbody></table></div>
 </div>

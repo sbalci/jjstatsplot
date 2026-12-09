@@ -268,7 +268,6 @@ A results object containing:
 | `results$presetInfo`   |     |     |     |     | a html   |
 | `results$summary`      |     |     |     |     | a html   |
 | `results$explanations` |     |     |     |     | a html   |
-| `results$warnings`     |     |     |     |     | a html   |
 | `results$plot2`        |     |     |     |     | an image |
 | `results$plot`         |     |     |     |     | an image |
 | `results$plot3`        |     |     |     |     | an image |

@@ -172,18 +172,17 @@ jjbarstats(
 
 A results object containing:
 
-|                          |     |     |     |     |                |
-|--------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`        |     |     |     |     | a preformatted |
-| `results$about`          |     |     |     |     | a html         |
-| `results$summary`        |     |     |     |     | a html         |
-| `results$assumptions`    |     |     |     |     | a html         |
-| `results$interpretation` |     |     |     |     | a html         |
-| `results$report`         |     |     |     |     | a html         |
-| `results$todo`           |     |     |     |     | a html         |
-| `results$plot2`          |     |     |     |     | an image       |
-| `results$plot`           |     |     |     |     | an image       |
-| `results$balloonPlot`    |     |     |     |     | an image       |
+|                          |     |     |     |     |          |
+|--------------------------|-----|-----|-----|-----|----------|
+| `results$about`          |     |     |     |     | a html   |
+| `results$summary`        |     |     |     |     | a html   |
+| `results$assumptions`    |     |     |     |     | a html   |
+| `results$interpretation` |     |     |     |     | a html   |
+| `results$report`         |     |     |     |     | a html   |
+| `results$todo`           |     |     |     |     | a html   |
+| `results$plot2`          |     |     |     |     | an image |
+| `results$plot`           |     |     |     |     | an image |
+| `results$balloonPlot`    |     |     |     |     | an image |
 
 ## Examples
 

@@ -225,7 +225,6 @@ A results object containing:
 |                             |     |     |     |     |          |
 |-----------------------------|-----|-----|-----|-----|----------|
 | `results$todo`              |     |     |     |     | a html   |
-| `results$notices`           |     |     |     |     | a html   |
 | `results$summary`           |     |     |     |     | a table  |
 | `results$weightsensitivity` |     |     |     |     | a table  |
 | `results$plot2`             |     |     |     |     | an image |

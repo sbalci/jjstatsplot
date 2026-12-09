@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Package</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/31-lollipop-comprehensive.Rmd" class="external-link"><code>vignettes/31-lollipop-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>31-lollipop-comprehensive.Rmd</code></div>
@@ -231,9 +231,12 @@ two continuous variables</li>
 <p>When a category has several rows, <code>aggregation</code> decides
 what each lollipop shows (<code>"mean"</code> by default, or
 <code>"median"</code>, <code>"sum"</code>, or <code>"none"</code> for
-one lollipop per row). Stems start at <code>baseline</code> (default 0),
-and <code>conditionalColor = TRUE</code> colours points above/below
-<code>colorThreshold</code>.</p>
+one lollipop per row). Stems start at <code>baseline</code> (default 0).
+With <code>conditionalColor = TRUE</code>, each point is compared with
+<code>colorThreshold</code>. When aggregation is enabled, this
+comparison uses the plotted group summary. The table and reference line
+also describe the plotted values. Use the original observations for a
+comparison that requires within-group variation or uncertainty.</p>
 </div>
 <div class="section level4">
 <h4 id="variability-measures">Variability Measures<a class="anchor" aria-label="anchor" href="#variability-measures"></a>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/01-introduction.Rmd" class="external-link"><code>vignettes/01-introduction.Rmd</code></a></small>
       <div class="d-none name"><code>01-introduction.Rmd</code></div>
@@ -354,10 +354,11 @@ Check the displayed method and unit of analysis.</li>
 <div class="section level3">
 <h3 id="choosing-a-statistical-paradigm">Choosing a Statistical Paradigm<a class="anchor" aria-label="anchor" href="#choosing-a-statistical-paradigm"></a>
 </h3>
-<p>Most statistical plot analyses in <code>jjstatsplot</code> let you
-choose among four paradigms (the categorical analyses
-<code>jjbarstats</code>/<code>jjpiestats</code> offer only frequentist
-and Bayesian tests):</p>
+<p>Several analyses in <code>jjstatsplot</code> let you choose among
+four approaches. Check the test named in the results. In categorical
+analyses, the frequentist test depends on the design, counts and
+expected frequencies, regardless of whether a generic statistical
+approach selector also appears.</p>
 <ul>
 <li>
 <strong>Parametric</strong>: Classical mean-based tests (Welch’s
@@ -378,17 +379,21 @@ Kruskal-Wallis, Friedman, Spearman
 heteroscedastic one-way trimmed ANOVA, Winsorized correlation) that
 resist outliers.</li>
 <li>
-<strong>Bayesian</strong>: Bayes factors
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub><annotation encoding="application/x-tex">\mathrm{BF}_{10}</annotation></semantics></math>
-= evidence for the alternative relative to the null;
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}</annotation></semantics></math>)
-and credible intervals, with explicit random seeds for
-reproducibility.</li>
+<strong>Bayesian</strong>: Bayes factors compare the specified
+alternative and null models
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">\mathrm{BF}_{01} = 1/\mathrm{BF}_{10}</annotation></semantics></math>).
+A two-sided Bayes factor concerns a difference or association in either
+direction. Read the estimate and posterior interval separately to
+discuss direction under the specified model and prior. Record the random
+seed when posterior sampling affects a displayed result.</li>
 </ul>
 <p>Choose the method for the study design and the quantity you want to
-estimate. A non-significant difference or association leaves uncertainty
-about its magnitude. Interpret observational associations alongside the
-design and possible confounding.</p>
+estimate. A non-significant result can leave considerable uncertainty
+about the effect. Read the comparison, units, effect estimate, interval
+and analyzed sample size before drawing conclusions. Clinical
+interpretation also requires thresholds and claims supported for the
+assay, population and intended use. <a href="https://doi.org/10.1080/00031305.2016.1154108" class="external-link">ASA statement on
+p-values</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

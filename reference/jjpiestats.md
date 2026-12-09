@@ -128,8 +128,8 @@ jjpiestats(
 
 - messages:
 
-  Display statistical messages in console. Disabling improves
-  performance.
+  Show the effective statistical method, pairing setting, and confidence
+  level in a results notice.
 
 - clinicalpreset:
 
@@ -187,19 +187,18 @@ jjpiestats(
 
 A results object containing:
 
-|                          |     |     |     |     |                |
-|--------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`        |     |     |     |     | a preformatted |
-| `results$about`          |     |     |     |     | a html         |
-| `results$summary`        |     |     |     |     | a html         |
-| `results$assumptions`    |     |     |     |     | a html         |
-| `results$interpretation` |     |     |     |     | a html         |
-| `results$report`         |     |     |     |     | a html         |
-| `results$todo`           |     |     |     |     | a html         |
-| `results$plot4`          |     |     |     |     | an image       |
-| `results$plot2`          |     |     |     |     | an image       |
-| `results$plot1`          |     |     |     |     | an image       |
-| `results$donutPlot`      |     |     |     |     | an image       |
+|                          |     |     |     |     |          |
+|--------------------------|-----|-----|-----|-----|----------|
+| `results$about`          |     |     |     |     | a html   |
+| `results$summary`        |     |     |     |     | a html   |
+| `results$assumptions`    |     |     |     |     | a html   |
+| `results$interpretation` |     |     |     |     | a html   |
+| `results$report`         |     |     |     |     | a html   |
+| `results$todo`           |     |     |     |     | a html   |
+| `results$plot4`          |     |     |     |     | an image |
+| `results$plot2`          |     |     |     |     | an image |
+| `results$plot1`          |     |     |     |     | an image |
+| `results$donutPlot`      |     |     |     |     | an image |
 
 ## Examples
 

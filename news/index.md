@@ -1,5 +1,321 @@
 # Changelog
 
+## jjstatsplot 1.2.0
+
+### Statistical results and interpretation
+
+- In split one-way Pie Charts, the default equal-proportions test uses
+  the same category set in every panel. A category observed elsewhere
+  can have a zero count in a panel and still contribute to the test.
+- Automatic Plot Selection can draw wide paired categorical transitions
+  when either visit has a single observed category and the matched
+  readings vary across the two visits. Split notices identify eligible
+  rows or subjects and the comparison gives its own sample size.
+- Line Chart shows the observed mean at a categorical visit with one
+  observation and leaves a gap in its confidence ribbon at that visit.
+- Scatter Plot describes a two-sided Bayes factor as evidence about
+  whether there is an association. Use the estimate to assess its
+  direction. The frequentist interpretation distinguishes the p-value
+  decision from the confidence interval.
+- Scatter Plot, Correlation Matrix, and Horizontal Box-Violin Comparison
+  show extra digits when rounding would obscure which side of the
+  significance threshold a p-value falls on. Correlation Matrix
+  describes the observed strength and explains that clinical importance
+  depends on context and a prespecified criterion.
+
+### Other changes since 1.1.9
+
+- Advanced Raincloud now excludes genuine missing factor values from the
+  analysis and counts them as missing. A named level such as `"NA"`
+  remains a group.
+
+- Line Chart fits trends and confidence bands with large numeric or
+  date-time X values while preserving the original time units.
+
+- Pie Charts preserves categories labeled `<NA>`, rejects a variable
+  paired with itself, and checks frequency totals before expanding them
+  into rows. The Analysis settings control describes the notice shown in
+  the results.
+
+- Hull Plot retains valid data ellipses when users express the same
+  values in different units.
+
+- Scatter Plot confirms completion only when a correlation was computed
+  and limits p-value adjustment advice to plots that display frequentist
+  tests.
+
+- Horizontal Box-Violin Comparison applies the selected palette to
+  points and violin fills.
+
+- Histogram rejects unusable manual bin widths with a clear message.
+
+- Arc Diagram explains how betweenness and hub ranking behave in
+  disconnected networks.
+
+- Automatic Plot Selection requires matched subjects for long-format
+  categorical transitions and keeps the original split groups when
+  reshaping repeated observations.
+
+- Scatter Plot and Correlation Matrix exclude genuinely missing split
+  values from subgroup results. Scatter Plot displays the number of
+  complete pairs in its split notice. Correlation Matrix uses consistent
+  strength labels and explains what subgroup p-values can establish.
+
+- Bar Charts checks McNemar eligibility within each split panel and uses
+  the observed categories for the subgroup association test. Bar and Pie
+  Charts describe the tests actually reported in their results.
+
+- Between-Groups Comparison keeps descriptive plots available when a
+  group has zero variance and Welch’s ANOVA is undefined.
+
+- Advanced Raincloud explains when a clinical cutoff cannot be drawn on
+  the selected log scale. Ridgeline Plot distinguishes unavailable
+  comparisons from completed tests.
+
+- Raincloud Plot uses a factor’s stored numeric values when available.
+
+- Scatter Plot leaves empty plots and summaries when the selected
+  variables have no complete pairs. Segmented Total Bar warns when
+  stratum odds ratios point in opposite directions, including zero and
+  infinite estimates.
+
+- Pie Charts, Between-Groups Comparison, Horizontal Box-Violin
+  Comparison, and Within-Subject Comparison explain the statistics
+  actually shown. Horizontal Box-Violin Comparison no longer gives an
+  independence-based risk percentage for overlapping pairwise
+  comparisons.
+
+- Within-Subject Comparison applies the individual-points setting to the
+  paired companion figure. Hull Plot’s generated R syntax handles column
+  names containing spaces and distinguishes an unavailable ellipse from
+  an analysis failure.
+
+- Lollipop Chart uses each value’s own scale for threshold colors and
+  lowest-group ties. Lollipop and Waffle Chart give specific feedback
+  for entirely missing inputs.
+
+- Line Chart, Arc Diagram, Lollipop Chart, Raincloud Plot, and Ridgeline
+  Plot clear obsolete results or notices when inputs change. Correlation
+  Matrix, Within-Subject Comparison, and Line Chart preserve labels such
+  as `<LOD` in table cells. Histogram explains that a constant sample
+  can appear in a single bin with a manual bin width.
+
+## jjstatsplot 1.1.9 (2026-12-06)
+
+- **Hull concavity (`hullplot`):** values from 11 to 20, which the
+  option offers, stopped the analysis with an out-of-range error. The
+  full range 1–20 is now accepted.
+- **Bayesian correlation at r = ±1 (`jjscatterstats`):** when the points
+  lie exactly on a line, the Bayes factor cannot be computed. The
+  analysis now says so in a notice and leaves the summary empty with a
+  reason, instead of showing an incomplete result.
+- **Log scale is named (`advancedraincloud`):** with “Log transform
+  Y-axis” on, the effect-size columns are labelled “\[log scale\]” with
+  a footnote. The change-score and response tables say they use the
+  original, untransformed values.
+- **Fisher’s exact test is explained (`statsplot2`):** when a sparse 2 ×
+  2 table is analysed with Fisher’s exact test, the Explanation panel
+  now describes that test and its odds ratio, not the chi-squared test.
+- **Accurate notice wording (`jjridges`):** an effect size that was
+  computed is no longer called “not computed”; the notice is titled
+  “Effect size notes for some comparisons”.
+- **No stale text after clearing variables (`jjbetweenstats`,
+  `jjdotchart`, `jjdotplotstats`, `jjwithinstats`, `jwaffle`):** the
+  welcome and guidance panels now clear properly, where jamovi used to
+  keep the previous text on screen.
+- **Notices show their full text (all analyses):** a notice that
+  contains a value such as `<LOD` no longer loses the rest of its
+  sentence.
+- **Smaller fixes:** `jjhistostats` checks the ggpubr Fill colour like
+  its other colour options, and `linechart` shows an X variable name
+  with special characters correctly in the assumptions panel.
+- **One scale for correlation strength (`jjcorrmat`, `jjscatterstats`,
+  `linechart`):** all three now use the bands of Mukaka (2012), which
+  they cite: below 0.30 negligible, 0.30 weak, 0.50 moderate, 0.70
+  strong, 0.90 very strong. The same r used to get a different word in
+  each analysis.
+- **Fisher’s odds ratio is defined (`jjbarstats`, `jjpiestats`,
+  `statsplot2`):** the subtitle labels it OR_(CMLE) (the conditional
+  maximum-likelihood estimate that Fisher’s test gives), and the text
+  names the levels it compares, for example “the odds of ‘Yes’ (rather
+  than ‘No’) in ‘Treated’ relative to ‘Control’”. `statsplot2` with
+  Split By now decides between Fisher’s exact test and chi-squared for
+  each panel.
+- **Blank, not “.”, for values that cannot be computed:** Bayesian and
+  untestable rows in `jjridges`, the Wilcoxon df and non-estimable
+  effect sizes in `advancedraincloud`, the one-observation SD in
+  `hullplot`, the weighting table with fewer than 3 groups in
+  `jjdotchart`, and error rows in `jjsegmentedtotalbar`. A footnote
+  explains a blank SD for a group with one value.
+- **Labels such as `<LOD` in tables:** a group or level name that starts
+  with `<` is now shown in table cells and column titles, where it used
+  to disappear.
+- **Notices that matched the output:**
+  - `jjridges` no longer says “Analysis Complete” when the tests failed,
+    and names the bandwidth rule it actually used.
+  - `jjdotchart` no longer warns about an imprecise p-value for 2
+    groups, where no p-value is computed, and describes a
+    one-observation group correctly.
+  - `lollipop` warns that the mean line differs from the group values
+    only when it does.
+  - `jjarcdiagram` mentions gray nodes only when nodes are coloured by
+    group, counts excluded rows after aggregation, and caps the list of
+    lost nodes at 10.
+  - `jjcorrmat` reports a failed Bayes-factor computation separately
+    from a correlation that cannot be estimated.
+  - `statsplot2` says a test “could not be computed” rather than “is not
+    available” when it failed, and no longer promises pairwise tests for
+    bar charts.
+  - `jjwithinstats` names the real reason when the robust effect size
+    for 3 or more measurements is unavailable, and no longer shows the
+    uncorrected value.
+- **Human-readable labels instead of option codes:** plot types in
+  `statsplot2`, label display in `jjbarstats`, presets in
+  `jjarcdiagram`, aggregation in `lollipop`, and the companion-test note
+  in `jjbetweenstats`.
+- **One-sided intervals described consistently (`jjbetweenstats`,
+  `jjdotplotstats`):** the Methods sentences now say “one-sided”
+  wherever the Results do. The Bayes-factor message option says it
+  applies to parametric plots with any number of groups.
+- **Correction to the 1.1.7 note on post-hoc tests:** `jjbetweenstats`
+  always uses Games-Howell for 3 or more groups. `jjdotplotstats` uses
+  Games-Howell only with Holm adjustment; with Benjamini-Hochberg,
+  Bonferroni or none it runs pairwise Welch t-tests with that
+  adjustment.
+- **Other wording:**
+  - `jwaffle` formats large counts with thousands separators and says
+    “the largest share” rather than “predominates”.
+  - `jjpiestats` no longer mentions sensitivity and specificity in its
+    About panel.
+  - `jjsegmentedtotalbar` prints a 97.5% interval as “97.5% CI”.
+  - `linechart` lists its notices with the most serious first.
+- **Robust repeated measures with 3 or more measurements
+  (`jjwithinstats`, `statsplot2`):** the plot subtitle showed a wrong
+  robust effect size (AKP average), for example -0.10 \[-0.45, 0.23\]
+  beside F = 22.3, p \< 0.001, where the correct value is 0.54 \[0.18,
+  0.87\]. The upstream `statsExpressions` 2.1.1 passes the data to
+  [`WRS2::wmcpAKP()`](https://rdrr.io/pkg/WRS2/man/wmcpAKP.html) in a
+  shape it reads as one value per measurement. The effect size and its
+  interval are now computed from the full data; the test statistic and
+  p-value were correct and are unchanged. In `statsplot2` the result
+  sentence uses the corrected value too.
+- **Change from baseline by arm (`advancedraincloud`):** with a split
+  variable (for example treatment arm), the Change Score Summary and
+  Response Categories tables pooled every arm into one row while the
+  plot showed each arm separately. They now have an arm column: the
+  pooled row is labelled “All” and each arm gets its own rows.
+- **Groups with one observation (`jjdotchart`):** the summary table
+  showed SD as `NaN` and a zero-width interval (for example 61 to 61).
+  Both cells are now blank, with a footnote, for all four statistic
+  types.
+- **Sparse 2 × 2 tables (`statsplot2`):** two categorical variables with
+  an expected count below 5 showed a Pearson chi-squared p-value (for
+  example 0.005 where Fisher’s exact test gives 0.013) and a notice
+  suggesting Fisher’s test. The plot and the result sentence now report
+  Fisher’s exact test with its odds ratio, as `jjbarstats` already did.
+- **Mistyped colours (`jjhistostats`):** a colour that R does not
+  recognise (for example `skybluu` in Bin fill) stopped the plot with a
+  raw error. The default colour is now drawn and a notice names the
+  value, as in `jjscatterstats`.
+- **Accurate wording and labels (release review, smaller items):**
+  - `jjbetweenstats` and `jjdotplotstats` now say “one-sided” for an η²,
+    ω² or ε² interval that runs up to 1 (for example “one-sided 95% CI:
+    0.40 to 1.00”).
+  - `jjscatterstats` uses the cited correlation bands (Mukaka 2012): r =
+    0.72 is now “strong”, not “very strong”. `linechart` gives the r row
+    and the R² row of one fit the same size word, and says “repeated X
+    values”, not “repeated measures”.
+  - The diagnostic preset of `jjbarstats` and `jjpiestats` no longer
+    describes sensitivity and specificity, which these analyses do not
+    compute. Their Bayesian explanation now names the sampling plan the
+    Bayes factor assumes (outcome totals fixed).
+  - The `jjhistostats` biomarker preset is titled “(nonparametric,
+    centrality line)”; “robust” described a setting it never chose.
+  - `jjsegmentedtotalbar` titles the Composition column “Summed Value”,
+    with a note, when the value variable is a measurement rather than a
+    count.
+  - The `statsplot2` summary names the human-readable approach and
+    design (not option codes), names Fisher’s exact test when the chart
+    reports it, no longer shows the group normality reminder on scatter
+    plots, and describes long-format repeated factor data correctly
+    (incomplete subjects are left out; no “NA” stratum).
+  - `advancedraincloud` states which direction counts as a response in
+    the response table.
+- **Fewer blank or misleading results:**
+  - `jjcorrmat` leaves a non-estimable correlation, interval or Bayes
+    factor blank with a footnote instead of `NaN`.
+  - In `jjsegmentedtotalbar`, a zero cell no longer prints an infinite
+    odds ratio in the Fisher row.
+  - `jjdotchart` reports bootstrap percentile intervals as computed
+    (they were widened to contain the estimate). It shows the random
+    seed only when a result depends on it, and no weighting test when
+    the main test needs three or more groups.
+  - `jjridges` says an SD is not estimable for a one-observation group
+    (was “SD=NA”), and reports a skipped effect size separately from a
+    failed comparison.
+  - `jjarcdiagram` names nodes whose only edge was a removed self-loop.
+- **Fewer rejected set-ups:** ticking “reference range” or “MCID” in
+  `advancedraincloud` before typing the values now skips only that
+  overlay, with a note, instead of stopping the analysis.
+- **Consistent options:**
+  - `jjbetweenstats` Split By panels now follow “Equal variances” and
+    the effect-size choice, like the main figure.
+  - `jjdotplotstats` shows a Bayes-factor caption for three or more
+    groups, as `jjbetweenstats` does.
+  - `jjhistostats` notice severity no longer depends on the display
+    language.
+- **One Fisher’s exact test implementation:** `jjbarstats`, `jjpiestats`
+  and `statsplot2` now draw the sparse 2 × 2 subtitle from one shared
+  function, so the three cannot drift apart.
+- **Native tables in Raincloud Plot (`raincloud`) & unrounded summary
+  precision (`advancedraincloud`):** Summary Statistics, Normality
+  Tests, Group Comparison Tests, and Post-hoc Pairwise Comparisons in
+  `raincloud` now render as native jamovi tables with unrounded numeric
+  columns and native `p`-value formatting, with explanatory prose in a
+  dedicated report panel; `advancedraincloud` Summary Statistics now
+  also passes unrounded numeric values to jamovi for formatting.
+- **Blank cells instead of `NaN` (`raincloud`, `advancedraincloud`,
+  `jjsegmentedtotalbar`, `jjridges`):** a statistic that cannot be
+  computed (skewness or kurtosis for very small or constant groups,
+  Shapiro-Wilk outside 3–5000 observations, a non-estimable pairwise
+  comparison, a chi-square test on a panel with fewer than two
+  categories, Cramér’s V in the Fisher’s exact row and its statistic on
+  tables larger than 2 × 2, a group comparison when every value is
+  identical, an effect size for two groups with no variation) is now
+  left blank, with the reason in the table note, interpretation column
+  or footnote, instead of showing `NaN`.
+- **Unified native notices:** All 19 analyses (including `jjhistostats`
+  clinical and performance warnings) now report warnings, notes, and
+  fallback details exclusively through native jamovi `Notice` banners
+  ordered by severity, replacing legacy plain-text and styled HTML
+  warning panels.
+- **Typed summary columns (`linechart`, `lollipop`,
+  `jjsegmentedtotalbar`):** Data Summary and Detailed Statistics tables
+  now place integer counts, unrounded numeric and percentage statistics,
+  and text details in separate typed columns so jamovi applies your
+  global decimal-place and alignment settings.
+- **Analyses ribbon icon:** Declared the `JJStatsPlot` ribbon icon under
+  `menuIcons` in `jamovi/0000.yaml` and removed the duplicate
+  `inst/jamovi/icon.svg` copy.
+- **UI labels and typography:** Standardised individual control labels
+  across 10 analyses to sentence case (keeping section headings in Title
+  Case), removed R package and function names from user-facing control
+  and result titles, and spelled `Cramér's V` with its acute accent in
+  `jjsegmentedtotalbar` and `statsplot2`.
+- **Translation-ready text and input/rendering hardening:** Completed
+  translation wrapping across all 19 analyses using whole-sentence
+  templates (`0` untranslated backend prose functions), replaced
+  `parse(text = ...)` plotmath calls in `jjbarstats` and `jjpiestats`
+  with [`bquote()`](https://rdrr.io/r/base/bquote.html), and migrated
+  remaining raw numeric coercions and plot-path
+  [`stop()`](https://rdrr.io/r/base/stop.html) errors to
+  [`jmvcore::toNumeric()`](https://rdrr.io/pkg/jmvcore/man/toNumeric.html)
+  and
+  [`jmvcore::reject()`](https://rdrr.io/pkg/jmvcore/man/reject.html).
+- **Minimum jamovi version:** Raised `minApp` to `28.0.0` (and updated
+  installation instructions) to match the `ggforce (>= 0.5.0)`
+  dependency required for concave hulls.
+
 ## jjstatsplot 1.1.7 (2026-11-30)
 
 Pre-release review of the 19 analyses for the jamovi library. These

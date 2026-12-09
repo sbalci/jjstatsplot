@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -303,11 +303,19 @@ are identical (or zero), <code>jjwithinstats</code> handles the
 degenerate variance cleanly and reports the exact status without
 printing misleading test statistics or Bayes factors.</li>
 <li>
+<strong>Effect direction</strong>: Signed quantities in the
+two-measurement plot subtitle use First minus Second. The optional
+Paired Changes table uses Later minus Earlier and can display the
+geometric mean of within-case ratios for positive measurements. Report
+the contrast direction and units with the estimate.</li>
+<li>
 <strong>Additional diagnostic plot</strong>: Enable
 <code>addGGPubrPlot</code> for a companion view of the same complete
-cases. The paired style shows subject-level points and can connect
-visits with <code>ggpubrShowLines</code>. The line style displays the
-mean at each visit.</li>
+cases. In the paired style, <code>ggpubrAddPoints</code> controls
+subject-level points and <code>ggpubrShowLines</code> controls
+connections independently. The line style displays the mean at each
+visit with marginal standard errors. Those bars do not describe the
+uncertainty of within-person changes.</li>
 </ul>
 </div>
 </div>
@@ -370,10 +378,29 @@ computed and displayed:
 </ul>
 </li>
 <li>
-<strong>Pairwise comparisons</strong>: When comparing multiple
-groups, post-hoc pairwise comparisons are available with p-value
-adjustment methods.</li>
+<strong>Pairwise comparisons</strong>: Post-hoc labels depend on the
+method and options. For parametric comparisons of three or more groups,
+<code><a href="../reference/jjbetweenstats.html">jjbetweenstats()</a></code> uses the Games–Howell single-step
+adjustment unless <code>padjustmethod = "none"</code>. The horizontal
+comparison uses Games–Howell for its default option and uses adjusted
+Welch t-tests for the Bonferroni and Benjamini–Hochberg options.
+Pairwise tests share observations. Report the actual procedure printed
+on the figure and consider multiplicity across endpoints and separate
+panels as well as across group pairs.</li>
 </ol>
+</div>
+<div class="section level2">
+<h2 id="benchmarking-group-summaries-with-jjdotchart">Benchmarking group summaries with <code>jjdotchart()</code><a class="anchor" aria-label="anchor" href="#benchmarking-group-summaries-with-jjdotchart"></a>
+</h2>
+<p>Each plotted point represents one group summary, such as one
+laboratory’s mean. The main reference-value test treats the groups as
+the independent units and weights each group equally. Report the number
+of groups and the case counts used to estimate their summaries. The
+optional weighting table addresses alternative benchmark weightings,
+which can give different estimates when group sizes differ. If the
+scientific question concerns change within patients or a difference
+between patient groups, choose the corresponding paired or
+between-groups comparison.</p>
 </div>
 <div class="section level2">
 <h2 id="usage-in-jamovi">Usage in jamovi<a class="anchor" aria-label="anchor" href="#usage-in-jamovi"></a>

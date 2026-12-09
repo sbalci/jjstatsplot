@@ -17,7 +17,7 @@ plots, bar charts, and alluvial diagrams."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -127,11 +127,10 @@ multiple panels.</p></dd>
 
 
 <dt id="arg-subjectid">subjectID<a class="anchor" aria-label="anchor" href="#arg-subjectid"></a></dt>
-<dd><p>Subject identifier for long-format repeated measures
-(required for repeated continuous outcomes; optional for long-format
-repeated categorical data, which is automatically reshaped across all
-timepoints into wide format for alluvial diagrams). Leave NULL when
-categorical repeated data is already in wide format.</p></dd>
+<dd><p>Subject identifier required for long-format repeated
+measures with continuous or categorical outcomes. For categorical
+transitions, each subject needs a complete record at every timepoint. Leave
+NULL when categorical repeated data is already in wide format.</p></dd>
 
 
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
@@ -205,7 +204,7 @@ jamovi's default.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$ExplanationMessage</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table></div>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$ExplanationMessage</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

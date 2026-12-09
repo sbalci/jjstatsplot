@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -142,7 +142,7 @@
 <td align="left"><strong>Continuous vs Continuous</strong></td>
 <td align="left"><strong>Hull Plot</strong></td>
 <td align="left"><code>hullplot</code></td>
-<td align="left">Bivariate scatter with concave polygonal hull boundaries (<code><a href="https://ggforce.data-imaginist.com/reference/geom_mark_hull.html" class="external-link">ggforce::geom_mark_hull</a></code>) outlining analyst-supplied groups.</td>
+<td align="left">Bivariate scatter with polygonal hulls and optional data ellipses for analyst-supplied groups. These overlays describe the observed spread.</td>
 </tr>
 <tr>
 <td align="left"><strong>Categorical vs Continuous</strong></td>
@@ -190,7 +190,7 @@
 <td align="left"><strong>Categorical vs Categorical</strong></td>
 <td align="left"><strong>Bar Charts</strong></td>
 <td align="left"><code>jjbarstats</code></td>
-<td align="left">Stacked bar charts with Pearson’s chi-squared test and Cramér’s V, Fisher’s exact test for sparse 2×2 tables, McNemar’s test for paired data, or a Bayesian contingency analysis, plus natural-language summaries.</td>
+<td align="left">Stacked bar charts with Pearson’s chi-squared test and Cramér’s V, Fisher’s exact test on eligible sparse 2×2 tables, McNemar’s test for paired binary data, or a Bayesian contingency analysis. Check the test named in each split panel.</td>
 </tr>
 <tr>
 <td align="left"><strong>Categorical vs Categorical</strong></td>
@@ -234,7 +234,17 @@
 <h2 id="reproduce-the-analysis">Reproduce the analysis<a class="anchor" aria-label="anchor" href="#reproduce-the-analysis"></a>
 </h2>
 <p>Use jamovi’s <strong>Syntax Mode</strong> to inspect the R call. Record the module version, variable roles, filters, statistical approach, and seed when the output uses resampling or posterior sampling.</p>
-<p>Check the unit of analysis before interpreting a result. Use independent-group comparisons for independent observations, and use the within-group comparison for repeated measures stored in separate columns. A split-by variable creates separate analyses. An association or change from baseline alone cannot establish a treatment effect, and clinical overlays use values supplied by the analyst.</p>
+</div>
+<div class="section level2">
+<h2 id="interpret-statistical-and-clinical-results">Interpret statistical and clinical results<a class="anchor" aria-label="anchor" href="#interpret-statistical-and-clinical-results"></a>
+</h2>
+<ul>
+<li>Identify the unit of analysis before you choose a test. For repeated measurements in separate columns, use the within-group comparison and keep one row per subject or specimen. Advanced Raincloud uses a subject ID to link long-format observations. Its change summary uses the last available eligible visit after baseline in the selected visit order. Use a common planned follow-up when that is your study endpoint.</li>
+<li>Enter frequency counts only when each row represents a defined number of independent cases or matched pairs. Split panels analyze their own subsets. A difference between subgroup p-values does not test whether effects differ between groups. Read the sample sizes and missing-data notices alongside the results.</li>
+<li>Interpret the estimate and uncertainty in their units and study context. Statistical significance establishes neither clinical importance nor treatment benefit. A correlation does not assess agreement between assays, and a hull or a data ellipse does not validate classification. <a href="https://doi.org/10.1080/00031305.2016.1154108" class="external-link">ASA statement on p-values</a>
+</li>
+<li>Clinical reference lines, ranges, and response thresholds come from the analyst. The teaching workbooks use fictional cutoffs. Use the module for research visualization and exploratory analysis. Clinical decisions require a validated method and thresholds appropriate to the intended population and assay.</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="package-installation">📦 Installation<a class="anchor" aria-label="anchor" href="#package-installation"></a>
@@ -243,7 +253,7 @@
 <h3 id="in-jamovi-recommended">In jamovi (Recommended)<a class="anchor" aria-label="anchor" href="#in-jamovi-recommended"></a>
 </h3>
 <ol style="list-style-type: decimal">
-<li>Open <strong>jamovi</strong> (&gt;= 2.7.27).</li>
+<li>Open <strong>jamovi 28.0.0 or later</strong> for jjstatsplot 1.2.0.</li>
 <li>Click <strong>Modules</strong> (top right) → <strong>jamovi library</strong>.</li>
 <li>Search for <strong>jjstatsplot</strong>.</li>
 <li>Click <strong>Install</strong>.</li>
@@ -329,9 +339,10 @@
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">  title   = {jjstatsplot: Statistical Visualizations for jamovi},</span></span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">  author  = {Serdar Balci},</span></span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">  year    = {2026},</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">  version = {1.1.7},</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">  version = {1.2.0},</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">  url     = {https://www.serdarbalci.com/jjstatsplot/}</span></span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
+<p>Use the version shown by jamovi or <code>packageVersion("jjstatsplot")</code> for the results you cite.</p>
 <p>And the umbrella ClinicoPath project:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="va">@manual</span>{<span class="ot">balci2026clinicopath</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="dt">title</span>  = {ClinicoPath: jamovi Module for Clinicopathological Research},</span>

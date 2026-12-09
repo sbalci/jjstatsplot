@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -174,6 +174,13 @@ posterior median
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ρ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\rho}</annotation></semantics></math>,
 and highest density credible interval (HDI).</li>
 </ul>
+<p>The Bayesian test compares a zero-correlation model with a two-sided
+alternative. Negative values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mn>01</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log_e(\mathrm{BF}_{01})</annotation></semantics></math>
+favor the alternative. Read the sign and uncertainty of the association
+from the posterior estimate and its HDI. When quoting a p-value near a
+reporting threshold, retain enough digits to show which side of the
+threshold it falls on.</p>
 <p>The optional ggpubr panel has a separate correlation-method selector.
 When you choose Spearman in both panels, the annotations use the same
 inference for the same observations, including the exact permutation
@@ -184,6 +191,12 @@ group, the panel tests address association within each group. Comparing
 those separate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-values
 does not test a difference between correlations.</p>
+<p>Use one independent observation per unit for these inference methods.
+Repeated measurements from the same patient or multiple specimens from a
+patient require an analysis that accounts for the dependence. Use
+agreement or diagnostic accuracy methods for those questions. Judge
+clinical importance against a criterion justified for the outcome and
+population.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

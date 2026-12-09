@@ -172,9 +172,10 @@ jjridges(
 
 - seed:
 
-  Random seed for the bootstrap confidence interval of Cliff's delta.
-  The statistical tests table names the seed whenever it was used. The
-  default reproduces the previous fixed behavior.
+  Random seed for the bootstrap confidence interval of Cliff's delta and
+  for the jitter of the data points. The statistical tests table names
+  the seed whenever it was used. The default reproduces the previous
+  fixed behavior.
 
 - alpha:
 
@@ -312,19 +313,17 @@ jjridges(
 
 A results object containing:
 
-|                            |     |     |     |     |                |
-|----------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`          |     |     |     |     | a preformatted |
-| `results$warnings`         |     |     |     |     | a html         |
-| `results$instructions`     |     |     |     |     | a html         |
-| `results$clinicalSummary`  |     |     |     |     | a html         |
-| `results$reportSummary`    |     |     |     |     | a html         |
-| `results$aboutPanel`       |     |     |     |     | a html         |
-| `results$assumptionsPanel` |     |     |     |     | a html         |
-| `results$plot`             |     |     |     |     | an image       |
-| `results$statistics`       |     |     |     |     | a table        |
-| `results$tests`            |     |     |     |     | a table        |
-| `results$interpretation`   |     |     |     |     | a html         |
+|                            |     |     |     |     |          |
+|----------------------------|-----|-----|-----|-----|----------|
+| `results$instructions`     |     |     |     |     | a html   |
+| `results$clinicalSummary`  |     |     |     |     | a html   |
+| `results$reportSummary`    |     |     |     |     | a html   |
+| `results$aboutPanel`       |     |     |     |     | a html   |
+| `results$assumptionsPanel` |     |     |     |     | a html   |
+| `results$plot`             |     |     |     |     | an image |
+| `results$statistics`       |     |     |     |     | a table  |
+| `results$tests`            |     |     |     |     | a table  |
+| `results$interpretation`   |     |     |     |     | a html   |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

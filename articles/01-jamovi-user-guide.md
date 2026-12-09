@@ -9,7 +9,7 @@ and diagnostic notices in real time as you adjust options.
 
 ### Installation in jamovi
 
-1.  Open **jamovi** (\>= 2.7.27).
+1.  Open **jamovi** (\>= 28.0.0).
 2.  Click the **Modules** button (`+`) in the top-right corner of the
     ribbon.
 3.  Select **jamovi library**.
@@ -40,9 +40,10 @@ can practice answering this descriptive research question:
 
 1.  Open the menu (☰) in the top-left corner and choose **Open -\> Data
     Library -\> jjstatsplot**.
-2.  Open **histopathology including analysis** (the
-    `histopathologyGraphsPlots.omv` workbook; or load your own `.csv`,
-    `.xlsx`, or `.omv` file).
+2.  Open **Histopathology graph examples**
+    (`histopathologyGraphsPlots.omv`). For the guided synthetic
+    independent-group examples, open **Independent groups with skew and
+    outliers**.
 3.  Verify that continuous variables (`Age`, `OverallTime`,
     `MeasurementA`) have the **Continuous** (ruler) measure type and
     categorical variables (`Group`, `Grade_Level`, `Sex`, `LVI`) have
@@ -66,7 +67,9 @@ can practice answering this descriptive research question:
 5.  Under **Pairwise Comparisons**, enable pairwise comparisons. For the
     parametric three-group comparison, the plot uses Games–Howell. The
     adjustment selector applies to methods that support a separate
-    adjustment.
+    adjustment. If you compare several outcomes or split the data into
+    panels, identify which tests belong to the same family before
+    interpreting the p-values.
 
 #### Equivalent R Call (Syntax Mode)
 
@@ -124,6 +127,27 @@ jjbetweenstats(
     at 300+ DPI for slides and manuscripts.
 3.  Adjust plot width and height inside the analysis **Plot Dimensions**
     options if labels need more room.
+
+### Before reporting results from clinical data
+
+Check the sampling unit and the case counts after filtering. Two
+readings of the same specimen require pairing. Several specimens from
+one patient can still be dependent. A point or line in a figure does not
+account for this dependence by itself. The **Lines** menu summarizes
+trends under its stated model assumptions, while Advanced Raincloud can
+connect subject IDs and summarize observed changes. For a fixed
+follow-up estimand, restrict the comparison to the intended baseline and
+follow-up and report the number of complete pairs.
+
+Identify the comparison and units in any caption or report. Separate
+observed differences from claims about diagnostic performance or
+treatment effects. An odds ratio depends on the outcome and reference
+categories. A correlation between assays addresses association. Use an
+agreement analysis to evaluate interchangeability. Keep outcome,
+category, and reference labels with exported figures and report any
+exclusions, multiplicity adjustments, and user-supplied clinical
+cutoffs. [Bland and Altman on method
+agreement](https://pubmed.ncbi.nlm.nih.gov/2868172/)
 
 ### Getting Help
 
