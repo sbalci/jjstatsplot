@@ -39,6 +39,11 @@
 | `seed` | `Integer` | `42` | Random Seed |
 | `originaltheme` | `Bool` | `FALSE` | Original ggstatsplot theme |
 
+For a wide-format categorical transition diagram, select the baseline category
+as `group` and the follow-up category as `dep`. Either visit may have a single
+observed category, provided the two visits together contain at least two
+categories. Both alluvial styles show these transitions descriptively.
+
 ## 3. Results Definition (`.r.yaml`)
 
 | Output ID | Type | Title | Description |
@@ -48,6 +53,11 @@
 | `todo` | `Html` | `To Do` |  |
 | `ExplanationMessage` | `Html` | `Explanation` |  |
 | `plot` | `Image` | `Automatically Selected Plot` |  |
+
+The analysis summary counts complete records within split levels that have at
+least two complete records. For long-format categorical transitions, a complete
+record is one subject's history across all selected timepoints. Each result
+sentence gives the sample size for its individual test.
 
 ## 4. Architecture & Data Flow Diagram
 

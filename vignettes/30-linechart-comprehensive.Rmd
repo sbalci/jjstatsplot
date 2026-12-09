@@ -108,7 +108,10 @@ The relationship between time and outcome is quantified by:
 - with a continuous X and `smooth = FALSE`: the 95% CI of a fitted linear regression
   (`lm`) line;
 - with `smooth = TRUE`: the 95% CI band of the LOESS smoother;
-- with several observations per categorical X value: a pointwise mean ± 95% *t* CI ribbon.
+- with categorical X, a ribbon for the pointwise 95% *t* confidence intervals of
+  the mean where each category has at least two observations within its group.
+  A category with one observation leaves a gap in that group's ribbon while
+  the line still shows the observed value.
 
 Prediction intervals (bounds for future individual observations) are not drawn.
 

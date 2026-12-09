@@ -73,10 +73,20 @@
 | `detailed_stats` | `Table` | `Detailed Statistics` |  |
 | `interpretation` | `Html` | `Chart Interpretation` |  |
 | `clinical_summary` | `Html` | `Clinical Summary` |  |
-| `statistical_tests` | `Table` | `Statistical Tests` |  |
+| `statistical_tests` | `Table` | `Statistical Tests` | Visible when the value variable counts cases and statistical tests are enabled. |
 | `preset_guidance` | `Html` | `Template Guidance` |  |
-| `warnings` | `Html` | `Analysis Notices` |  |
 | `explanations` | `Html` | `Explanations` |  |
+
+The bars show each segment's share of the total within its category and panel.
+Use **Value variable counts cases** for whole, non-negative frequencies of
+independent cases. For measurement totals, interpret the bars as a composition
+of the measured quantity and leave statistical testing disabled.
+
+With a panel variable, a Cochran–Mantel–Haenszel test evaluates a common
+conditional association across eligible panels. Review each panel's estimates and counts
+when directions differ. Opposing associations can cancel in the common test,
+including when zero cells imply odds ratios of zero and infinity. Current
+data-quality and test notices appear as native jamovi notices.
 
 ## 4. Architecture & Data Flow Diagram
 

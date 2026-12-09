@@ -1,3 +1,36 @@
+# jjstatsplot 1.2.0
+
+## Statistical results and interpretation
+
+- In split one-way Pie Charts, the default equal-proportions test uses the same category set in every panel. A category observed elsewhere can have a zero count in a panel and still contribute to the test.
+- Automatic Plot Selection can draw wide paired categorical transitions when either visit has a single observed category and the matched readings vary across the two visits. Split notices identify eligible rows or subjects and the comparison gives its own sample size.
+- Line Chart shows the observed mean at a categorical visit with one observation and leaves a gap in its confidence ribbon at that visit.
+- Scatter Plot describes a two-sided Bayes factor as evidence about whether there is an association. Use the estimate to assess its direction. The frequentist interpretation distinguishes the p-value decision from the confidence interval.
+- Scatter Plot, Correlation Matrix, and Horizontal Box-Violin Comparison show extra digits when rounding would obscure which side of the significance threshold a p-value falls on. Correlation Matrix describes the observed strength and explains that clinical importance depends on context and a prespecified criterion.
+
+## Other changes since 1.1.9
+
+- Advanced Raincloud now excludes genuine missing factor values from the analysis and counts them as missing. A named level such as `"NA"` remains a group.
+- Line Chart fits trends and confidence bands with large numeric or date-time X values while preserving the original time units.
+- Pie Charts preserves categories labeled `<NA>`, rejects a variable paired with itself, and checks frequency totals before expanding them into rows. The Analysis settings control describes the notice shown in the results.
+- Hull Plot retains valid data ellipses when users express the same values in different units.
+- Scatter Plot confirms completion only when a correlation was computed and limits p-value adjustment advice to plots that display frequentist tests.
+- Horizontal Box-Violin Comparison applies the selected palette to points and violin fills.
+- Histogram rejects unusable manual bin widths with a clear message.
+- Arc Diagram explains how betweenness and hub ranking behave in disconnected networks.
+- Automatic Plot Selection requires matched subjects for long-format categorical transitions and keeps the original split groups when reshaping repeated observations.
+- Scatter Plot and Correlation Matrix exclude genuinely missing split values from subgroup results. Scatter Plot displays the number of complete pairs in its split notice. Correlation Matrix uses consistent strength labels and explains what subgroup p-values can establish.
+- Bar Charts checks McNemar eligibility within each split panel and uses the observed categories for the subgroup association test. Bar and Pie Charts describe the tests actually reported in their results.
+- Between-Groups Comparison keeps descriptive plots available when a group has zero variance and Welch’s ANOVA is undefined.
+- Advanced Raincloud explains when a clinical cutoff cannot be drawn on the selected log scale. Ridgeline Plot distinguishes unavailable comparisons from completed tests.
+
+- Raincloud Plot uses a factor’s stored numeric values when available.
+- Scatter Plot leaves empty plots and summaries when the selected variables have no complete pairs. Segmented Total Bar warns when stratum odds ratios point in opposite directions, including zero and infinite estimates.
+- Pie Charts, Between-Groups Comparison, Horizontal Box-Violin Comparison, and Within-Subject Comparison explain the statistics actually shown. Horizontal Box-Violin Comparison no longer gives an independence-based risk percentage for overlapping pairwise comparisons.
+- Within-Subject Comparison applies the individual-points setting to the paired companion figure. Hull Plot’s generated R syntax handles column names containing spaces and distinguishes an unavailable ellipse from an analysis failure.
+- Lollipop Chart uses each value’s own scale for threshold colors and lowest-group ties. Lollipop and Waffle Chart give specific feedback for entirely missing inputs.
+- Line Chart, Arc Diagram, Lollipop Chart, Raincloud Plot, and Ridgeline Plot clear obsolete results or notices when inputs change. Correlation Matrix, Within-Subject Comparison, and Line Chart preserve labels such as `<LOD` in table cells. Histogram explains that a constant sample can appear in a single bin with a manual bin width.
+
 # jjstatsplot 1.1.9 (2026-12-06)
 
 - **Hull concavity (`hullplot`):** values from 11 to 20, which the option offers, stopped the analysis with an out-of-range error. The full range 1–20 is now accepted.

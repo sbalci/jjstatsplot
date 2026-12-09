@@ -200,14 +200,10 @@ str(jjcorrmat_test)
 
 ### Interpretation Guidelines
 
-- **Correlation strength** (a rough convention, not a fixed rule; bands vary by field):
-  - |r| < 0.30: weak
-  - 0.30-0.70: moderate
-  - > 0.70: strong
-- **Statistical significance**: Consider both p-values and the size/CI of r; a non-significant r is not evidence of no association
-- **Clinical significance**: A statistically significant correlation may be too weak to be clinically meaningful
-- **Association is not causation**: correlations may reflect confounding (consider `partial = TRUE`)
-- **Multiple testing**: matrix p-values are adjusted with `padjustmethod` (Holm by default)
+- **Correlation magnitude**: The output uses the descriptive Mukaka bands for $|r|$. Values below 0.30 are negligible, 0.30 to below 0.50 are weak, 0.50 to below 0.70 are moderate, 0.70 to below 0.90 are strong, and 0.90 or above are very strong.
+- **Evidence and clinical importance**: Assess the coefficient and its interval alongside the adjusted p-value or the Bayes factor. Clinical importance requires a criterion justified for the outcome and population. With a Bayesian analysis, the Bayes factor addresses zero correlation versus a two-sided alternative. The posterior and its interval describe direction and magnitude.
+- **Covariates**: `partial = TRUE` adjusts each pair for the other retained variables. The result may still reflect omitted or mismeasured confounders and does not establish causation.
+- **Sample and multiplicity**: Listwise deletion uses common complete rows. Pairwise deletion can give a different sample size for each pair. Partial correlations require complete cases across all selected variables. Matrix p-values are adjusted with `padjustmethod` (Holm by default) within each displayed group. A direct contrast is needed to infer that correlations differ between groups.
 
 ## Troubleshooting
 

@@ -1,8 +1,8 @@
 # Guided jamovi workbooks
 
 In jamovi with jjstatsplot installed, open **File → Open → Data Library** and
-search for the workbook title below. You can also download the linked `.omv`
-file and open it directly. Click an analysis heading in the results to open
+search for the workbook title below. The links open each `.omv` on GitHub, where
+you can download it and open it directly in jamovi. Click an analysis heading in the results to open
 its settings, then expand the section with the option you want to change.
 The note at the top of each workbook explains the data layout and the saved
 analyses. Save a copy before experimenting.
@@ -22,13 +22,19 @@ analyses. Save a copy before experimenting.
 | [Paired categorical readings][paired] | Set the initial and repeat readings and frequency counts. Inspect the discordant pairs used by McNemar's test. |
 | [Laboratory benchmarks and ranked summaries][benchmark] | Compare equally weighted laboratory means with a fictional benchmark, inspect the weighted sensitivity table, and compare with a lollipop ranking of medians. |
 | [Workflow transfer network][network] | Set source, target and transfer counts for a directed arc diagram. Compare degree with betweenness and see how connection strength differs from path distance. |
-| [Histopathology graph examples](data/histopathologyGraphsPlots.omv) | Revisit the legacy dataset with saved examples of histograms, correlations, scatter, horizontal comparison, paired measurements, independent groups, pie, bar and automatic plots. |
+| [Histopathology graph examples](https://github.com/sbalci/jjstatsplot/blob/master/data/histopathologyGraphsPlots.omv) | Revisit the legacy dataset with saved examples of histograms, correlations, scatter, horizontal comparison, paired measurements, independent groups, pie, bar and automatic plots. |
 
-The focused workbooks use synthetic data. Their thresholds are fictional.
+The workbooks use synthetic teaching data. Their thresholds are fictional.
 The independent-group examples use one observation per case. The repeated
 examples preserve the pairing through either columns on the same row or a
 specimen ID. In the frequency examples, the count column has the **Continuous**
 measure type and contains whole-number case counts.
+
+Use these workbooks to compare methods and practice reading sample sizes,
+references, and uncertainty. Keep the initial and follow-up measurements paired
+when changing a repeated analysis. A result from a single workbook is an
+illustration of that configuration and its data, so check the assumptions for
+your own study separately.
 
 ## Find an analysis
 
@@ -54,14 +60,14 @@ measure type and contains whole-number case counts.
 | Segmented Total Bar Charts | [Categorical displays][counts] | Assign `Workflow` to the category, `Count` to the value, and `Outcome` to the segment. Keep **Value variable counts cases** selected for the chi-square test. Toggle **Percentages** and **Raw counts** to compare each workflow's composition and totals. |
 | Waffle Charts | [Categorical displays][counts] | Set `Outcome` as **Groups**, `Workflow` as **Facet By**, and `Count` as **Counts**. Change **Number of rows** and compare the grid with the counts and percentages in the summary. |
 
-[distributions]: data/jjstatsplot_distributions.omv
-[independent-methods]: data/jjstatsplot_independent_methods.omv
-[relationships]: data/jjstatsplot_relationships.omv
-[automatic-designs]: data/jjstatsplot_automatic_designs.omv
-[repeated]: data/jjstatsplot_repeated_measurements.omv
-[longitudinal]: data/jjstatsplot_longitudinal.omv
-[counts]: data/jjstatsplot_category_counts.omv
-[sparse]: data/jjstatsplot_sparse_tables.omv
-[paired]: data/jjstatsplot_paired_categories.omv
-[benchmark]: data/jjstatsplot_lab_benchmark.omv
-[network]: data/jjstatsplot_transfer_network.omv
+[distributions]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_distributions.omv
+[independent-methods]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_independent_methods.omv
+[relationships]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_relationships.omv
+[automatic-designs]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_automatic_designs.omv
+[repeated]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_repeated_measurements.omv
+[longitudinal]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_longitudinal.omv
+[counts]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_category_counts.omv
+[sparse]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_sparse_tables.omv
+[paired]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_paired_categories.omv
+[benchmark]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_lab_benchmark.omv
+[network]: https://github.com/sbalci/jjstatsplot/blob/master/data/jjstatsplot_transfer_network.omv
