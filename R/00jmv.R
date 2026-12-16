@@ -208,9 +208,10 @@
     `easyalluvial`=list(
         `type`="software", 
         `author`="Bjoern Koneswarakantha", 
-        `year`=2019, 
+        `year`=2026, 
         `title`="easyalluvial: Generate Alluvial Plots with a Single Line of Code.", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=easyalluvial", 
+        `doi`="10.32614/CRAN.package.easyalluvial", 
         `url`="https://CRAN.R-project.org/package=easyalluvial"), 
     `effectsize`=list(
         `type`="software", 
@@ -228,10 +229,11 @@
         `url`="https://CRAN.R-project.org/package=ggExtra"), 
     `ggalluvial`=list(
         `type`="software", 
-        `author`="Jason Cory Brunson", 
-        `year`=2019, 
+        `author`="Jason Cory Brunson, Quentin D. Read", 
+        `year`=2026, 
         `title`="ggalluvial: Alluvial Plots in 'ggplot2'.", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=ggalluvial", 
+        `doi`="10.32614/CRAN.package.ggalluvial", 
         `url`="https://CRAN.R-project.org/package=ggalluvial"), 
     `ggcorrplot`=list(
         `type`="software", 
@@ -264,13 +266,12 @@
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=ggforce", 
         `url`="https://CRAN.R-project.org/package=ggforce"), 
     `ggplot2`=list(
-        `type`="software", 
-        `author`="Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., & van den Brand, T.", 
-        `year`=2026, 
-        `title`="ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics", 
-        `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=ggplot2", 
-        `doi`="10.32614/CRAN.package.ggplot2", 
-        `url`="https://CRAN.R-project.org/package=ggplot2"), 
+        `type`="book", 
+        `author`="Wickham, H.", 
+        `year`=2016, 
+        `title`="ggplot2: Elegant Graphics for Data Analysis", 
+        `publisher`="Springer-Verlag New York", 
+        `url`="https://ggplot2.tidyverse.org"), 
     `ggprism`=list(
         `type`="software", 
         `author`="Charlotte Dawson", 
