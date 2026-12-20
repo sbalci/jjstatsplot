@@ -2,7 +2,7 @@
 
 > For architecture, Mermaid data-flow diagrams, validation rules, and execution sequence, see [Developer Documentation](jjhistostats-documentation.md).
 
-This document maps every feature and option of `jjhistostats` (`version: 1.1.7`, menu group `JJStatsPlot`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
+This document maps every feature and option of `jjhistostats` (`version: 1.2.1`, menu group `JJStatsPlot`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
 
 ## Feature Summary
 
@@ -11,7 +11,7 @@ This document maps every feature and option of `jjhistostats` (`version: 1.1.7`,
 1. **Variables & Clinical Presets**: Continuous numeric outcome selection (`dep`), optional factor stratification (`grvar`), and four clinical presets (`lab_values`, `biomarkers`, `patient_chars`, `pathology_scores`) synchronized between client JavaScript and the R backend.
 2. **One-Sample Location Inference**: Parametric Student *t* (exact Hedges' *g* + noncentral-*t* CI), nonparametric Wilcoxon signed-rank (rank-biserial *r*), robust bootstrap-*t* on trimmed means (two-sided via `WRS2`, one-sided Phipson–Smyth via `.buildOneSidedRobustExpr`), and Bayesian one-sample *t*-test (overflow-safe log-scale BF and unconstrained posterior via `.buildDirectionalBayesExpr`), with deterministic `seed` control.
 3. **Histogram & Centrality Customization**: Manual/automatic bin widths (guarded at `max_bins = 5000`), bar fill/border/alpha aesthetics, vertical centrality line measure and styling, custom labels, dynamic sizing, and jamovi vs original `ggstatsplot` theming.
-4. **Publication-Ready `ggpubr` & Diagnostics**: Optional density-aligned `ggpubr` histograms (overall and grouped) plus density, Q-Q, and ECDF distribution diagnostic plots.
+4. **Publication-Ready Plots & Diagnostics**: Optional density-aligned histograms (overall and grouped) plus density, Q-Q, and ECDF distribution diagnostic plots.
 5. **Clinical Warnings & Interpretation**: Severity-ranked advisories in `todo` (zero-null testing, Shapiro–Wilk non-normality, Wilcoxon normal approximation/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, missing data, small samples/groups, outliers, suppressed labels, pooled diagnostics) and an opt-in `interpretation` panel.
 
 ## Feature Details
@@ -57,7 +57,7 @@ This document maps every feature and option of `jjhistostats` (`version: 1.1.7`,
 | Panel width (px) | `plotwidth` | Plot width | `plot`, `plot2`, `ggpubrPlot` | `.init` |
 | Panel height (px) | `plotheight` | Plot height | `plot`, `plot2`, `ggpubrPlot`, `ggpubrPlot2` | `.init` |
 | Original `ggstatsplot` theme | `originaltheme` | Original ggstatsplot theme | `plot`, `plot2` | `.cleanGgtheme`, `.generateSingleHistogram` |
-| **Publication-Ready `ggpubr` Plots** | | | | |
+| **Publication-Ready Plots** | | | | |
 | Enable `ggpubr` histogram | `addGGPubrPlot` | Publication-ready histogram | `ggpubrPlot`, `ggpubrPlot2` | `.init`, `.plotGGPubr`, `.plotGGPubr2` |
 | `ggpubr` fill color | `ggpubrPalette` | Fill color | `ggpubrPlot`, `ggpubrPlot2` | `.plotGGPubr`, `.plotGGPubr2` |
 | Density curve overlay | `ggpubrAddDensity` | Density curve | `ggpubrPlot`, `ggpubrPlot2` | `.plotGGPubr`, `.plotGGPubr2` (sets `y = "density"`) |

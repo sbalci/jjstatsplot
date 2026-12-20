@@ -6,11 +6,16 @@
 \alias{jjstatsplot}
 \title{jjstatsplot: Wrapper for ggstatsplot}
 \description{
-\code{jjstatsplot} A wrapper for ggstatsplot: jjstatsplot help
-researchers to generate plots in jamovi based on ggstatsplot package.
+\code{jjstatsplot} helps researchers generate 19 statistical
+visualizations in jamovi (wrapping \code{ggstatsplot}, \code{ggridges}, \code{ggrain},
+\code{ggforce}, \code{waffle}, \code{ggsegmentedtotalbar}, \code{ggalluvial}, and \code{igraph}),
+including histograms, scatter plots, correlation matrices, between- and
+within-group comparisons, bar/pie/waffle charts, raincloud plots, ridge plots,
+hull plots, arc diagrams, lollipop charts, line charts, segmented total bar
+charts, and automatic plot selection.
 
 For more documentation, see the
-\href{https://www.serdarbalci.com/ClinicoPathJamoviModule/}{Website}.
+\href{https://www.serdarbalci.com/jjstatsplot/}{Website}.
 }
 \details{
 \code{jjstatsplot}

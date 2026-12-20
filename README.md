@@ -61,7 +61,7 @@ Use jamovi’s **Syntax Mode** to inspect the R call. Record the module version,
 
 ### In jamovi (Recommended)
 
-1. Open **jamovi 28.0.0 or later** for jjstatsplot 1.2.0.
+1. Open **jamovi 28.0.0 or later** for jjstatsplot 1.2.1.
 2. Click **Modules** (top right) → **jamovi library**.
 3. Search for **jjstatsplot**.
 4. Click **Install**.
@@ -139,7 +139,7 @@ If you use jjstatsplot in your research, please cite:
   title   = {jjstatsplot: Statistical Visualizations for jamovi},
   author  = {Serdar Balci},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   url     = {https://www.serdarbalci.com/jjstatsplot/}
 }
 ```

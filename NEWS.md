@@ -1,4 +1,30 @@
-# jjstatsplot 1.2.0
+# jjstatsplot 1.2.1 (2026-12-20)
+
+## Statistical integrity, reload persistence, and theme fixes
+
+- **Dataset weights protection (`weightsSupport: none`):** All 19 analyses now explicitly declare `weightsSupport: none` so jamovi active dataset weights cannot silently duplicate rows, double-weight frequency counts (`jjbarstats`, `jjpiestats`, `jwaffle`, `jjsegmentedtotalbar`), or break repeated-measures/longitudinal uniqueness checks (`jjwithinstats`, `advancedraincloud`, `statsplot2`, `jjarcdiagram`).
+- **Saved-analysis (`.omv`) table footnote persistence:** Added `init = FALSE` to `.run()`-time `Table$setNote()` calls across `jjwithinstats`, `jjdotchart`, `lollipop`, `jjcorrmat`, `hullplot`, `jjridges`, `raincloud`, and `advancedraincloud` so seed, method, heterogeneity, aggregation, and follow-up footnotes survive reopening saved `.omv` workbooks. Replaced `htmlEscape()` inside table notes with plain-text `.safeNoteText()` so neither literal `&lt;` entities nor `[...]` context truncation occur.
+- **jamovi theme & color-scale compatibility:** Added shared `.extractThemeOnly()` and applied it in `jjscatterstats::plot3`, `jjcorrmat`, `jjbarstats`, `jjsegmentedtotalbar`, `linechart`, and `statsplot2` so jamovi's bundled discrete scales no longer crash continuous/multi-level aesthetics or overwrite user-selected palettes. Added `jamovi` theme support in `jjridges` and `raincloud` (from unreleased commits after 1.2.0).
+- **Panel toggle invalidation:** Added missing visibility checkboxes to `clearWith` in `hullplot`, `jjarcdiagram`, `jjcorrmat`, `jjdotchart`, `jjwithinstats`, and `jjhistostats` so toggling tables, notes, or companion plots on/off updates immediately.
+- **Statistical & edge-case repairs:**
+  - `jjbetweenstats`: Bayesian 3+-group copy-ready Methods text now matches the actual `conf.method` (HDI vs ETI); near-cutoff p-values (`0.0499`) preserve extra digits beside significance verdicts; wrapped secondary-axis `bquote()` in `as.expression()`.
+  - `jjwithinstats`: Sanitized paired-change notes, cleared unused notes with `NULL`, and added UI `enable:` guards for `effsizetype`, `bfmessage`, `pairedBootstrap`, `ggpubrPalette`, and `ggpubrShowLines`.
+  - `jjdotplotstats`: Added parametric 3+-group Bayes factor caption fallback on Split-By panels.
+  - `lollipop`: Escaped `<LOD>` labels in `summary`, preserved `haven_labelled` value labels, and applied `colorScheme` to lollipop stems.
+  - `jjscatterstats`: Adaptive GAM spline basis (`k`) with `lm` fallback when `x` has `< 4` unique values; guarded `ggpubrPlot2` when `grvar` duplicates an ordinal-numeric axis; gated `marginalType` in UI.
+  - `jjcorrmat`: Enabled `bayesseed` (renamed "Random seed") for both Bayesian and robust correlations.
+  - `hullplot`: Excluded empty/whitespace group levels before outlier detection; fixed missing space in separation note; gated `point_size` on `(!size_var)`.
+  - `linechart`: Keyed group palettes by factor levels so `smooth = TRUE` with `< 4`-point strata keeps consistent colors and legend order.
+  - `jjarcdiagram`: Enabled `sortDecreasing` under presets that sort by degree.
+  - `jjhistostats`, `jjridges`, `advancedraincloud`: Bounded random seed options to valid 32-bit signed integers (`max: 2147483647`); validated `jjridges` gradient colors with fallback warnings; deduplicated `fill_var == facet_var` stratum labels; fixed `advancedraincloud` `responder_threshold = 0` floating-point tolerance on large baselines, unpaired arm-switching check, and `<LOD>` escaping in `missingDataTable`.
+  - `jwaffle`: Prevented `.plot()` from resetting or re-emitting notices during rendering.
+  - `raincloud` & `advancedraincloud`: Near-cutoff p-value formatting preserves side of `0.05`; gated `raincloud` component sizes on parent checkboxes.
+  - `jjbarstats`, `jjpiestats`, `statsplot2`: Added `.aliasReservedCols()` so user columns named `perc`, `counts`, `.label`, `.p.label`, or `n` do not crash `ggbarstats`/`ggpiestats`; fixed `jjbarstats` subgroup missing-level chi-square check and unused 0-count 3rd category in paired `counts`; rejected `counts == dep/group/grvar` and re-validated NA-collapsed levels in `jjpiestats`; distinguished auto-swapped 2×2 Fisher panels from larger sparse Split-By panels in `jjpiestats` notices; added `statsplot2::.init()` plot sizing and 2-axis alluvial legend/y-axis titles.
+  - `jjsegmentedtotalbar`: Fixed horizontal faceted plots to use `scales = "free_x"` (pre-flip category axis) instead of `"free_y"` (which freed bar lengths); wrapped failed-test message in `.()`.
+- **Shared helpers & references:** Extracted `.noticeText()` and `.renderNativeNotices()` to `R/utils-native-notices.R` with `refs` support, NA filtering, case-insensitive tag stripping, and duplicate-ref merging; guarded `fixRobustPairedAKP()` against degenerate zero-variance repeated-measures data; updated `easyalluvial`, `ggalluvial`, and `ggplot2` bibliographic references.
+- **Packaging & documentation:** Fixed installed-package `R CMD check` error in `test-jjstatsplot-low-C-audit.R`; added `^scripts$` to `.Rbuildignore`; updated `R/jjstatsplot-package.R` and removed duplicate `histopathology` roxygen; restored `date-released` in `CITATION.cff`; fixed vignette frontmatter issues (`36-jwaffle`, `31-jjscatterstats`, `08-advancedraincloud`, `14-r-programming-guide`, `jjhistostats_documentation.md`); added dedicated `.Rmd` vignettes for `hullplot`, `jjdotchart`, `jjsegmentedtotalbar`, `raincloud`, and `statsplot2`; updated overview vignettes (`09-analysis-gallery`, `13-quick-reference`, `14-r-programming-guide`) to cover all 19 analyses.
+
+# jjstatsplot 1.2.0 (2026-12-09)
 
 ## Statistical results and interpretation
 
@@ -23,7 +49,6 @@
 - Bar Charts checks McNemar eligibility within each split panel and uses the observed categories for the subgroup association test. Bar and Pie Charts describe the tests actually reported in their results.
 - Between-Groups Comparison keeps descriptive plots available when a group has zero variance and Welch’s ANOVA is undefined.
 - Advanced Raincloud explains when a clinical cutoff cannot be drawn on the selected log scale. Ridgeline Plot distinguishes unavailable comparisons from completed tests.
-
 - Raincloud Plot uses a factor’s stored numeric values when available.
 - Scatter Plot leaves empty plots and summaries when the selected variables have no complete pairs. Segmented Total Bar warns when stratum odds ratios point in opposite directions, including zero and infinite estimates.
 - Pie Charts, Between-Groups Comparison, Horizontal Box-Violin Comparison, and Within-Subject Comparison explain the statistics actually shown. Horizontal Box-Violin Comparison no longer gives an independence-based risk percentage for overlapping pairwise comparisons.

@@ -2,7 +2,7 @@
 title: "jjscatterstats: Comprehensive Scatter Plot Analysis"
 author: "ClinicoPath"
 date: "`r Sys.Date()`"
-format: html
+output: html_document
 ---
 
 ```{r, include = FALSE}

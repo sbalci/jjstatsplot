@@ -1,0 +1,53 @@
+---
+title: "Raincloud Plots with raincloud"
+author: "Serdar Balci"
+date: "2026-12-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Overview
+
+`raincloud()` combines half-density violins, box plots, and raw observations in a single figure, paired with native tables for descriptive statistics, Shapiro–Wilk normality checks, outlier detection, overall group comparisons, and adjusted pairwise post-hoc tests.
+
+## Example
+
+```{r raincloud-example}
+library(jjstatsplot)
+
+res <- raincloud(
+  data = iris,
+  dep_var = "Sepal.Width",
+  group_var = "Species",
+  plot_theme = "jamovi",
+  show_statistics = TRUE,
+  normality_test = TRUE,
+  comparison_test = TRUE,
+  comparison_method = "auto",
+  adjust_method = "holm"
+)
+
+res$statistics$asDF
+res$comparison$asDF
+```
+
+## Key Features
+
+- Independent toggling of violin, box plot, and dot layers (component size controls enable automatically with their parent layer).
+- Optional log transformation (`log_transform = TRUE`) and effect sizes (`effect_size = TRUE`).
+- Near-cutoff p-values retain extra decimal places so rounding never contradicts significance statements.
+- For repeated-measures/longitudinal raincloud plots with change scores and responder analysis, use `advancedraincloud()`.
+
+## Menu Path in jamovi
+
+**JJStatsPlot → Categorical vs Continuous → Raincloud Plot**

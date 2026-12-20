@@ -146,6 +146,8 @@ README_badges.md
 ^data/.*\.csv$
 ^.*\.tar\.gz$
 ^_build_site\.R$
+^scripts$
+^scripts/
 
 # LLM / agent tooling and developer notes -- never part of the package tarball
 ^\.claude$

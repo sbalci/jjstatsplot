@@ -1,7 +1,7 @@
 ---
 title: "Complete Analysis Gallery - All jjstatsplot Functions"
 author: "ClinicoPath Development Team"
-date: "`r Sys.Date()`"
+date: "2026-12-20"
 output: html_document
 ---
 
@@ -532,6 +532,13 @@ The sample sizes below are practical rules of thumb, not limits enforced by the 
 | Pie Chart | Categorical | Optional categorical | n >= 5 |
 | Within-Subjects | 2–4 × Continuous (wide format) | None | n >= 5 pairs |
 | Waffle Chart | Categorical | Optional categorical | n >= 10 |
+| Advanced Raincloud (`advancedraincloud`) | Continuous | Categorical (optional ID/arm) | n >= 5 per group |
+| Ridgeline Plot (`jjridges`) | Continuous | Categorical | n >= 5 per group |
+| Hull Plot (`hullplot`) | 2 × Continuous | Categorical | n >= 3 per group |
+| Segmented Total Bar (`jjsegmentedtotalbar`) | Categorical + count/value | Categorical | n >= 5 per group |
+| Line Chart (`linechart`) | Continuous | Time/X (+ optional group) | n >= 4 points |
+| Arc Diagram (`jjarcdiagram`) | Source & Target nodes | Optional weight/group | 2+ edges |
+| Automatic Plot Selection (`statsplot2`) | Any combination | Any combination | Design-dependent |
 
 ## Best Practices Summary
 

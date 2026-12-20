@@ -1,0 +1,58 @@
+---
+title: "Automatic Plot Selection with statsplot2"
+author: "Serdar Balci"
+date: "2026-12-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Overview
+
+`statsplot2()` automatically selects an appropriate statistical visualization and test based on the types of `dep`, `group`, optional `grvar`, and `direction` (`"independent"` vs `"repeated"`):
+
+- **Continuous vs continuous**: Scatter plot with correlation statistics (`ggscatterstats`).
+- **Categorical vs continuous**: Between-group or within-group box-violin comparison (`ggbetweenstats` / `ggwithinstats`).
+- **Categorical vs categorical (independent)**: Stacked bar chart with chi-square or automatic Fisher's exact test for sparse 2×2 tables (`ggbarstats`).
+- **Categorical vs categorical (repeated)**: Transition/alluvial diagram (`ggalluvial` / `easyalluvial`).
+
+## Example
+
+```{r statsplot2-example}
+library(jjstatsplot)
+
+res_ind <- statsplot2(
+  data = iris,
+  dep = "Sepal.Length",
+  group = "Species",
+  direction = "independent",
+  distribution = "p",
+  showSummary = TRUE,
+  showExplanations = TRUE
+)
+
+res_cat <- statsplot2(
+  data = transform(mtcars, am = factor(am), vs = factor(vs)),
+  dep = "am",
+  group = "vs",
+  direction = "independent"
+)
+```
+
+## Notes
+
+- Use `subjectID` for repeated-measures checks so duplicate subject–condition rows are caught reliably.
+- `weightsSupport: none` protects repeated-measures uniqueness and summary statistics from jamovi active dataset weights.
+
+## Menu Path in jamovi
+
+**JJStatsPlot → All-In-One → Automatic Plot Selection**

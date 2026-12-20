@@ -1,0 +1,51 @@
+---
+title: "Dot Chart Benchmarking with jjdotchart"
+author: "Serdar Balci"
+date: "2026-12-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Overview
+
+`jjdotchart()` summarizes a continuous outcome across categories as point estimates with horizontal confidence intervals benchmarked against a user-specified reference value (`testvalue`). It supports parametric, nonparametric, robust (trimmed mean), and Bayesian one-sample group summaries, plus a sensitivity table comparing equal-weight (`1/k`), caseload-weighted (`n_g / N`, CR1 sandwich SE), and DerSimonian–Laird random-effects synthesis.
+
+## Example
+
+```{r jjdotchart-example}
+library(jjstatsplot)
+
+d <- transform(mtcars, cyl_f = factor(paste(cyl, "cylinders")))
+res <- jjdotchart(
+  data = d,
+  dep = "mpg",
+  group = "cyl_f",
+  testvalue = 20,
+  typestatistics = "parametric",
+  showSummaryTable = TRUE,
+  showWeightedTable = TRUE
+)
+
+res$summary$asDF
+res$weightsensitivity$asDF
+```
+
+## Key Interpretation Notes
+
+- The unweighted sensitivity row tests the `k` group summaries with a one-sample *t*-test; when a nonparametric, robust, or Bayesian main test is selected, its p-value may differ from the plot subtitle.
+- Groups with `n < 2` or zero within-group dispersion are excluded from inverse-variance random-effects weighting and noted in the table footnote.
+- All footnotes persist across saved `.omv` workbooks.
+
+## Menu Path in jamovi
+
+**JJStatsPlot → Categorical vs Continuous → Dot Chart (Summary vs Reference Value)**

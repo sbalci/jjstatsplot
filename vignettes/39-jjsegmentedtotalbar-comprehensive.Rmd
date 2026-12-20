@@ -1,0 +1,58 @@
+---
+title: "Segmented Total Bar Charts with jjsegmentedtotalbar"
+author: "Serdar Balci"
+date: "2026-12-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Overview
+
+`jjsegmentedtotalbar()` creates 100% stacked composition bar charts (`traditional` and `flerlage` styles) with exact percentage labels, optional counts, faceting, and contingency testing (Pearson chi-square or Fisher's exact test with Cramér's V).
+
+## Example
+
+```{r jjsegmentedtotalbar-example}
+library(jjstatsplot)
+
+d <- data.frame(
+  cohort = factor(rep(c("Cohort A", "Cohort B", "Cohort C"), each = 3)),
+  stage = factor(rep(c("Stage I", "Stage II", "Stage III"), times = 3)),
+  count = c(18, 22, 10, 12, 20, 18, 25, 15, 10)
+)
+
+res <- jjsegmentedtotalbar(
+  data = d,
+  x_var = "cohort",
+  y_var = "count",
+  fill_var = "stage",
+  y_is_count = TRUE,
+  chart_style = "jamovi",
+  color_palette = "clinical",
+  show_percentages = TRUE,
+  show_statistical_tests = TRUE
+)
+
+res$summary$asDF
+res$statistical_tests$asDF
+```
+
+## Notes
+
+- Set `y_is_count = TRUE` when `y_var` contains frequency counts rather than continuous measurements.
+- `chart_style = "jamovi"` applies jamovi's theme while preserving your selected `color_palette`.
+- Horizontal faceted plots keep the 0–100% value axis fixed across panels.
+
+## Menu Path in jamovi
+
+**JJStatsPlot → Categorical vs Categorical → Segmented Total Bar Charts**

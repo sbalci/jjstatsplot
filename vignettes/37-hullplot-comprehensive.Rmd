@@ -1,0 +1,51 @@
+---
+title: "Hull Plots with hullplot"
+author: "Serdar Balci"
+date: "2026-12-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Overview
+
+`hullplot()` visualizes group separation across two continuous variables using concave or convex boundary hulls (`ggforce::geom_mark_hull`). It is well suited for exploratory clustering, biomarker plane inspection, and quality-control separation checks.
+
+## Key Features
+
+- **Adjustable concavity (`hull_concavity`, 1–20)**: Switch between tight concave boundaries and broader convex-like enclosures.
+- **Descriptive group statistics (`show_statistics`)**: Reports per-group sample sizes, means, and SDs (blank when n = 1).
+- **Optional diagnostics**: IQR outlier flagging (`outlier_detection`), confidence ellipses (`confidence_ellipses`), natural-language summary (`show_summary`), and assumptions guide (`show_assumptions`).
+- **jamovi safety**: Excludes empty/whitespace group labels and non-finite coordinates before hull computation and warns when separation heuristics are descriptive rather than inferential.
+
+## Example
+
+```{r hullplot-example}
+library(jjstatsplot)
+data(hullplot_clinical_data, package = "jjstatsplot")
+
+res <- hullplot(
+  data = hullplot_clinical_data,
+  x_var = "biomarker_x",
+  y_var = "biomarker_y",
+  group_var = "disease_subtype",
+  hull_concavity = 5,
+  show_statistics = TRUE,
+  show_summary = TRUE
+)
+
+res$statistics$asDF
+```
+
+## Menu Path in jamovi
+
+**JJStatsPlot → Continuous vs Continuous → Hull Plot**
