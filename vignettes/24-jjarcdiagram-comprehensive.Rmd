@@ -26,7 +26,7 @@ The `jjarcdiagram()` function in jjstatsplot provides elegant network visualizat
 
 - **Multiple Network Types**: Social networks, organizational hierarchies, gene regulation, supply chains
 - **Flexible Layouts**: Horizontal and vertical arrangements
-- **Dynamic Sizing**: Nodes sized by degree centrality or fixed values
+- **Dynamic Sizing**: Nodes sized on a log scale by weighted strength (Strength mode with a weight variable) or by unweighted connection count (no weights, or Distance mode), or at a fixed size
 - **Group Coloring**: Automatic color assignment based on categorical variables
 - **Weight Visualization**: With `arcWidth = "weight"`, arc widths are linearly rescaled from the edge weights into a fixed width range (not strictly proportional); in distance mode the rescaling uses 1/weight, so shorter distances draw thicker arcs
 - **Network Analytics**: Optional network statistics (density, connectivity, degree/strength and betweenness centrality)

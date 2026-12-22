@@ -12,7 +12,7 @@ knitr::opts_chunk$set(comment = "#>", collapse = TRUE, eval = FALSE,
 
 # Complete jjstatsplot Analysis Gallery
 
-This guide demonstrates nine of the core ggstatsplot-style analyses in jjstatsplot with practical examples, use cases, and statistical interpretations. The other analyses of the 19 (raincloud, advanced raincloud, ridge, hull, arc diagram, line chart, lollipop, dot chart, segmented total bar, automatic plot selection) have their own vignettes. Most analyses show the statistical test in the plot subtitle only when `resultssubtitle = TRUE` (off by default).
+This guide demonstrates nine of the core ggstatsplot-style analyses in jjstatsplot with practical examples, use cases, and statistical interpretations. The other analyses of the 19 (raincloud, advanced raincloud, ridge, hull, arc diagram, line chart, lollipop, dot chart, segmented total bar, automatic plot selection) have their own vignettes. Most analyses show the statistical test in the plot subtitle only when `resultssubtitle = TRUE` (off by default; Scatter Plot shows it by default).
 
 ```{r libraries}
 library(jjstatsplot)
@@ -391,7 +391,7 @@ pie_grouped <- jjpiestats(
   grvar = "am"
 )
 
-pie_grouped$plot2
+pie_grouped$plot4
 ```
 
 ### Statistical Output
@@ -473,7 +473,6 @@ Display proportional data using a grid of squares for intuitive visualization.
 # Waffle chart
 waffle_basic <- jwaffle(
   data = mtcars_clean,
-  counts = "hp",
   groups = "cyl",
   facet = "am"
 )
@@ -482,7 +481,7 @@ waffle_basic$plot
 ```
 
 ### Interpretation Tips
-- **Visual proportion**: Each square represents equal units
+- **Visual proportion**: Each square is 1% of its panel's total (100 squares per panel)
 - **Easy comparison**: Squares easier to compare than pie slices
 - **Pattern recognition**: Spatial arrangement shows patterns
 

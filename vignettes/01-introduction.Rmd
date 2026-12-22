@@ -35,14 +35,14 @@ All 19 analyses appear under the **JJStatsPlot** ribbon in jamovi, organized int
 - **Box-Violin Plots to Compare Within Groups** (`jjwithinstats`): Repeated-measures comparisons (wide format: 2–4 measurement columns) with paired trajectories and parametric, nonparametric, robust, or Bayesian tests.
 - **Horizontal Box-Violin Comparison** (`jjdotplotstats`): Horizontal group comparisons with one-way statistical annotations and effect sizes.
 - **Dot Chart (Summary vs Reference Value)** (`jjdotchart`): Cleveland dot charts with within-group intervals. The benchmark test uses one summary per group and gives each group equal weight.
-- **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and jittered raw observations with normality, Brown-Forsythe variance homogeneity, and outlier diagnostics.
+- **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and dot stacks of the raw observations, with Shapiro-Wilk normality tests, outlier diagnostics, and a group comparison (Brown-Forsythe variance checks inform the notes and the Automatic test choice).
 - **Advanced Raincloud Plot** (`advancedraincloud`): Longitudinal and clinical raincloud plots with baseline/follow-up change scores, MCID bands, and native summary tables.
 - **Lollipop Chart** (`lollipop`): Clean ranked category comparisons with aggregation, sorting, highlighting, and clinical threshold coloring.
 
 ### 3. Continuous vs Continuous
 - **Scatter Plot** (`jjscatterstats`): Bivariate scatter plots with Pearson, Spearman, robust (20% Winsorized), or Bayesian correlation and optional marginal histograms.
 - **Correlation Matrix** (`jjcorrmat`): Zero-order or partial correlation matrices with significance cross-outs and confidence intervals.
-- **Hull Plot** (`hullplot`): Bivariate scatter plots with concave or convex polygonal hulls (`ggforce::geom_mark_hull`) and cluster diagnostics.
+- **Hull Plot** (`hullplot`): Bivariate scatter plots with concave or convex polygonal hulls (`ggforce::geom_mark_hull`) around analyst-supplied groups, plus descriptive group summaries (centroid separation index, IQR outliers, optional 95% data ellipses); it does not perform clustering.
 
 ### 4. Categorical vs Categorical
 - **Bar Charts** (`jjbarstats`): Stacked/grouped bar charts with Pearson chi-squared, Fisher's exact (sparse 2x2), McNemar's paired test, or Bayesian contingency tests.

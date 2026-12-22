@@ -40,7 +40,7 @@ All analyses are in the **JJStatsPlot** menu of jamovi, under the submenu shown 
 | **Categorical vs Categorical** | **Segmented Total Bar Charts** | `jjsegmentedtotalbar` | 100% stacked bars of segment composition within each category, with optional chi-squared/Fisher's exact tests and standardized residuals. |
 | **Network** | **Arc Diagram** | `jjarcdiagram` | Network arc diagrams displaying connections and their strength between discrete entities (genes, patients, comorbidities), with network statistics. |
 | **Lines** | **Line Chart** | `linechart` | Trends over numeric, categorical or R `Date`/`POSIXct` x-values, with optional confidence bands and trend summaries. Trend inference assumes independent rows. |
-| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Routes by variable types and the user-selected design. Check that the resulting method answers your research question. |
+| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Routes by the measure type (Continuous variables are analysed as continuous; Nominal and Ordinal variables as categories) and the user-selected design. Set the measure type of coded categories before running it, and check that the resulting method answers your research question. |
 
 ## Practice with the jamovi workbooks
 

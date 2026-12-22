@@ -36,7 +36,7 @@
 | `conflevel` | `Number` | `0.95` | Confidence Level |
 | `proportiontest` | `Bool` | `FALSE` | Proportion test |
 | `bfmessage` | `Bool` | `FALSE` | Bayes factor message |
-| `messages` | `Bool` | `FALSE` | Console messages |
+| `messages` | `Bool` | `FALSE` | Analysis settings notice |
 | `clinicalpreset` | `List` | `custom` | Clinical Analysis Preset |
 | `showexplanations` | `Bool` | `FALSE` | Clinical explanations |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results |
@@ -45,14 +45,13 @@
 | `showSummary` | `Bool` | `FALSE` | Analysis summary |
 | `showAssumptions` | `Bool` | `FALSE` | Assumptions & warnings |
 | `showInterpretation` | `Bool` | `FALSE` | Interpretation guide |
-| `addGGPubrDonut` | `Bool` | `FALSE` | Add donut chart (ggpubr) |
+| `addGGPubrDonut` | `Bool` | `FALSE` | Donut chart |
 | `ggpubrDonutPalette` | `List` | `jco` | Donut Chart Palette |
 
 ## 3. Results Definition (`.r.yaml`)
 
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
-| `notices` | `Preformatted` | `Important Information` |  |
 | `about` | `Html` | `About This Analysis` |  |
 | `summary` | `Html` | `Analysis Summary` |  |
 | `assumptions` | `Html` | `Statistical Assumptions & Warnings` |  |

@@ -10,7 +10,7 @@
   - `jamovi/jjbarstats.a.yaml` - Options & Schema Definition
   - `jamovi/jjbarstats.r.yaml` - Results Layout & Tables
   - `R/jjbarstats.b.R` - Backend Implementation
-- **Summary**: 'Wrapper Function for ggstatsplot::ggbarstats and ggstatsplot::grouped_ggbarstats to generate Bar Charts.'
+- **Summary**: 'Bar charts of one or more categorical outcomes by a grouping variable, with the test in the subtitle (Pearson, Fisher on a sparse 2x2, McNemar or Bayesian). Wraps ggstatsplot::ggbarstats; Split By panels are combined.'
 
 ## 1a. Changelog
 
@@ -51,7 +51,6 @@
 
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
-| `notices` | `Preformatted` | `Important Information` |  |
 | `about` | `Html` | `About This Analysis` |  |
 | `summary` | `Html` | `Analysis Summary` |  |
 | `assumptions` | `Html` | `Statistical Assumptions & Warnings` |  |
@@ -60,7 +59,7 @@
 | `todo` | `Html` | `Analysis Setup` |  |
 | `plot2` | `Image` | ``Bar Chart Grouped by {grvar}`` |  |
 | `plot` | `Image` | `Bar Chart` |  |
-| `balloonPlot` | `Image` | `Balloon Plot (ggpubr)` |  |
+| `balloonPlot` | `Image` | `Balloon Plot` |  |
 
 ## 4. Architecture & Data Flow Diagram
 
@@ -83,7 +82,7 @@ flowchart TD
   end
 
   subgraph Res[Results Schema / .r.yaml]
-    R1[Summary & Statistics Tables]
+    R1[Summary & Interpretation Panels]
     R2[Visual Plots & Graphics]
     R3[Clinical Interpretation & Notices]
   end
@@ -115,8 +114,8 @@ sequenceDiagram
   Backend->>Backend: Validates observations & factor levels
   Backend->>Engine: Computes statistical models / visual layers
   Engine-->>Backend: Returns model estimates & graphics
-  Backend->>Results: Populates tables, charts, and notices
-  Results-->>User: Displays formatted tables & interactive plots
+  Backend->>Results: Populates panels, charts, and notices
+  Results-->>User: Displays formatted panels & plots
 ```
 
 ## 6. Change Impact & Safety Guidelines

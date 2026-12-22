@@ -38,11 +38,11 @@
 | `ytitle` | `String` | `""` | Y-axis title |
 | `originaltheme` | `Bool` | `FALSE` | `ggstatsplot` default theme |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results subtitle and auto-filled report numbers |
-| `bfmessage` | `Bool` | `FALSE` | Bayes factor caption ($\log_e(\text{BF}_{01})$ on 2-group parametric plot) |
+| `bfmessage` | `Bool` | `FALSE` | Bayes factor caption ($\log_e(\text{BF}_{01})$ on parametric plots: Bayesian t-test for 2 groups, JZS Bayesian ANOVA for 3+; also on every Split-By panel) |
 | `k` | `Integer` | `2` | Decimal places (`0`–`5`) |
 | `conflevel` | `Number` | `0.95` | Confidence or credible level (`0.5`–`0.999`) |
 | `varequal` | `Bool` | `FALSE` | Equal variances |
-| `multiEndpointCorrection` | `List` | `none` | Multiple endpoint guidance (`none`, `bonferroni`, `holm`, `fdr`) |
+| `multiEndpointCorrection` | `List` | `none` | Multiple endpoint correction (`none`, `bonferroni`, `holm`, `fdr`): adjusts the copy-ready report p-values and significance statements; plot subtitles keep per-endpoint p-values |
 | `plotwidth` | `Integer` | `650` | Plot width (`300`–`1200` px) |
 | `plotheight` | `Integer` | `450` | Plot height (`300`–`800` px) |
 | `colorblindSafe` | `Bool` | `FALSE` | Colorblind-safe palette (Viridis) |
@@ -68,8 +68,8 @@
 | `report` | `Html` | `Copy-Ready Report Template` | `(showexplanations)` |
 | `plot2` | `Image` | ``Violin Plot by ${grvar}`` | `(grvar)` |
 | `plot` | `Image` | `Violin Plot` | Always visible (renders when `dep` and `group` selected) |
-| `ggpubrPlot` | `Image` | `Publication-Ready Plot (ggpubr)` | `(addGGPubrPlot)` |
-| `ggpubrPlot2` | `Image` | ``Publication-Ready Plot by ${grvar} (ggpubr)`` | `(length(grvar) > 0 && addGGPubrPlot)` |
+| `ggpubrPlot` | `Image` | `Publication-Ready Plot` | `(addGGPubrPlot)` |
+| `ggpubrPlot2` | `Image` | ``Publication-Ready Plot by ${grvar}`` | `(length(grvar) > 0 && addGGPubrPlot)` |
 
 **Declared References (`refs`):** `ClinicoPathJamoviModule`, `ggstatsplot`, `statsExpressions`, `ggpubr`, `car`, `WRS2`, `BayesFactor`, `effectsize`, `PMCMRplus`.
 

@@ -107,7 +107,9 @@ The relationship between time and outcome is quantified by:
 
 - with a continuous X and `smooth = FALSE`: the 95% CI of a fitted linear regression
   (`lm`) line;
-- with `smooth = TRUE`: the 95% CI band of the LOESS smoother;
+- with `smooth = TRUE`: the 95% CI band of the LOESS smoother, for series with at least
+  4 distinct X values (an ungrouped series with fewer gets the linear-fit band; in a grouped
+  plot such a series is joined by a plain line without a band - a notice says which);
 - with categorical X, a ribbon for the pointwise 95% *t* confidence intervals of
   the mean where each category has at least two observations within its group.
   A category with one observation leaves a gap in that group's ribbon while
@@ -125,19 +127,20 @@ Report the slope in outcome units per time unit with its uncertainty. A clinical
 
 ```{r correlation-interpretation, echo=FALSE}
 correlation_guide <- data.frame(
-  `Absolute Pearson correlation` = c("< 0.10", "0.10–<0.30", "0.30–<0.50", "0.50–<0.70", "0.70–1.00"),
+  `Absolute Pearson correlation` = c("< 0.30", "0.30–<0.50", "0.50–<0.70", "0.70–<0.90", "0.90–1.00"),
   `Strength` = c("Negligible", "Weak", "Moderate", "Strong", "Very strong"),
   check.names = FALSE
 )
-knitr::kable(correlation_guide, caption = "Conventional (arbitrary) correlation-strength labels used by linechart; these bands are rules of thumb, not thresholds")
+knitr::kable(correlation_guide, caption = "Correlation-strength labels used by linechart (Mukaka, 2012); these bands are descriptive conventions, not clinical thresholds")
 ```
 
-For a simple linear fit with an intercept, $R^2=r^2$. The displayed $R^2$ labels have their own cutoffs. Neither label establishes predictive performance on new data.
+For a simple linear fit with an intercept, $R^2=r^2$, so linechart labels $R^2$ on the
+same bands, applied to $\sqrt{R^2}$. Neither label establishes predictive performance on new data.
 
 ```{r rsquared-interpretation, echo=FALSE}
 rsq_guide <- data.frame(
-  `R² (Variance Explained)` = c("< 10%", "10% - 25%", "25% - 50%", ">= 50%"),
-  `Label shown by linechart` = c("Very small", "Small", "Medium", "Large"),
+  `R² (Variance Explained)` = c("< 0.09", "0.09–<0.25", "0.25–<0.49", "0.49–<0.81", "≥ 0.81"),
+  `Label shown by linechart` = c("Negligible", "Weak", "Moderate", "Strong", "Very strong"),
   check.names = FALSE
 )
 knitr::kable(rsq_guide, caption = "R-squared labels used by linechart (conventions, not clinical thresholds)")
@@ -233,7 +236,10 @@ Common clinical references:
 When `xvar` is a factor (for example ordered clinic visits), `linechart` preserves
 factor ordering (reordering numeric-label factors numerically while keeping `ordered`
 class), connects single-group levels cleanly, and reports a one-way ANOVA *F*-statistic
-with degrees of freedom when `trendline = TRUE`.
+with degrees of freedom when `trendline = TRUE`. A character X from R is put in natural
+order ("Week 2" before "Week 10"). For any categorical X an information notice states the
+order in which the points are joined; if that is not the chronological order, reorder the
+factor levels (in jamovi: the data editor's level list).
 
 ```{r categorical-x}
 set.seed(2026)

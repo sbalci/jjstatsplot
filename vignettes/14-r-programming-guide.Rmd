@@ -222,12 +222,12 @@ The remaining 11 shipped analyses follow the same jamovi R interface (`<fn>(data
 - **All-In-One:** `statsplot2()` (automatic plot selection by variable types and design)
 
 ```{r additional-functions}
-jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", plot_theme = "jamovi")
+jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", theme_style = "jamovi")
 jwaffle(data = transform(mtcars, cyl = factor(cyl)), groups = "cyl")
 raincloud(data = iris, dep_var = "Sepal.Width", group_var = "Species")
 advancedraincloud(data = iris, y_var = "Sepal.Length", x_var = "Species")
 jjdotchart(data = iris, dep = "Sepal.Length", group = "Species", testvalue = 5.8)
-lollipop(data = iris, dep = "Sepal.Length", group = "Species", aggregation = "mean")
+lollipop(data = iris, dep = "Sepal.Length", group = "Species", highlight = NULL, aggregation = "mean")
 hullplot(data = iris, x_var = "Sepal.Length", y_var = "Sepal.Width", group_var = "Species")
 linechart(data = data.frame(t = 1:6, y = c(2, 3, 5, 4, 7, 8)), xvar = "t", yvar = "y")
 jjsegmentedtotalbar(

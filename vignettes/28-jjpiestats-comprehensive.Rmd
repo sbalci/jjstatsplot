@@ -7,7 +7,7 @@ output: html_document
 
 ## Overview
 
-The `jjpiestats` function provides a comprehensive interface for creating pie charts with statistical analysis of categorical data. This function is a wrapper around `ggstatsplot::ggpiestats` and `ggstatsplot::grouped_ggpiestats`, offering single and grouped pie chart visualizations with advanced statistical testing.
+The `jjpiestats` function provides a comprehensive interface for creating pie charts with statistical analysis of categorical data. This function is a wrapper around `ggstatsplot::ggpiestats` (with Split By, one panel per level, combined into one figure), offering single and grouped pie chart visualizations with advanced statistical testing.
 
 **⚠️ Important Note on Pie Chart Usage**: While this function provides pie chart functionality, the visualization community strongly recommends considering alternatives like bar charts for most applications. This vignette explains both the functionality and the limitations of pie charts.
 
@@ -113,7 +113,7 @@ The `typestatistics` parameter accepts four values, but for categorical counts o
    - Chi-squared p-values rely on adequate expected cell counts (conventionally >= 5)
 
 2. **"bayes"**: Bayesian contingency-table / proportion analysis
-   - Reports Bayes factors (BF01 = evidence for independence/equal proportions relative to the alternative; BF10 = 1/BF01)
+   - Reports the Bayes factor on the natural-log scale, log~e~(BF~01~): positive values favour independence (or equal proportions), negative values favour the alternative (BF~10~ = 1/BF~01~)
    - Uses default priors; user-specified priors are not supported
 
 ## Quick Start Examples
@@ -427,7 +427,7 @@ Consider `jjbarstats` instead when:
 The `jjpiestats` function is built on:
 
 - **ggstatsplot::ggpiestats**: For single pie charts with statistical testing (`plot1`, `plot2`)
-- **ggstatsplot::grouped_ggpiestats**: For split analyses (`plot4`, when `grvar` is set)
+- **ggstatsplot::ggpiestats per level + combine_plots**: For split analyses (`plot4`, when `grvar` is set)
 - **jmvcore**: For data handling and option processing
 
 ### Statistical Tests Performed
@@ -565,7 +565,7 @@ Use bar charts when:
 
 ### Final Recommendation
 
-**While the `jjpiestats` function provides feature-rich pie chart functionality, we strongly recommend considering the `jjbarstats` function for most categorical data visualization needs.** For a dep-by-group association the statistical analysis is the same, but bar charts provide superior readability, comparison ability, and accessibility.
+**While the `jjpiestats` function provides feature-rich pie chart functionality, we strongly recommend considering the `jjbarstats` function for most categorical data visualization needs.** For a dep-by-group association the test is the same (`jjbarstats` additionally accepts several outcomes at once and a separate precision for percentage labels; with no grouping variable `jjpiestats` runs a goodness-of-fit test instead), but bar charts provide superior readability, comparison ability, and accessibility.
 
 The `jjpiestats` function is best used when pie charts are specifically required by external stakeholders, while always providing bar chart alternatives when possible.
 

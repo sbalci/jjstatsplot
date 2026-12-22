@@ -88,6 +88,12 @@ when directions differ. Opposing associations can cancel in the common test,
 including when zero cells imply odds ratios of zero and infinity. Current
 data-quality and test notices appear as native jamovi notices.
 
+A `(Missing)` category (shown when `exclude_missing = FALSE`) is never part of a
+test, and the tests use the data's own category order, so `sort_categories`
+cannot change the direction of the Fisher odds ratio. The Detailed Statistics
+table has no "Mean Percentage" row: with every segment present in every bar
+that mean is always 100% divided by the number of segments.
+
 ## 4. Architecture & Data Flow Diagram
 
 ```mermaid

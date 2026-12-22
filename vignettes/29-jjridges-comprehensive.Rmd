@@ -72,7 +72,13 @@ jjridges(
 
 `scale` sets ridge height (and therefore how much neighbouring ridges overlap).
 Density estimation is governed by `bandwidth` with `bandwidth_value` for a manual
-setting; `binwidth` applies when a histogram-style ridge is drawn.
+setting; `binwidth` applies when a histogram-style ridge is drawn. It is in the
+units of `x_var`; the default `0` chooses the width from the data (Freedman-Diaconis
+rule), and a positive value is used as given (more than 500 bins are widened to 500).
+
+Ridge height is a *relative density*: every ridge encloses the same area whatever
+its sample size, so a small, tightly clustered group can look taller than a large
+group. Use `add_sample_size = TRUE` to show each n.
 
 ```{r}
 jjridges(
@@ -114,8 +120,8 @@ Pick the test with `test_type` (`parametric` = Welch t-test, `nonparametric` =
 Wilcoxon rank-sum, `robust` = Yuen trimmed-means test, `bayes` = Bayes factor
 t-test), the multiplicity correction with `p_adjust_method`, and the effect size
 with `effsize_type` (`d`, `g`, `eta`, `omega` for mean-based tests;
-`cliff_delta`, `hodges_lehmann` for the rank-based test). `seed` fixes any
-resampling.
+`cliff_delta`, `hodges_lehmann` for the rank-based test). `seed` fixes the
+Cliff's delta bootstrap confidence interval and the jitter of the data points.
 
 ```{r}
 jjridges(
@@ -129,9 +135,11 @@ jjridges(
 )
 ```
 
-A ridgeline plot compares *distributions*; read the pairwise p-values (adjusted
-for multiplicity when there are three or more groups) together with the effect
-sizes and the plot itself. A non-significant pair is not evidence that the two
+A ridgeline plot compares *distributions*; read the pairwise p-values together
+with the effect sizes and the plot itself. With three or more groups, set
+`p_adjust_method` (default `"none"`; an "Unadjusted p-values" notice appears
+otherwise). For `test_type = "bayes"` the Statistic column holds BF10 and there is
+no p-value. A non-significant pair is not evidence that the two
 distributions are the same. All tests treat the observations as independent. For formal paired inference use `jjwithinstats` with one column per visit or a repeated-measures model. Advanced Raincloud Plot with a longitudinal ID can visualize individual trajectories.
 
 ## Splitting and colouring

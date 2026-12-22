@@ -27,7 +27,7 @@
 | `fill_var` | `Variable` | `NULL` | Fill Variable (Optional) |
 | `id_var` | `Variable` | `NULL` | Longitudinal ID (Optional) |
 | `cov_var` | `Variable` | `NULL` | Point Color Variable (Optional) |
-| `rain_side` | `List` | `l` | Raincloud Position |
+| `rain_side` | `List` | `l` | Raincloud Position (flanking layouts need two X groups, or a 2 x 2 design with Fill; otherwise the left layout is drawn with a note) |
 | `likert_mode` | `Bool` | `FALSE` | Likert scale mode |
 | `show_longitudinal` | `Bool` | `FALSE` | Longitudinal connections |
 | `point_size` | `Number` | `1.5` | Point Size |
@@ -58,14 +58,14 @@
 | `show_missing_info` | `Bool` | `FALSE` | Missing data info |
 | `trial_arms` | `String` | `` | Treatment Arm Labels |
 | `time_labels` | `String` | `` | Time Point Labels |
-| `population_type` | `List` | `itt` | Analysis Population |
-| `log_transform` | `Bool` | `FALSE` | Log transform Y-axis |
+| `population_type` | `List` | `itt` | Analysis Population (label and disclosure note only; no participant is selected or excluded) |
+| `log_transform` | `Bool` | `FALSE` | Natural log, log(y) or log(y + 0.01) with zeros; change scores stay on the original scale |
 | `outlier_method` | `List` | `none` | Outlier Handling |
-| `show_cv_bands` | `Bool` | `FALSE` | CV percent bands |
-| `cv_band_1` | `Number` | `15` | CV Band 1 Percentage |
-| `cv_band_2` | `Number` | `20` | CV Band 2 Percentage |
+| `show_cv_bands` | `Bool` | `FALSE` | Relative tolerance bands (percent of mean) |
+| `cv_band_1` | `Number` | `15` | First band (percent of mean) |
+| `cv_band_2` | `Number` | `20` | Second band (percent of mean) |
 | `p_value_position` | `List` | `above` | P-value Display Position |
-| `journal_style` | `List` | `default` | Journal Style Format |
+| `journal_style` | `List` | `default` | Approximate journal-like theme and font sizes only |
 | `generate_report` | `Bool` | `FALSE` | Clinical report |
 | `include_methods` | `Bool` | `FALSE` | Methods section text |
 
@@ -74,7 +74,6 @@
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `Instructions` |  |
-| `analysisNotes` | `Html` | `Analysis Notes` |  |
 | `plot` | `Image` | `Advanced Raincloud Plot` |  |
 | `summaryTable` | `Table` | `Summary Statistics` |  |
 | `comparisonTable` | `Table` | `Group Comparisons` |  |

@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 
 # Introduction to jjscatterstats
 
-The `jjscatterstats` function is a powerful wrapper around `ggstatsplot::ggscatterstats()` and `ggstatsplot::grouped_ggscatterstats()` that provides comprehensive scatter plot analysis with statistical testing capabilities. This function is particularly useful for exploring relationships between continuous variables in clinical and research settings.
+The `jjscatterstats` function draws scatter plots with `ggstatsplot::ggscatterstats()` and `ggstatsplot::grouped_ggscatterstats()`. The statistics shown on the plot and in the Summary are computed by jjstatsplot itself: Pearson (Fisher-z CI), Spearman (AS 89 p-value, Bonett-Wright CI), 20% Winsorized Pearson (Wilcox degrees of freedom, seeded bootstrap CI) and a Bayesian Pearson correlation (BayesFactor, highest-density interval at the chosen level). For the robust type these are not the percentage-bend statistics that `ggscatterstats()` reports by default. This function is particularly useful for exploring relationships between continuous variables in clinical and research settings.
 
 ## Key Features
 
@@ -390,10 +390,12 @@ This makes it an excellent choice for exploratory data analysis, clinical resear
 
 ## Function Reference
 
-For complete parameter documentation, see:
+For the options of this analysis, see `?jjscatterstats`. The plotting layer comes from:
 
 - [ggstatsplot::ggscatterstats](https://indrajeetpatil.github.io/ggstatsplot/reference/ggscatterstats.html)
 - [ggstatsplot::grouped_ggscatterstats](https://indrajeetpatil.github.io/ggstatsplot/reference/grouped_ggscatterstats.html)
+
+The statistics differ from the defaults of those functions as described in the introduction.
 
 ```{r session-info}
 # Session information

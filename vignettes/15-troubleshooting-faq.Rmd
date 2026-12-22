@@ -42,7 +42,7 @@ In `jjstatsplot 1.1.6`, three dotted `jjhistostats` options were renamed to came
 
 - **`object '...' not found`**: Check `names(your_data)` for exact capitalization and spaces, and pass column names as character strings (e.g., `dep = "Age"`).
 - **Split plots**: Result names vary by analysis. Use the exported call from **Syntax Mode** and inspect the returned object or the R help for the relevant plot name. Compare the displayed sample sizes before interpreting pooled and split results.
-- **Reproducibility of resampled or Bayesian intervals**: Pass an explicit integer `seed` (named `bayesseed` in `jjcorrmat` and `jitter_seed` in `advancedraincloud`) to verify that borderline intervals or Bayes factors are stable across resamples.
+- **Reproducibility of resampled or Bayesian intervals**: Pass an explicit integer `seed` (named `bayesseed` in `jjcorrmat`) to verify that borderline intervals or Bayes factors are stable across resamples.
 - **Required `highlight` argument in `lollipop()`**: Because `highlight` is a jamovi `Level` option, pass `highlight = NULL` when highlighting is disabled in R scripts.
 
 ## Reporting Issues

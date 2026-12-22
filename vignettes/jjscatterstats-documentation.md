@@ -10,7 +10,7 @@
   - `jamovi/jjscatterstats.a.yaml` - Options & Schema Definition
   - `jamovi/jjscatterstats.r.yaml` - Results Layout & Tables
   - `R/jjscatterstats.b.R` - Backend Implementation
-- **Summary**: Wrapper Function for ggstatsplot::ggscatterstats and ggstatsplot::grouped_ggscatterstats to generate scatter plots with correlation analysis and optional marginal distributions.
+- **Summary**: Draws scatter plots with ggstatsplot::ggscatterstats and ggstatsplot::grouped_ggscatterstats (points, smooth line, optional marginals). The statistics in the subtitles and the Summary are computed by jjstatsplot's own engine (`.computeCorrStats()`): Pearson with a Fisher-z CI, Spearman with AS 89 p-values and a Bonett-Wright CI, 20% Winsorized Pearson with Wilcox df and a seeded bootstrap CI, and a BayesFactor JZS correlation with an HDI at the chosen level. Warnings and notes appear as native jamovi notices.
 
 ## 1a. Changelog
 
@@ -69,7 +69,6 @@
 | `presetInfo` | `Html` | `Clinical Preset Info` |  |
 | `summary` | `Html` | `Summary` | Copy-ready natural-language correlation summary (when `showSummary` enabled) |
 | `explanations` | `Html` | `Explanations` |  |
-| `warnings` | `Html` | `Warnings` |  |
 | `plot2` | `Image` | ``${dep} vs {group} by {grvar}`` |  |
 | `plot` | `Image` | ``${dep} vs {group}`` |  |
 | `plot3` | `Image` | ``Plot with Aesthetics - ${dep} vs {group}`` |  |

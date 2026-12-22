@@ -58,8 +58,8 @@ analyses:
       Bar charts of one or more categorical outcomes by a grouping variable,
       with the test in the subtitle: Pearson's chi-squared, Fisher's exact test
       on a sparse 2x2 table, McNemar's test for paired data, or a Bayesian
-      contingency analysis. Wraps ggstatsplot::ggbarstats and
-      ggstatsplot::grouped_ggbarstats.
+      contingency analysis. Wraps ggstatsplot::ggbarstats; with Split By, one
+      ggbarstats panel is drawn per level and the panels are combined.
     ribbon: analyses
     category: analyses
   - title: Arc Diagram
@@ -94,9 +94,10 @@ analyses:
     menuSubtitle: Automatic Plot Selection Based on Variable Types
     description: >-
       Automatically selects and generates the most appropriate statistical
-      visualization based on variable data types. Features enhanced error
-      messages with contextual guidance, robust data validation, and
-      comprehensive fallback options. Supports both independent and repeated
+      visualization based on variable data types (numeric variables are
+      continuous; nominal and ordinal variables are categorical). Features
+      enhanced error messages with contextual guidance, robust data validation,
+      and comprehensive fallback options. Supports both independent and repeated
       measures designs with various plot types including violin plots, scatter
       plots, bar charts, and alluvial diagrams.
   - title: Hull Plot
@@ -109,9 +110,9 @@ analyses:
     description: >
       Creates Hull plots to visualize clusters and groups in scatter plots using
       ggforce. Hull plots draw polygonal boundaries around data points grouped
-      by categorical variables, making it easy to identify customer segments,
-      group membership, and data clusters. Based on the geom_mark_hull()
-      function from ggforce package.
+      by categorical variables, showing where each group (for example, tumour
+      subtype or treatment arm) lies on two measurements. Based on the
+      geom_mark_hull() function from ggforce package.
   - title: Advanced Raincloud Plot
     name: advancedraincloud
     ns: jjstatsplot
@@ -208,9 +209,9 @@ analyses:
     menuSubgroup: Categorical vs Categorical
     menuTitle: Pie Charts
     description: >
-      Wrapper Function for ggstatsplot::ggpiestats and
-      ggstatsplot::grouped_ggpiestats to generate Pie Charts with statistical
-      analysis.
+      Pie charts of a categorical outcome, alone or by a grouping variable, with
+      statistical analysis. Wraps ggstatsplot::ggpiestats; with Split By, one
+      ggpiestats panel is drawn per level and the panels are combined.
   - title: Segmented Total Bar Charts
     name: jjsegmentedtotalbar
     ns: jjstatsplot

@@ -52,7 +52,7 @@
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `To Do` | Welcome guidance when `dep` or `group` is unselected |
-| `notices` | `Html` | `Notices` | Theme-safe `ERROR` / `WARNING` / `INFO` clinical and statistical diagnostics |
+| (native notices) | `jmvcore::Notice` | — | `ERROR` / `WARNING` / `INFO` banners added at run time; there is no `notices` results item |
 | `summary` | `Table` | `Group Summaries (one row per plotted point)` (or unstratified title when `grvar` is set) | Per-group `N obs`, dynamically titled summary (`Mean`, `Median`, `Trimmed mean (20%)`, `MAP estimate`), raw `SD`, `Lower`, `Upper`, and `vs Reference` |
 | `weightsensitivity` | `Table` | `Benchmarking Sensitivity Check (Weighting Comparison)` |  |
 | `plot2` | `Image` | ``${dep} by {group}, split by {grvar}`` | Multi-panel stratified dot chart (`visible: (grvar)`) |
@@ -78,7 +78,7 @@ flowchart TD
   subgraph Res["Results Schema / .r.yaml"]
     R1["summary Table (dynamic column & table titles)"]
     R2["plot & plot2 Images (state-guarded via image$state)"]
-    R3["notices Html (sorted ERROR > WARNING > INFO)"]
+    R3["native jmvcore::Notice banners (ERROR > WARNING > INFO)"]
   end
 
   U1 --> B1

@@ -48,9 +48,9 @@ The raincloud plot has three components:
 
 1.  **The "Cloud" (half-violin)**: The shaded density shows the distribution of the data (by default on the left; see **Raincloud Position**, `rain_side`). Wider regions indicate higher estimated density. Use the individual dots and group counts to assess sample size.
 2.  **The "Rain" (Data Points)**: The individual jittered dots are the actual data points for each patient. This helps you to see the spread of the data and identify any potential outliers.
-3.  **The "Box" (Box Plot)**: The narrow box plot summarizes the data. The line in the middle of the box is the median, the box represents the interquartile range, and the whiskers extend to the most extreme values within 1.5 × IQR of the box (points beyond are potential outliers).
+3.  **The "Box" (Box Plot)**: The narrow box plot summarizes the data. The line in the middle of the box is the median, the box represents the interquartile range, and the whiskers extend to the most extreme values within 1.5 × IQR of the box. The box plot does not draw its own outlier points: every observation appears once as a rain point, and outlier handling is set separately (Outlier handling).
 
-For independent rows, **Group comparisons** (`show_comparisons`) reports a Wilcoxon rank-sum test for two groups or a Kruskal–Wallis omnibus test for three or more. When **Fill Variable** is assigned, the test pools observations by that variable. With repeated subject IDs supplied, the module omits the independent-group test.
+For independent rows, **Group comparisons** (`show_comparisons`) reports a Wilcoxon rank-sum test for two groups or a Kruskal–Wallis omnibus test for three or more. When **Fill Variable** is assigned, the test compares the Fill groups, pooled across X-axis levels; every row is treated as an independent observation, so if the X-axis is a repeated visit of the same patients, supply the Longitudinal ID or analyse one visit at a time. With repeated subject IDs supplied, the module omits the independent-group test.
 
 ## Advanced Feature: Longitudinal Connections
 
@@ -82,7 +82,7 @@ advancedraincloud(
 
 With **Change analysis** enabled, each participant contributes the last available visit after baseline in factor order. In this example, the participant missing Week12 contributes Week4. The table note lists the visits used and their counts. If the intended endpoint is Week12 for everyone, filter to Baseline and Week12 before calculating change.
 
-The response threshold of −15% illustrates a decrease of at least 15% of the baseline magnitude. The analysis calculates signed percentage change as `(follow-up − baseline) / abs(baseline) × 100`. Participants with a zero baseline contribute to absolute change and direction counts, and are excluded from the percentage change and responder denominator. Choose a threshold justified for your outcome and study.
+The response threshold of −15% illustrates a decrease of at least 15% of the baseline magnitude. The analysis calculates signed percentage change as `(follow-up − baseline) / abs(baseline) × 100`. Participants with a zero baseline contribute to absolute change and direction counts, and are excluded from the percentage change and responder denominator. Choose a threshold justified for your outcome and study. Change scores and responder percentages always use the original measured values of every complete case: log transformation and outlier handling (winsorizing, trimming or removal) change the plot and the other tables, not the change analysis.
 
 ## Step 4: Reporting the Results
 

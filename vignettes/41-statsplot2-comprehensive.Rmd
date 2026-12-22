@@ -18,12 +18,16 @@ knitr::opts_chunk$set(
 
 # Overview
 
-`statsplot2()` automatically selects an appropriate statistical visualization and test based on the types of `dep`, `group`, optional `grvar`, and `direction` (`"independent"` vs `"repeated"`):
+`statsplot2()` automatically selects an appropriate statistical visualization and test based on the types of `dep`, `group`, optional `grvar`, and `direction` (`"independent"` vs `"repeated"`). A numeric variable is continuous; a factor (a Nominal or Ordinal variable in jamovi) is categorical. If numbers such as 1/2/3 are category codes, set the variable to Nominal or Ordinal in jamovi, or convert it with `factor()` in R; the analysis only shows a hint for a numeric variable with five or fewer whole-number values.
 
-- **Continuous vs continuous**: Scatter plot with correlation statistics (`ggscatterstats`).
-- **Categorical vs continuous**: Between-group or within-group box-violin comparison (`ggbetweenstats` / `ggwithinstats`).
+- **Continuous vs continuous (independent)**: Scatter plot with correlation statistics (`ggscatterstats`).
+- **Continuous outcome by categorical groups**: Between-group box-violin comparison (`ggbetweenstats`), or within-subject comparison (`ggwithinstats`, paired by `subjectID`) for repeated measures.
+- **Categorical outcome by a continuous variable (independent)**: Horizontal between-group comparison of the continuous variable across the outcome's categories.
 - **Categorical vs categorical (independent)**: Stacked bar chart with chi-square or automatic Fisher's exact test for sparse 2×2 tables (`ggbarstats`).
-- **Categorical vs categorical (repeated)**: Transition/alluvial diagram (`ggalluvial` / `easyalluvial`).
+- **Categorical vs categorical (repeated)**: Transition/alluvial diagram (`ggalluvial` / `easyalluvial`), descriptive only.
+- **Repeated designs with a continuous `group`**: A basic descriptive plot with no test.
+
+For two groups or conditions the result sentence names the contrast of the effect size (first level minus second level).
 
 ## Example
 
@@ -50,7 +54,7 @@ res_cat <- statsplot2(
 
 ## Notes
 
-- Use `subjectID` for repeated-measures checks so duplicate subject–condition rows are caught reliably.
+- `subjectID` is required for long-format repeated continuous outcomes: observations are paired by subject, subjects without a value at every condition are excluded (and counted in the summary), and duplicate subject–condition rows stop the analysis.
 - `weightsSupport: none` protects repeated-measures uniqueness and summary statistics from jamovi active dataset weights.
 
 ## Menu Path in jamovi

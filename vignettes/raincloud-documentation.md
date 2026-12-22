@@ -57,10 +57,12 @@
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `Instructions` |  |
 | `plot` | `Image` | `Raincloud Plot` |  |
-| `statistics` | `Html` | `Summary Statistics` |  |
-| `outliers` | `Html` | `Outlier Analysis` |  |
-| `normality` | `Html` | `Normality Tests` |  |
-| `comparison` | `Html` | `Group Comparisons` |  |
+| `statistics` | `Table` | `Summary Statistics` | Per-group N, mean, median, SD, MAD, IQR, minimum, maximum, skewness, kurtosis |
+| `outliers` | `Html` | `Outlier Analysis` | Outlier counts per group by the selected method |
+| `normality` | `Table` | `Normality Tests (Shapiro-Wilk)` | Per-group W and p |
+| `comparison` | `Table` | `Group Comparison Test` | Welch's t / Wilcoxon / ANOVA / Welch's ANOVA / Kruskal-Wallis, with Cohen's d (two groups, Welch's t only) |
+| `pairwise` | `Table` | `Pairwise Comparisons` | Adjusted pairwise p-values, three or more groups with an adjustment method selected |
+| `comparisonReport` | `Html` | `Copy-Ready Result` | One-sentence result for a manuscript |
 | `interpretation` | `Html` | `Interpretation Guide` |  |
 
 ## 4. Architecture & Data Flow Diagram

@@ -103,7 +103,7 @@ res_multi$plot
 
 Four presets configure statistical defaults for common pathology and laboratory workflows while preserving any explicit non-default option you pass:
 
-- `"lab_values"`: parametric, mean centrality line, Bayes factor caption, clinical interpretation.
+- `"lab_values"`: parametric, mean centrality line, clinical interpretation. (No preset switches on "Statistical results", so no preset adds a Bayes factor caption.)
 - `"biomarkers"`: nonparametric (Wilcoxon), median centrality line, clinical interpretation.
 - `"patient_chars"`: parametric, mean centrality line, interpretation off.
 - `"pathology_scores"`: nonparametric, unit manual bin width (`binwidth = 1.0`), median centrality line, clinical interpretation.
@@ -412,7 +412,7 @@ stratified_analysis <- jjhistostats(
 ```{r edge-cases}
 data("jjhistostats_small", package = "jjstatsplot")
 
-# Small sample (n = 25) and small groups (< 10): surfaces advisory warnings in `todo`
+# Small sample (n = 25) and small groups (< 10): shows advisory notices
 res_small <- jjhistostats(
   data = jjhistostats_small,
   dep = "score",

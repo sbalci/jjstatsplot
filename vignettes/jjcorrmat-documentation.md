@@ -27,7 +27,7 @@
 | `dep` | `Variables` | `NULL` | Dependent Variables |
 | `grvar` | `Variable` | `NULL` | Split By (Optional) |
 | `typestatistics` | `List` | `parametric` | Type of Statistic |
-| `bayesseed` | `Integer` | `20250101` | Bayesian seed |
+| `bayesseed` | `Integer` | `20250101` | Random seed (Bayesian posterior sampling and robust bootstrap CIs) |
 | `matrixtype` | `List` | `upper` | Matrix Type |
 | `matrixmethod` | `List` | `square` | Matrix Method |
 | `siglevel` | `Number` | `0.05` | Significance Level |
@@ -52,7 +52,6 @@
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `Analysis Guide` |  |
-| `warnings` | `Html` | `Warnings and Notices` |  |
 | `interpretation` | `Html` | `Clinical Interpretation` |  |
 | `about` | `Html` | `About` |  |
 | `summary` | `Html` | `Analysis Summary` |  |

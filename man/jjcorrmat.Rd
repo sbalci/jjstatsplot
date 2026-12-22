@@ -126,7 +126,7 @@ correlations, with optional subgroup stratification and multiplicity
 adjustment.
 }
 \examples{
-\dontrun{
+\donttest{
 # Load example data
 data("mtcars")
 

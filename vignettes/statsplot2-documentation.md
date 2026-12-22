@@ -28,7 +28,6 @@
 | `subjectID` | `Variable` | `NULL` | Subject ID (Repeated Measures). If an ID repeats while `direction = "independent"`, the analysis stops and asks you to choose the Repeated design (paired data are never given an independent-groups test) |
 | `direction` | `List` | `independent` | Study Design |
 | `distribution` | `List` | `p` | Statistical Approach |
-| `forceContinuous` | `Bool` | `FALSE` | Treat all numeric variables as continuous |
 | `alluvsty` | `List` | `t1` | Alluvial Plot Style |
 | `showSummary` | `Bool` | `FALSE` | Result sentence |
 | `showExplanations` | `Bool` | `FALSE` | Explanation and interpretation |
@@ -48,11 +47,15 @@ categories. Both alluvial styles show these transitions descriptively.
 
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
-| `notices` | `Preformatted` | `Important Information` |  |
 | `summary` | `Html` | `Result sentence` |  |
 | `todo` | `Html` | `To Do` |  |
 | `ExplanationMessage` | `Html` | `Explanation` |  |
 | `plot` | `Image` | `Automatically Selected Plot` |  |
+
+Errors, warnings and the analysis summary appear as native jamovi notices above
+the results. Numeric variables are analyzed as continuous and factors (Nominal or
+Ordinal in jamovi) as categorical; the former `forceContinuous` option was removed
+in 1.2.1 because the measure type already decides this.
 
 The analysis summary counts complete records within split levels that have at
 least two complete records. For long-format categorical transitions, a complete

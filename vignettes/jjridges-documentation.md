@@ -30,7 +30,7 @@
 | `scale` | `Number` | `1` | Ridge Height Scale |
 | `bandwidth` | `List` | `nrd0` | Bandwidth Method |
 | `bandwidth_value` | `Number` | `1` | Custom Bandwidth |
-| `binwidth` | `Number` | `1` | Histogram Bin Width |
+| `binwidth` | `Number` | `0` (automatic, Freedman-Diaconis) | Histogram Bin Width |
 | `add_boxplot` | `Bool` | `FALSE` | Boxplot inside |
 | `add_points` | `Bool` | `FALSE` | Data points |
 | `point_alpha` | `Number` | `0.3` | Point Transparency |

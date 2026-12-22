@@ -7,7 +7,7 @@ output: html_document
 
 ## Overview
 
-The `jjcorrmat` function provides a comprehensive interface for creating correlation matrices with advanced statistical analysis capabilities. It follows the `ggstatsplot::ggcorrmat()` approach (coefficients from the `correlation` package, matrix drawn with `ggcorrplot`), offering both single and grouped (`grvar`) correlation matrix visualizations.
+The `jjcorrmat` function provides a comprehensive interface for creating correlation matrices with advanced statistical analysis capabilities. It follows the `ggstatsplot::ggcorrmat()` layout (matrix drawn with `ggcorrplot`), but the coefficients, p-values and intervals come from jjstatsplot's own engine, so the table and the plot always show the same numbers, offering both single and grouped (`grvar`) correlation matrix visualizations.
 
 ## Key Features
 
@@ -209,7 +209,7 @@ str(jjcorrmat_test)
 
 ### Common Issues
 
-1. **"Data contains no (complete) rows"**
+1. **"Data contains no complete rows after filtering"**
    - Check for missing values in your variables
    - Ensure at least some complete cases exist
 
@@ -247,7 +247,8 @@ tryCatch({
 The `jjcorrmat` function is built on:
 
 - **ggcorrplot::ggcorrplot**: Draws each correlation matrix (one per `grvar` level in grouped mode)
-- **correlation** (easystats): For the correlation coefficients, p-values and CIs
+- **jjstatsplot's correlation engine**: coefficients, p-values and CIs (Pearson as `stats::cor.test()`, Spearman with AS 89 p-values, 20% Winsorized Pearson as `WRS2::wincor()` with a seeded bootstrap CI, exact partial-correlation degrees of freedom)
+- **BayesFactor** and **parameters**: Bayes factors, posterior medians and HDI credible intervals for the Bayesian method
 - **jmvcore**: For data handling
 
 ## Conclusion

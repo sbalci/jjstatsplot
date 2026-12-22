@@ -112,7 +112,7 @@ The `typestatistics` parameter supports four different approaches:
 
 3. **"robust"**: Yuen's trimmed-means test (2 groups) or heteroscedastic one-way ANOVA on 20% trimmed means (3+ groups)
    - Less influenced by outliers and heavy tails
-   - Effect size: explanatory measure of effect size (xi)
+   - Effect size: explanatory measure of effect size (xi) with 3+ groups; with 2 groups, the Algina-Keselman-Penfield robust d (AKP) standardized by the pooled winsorized SD (20% trimming), signed first group minus second like the Yuen t, with a 2000-draw percentile bootstrap interval at the chosen confidence level (not derived from the Yuen test); Split By panels use the same estimator
 
 4. **"bayes"**: Bayesian t-test / ANOVA
    - Reports Bayes factors (BF01 = evidence for the null relative to the alternative; BF10 = 1/BF01)
@@ -127,7 +127,7 @@ The `effsizetype` parameter controls effect size calculations:
 - **"eta"**: Eta-squared with 3+ groups (Cohen's d with 2 groups)
 - **"omega"**: Omega-squared with 3+ groups (Hedges' g with 2 groups)
 
-These apply to the parametric test only.
+These apply to the parametric test only, in the single figure and in every Split By panel. With 2 groups, Cohen's d and Hedges' g are standardized by the square root of the average of the two group variances (not the pooled SD), consistent with Welch's test, and are signed as the first group minus the second; the interpretation panel names the order.
 
 ### Centrality Measures
 
@@ -264,7 +264,7 @@ str(jjdotplotstats_test_data)
 # - esr_level: Erythrocyte sedimentation rate (mm/hr)  
 # - platelet_count: Platelet count (×10³/μL)
 # - hemoglobin_level: Hemoglobin levels (g/dL)
-# - disease_severity: Ordered factor (Healthy, Mild, Moderate, Severe)
+# - disease_severity: Factor (levels Healthy, Mild, Moderate, Severe; stored unordered)
 # - treatment_center: Factor (Center A, B, C, D)
 # - gender: Factor (Male, Female)
 ```

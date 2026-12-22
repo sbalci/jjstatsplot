@@ -17,10 +17,10 @@
 | xvar | VariablesListBox | X-axis Variable (Time/Sequence) | xvar | maxItemCount: 1, suggested: [continuous, ordinal], permitted: [numeric, factor] (R `Date`/`POSIXct` values supported in the backend when called from R; jamovi text date columns arrive as categories, are spaced equally and get a one-way ANOVA instead of a trend; the slope for a `Date` X is per day, per second for `POSIXct`) | Always visible |
 | yvar | VariablesListBox | Y-axis Variable (Outcome) | yvar | maxItemCount: 1, suggested: [continuous] | Always visible |
 | groupby | VariablesListBox | Group By (Optional) | groupby | maxItemCount: 1, suggested: [nominal, ordinal] | Always visible |
-| points | CheckBox | Show Individual Data Points | points | default: true | Always visible |
-| smooth | CheckBox | Smooth Trend Lines | smooth | default: false | Always visible |
-| confidence | CheckBox | Show Confidence Intervals | confidence | default: false | Always visible |
-| trendline | CheckBox | Add Linear Trend Analysis | trendline | default: false | Always visible |
+| points | CheckBox | Individual data points | points | default: true | Always visible |
+| smooth | CheckBox | Smooth trend lines | smooth | default: false | Always visible |
+| confidence | CheckBox | Confidence intervals | confidence | default: false | Always visible |
+| trendline | CheckBox | Linear trend analysis | trendline | default: false | Always visible |
 | showRefline | CheckBox | Reference line | showRefline | default: false | Always visible |
 | refline | TextBox | Reference value | refline | format: number, default: 0, min: -999999, max: 999999 | enable: (showRefline) |
 | reflineLabel | TextBox | Reference label | reflineLabel | format: string, default: "Reference" | enable: (showRefline) |
@@ -75,7 +75,7 @@
 
 **self$options$confidence**
 - **Code Locations**: `.addGroupingAndLines()`, `.plot()`
-- **Logic Summary**: Numeric/date X: 95% CI band of the LOESS (`smooth`) or linear fit via `geom_smooth(se = TRUE)`. Categorical X with repeated observations (and `smooth = FALSE`): pointwise mean ± 95% t-CI ribbon. Otherwise no band is drawn and an INFO notice explains why
+- **Logic Summary**: Numeric/date X: 95% CI band of the LOESS (`smooth`, series with ≥ 4 distinct X values) or linear fit via `geom_smooth(se = TRUE)`. Categorical X with repeated observations (and `smooth = FALSE`): pointwise mean ± 95% t-CI ribbon. Otherwise no band is drawn and an INFO notice explains why
 - **Result Population**: Visual effect on plot only
 
 **self$options$refline & self$options$reflineLabel**
@@ -129,7 +129,7 @@ flowchart TD
     A4[trendline: Bool=false]
     A5[confidence: Bool=false]
     A6[refline: Number/NULL]
-    A7[theme: List=default]
+    A7[theme: List=jamovi]
   end
 
   subgraph B[R/linechart.b.R]
@@ -226,7 +226,7 @@ flowchart TD
 
 | Option | Impact When Changed | Common Pitfalls | Recommended Defaults |
 |--------|-------------------|-----------------|---------------------|
-| **xvar** | Recalculates all statistics, redraws plot | Non-ordered factors may produce unexpected sequences | Use time/sequence variables |
+| **xvar** | Recalculates all statistics, redraws plot | Points are joined in factor-level order (natural order for R character X); an INFO notice states the order | Use time/sequence variables |
 | **yvar** | Recalculates all statistics, redraws plot | Must be numeric; factors will cause errors | Use continuous outcomes |
 | **groupby** | Creates multiple lines, affects color palette | Too many groups (>8) creates cluttered plot | Limit to 2-4 groups |
 | **trendline** | Triggers correlation analysis, adds computational overhead | Correlation/slope need a numeric or date X; a categorical X gets a one-way ANOVA instead | Enable for dose-response or time trends |

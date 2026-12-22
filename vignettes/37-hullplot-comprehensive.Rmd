@@ -24,7 +24,7 @@ knitr::opts_chunk$set(
 
 - **Adjustable concavity (`hull_concavity`, 1–20)**: Switch between tight concave boundaries and broader convex-like enclosures.
 - **Descriptive group statistics (`show_statistics`)**: Reports per-group sample sizes, means, and SDs (blank when n = 1).
-- **Optional diagnostics**: IQR outlier flagging (`outlier_detection`), confidence ellipses (`confidence_ellipses`), natural-language summary (`show_summary`), and assumptions guide (`show_assumptions`).
+- **Optional diagnostics**: IQR outlier flagging (`outlier_detection`), 95% data ellipses (`confidence_ellipses`; multivariate-t data ellipses that describe where about 95% of a group's observations fall, not confidence regions for the group mean), natural-language summary (`show_summary`), and assumptions guide (`show_assumptions`).
 - **jamovi safety**: Excludes empty/whitespace group labels and non-finite coordinates before hull computation and warns when separation heuristics are descriptive rather than inferential.
 
 ## Example

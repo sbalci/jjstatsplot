@@ -213,7 +213,7 @@ jjarcdiagram(
 ## Distribution & Composition Plots (`jjridges`, `jwaffle`, `jjsegmentedtotalbar`)
 
 ```{r dist-comp-quick}
-jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", plot_theme = "jamovi")
+jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", theme_style = "jamovi")
 jwaffle(data = transform(mtcars, cyl = factor(cyl)), groups = "cyl")
 jjsegmentedtotalbar(
   data = data.frame(

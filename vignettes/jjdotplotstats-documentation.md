@@ -42,7 +42,7 @@
 | `colorpalette` | `List` | `jamovi` | Color Palette (`jamovi`, `okabeito`, `viridis`, `dark2`) |
 | `resultssubtitle` | `Bool` | `FALSE` | Statistical results in plot |
 | `testvalue` | `Number` | `0` | Reference Line Value |
-| `bfmessage` | `Bool` | `FALSE` | Bayes factor caption (2-group parametric only) |
+| `bfmessage` | `Bool` | `FALSE` | Bayes factor caption (parametric test, any number of groups; JZS t-test for 2 groups, JZS ANOVA for 3+) |
 | `conflevel` | `Number` | `0.95` | Confidence Level (`0.5` to `0.999`) |
 | `k` | `Integer` | `2` | Statistical Precision (Decimal Places, `0` to `5`) |
 | `testvalueline` | `Bool` | `FALSE` | Reference value line |
@@ -58,7 +58,6 @@
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `To Do` | Data processing log, group/row exclusions, within-group outlier screen, and sample summary |
-| `notices` | `Html` | `Notices` | Severity-ranked (`ERROR`, `STRONG_WARNING`, `WARNING`, `INFO`) dark-theme-safe notices |
 | `explanation` | `Html` | `Assumptions and Interpretation` | Test assumptions, visual reading guide, and copy-ready methods sentence (`visible: (showexplanation)`) |
 | `plot2` | `Image` | ``${dep} - ${group} by ${grvar}`` | Stratified horizontal box-violin comparison (`visible: (grvar)`) |
 | `plot` | `Image` | ``${dep} - ${group}`` | Main horizontal box-violin comparison |

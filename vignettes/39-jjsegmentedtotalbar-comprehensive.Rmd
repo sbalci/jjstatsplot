@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 
 # Overview
 
-`jjsegmentedtotalbar()` creates 100% stacked composition bar charts (`traditional` and `flerlage` styles) with exact percentage labels, optional counts, faceting, and contingency testing (Pearson chi-square or Fisher's exact test with Cramér's V).
+`jjsegmentedtotalbar()` creates 100% stacked composition bar charts (`plot_type = "stacked"`) and Flerlage segmented total bars (`plot_type = "flerlage"`) with exact percentage labels, optional counts and panels. When the Value Variable counts cases (`y_is_count = TRUE`), it tests whether the composition differs between categories: Pearson chi-square with Cramér's V, an optional Fisher's exact test (with the conditional odds ratio and its CI for 2 × 2 tables, naming the odds it compares), and, with a Panel Variable, a Cochran–Mantel–Haenszel test plus one chi-square test per panel with Holm-adjusted p-values in a footnote.
 
 ## Example
 
@@ -39,6 +39,7 @@ res <- jjsegmentedtotalbar(
   y_is_count = TRUE,
   chart_style = "jamovi",
   color_palette = "clinical",
+  show_plot = TRUE,
   show_percentages = TRUE,
   show_statistical_tests = TRUE
 )
@@ -52,6 +53,9 @@ res$statistical_tests$asDF
 - Set `y_is_count = TRUE` when `y_var` contains frequency counts rather than continuous measurements.
 - `chart_style = "jamovi"` applies jamovi's theme while preserving your selected `color_palette`.
 - Horizontal faceted plots keep the 0–100% value axis fixed across panels.
+- With `exclude_missing = FALSE`, rows with a missing category, segment or panel are drawn as a `(Missing)` category, but they never enter a statistical test; a table footnote gives how many cases were left out.
+- The tests use the categories in their data order, so `sort_categories` changes only the display.
+- The Clinical Summary describes the largest difference in segment share in percentage points and quotes the test result when tests were run; it does not call a difference real without a test.
 
 ## Menu Path in jamovi
 

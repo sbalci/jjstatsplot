@@ -12,7 +12,7 @@ This document maps every feature and option of `jjhistostats` (`version: 1.2.1`,
 2. **One-Sample Location Inference**: Parametric Student *t* (exact Hedges' *g* + noncentral-*t* CI), nonparametric Wilcoxon signed-rank (rank-biserial *r*), robust bootstrap-*t* on trimmed means (two-sided via `WRS2`, one-sided Phipson–Smyth via `.buildOneSidedRobustExpr`), and Bayesian one-sample *t*-test (overflow-safe log-scale BF and unconstrained posterior via `.buildDirectionalBayesExpr`), with deterministic `seed` control.
 3. **Histogram & Centrality Customization**: Manual/automatic bin widths (guarded at `max_bins = 5000`), bar fill/border/alpha aesthetics, vertical centrality line measure and styling, custom labels, dynamic sizing, and jamovi vs original `ggstatsplot` theming.
 4. **Publication-Ready Plots & Diagnostics**: Optional density-aligned histograms (overall and grouped) plus density, Q-Q, and ECDF distribution diagnostic plots.
-5. **Clinical Warnings & Interpretation**: Severity-ranked advisories in `todo` (zero-null testing, Shapiro–Wilk non-normality, Wilcoxon normal approximation/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, missing data, small samples/groups, outliers, suppressed labels, pooled diagnostics) and an opt-in `interpretation` panel.
+5. **Clinical Warnings & Interpretation**: Severity-ranked advisories in native notices (zero-null testing, Shapiro–Wilk non-normality, Wilcoxon normal approximation/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, missing data, small samples/groups, outliers, suppressed labels, pooled diagnostics) and an opt-in `interpretation` panel.
 
 ## Feature Details
 
@@ -21,21 +21,21 @@ This document maps every feature and option of `jjhistostats` (`version: 1.2.1`,
 | **Input Variables** | | | | |
 | Dataset | `data` | — | All outputs | `.prepareData`, `.validateInputs` |
 | Continuous variables | `dep` | Variables | All 9 outputs | `.init`, `.validateInputs`, `.prepareData`, `.run`, all `.plot*` |
-| Grouping factor | `grvar` | Split by (optional) | `plot2`, `ggpubrPlot2`, `todo` | `.init`, `.validateInputs`, `.generateClinicalWarnings`, `.plot2`, `.plotGGPubr2` |
+| Grouping factor | `grvar` | Split by (optional) | `plot2`, `ggpubrPlot2`, native notices | `.init`, `.validateInputs`, `.generateClinicalWarnings`, `.plot2`, `.plotGGPubr2` |
 | **Clinical Presets** | | | | |
-| Preset selector | `clinicalPreset` | Clinical preset | `plot`, `plot2`, `todo`, `interpretation` | `.applyClinicalPreset`, `.option` (JS: `onChange_clinicalPreset`) |
+| Preset selector | `clinicalPreset` | Clinical preset | `plot`, `plot2`, native notices, `interpretation` | `.applyClinicalPreset`, `.option` (JS: `onChange_clinicalPreset`) |
 | **Statistical Analysis** | | | | |
-| Location test family | `typestatistics` | Type of statistic | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Location test family | `typestatistics` | Type of statistic | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Reproducibility seed | `seed` | Random seed | `plot`, `plot2` (caption) | `.plot`, `.plot2`, `.buildOneSidedRobustExpr`, `.buildDirectionalBayesExpr` |
-| Statistical subtitle toggle | `resultssubtitle` | Statistical results | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
-| Custom null switch | `enableOneSampleTest` | Custom null value | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateClinicalWarnings` |
-| Null comparison value | `testValue` | Test value | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
-| Test direction | `alternative` | Test direction | `plot`, `plot2`, `todo` | `.prepareOptions`, `.buildOneSidedRobustExpr`, `.buildDirectionalBayesExpr` |
+| Statistical subtitle toggle | `resultssubtitle` | Statistical results | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Custom null switch | `enableOneSampleTest` | Custom null value | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateClinicalWarnings` |
+| Null comparison value | `testValue` | Test value | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Test direction | `alternative` | Test direction | `plot`, `plot2`, native notices | `.prepareOptions`, `.buildOneSidedRobustExpr`, `.buildDirectionalBayesExpr` |
 | Confidence / credible level | `confLevel` | Confidence level | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.formatConfPct` |
-| Parametric Bayes factor caption | `bfMessage` | Bayes factor | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Parametric Bayes factor caption | `bfMessage` | Bayes factor | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Decimal precision | `digits` | Decimal places | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.patchRobustZeroP` |
-| Trimmed-mean proportion | `trimlevel` | Trim proportion | `plot`, `plot2`, `todo` | `.validateInputs`, `.prepareOptions`, `.buildOneSidedRobustExpr`, `.generateClinicalWarnings` |
-| Cauchy prior scale *r* | `bfprior` | Bayes prior scale | `plot`, `plot2`, `todo` | `.validateInputs`, `.prepareOptions`, `.buildDirectionalBayesExpr`, `.generateClinicalWarnings` |
+| Trimmed-mean proportion | `trimlevel` | Trim proportion | `plot`, `plot2`, native notices | `.validateInputs`, `.prepareOptions`, `.buildOneSidedRobustExpr`, `.generateClinicalWarnings` |
+| Cauchy prior scale *r* | `bfprior` | Bayes prior scale | `plot`, `plot2`, native notices | `.validateInputs`, `.prepareOptions`, `.buildDirectionalBayesExpr`, `.generateClinicalWarnings` |
 | Plain-language interpretation | `showInterpretation` | Clinical interpretation | `interpretation` | `.run`, `.generateClinicalInterpretation`, `.formatPWithOp` |
 | **Histogram Bins & Appearance** | | | | |
 | Manual bin width toggle | `changebinwidth` | Manual bin width | `plot`, `plot2` | `.validateInputs`, `.prepareOptions`, `.generateSingleHistogram` |
@@ -52,8 +52,8 @@ This document maps every feature and option of `jjhistostats` (`version: 1.2.1`,
 | **Plot Labels, Size & Theme** | | | | |
 | X-axis label | `xlab` | X-axis label | `plot`, `plot2` | `.prepareOptions`, `.generateSingleHistogram` |
 | Plot title | `title` | Plot title | `plot`, `plot2` | `.prepareOptions`, `.generateSingleHistogram` |
-| Plot subtitle (when stats off) | `subtitle` | Plot subtitle | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
-| Plot caption | `caption` | Plot caption | `plot`, `plot2`, `todo` | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Plot subtitle (when stats off) | `subtitle` | Plot subtitle | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Plot caption | `caption` | Plot caption | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Panel width (px) | `plotwidth` | Plot width | `plot`, `plot2`, `ggpubrPlot` | `.init` |
 | Panel height (px) | `plotheight` | Plot height | `plot`, `plot2`, `ggpubrPlot`, `ggpubrPlot2` | `.init` |
 | Original `ggstatsplot` theme | `originaltheme` | Original ggstatsplot theme | `plot`, `plot2` | `.cleanGgtheme`, `.generateSingleHistogram` |
@@ -63,14 +63,14 @@ This document maps every feature and option of `jjhistostats` (`version: 1.2.1`,
 | Density curve overlay | `ggpubrAddDensity` | Density curve | `ggpubrPlot`, `ggpubrPlot2` | `.plotGGPubr`, `.plotGGPubr2` (sets `y = "density"`) |
 | Mean vertical line | `ggpubrAddMean` | Mean line | `ggpubrPlot`, `ggpubrPlot2` | `.plotGGPubr`, `.plotGGPubr2` |
 | **Distribution Diagnostics (`ggpubr`)** | | | | |
-| Diagnostics toggle | `addDistributionDiagnostics` | Distribution diagnostics | `densityPlot`, `qqPlot`, `ecdfPlot`, `todo` | `.init`, `.plotDensity`, `.plotQQ`, `.plotECDF`, `.generateClinicalWarnings` |
+| Diagnostics toggle | `addDistributionDiagnostics` | Distribution diagnostics | `densityPlot`, `qqPlot`, `ecdfPlot`, native notices | `.init`, `.plotDensity`, `.plotQQ`, `.plotECDF`, `.generateClinicalWarnings` |
 | Density fill color | `ggpubrDensityColor` | Density plot fill color | `densityPlot`, `qqPlot`, `ecdfPlot` | `.plotDensity`, `.plotQQ`, `.plotECDF` |
 | Q-Q normality plot | `ggpubrShowQQ` | QQ plot | `qqPlot` | `.plotQQ` |
 | Empirical CDF plot | `ggpubrShowECDF` | ECDF plot | `ecdfPlot` | `.plotECDF` |
 | **Derived / Guarded Behaviors (No Direct Option)** | | | | |
 | Welcome instructions | — | — | `todo` | `.run` (when `dep` is empty) |
-| Severity-ranked advisories | — | — | `todo` | `.generateClinicalWarnings`, `.generatePerformanceWarnings`, `.run` |
-| Degenerate subgroup guards (`n < 3`, constant, `trimse <= 0`) | — | — | `plot`, `plot2`, `todo` | `.generateSingleHistogram`, `.generateClinicalWarnings` |
+| Severity-ranked advisories | — | — | native notices | `.generateClinicalWarnings`, `.generatePerformanceWarnings`, `.run` |
+| Degenerate subgroup guards (`n < 3`, constant, `trimse <= 0`) | — | — | `plot`, `plot2`, native notices | `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Reproducible R syntax export | — | — | jamovi Syntax mode | `public$asSource` |
 
 ## Changelog

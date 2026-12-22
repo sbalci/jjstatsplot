@@ -52,7 +52,7 @@
 | `notices` | `Preformatted` | `Important Information` |  |
 | `todo` | `Html` | `Instructions` |  |
 | `summary` | `Table` | `Data Summary` |  |
-| `plot` | `Image` | ``Lollipop Chart {dep} vs {group}`` |  |
+| `plot` | `Image` | ``Lollipop Chart: {dep} by {group}`` |  |
 
 ## 4. Architecture & Data Flow Diagram
 

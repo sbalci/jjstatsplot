@@ -36,7 +36,7 @@ data("histopathology", package = "jjstatsplot")
 
 # Introduction to jjbarstats
 
-The `jjbarstats` function wraps `ggstatsplot::ggbarstats()` (and `grouped_ggbarstats()` for split plots) to create stacked bar charts of one categorical variable across the levels of another, with an optional statistical test in the plot subtitle. In jamovi it is found under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
+The `jjbarstats` function wraps `ggstatsplot::ggbarstats()` (one panel per level of the split variable, combined into one figure) to create stacked bar charts of one categorical variable across the levels of another, with an optional statistical test in the plot subtitle. In jamovi it is found under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
 
 ## Key Features
 
@@ -137,7 +137,7 @@ jjbarstats(
 )
 ```
 
-`bfmessage = TRUE` adds a caption with the Bayes factor in favour of the null hypothesis (BF01). BF01 > 1 means the data are more likely under independence than under association; BF01 < 1 favours association.
+`bfmessage = TRUE` adds a caption with the Bayes factor in favour of the null hypothesis, printed on the natural-log scale as log~e~(BF~01~). A positive value means the data are more likely under independence than under association; a negative value favours association. The caption appears only for an unpaired, non-Bayesian analysis with the subtitle switched on.
 
 # Grouped Analysis with Splitting Variables
 
@@ -156,7 +156,7 @@ jjbarstats(
 )
 ```
 
-This creates separate bar charts for male and female patients. For unpaired frequentist analyses, split panels use Pearson's test, which can be unreliable for sparse tables. The assumptions panel flags sparse strata. Panel tests are unadjusted for multiplicity. To assess whether a treatment association differs by gender, use a model with an interaction term.
+This creates separate bar charts for male and female patients. Each panel tests its own table: Pearson's chi-squared test, or Fisher's exact test when the panel's own table is a sparse unpaired 2 × 2 (an expected count below 5). Sparse panels that are not 2 × 2 keep the chi-squared, and the assumptions panel flags them. Panel tests are unadjusted for multiplicity. To assess whether a treatment association differs by gender, use a model with an interaction term.
 
 ## Complex Grouped Analysis
 
@@ -203,7 +203,7 @@ jjbarstats(
   dep = test_result,            # 3 levels
   group = laboratory,
   proportiontest = TRUE,
-  ratio = "0.45,0.45,0.10",
+  ratio = "0.10,0.45,0.45",     # Indeterminate, Negative, Positive (factor-level order)
   resultssubtitle = TRUE
 )
 ```

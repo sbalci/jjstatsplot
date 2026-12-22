@@ -27,7 +27,7 @@
 | `facet` | `Variable` | `NULL` | Facet By (Optional) |
 | `rows` | `Integer` | `10` | Number of Rows |
 | `flip` | `Bool` | `FALSE` | Flip chart |
-| `color_palette` | `List` | `default` | Color Palette |
+| `color_palette` | `List` | `default` | Color palette |
 | `show_legend` | `Bool` | `TRUE` | Legend |
 | `mytitle` | `String` | `` | Title |
 | `legendtitle` | `String` | `` | Legend Title |
@@ -38,9 +38,7 @@
 
 | Output ID | Type | Title | Description |
 | :--- | :--- | :--- | :--- |
-| `notices` | `Preformatted` | `Important Information` |  |
 | `todo` | `Html` | `To Do` |  |
-| `warnings` | `Html` | `Messages` |  |
 | `analysisSummary` | `Html` | `Analysis Summary` |  |
 | `plot` | `Image` | `Waffle Chart` |  |
 | `methodExplanation` | `Html` | `Methodology` |  |

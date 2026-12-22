@@ -10,7 +10,7 @@
   - `jamovi/hullplot.a.yaml` - Options & Schema Definition
   - `jamovi/hullplot.r.yaml` - Results Layout & Tables
   - `R/hullplot.b.R` - Backend Implementation
-- **Summary**: Creates Hull plots to visualize clusters and groups in scatter plots using ggforce. Hull plots draw polygonal boundaries around data points grouped by categorical variables, making it easy to identify customer segments, group membership, and data clusters. Based on the geom_mark_hull() function from ggforce package.
+- **Summary**: Creates Hull plots to visualize clusters and groups in scatter plots using ggforce. Hull plots draw polygonal boundaries around data points grouped by categorical variables, showing where each group (for example, tumour subtype or treatment arm) lies on two measurements. Notices are native `jmvcore::Notice` banners. Based on the geom_mark_hull() function from ggforce package.
 
 ## 1a. Changelog
 
@@ -56,7 +56,6 @@
 | `interpretation` | `Html` | `Interpretation Guide` |  |
 | `summary` | `Html` | `Natural Language Summary` |  |
 | `assumptions` | `Html` | `Assumptions & Guidelines` |  |
-| `notices` | `Html` | `Important Information` |  |
 
 ## 4. Architecture & Data Flow Diagram
 
