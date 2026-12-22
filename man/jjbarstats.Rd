@@ -139,7 +139,7 @@ analysis. Wraps ggstatsplot::ggbarstats; with Split By, one ggbarstats
 panel is drawn per level and the panels are combined.
 }
 \examples{
-\donttest{
+\dontrun{
 # jjbarstats(
 #     data = jjbarstats_test,
 #     dep = "response",

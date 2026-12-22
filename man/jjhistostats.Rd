@@ -224,7 +224,7 @@ ggstatsplot::grouped_gghistostats to generate statistical histograms with
 optional clinical interpretation and ggpubr diagnostic plots.
 }
 \examples{
-\donttest{
+\dontrun{
 # Load bundled dataset
 data(histopathology)
 

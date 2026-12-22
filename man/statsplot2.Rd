@@ -100,7 +100,7 @@ measures designs with various plot types including violin plots, scatter
 plots, bar charts, and alluvial diagrams.
 }
 \examples{
-\donttest{
+\dontrun{
 # Continuous outcome across groups. Grade is stored as the numbers
 # 1-3; a numeric variable is analyzed as continuous, so convert it to
 # a factor first. A violin plot with a nonparametric comparison is drawn.

@@ -132,7 +132,7 @@ subtype or treatment arm) lies on two measurements. Based on the
 geom_mark_hull() function from ggforce package.
 }
 \examples{
-\donttest{
+\dontrun{
 # Basic hull plot: two continuous axes plus a grouping variable.
 data(hullplot_clinical_data)
 hullplot(

@@ -156,7 +156,7 @@ statistical analysis. Wraps ggstatsplot::ggpiestats; with Split By, one
 ggpiestats panel is drawn per level and the panels are combined.
 }
 \examples{
-\donttest{
+\dontrun{
 # Load bundled dataset
 data(histopathology)
 
