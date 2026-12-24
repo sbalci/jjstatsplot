@@ -54,13 +54,23 @@ categories. Both alluvial styles show these transitions descriptively.
 
 Errors, warnings and the analysis summary appear as native jamovi notices above
 the results. Numeric variables are analyzed as continuous and factors (Nominal or
-Ordinal in jamovi) as categorical; the former `forceContinuous` option was removed
-in 1.2.1 because the measure type already decides this.
+Ordinal in jamovi) as categorical. Set the measure type before running the analysis.
 
 The analysis summary counts complete records within split levels that have at
 least two complete records. For long-format categorical transitions, a complete
 record is one subject's history across all selected timepoints. Each result
 sentence gives the sample size for its individual test.
+
+### Repeated continuous outcomes
+
+Compare the planned visit labels with observed visit counts **before and
+after** filtering for finite outcomes in each panel. The backend records
+observed conditions before exclusion and stops if an observed visit loses
+every complete row, either overall or in a split panel. A scheduled visit
+that was never recorded must be identified against the study plan.
+Check subject–visit uniqueness and require a stable split group for each
+subject. The split check ignores unused ID levels. Only complete histories
+contribute to the repeated comparison.
 
 ## 4. Architecture & Data Flow Diagram
 

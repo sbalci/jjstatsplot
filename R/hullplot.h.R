@@ -402,7 +402,7 @@ hullplotBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jjstatsplot",
                 name = "hullplot",
-                version = c(1,2,0),
+                version = c(1,2,1),
                 options = options,
                 results = hullplotResults$new(options=options),
                 data = data,
@@ -425,7 +425,7 @@ hullplotBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # Basic hull plot: two continuous axes plus a grouping variable.
 #' data(hullplot_clinical_data)
 #' hullplot(

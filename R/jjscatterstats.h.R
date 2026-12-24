@@ -578,7 +578,7 @@ jjscatterstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             super$initialize(
                 package = "jjstatsplot",
                 name = "jjscatterstats",
-                version = c(1,2,0),
+                version = c(1,2,1),
                 options = options,
                 results = jjscatterstatsResults$new(options=options),
                 data = data,
@@ -599,7 +599,7 @@ jjscatterstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
 #' 
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # Load test data
 #' data("mtcars")
 #'

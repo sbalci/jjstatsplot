@@ -7,7 +7,26 @@ output: html_document
 
 ## Overview
 
-The `jjcorrmat` function provides a comprehensive interface for creating correlation matrices with advanced statistical analysis capabilities. It follows the `ggstatsplot::ggcorrmat()` layout (matrix drawn with `ggcorrplot`), but the coefficients, p-values and intervals come from jjstatsplot's own engine, so the table and the plot always show the same numbers, offering both single and grouped (`grvar`) correlation matrix visualizations.
+`jjcorrmat()` displays a matrix for all observations or one per group (`grvar`).
+jjstatsplot computes the coefficients and uncertainty estimates. The plot uses
+`ggcorrplot` to display rounded values. Check the table for the method, sample
+size and interval for each pair.
+
+## Try the saved matrices in jamovi
+
+Open **Scatter plots and correlation matrices** in the Data Library
+(`jjstatsplot_relationships.omv`). Compare **Marker score** with **Specimen
+volume** in the Pearson and Spearman matrices. Both include **Turnaround hours**
+as a third variable and use Holm adjustment across three pairs. Compare the
+coefficients, then the adjusted p-values. A crossed cell leaves uncertainty
+about the association.
+
+In **Winsorized partial matrix**, find the warning about **Sparse score**.
+After 20% Winsorization this variable is constant, so it cannot serve as a
+control. The remaining three variables yield three partial correlations.
+For the same pair as above, **Turnaround hours** is the control. The saved
+interval level also changes from 95% to 90%. To isolate the effect of
+adjustment, toggle **Partial correlations** in this matrix alone.
 
 ## Key Features
 
@@ -65,7 +84,16 @@ result_grouped <- jjcorrmat(
 
 # View the grouped plot
 result_grouped$plot2
+result_grouped$table$asDF
 ```
+
+With **Split By**, check the method within each group. If only two variables
+retain variation in one group, that group can fall back to a zero-order
+correlation while others still report partial correlations. The completion
+notice and analysis summary count each type separately when this happens.
+Use the method column and subgroup warning to identify which pairs underwent
+adjustment. A comparison between a zero-order and a partial coefficient also
+changes the adjustment variables.
 
 ## Function Parameters
 
@@ -167,7 +195,7 @@ The input data should be a data frame with:
 
 - **Continuous variables**: Numeric columns for correlation analysis
 - **Grouping variables**: Factor or character columns for stratified analysis
-- **Missing values**: `naHandling = "listwise"` (default) drops rows with any missing selected variable; `"pairwise"` uses all available data for each pair
+- For zero-order correlations, `naHandling = "listwise"` (default) uses rows complete on all selected variables. With `"pairwise"`, each pair uses its own complete rows. Partial correlations require complete rows across the selected variables under either setting.
 
 ### Example Data Structure
 
@@ -193,10 +221,10 @@ str(jjcorrmat_test)
 
 ### Statistical Method Selection
 
-- **Use parametric** when variables are approximately normal
-- **Use nonparametric** for ordinal data or non-normal distributions
-- **Use robust** when there are outliers but you want parametric-like interpretation
-- **Use Bayesian** when you want to quantify evidence for/against correlations
+- Choose **Pearson** to measure linear association. Check the scatter plot for curvature and influential points.
+- Choose **Spearman** to measure monotonic association using ranks.
+- Choose **robust** to measure linear association after limiting the influence of extreme values. Check that the variables still vary after Winsorization.
+- Choose **Bayesian** to quantify evidence for or against a Pearson correlation under the stated prior.
 
 ### Interpretation Guidelines
 
@@ -253,13 +281,9 @@ The `jjcorrmat` function is built on:
 
 ## Conclusion
 
-The `jjcorrmat` function provides:
-
-- **Flexibility**: Multiple statistical methods and grouping options
-- **Reliability**: Comprehensive error handling and validation
-- **Usability**: Clear documentation and examples
-
-The function is well-suited for clinical research, biomarker analysis, and any scenario requiring robust correlation matrix visualization.
+Report the method, complete sample size, adjustment variables, interval level
+and multiplicity correction for each comparison of interest. A large correlation
+between measurements does not establish that the two methods agree.
 
 ## Session Information
 

@@ -141,7 +141,17 @@ result$plot1
 
 ### Prespecified expected proportions
 
-Without a grouping variable, the goodness-of-fit test checks the category proportions against the supplied distribution. Set the factor levels explicitly and enter the probabilities in that order. Check the named mapping in the notice before using the test result. Pie Charts rescales accepted rounded probabilities whose sum is within 0.001 of one. Each one-way split test uses the outcome levels observed in the pooled analysis, with zero counts for any of those levels absent from a panel. This applies to both the equal-proportions default and supplied probabilities. In a two-way panel missing an entire outcome category, the custom within-group proportion tests are omitted for that panel and a notice identifies it.
+Without a grouping variable, the goodness-of-fit test compares observed counts
+with a prespecified distribution. Enter one positive probability or relative
+weight per outcome in factor-level order. Pie Charts divides each entry by the
+sum. Check the category names and probabilities in the notice.
+
+Open **Categorical displays with frequency counts** in the jamovi Data Library.
+In the saved pie chart, *Outcome* is the dependent variable, *Count* supplies
+frequencies and the group is empty. The nine rows pool to 90 complete, 30
+partial and 18 unresolved specimens. Expected proportions of `1,1,1` give
+equal thirds, or 46 expected in each category. Change the percentage precision
+and compare the donut with the pie. The test still uses all 138 specimens.
 
 ```{r expected-proportions, eval=FALSE}
 response <- data.frame(
@@ -180,6 +190,18 @@ result_grouped$plot2
 ```
 
 ### Split Panel Analysis
+
+Split panels use the pooled outcome levels for slice colors and one-way tests,
+including levels with no observations in a panel. With both a group and a
+split variable, leave expected proportions blank to test equal shares across
+the pooled levels within each group. For example, a group with counts of 0,
+25 and 25 for A, B and C still tests equal thirds. Its goodness-of-fit
+statistic is $\chi^2(2) = 25$.
+
+For a **supplied** distribution, a two-way panel missing an entire outcome
+level omits the within-group tests and names the panel in a warning. This
+guard also applies to an explicit `1,1,1`. The separate association test
+uses only nonempty rows and columns and requires at least two of each.
 
 ```{r split-example}
 #| echo: true
@@ -352,7 +374,7 @@ str(jjpiestats_test_data)
 ### Data Preparation
 
 1. **Limit categories**: Maximum 5 categories for readability
-2. **Combine rare categories**: Merge categories with <5% frequency
+2. **Review rare categories.** Combine levels only when the merged outcome has a defensible interpretation. Preserve clinically distinct outcomes even if rare.
 3. **Order meaningfully**: For ordinal data, maintain natural order
 4. **Handle missing data**: Decide whether to exclude or show as category
 
@@ -366,9 +388,9 @@ str(jjpiestats_test_data)
 
 Fisher's two-sided exact $p$-value and the equal-tailed exact confidence interval
 can cross their conventional cutoffs differently. For example, the Satellite
-panel in the Sparse Categorical Tables workbook gives $p = 0.034$ and an odds
+panel in **Sparse categorical tables by laboratory site** gives $p = 0.0339$ and an odds
 ratio interval of approximately 0.0012 to 1.1543 at 95% confidence. Report both
-quantities. Increase the decimal places if a small positive limit rounds to zero.
+quantities. The chart adds precision when a positive limit would round to zero.
 
 ### Visualization Guidelines
 

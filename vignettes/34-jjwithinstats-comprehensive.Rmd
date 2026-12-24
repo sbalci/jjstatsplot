@@ -338,6 +338,15 @@ two measurements the paired t or Wilcoxon test, and with three or more (when
 `pairwisecomparisons = TRUE`) paired t-tests or Durbin-Conover tests adjusted with
 `padjustmethod`. Robust and Bayesian analyses show no p-value in this table.
 
+In **Paired and repeated measurements**, each row holds one specimen's three
+scores. For the two-visit comparison, subtract Baseline from Week 4 within
+each of the 120 rows. The mean change is +3.03 points. Check the reversed
+contrast in the test subtitle. For three visits, Friedman uses ranks within
+specimens. The Holm adjustment covers the pairwise rank tests. The +6.23
+points from Baseline to Week 8 is the median of the paired differences.
+Its bootstrap interval concerns that median. The companion trajectory
+shows one within-subject standard error around each visit mean.
+
 ```{r paired-changes}
 jjwithinstats(
   data = pairwise_data,

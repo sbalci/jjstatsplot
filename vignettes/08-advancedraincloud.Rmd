@@ -84,6 +84,16 @@ With **Change analysis** enabled, each participant contributes the last availabl
 
 The response threshold of −15% illustrates a decrease of at least 15% of the baseline magnitude. The analysis calculates signed percentage change as `(follow-up − baseline) / abs(baseline) × 100`. Participants with a zero baseline contribute to absolute change and direction counts, and are excluded from the percentage change and responder denominator. Choose a threshold justified for your outcome and study. Change scores and responder percentages always use the original measured values of every complete case: log transformation and outlier handling (winsorizing, trimming or removal) change the plot and the other tables, not the change analysis.
 
+### Check the responder denominator in jamovi
+
+In **Long-format trajectories and changes**, use Specimen as the longitudinal
+ID and keep Visit in chronological order. The 252 rows represent 84 specimens
+with three visits each. With Baseline as the reference and Week 8 last,
+the mean increase is about 6.73 points. Of 78 specimens with any increase,
+52 meet the illustrative 10% increase rule. The responder fraction is 52/84.
+Change the threshold and check that the mean change stays fixed. Meeting
+this example rule does not establish clinical benefit.
+
 ## Step 4: Reporting the Results
 
 Report the groups and counts, the distribution features you observed, and the method named in the test output. A rank-sum result concerns the ordering of observations. A location-shift interpretation requires similarly shaped distributions. For the longitudinal example, report the paired count, visit or visits used, and the definition and units of change. The clinical cutoff, reference range, and MCID overlays display values supplied by the analyst.

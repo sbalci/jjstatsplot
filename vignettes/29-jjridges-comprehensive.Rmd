@@ -23,11 +23,21 @@ mydata <- data.frame(
 
 ## What it does
 
-`jjridges()` draws ridgeline plots — overlapping density curves, one per group —
-so distributions can be compared by shape rather than by summary statistic alone.
-It is well suited to biomarker values across disease stages, lab results across
-independent cohorts, or whenever you want to inspect bimodality and skew that a box
-plot would hide.
+`jjridges()` displays distributions as overlapping ridges. Compare the centre,
+spread and shape of each group, then check the individual observations.
+
+## Try the saved ridges in jamovi
+
+Open **Distributions and independent groups** in the Data Library
+(`jjstatsplot_distributions.omv`). In **Ridgelines with quartiles and
+observations**, find the median of **Turnaround hours** for each **Workflow**.
+Each workflow has 40 specimens. The saved Welch comparisons with Holm
+adjustment test differences in means, even though the plot marks quartiles.
+
+Compare **Histogram ridges with automatic bin width**. Change **Histogram
+bin width** from 0 to 2 hours, then restore 0. Check which apparent peaks
+persist across both bin widths and the density display. Both saved analyses
+use the same specimens. The histogram example has **Statistics** switched off.
 
 ## The two required variables
 
@@ -76,9 +86,9 @@ setting; `binwidth` applies when a histogram-style ridge is drawn. It is in the
 units of `x_var`; the default `0` chooses the width from the data (Freedman-Diaconis
 rule), and a positive value is used as given (more than 500 bins are widened to 500).
 
-Ridge height is a *relative density*: every ridge encloses the same area whatever
-its sample size, so a small, tightly clustered group can look taller than a large
-group. Use `add_sample_size = TRUE` to show each n.
+A density peak reflects concentration of observations. A small, tightly
+clustered group can look taller than a large group. Use
+`add_sample_size = TRUE` to show each n.
 
 ```{r}
 jjridges(
@@ -147,6 +157,14 @@ distributions are the same. All tests treat the observations as independent. For
 `fill_var` colours the ridges by a second variable, `facet_var` splits into
 panels, and `reverse_order` flips the y ordering.
 
+When you split the display, compare the sample sizes within each panel.
+A group with fewer than two observations or a pair with no variability can
+leave an untestable comparison. The comparison label retains the panel
+name even when the statistic and p-value are blank. Match the label to
+the warning to see which observations to check. The chosen p-value
+correction uses the available p-values
+across panels. Filtering to one panel changes the family of comparisons.
+
 ```{r}
 jjridges(
   data          = mydata,
@@ -170,7 +188,7 @@ jjridges(
   x_var         = "biomarker_expression",
   y_var         = "disease_stage",
   plot_title    = "Biomarker distribution by stage",
-  plot_subtitle = "Higher stages show a longer right tail",
+  plot_subtitle = "Compare the spread and right tail across stages",
   x_label       = "Expression (AU)",
   y_label       = "Disease stage",
   add_sample_size = TRUE,

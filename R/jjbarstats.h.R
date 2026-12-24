@@ -383,7 +383,7 @@ jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jjstatsplot",
                 name = "jjbarstats",
-                version = c(1,2,0),
+                version = c(1,2,1),
                 options = options,
                 results = jjbarstatsResults$new(options=options),
                 data = data,
@@ -406,7 +406,7 @@ jjbarstatsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # jjbarstats(
 #' #     data = jjbarstats_test,
 #' #     dep = "response",

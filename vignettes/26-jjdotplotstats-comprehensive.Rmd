@@ -60,7 +60,9 @@ result <- jjdotplotstats(
   data = jjdotplotstats_test_data,
   dep = "crp_level",
   group = "disease_severity",
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE,
+  conflevel = 0.95
 )
 
 # View the plot
@@ -80,7 +82,9 @@ result_grouped <- jjdotplotstats(
   group = "disease_severity",
   grvar = "treatment_center",
   typestatistics = "nonparametric",
-  centralityplotting = TRUE
+  resultssubtitle = TRUE,
+  centralityplotting = TRUE,
+  centralitytype = "nonparametric"
 )
 
 # View the grouped plot
@@ -117,6 +121,27 @@ The `typestatistics` parameter supports four different approaches:
 4. **"bayes"**: Bayesian t-test / ANOVA
    - Reports Bayes factors (BF01 = evidence for the null relative to the alternative; BF10 = 1/BF01)
    - Uses ggstatsplot's default JZS (Cauchy) prior; user priors are not supported
+
+### Reading the reference line and brackets
+
+In **Distributions and independent groups**, find the horizontal comparison
+of turnaround time by workflow. Toggle the 30-hour reference line. The test
+still compares workflows. To test a mean against 30 hours, inspect the
+one-sample histogram in the same workbook.
+
+For three or more parametric groups in this horizontal chart, the default
+`padjustmethod = "holm"` produces Games–Howell brackets with their own
+family-wise adjustment. Bonferroni and FDR instead apply to pairwise Welch
+*t*-tests. Selecting None leaves the pairwise p-values unadjusted.
+
+### Reading confidence intervals
+
+With `conflevel = 0.95`, a 95% confidence procedure aims to cover the true
+parameter in 95% of repeated samples under its assumptions. Keep fractional
+levels such as 99.9% when reporting. For Kruskal–Wallis effect sizes, the
+analysis flags an unavailable bootstrap interval if estimation fails or
+resampling yields no spread. You can still report the test and point estimate.
+Check the group sizes and within-group variation before interpreting precision.
 
 ### Effect Size Options
 
@@ -155,7 +180,8 @@ for (method in methods) {
     data = jjdotplotstats_test_data,
     dep = "crp_level",
     group = "disease_severity",
-    typestatistics = method
+    typestatistics = method,
+    resultssubtitle = TRUE
   )
 }
 

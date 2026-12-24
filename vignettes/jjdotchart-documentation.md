@@ -1,5 +1,20 @@
 # Dot Chart (Summary vs Reference Value) - Developer Documentation
 
+## Interpretation of the Bayesian option
+
+The kernel mode estimates a peak of the empirical density on a 1,024-point grid.
+Adjacent maximizing grid points can bracket a single peak. Separate maxima have
+no unique location. In that case retain the raw group size and SD, leave the
+estimate and interval unavailable and withhold the affected benchmark, weighting
+comparison and center line. Evaluate each split independently. If a resample
+alone has separated maxima, leave the group interval and bootstrap standard
+error unavailable.
+
+The posterior calculation compares the mean of the available group modes with
+the reference only when every group has a unique mode. Both the primary and
+fallback tests use differences from the reference and a zero null. The API
+retains `mapresamples` for compatibility with saved analyses.
+
 ## 1. Overview
 
 - **Function**: `jjdotchart`
@@ -10,7 +25,7 @@
   - `jamovi/jjdotchart.a.yaml` - Options & Schema Definition
   - `jamovi/jjdotchart.r.yaml` - Results Layout & Tables
   - `R/jjdotchart.b.R` - Backend Implementation
-- **Summary**: Cleveland dot chart for cross-sectional multi-unit benchmarking. Collapses finite complete observations within each level of `Groups` to a single within-group location summary, orders the $k$ groups ascending by summary value with within-group confidence intervals and a dashed red Reference Value line, and runs an unweighted one-sample test of those $k$ group summaries ($n = k$ groups with equal weight $1/k$, or $n = k_s$ per panel when `Split By` is active) against `Reference Value` (the optional `weightsensitivity` table compares equal weights, caseload weights with a cluster-robust interval, and DerSimonian–Laird random-effects precision weights). Parametric mode plots group arithmetic means (Student-$t$ CIs) and runs a one-sample $t$-test with Hedges' $g$; Nonparametric mode plots group medians (percentile bootstrap CIs, $B$ = `ciresamples`, default 2000) and runs a continuity-corrected Wilcoxon signed-rank test with delta-method Fisher-$z$ rank-biserial correlation; Robust mode plots trimmed means (trim = `trimprop`, default 20%; Yuen Winsorized-$t$ CIs) and runs Wilcox's bootstrapped trimmed-mean test ($B$ = `nboot`, default 200; Phipson-Smyth bounded $p$-values); Bayesian mode plots 1024-grid Sheather-Jones kernel MAP modes (percentile bootstrap CIs, $B$ = `mapresamples`, default 500) and runs a Gaussian Cauchy-JZS Bayes factor test ($r$ = `bfprior`, default 0.707, where $\log_e(\text{BF}_{01}) > 0$ favors the null hypothesis).
+- **Summary**: Cleveland dot chart for cross-sectional multi-unit benchmarking. Collapses finite complete observations within each level of `Groups` to a single within-group location summary, orders the $k$ groups ascending by summary value with within-group confidence intervals and a dashed red Reference Value line, and runs an unweighted one-sample test of those $k$ group summaries ($n = k$ groups with equal weight $1/k$, or $n = k_s$ per panel when `Split By` is active) against `Reference Value` (the optional `weightsensitivity` table compares equal weights, caseload weights with a cluster-robust interval, and DerSimonian–Laird random-effects precision weights). Parametric mode plots group arithmetic means (Student-$t$ CIs) and runs a one-sample $t$-test with Hedges' $g$; Nonparametric mode plots group medians (percentile bootstrap CIs, $B$ = `ciresamples`, default 2000) and runs a continuity-corrected Wilcoxon signed-rank test with delta-method Fisher-$z$ rank-biserial correlation; Robust mode plots trimmed means (trim = `trimprop`, default 20%; Yuen Winsorized-$t$ CIs) and runs Wilcox's bootstrapped trimmed-mean test ($B$ = `nboot`, default 200; Phipson-Smyth bounded $p$-values); Bayesian mode plots empirical kernel modes on a 1,024-point grid with Sheather–Jones bandwidth (percentile bootstrap CIs, $B$ = `mapresamples`, default 500) and runs a Gaussian Cauchy-JZS Bayes factor test ($r$ = `bfprior`, default 0.707, where $\log_e(\text{BF}_{01}) > 0$ favors the null hypothesis).
 
 ## 1a. Changelog
 
@@ -33,7 +48,7 @@
 | `bfprior` | `Number` | `0.707` | Cauchy prior scale |
 | `nboot` | `Integer` | `200` | Trimmed-mean test resamples |
 | `ciresamples` | `Integer` | `2000` | Median interval resamples |
-| `mapresamples` | `Integer` | `500` | MAP interval resamples |
+| `mapresamples` | `Integer` | `500` | Kernel mode interval resamples |
 | `resultssubtitle` | `Bool` | `TRUE` | Statistical results in plot |
 | `showSummaryTable` | `Bool` | `TRUE` | Group summary table |
 | `showWeightedTable` | `Bool` | `FALSE` | Weighted sensitivity table |
@@ -53,7 +68,7 @@
 | :--- | :--- | :--- | :--- |
 | `todo` | `Html` | `To Do` | Welcome guidance when `dep` or `group` is unselected |
 | (native notices) | `jmvcore::Notice` | — | `ERROR` / `WARNING` / `INFO` banners added at run time; there is no `notices` results item |
-| `summary` | `Table` | `Group Summaries (one row per plotted point)` (or unstratified title when `grvar` is set) | Per-group `N obs`, dynamically titled summary (`Mean`, `Median`, `Trimmed mean (20%)`, `MAP estimate`), raw `SD`, `Lower`, `Upper`, and `vs Reference` |
+| `summary` | `Table` | `Group Summaries (one row per plotted point)` (or unstratified title when `grvar` is set) | Per-group `N obs`, dynamically titled summary (`Mean`, `Median`, `Trimmed mean (20%)`, `Kernel mode`), raw `SD`, `Lower`, `Upper`, and `vs Reference` |
 | `weightsensitivity` | `Table` | `Benchmarking Sensitivity Check (Weighting Comparison)` |  |
 | `plot2` | `Image` | ``${dep} by {group}, split by {grvar}`` | Multi-panel stratified dot chart (`visible: (grvar)`) |
 | `plot` | `Image` | ``${dep} by {group}`` | Unstratified Cleveland dot chart |

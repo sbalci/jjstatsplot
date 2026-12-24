@@ -18,7 +18,27 @@ knitr::opts_chunk$set(
 
 # Introduction to jjscatterstats
 
-The `jjscatterstats` function draws scatter plots with `ggstatsplot::ggscatterstats()` and `ggstatsplot::grouped_ggscatterstats()`. The statistics shown on the plot and in the Summary are computed by jjstatsplot itself: Pearson (Fisher-z CI), Spearman (AS 89 p-value, Bonett-Wright CI), 20% Winsorized Pearson (Wilcox degrees of freedom, seeded bootstrap CI) and a Bayesian Pearson correlation (BayesFactor, highest-density interval at the chosen level). For the robust type these are not the percentage-bend statistics that `ggscatterstats()` reports by default. This function is particularly useful for exploring relationships between continuous variables in clinical and research settings.
+`jjscatterstats()` draws the main scatter plots with
+`ggstatsplot::ggscatterstats()` and `ggstatsplot::grouped_ggscatterstats()`.
+jjstatsplot calculates the annotations and Summary. The available methods
+include Pearson with a Fisher-*z* interval, Spearman with a Bonett–Wright
+interval, 20% Winsorized Pearson with Wilcox degrees of freedom and a seeded
+bootstrap interval, and Bayesian Pearson with a highest-density interval.
+The robust method differs from the percentage-bend correlation used by
+`ggscatterstats()` by default.
+
+## Try the saved scatter plot in jamovi
+
+Open **Scatter plots and correlation matrices** in the Data Library
+(`jjstatsplot_relationships.omv`). In **Scatter plot with marginal
+histograms**, examine **Marker score** and **Specimen volume** for 120
+synthetic specimens. The companion **Plot with Aesthetics** colours the
+same pairs by **Workflow**. The colour groups share one pooled correlation.
+
+Move **Workflow** from **Color Variable** to **Split By**. Check for three
+sets of 40 observations and compare their associations with the pooled
+result. To test whether correlations differ across workflows, use a direct
+comparison of correlations. Restore **Workflow** to **Color Variable**.
 
 ## Key Features
 
@@ -282,6 +302,13 @@ print(performance_result)
 
 ## Handling Missing Values
 
+The main plot and **Plot with Aesthetics** use complete X–Y pairs.
+If **Size Variable** or **Shape Variable** is missing for any such pair,
+the plot uses a fixed size or shape and a notice identifies the affected
+variable. Other valid display settings remain active. The points, fitted
+line and correlation still use the same pairs. To analyze a particular
+subset, filter it explicitly and report the exclusions.
+
 ```{r missing-values}
 # Create data with missing values
 iris_with_na <- iris
@@ -329,6 +356,14 @@ A non-significant correlation does not show that the variables are unrelated
 (the study may be underpowered, or the relationship non-monotonic), and a
 correlation alone does not establish causation.
 
+Treat the curvature notice as a prompt to inspect the data. It compares a
+straight line with a quadratic curve in both directions and reports the larger
+in-sample quadratic R². Read the named response and predictor in the
+notice. The response may be the variable on the horizontal axis.
+Spearman uses ranks for this check. Chance patterns can
+trigger the notice, so it cannot establish a nonlinear relationship in the
+population. Inspect the plot for influential observations and subgroup patterns.
+
 ## Visualization Guidelines
 
 1. **Choose appropriate variables**: Both x and y should be continuous
@@ -338,7 +373,7 @@ correlation alone does not establish causation.
 
 ## Performance Tips
 
-1. **Large datasets**: Very large datasets render slowly (every point is drawn); consider sampling for exploration
+1. For large datasets, consider a reproducible sample for visual exploration. Report the sample used and fit the intended analysis on the full eligible dataset.
 2. **Grouping variables**: Limit grouping variables to reasonable numbers of levels (< 10)
 
 # Troubleshooting Common Issues
@@ -379,14 +414,10 @@ result_simple <- jjscatterstats(
 
 # Summary
 
-The `jjscatterstats` function provides a comprehensive solution for scatter plot analysis with:
-
-- Multiple statistical testing approaches
-- Flexible grouping capabilities
-- Extensive customization options
-- Robust error handling and validation
-
-This makes it an excellent choice for exploratory data analysis, clinical research, and statistical reporting in the jamovi environment.
+When reporting a scatter plot, specify the two variables, the method,
+the eligible pairs, any grouping and the interval. For two measurement
+methods on the same specimen, also examine the paired differences.
+Strong correlation can coexist with systematic measurement bias.
 
 ## Function Reference
 

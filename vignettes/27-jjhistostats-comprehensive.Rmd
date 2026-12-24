@@ -132,7 +132,17 @@ res_path$plot
 
 ## 3. One-Sample Statistical Tests & Directionality
 
-Enable `resultssubtitle = TRUE` and `enableOneSampleTest = TRUE` to test against a clinically meaningful reference threshold (`testValue`) rather than `0`.
+Choose the benchmark and test direction before examining the data. Turn on
+`resultssubtitle` and `enableOneSampleTest` to specify the benchmark. The values
+in these examples are illustrative and have no diagnostic role.
+
+In the Data Library, open **Distributions and independent groups**. Change
+**Bin width** from 4 to 2 hours in the first histogram. The counts per bar
+change, while the observations stay fixed. The second histogram uses a one-sided
+*t*-test of whether the population mean turnaround time is below 30 hours
+(`alternative = "less"`, `testValue = 30`, `bfMessage = FALSE`). Compare the
+pooled result with the results split by Region. Each panel tests its own mean
+against 30 hours. A comparison between regions needs a separate test.
 
 ### Parametric one-sided test
 
@@ -185,15 +195,28 @@ res_rob$plot
 
 ### Bayesian one-sample *t*-test
 
+In jamovi, select `cholesterol`, enable the one-sample test and enter 200 as
+the test value. The histogram keeps the original scale. The Bayesian analysis
+subtracts 200 internally and tests the mean difference against zero. This also
+applies to the optional Bayes factor caption on a parametric histogram.
+
+To put the difference on the horizontal axis, use a computed variable
+`cholesterol - 200` and enter **0** as the test value. The R example uses
+this second approach. With the same prior and seed, both approaches give
+the same Bayes factor and posterior interval. Subtract the benchmark only once.
+
 ```{r bayesian-test}
+lab <- jjhistostats_labvalues
+lab$cholesterol_difference <- lab$cholesterol - 200
+
 res_bayes <- jjhistostats(
-  data = jjhistostats_labvalues,
-  dep = "cholesterol",
+  data = lab,
+  dep = "cholesterol_difference",
   typestatistics = "bayes",
   bfprior = 1.0,
   resultssubtitle = TRUE,
   enableOneSampleTest = TRUE,
-  testValue = 200,
+  testValue = 0,
   alternative = "less",
   confLevel = 0.95,
   seed = 42
@@ -201,17 +224,24 @@ res_bayes <- jjhistostats(
 res_bayes$plot
 ```
 
+Negative differences are below the illustrative benchmark of 200. The displayed
+log BF01 compares a mean difference of zero with a negative mean difference.
+Positive log BF01 favors the null and negative log BF01 favors the directional
+alternative. The posterior median and 95% equal-tailed credible interval describe
+the mean difference in the original units under the **unrestricted** model.
+The interval can therefore include positive differences.
+
 ### Choosing a method
 
 - **Use parametric** (one-sample t-test) for roughly symmetric data or moderately large samples
-- **Use nonparametric** (Wilcoxon signed-rank) for skewed or ordinal data; it tests location (pseudo-median), not the mean
+- **Use the Wilcoxon signed-rank test** for a symmetric distribution of differences from the benchmark, with meaningful ranks of the absolute differences. The location estimate is a pseudomedian. Skewness alone does not justify this test.
 - **Use robust** (trimmed mean) when outliers are present
 - **Use Bayesian** when you want the relative evidence (Bayes factor) for the test value versus an alternative
 
 ### Reading the result
 
-- **p <= alpha**: the location (mean, pseudo-median or trimmed mean) differs from `testValue` more than expected by chance
-- **p > alpha**: the data are compatible with `testValue`, but this does not prove the location equals it
+- **p ≤ α** gives evidence against the null under the specified test assumptions. Report the estimated difference and uncertainty to assess its practical importance.
+- **p > α** leaves the null unrejected. Demonstrating equivalence requires a prespecified margin and an appropriate analysis.
 - **Visual inspection**: Always combine with the histogram; a Shapiro-Wilk warning (parametric test) flags marked non-normality
 
 ---

@@ -18,13 +18,39 @@ knitr::opts_chunk$set(
 
 # Overview
 
-`hullplot()` visualizes group separation across two continuous variables using concave or convex boundary hulls (`ggforce::geom_mark_hull`). It is well suited for exploratory clustering, biomarker plane inspection, and quality-control separation checks.
+`hullplot()` draws boundaries around **predefined groups** on two continuous
+axes using `ggforce::geom_mark_hull`. Each observation already has a group
+label. The outlines provide a visual description and cannot establish that
+the variables classify new specimens accurately.
+
+## Try the saved hulls in jamovi
+
+Open **Scatter plots and correlation matrices** in the Data Library
+(`jjstatsplot_relationships.omv`). Select **Observed workflow groups**.
+The axes show **Marker score** and **Specimen volume** for 120 synthetic
+specimens. Check the group statistics table for 40 specimens per workflow.
+Change **Hull shape** from 2 to 10, then back to 2. The outlines can change
+while the group sizes and means stay fixed. The centroid index describes
+the distance between group centres in units of within-group variability.
+It cannot tell you how much the outlines overlap.
+
+## Check which observations appear
+
+The saved example leaves **Color Variable** and **Size Variable** empty.
+When either is used, missing or non-finite display values can hide points
+or even an entire group. The analytic table still includes those observations
+if their coordinates and group are valid. The summary and guide report
+plotted and analyzed counts separately when they differ. The centroid
+index uses the analyzed groups. Clear the optional fields to view all
+eligible observations before interpreting the outlines.
 
 ## Key Features
 
 - **Adjustable concavity (`hull_concavity`, 1–20)**: Switch between tight concave boundaries and broader convex-like enclosures.
 - **Descriptive group statistics (`show_statistics`)**: Reports per-group sample sizes, means, and SDs (blank when n = 1).
-- **Optional diagnostics**: IQR outlier flagging (`outlier_detection`), 95% data ellipses (`confidence_ellipses`; multivariate-t data ellipses that describe where about 95% of a group's observations fall, not confidence regions for the group mean), natural-language summary (`show_summary`), and assumptions guide (`show_assumptions`).
+- Use `outlier_detection` to flag observations using the IQR rule. Verify flagged observations before considering exclusions.
+- `confidence_ellipses` draws 95% multivariate-*t* data ellipses to describe dispersion. The observed share inside can vary. These ellipses do not estimate uncertainty in the group mean.
+- `show_summary` and `show_assumptions` display the summary and assumptions guide.
 - **jamovi safety**: Excludes empty/whitespace group labels and non-finite coordinates before hull computation and warns when separation heuristics are descriptive rather than inferential.
 
 ## Example

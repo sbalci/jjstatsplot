@@ -2,6 +2,15 @@
 
 > Companion documents in this suite: [Feature Mapping](jjhistostats_documentation.md) | [Comprehensive Vignette](27-jjhistostats-comprehensive.Rmd)
 
+## Nonzero references
+
+Enter the reference in `testValue` to keep the histogram on the original scale.
+For both the Bayesian subtitle and the optional parametric `bfMessage` caption,
+posterior sampling uses `x - testValue` against zero. The [worked example](27-jjhistostats-comprehensive.Rmd)
+shows the equivalent analysis with an explicitly centered column and a zero
+reference. With the same prior, direction and random seed, the two analyses
+give matching Bayes factors and posterior intervals.
+
 ## 1. Overview
 
 - **Function**: `jjhistostats`
@@ -93,7 +102,7 @@ All 40 non-data `.a.yaml` options bind 1:1 to controls in `jamovi/jjhistostats.u
   - `typestatistics` (`List`, default `parametric`): Selects the one-sample location test (`parametric` Student *t*, `nonparametric` Wilcoxon signed-rank, `robust` bootstrap-*t* on trimmed mean, `bayes` Bayesian one-sample *t*). Does not run a normality test (Shapiro–Wilk is reported separately in clinical warnings and `interpretation`).
   - `resultssubtitle` (`Bool`, default `false`): Enables the statistical subtitle on `plot`/`plot2`.
   - `enableOneSampleTest` (`Bool`, default `false`) & `testValue` (`Number`, default `0`): When `enableOneSampleTest` is `TRUE`, `testValue` supplies the null hypothesis value; when `FALSE`, `ggstatsplot` tests against `0` (flagged by a band-1 warning when `resultssubtitle = TRUE`).
-  - `alternative` (`List`, default `two.sided`): Test direction (`two.sided`, `greater`, `less`). One-sided robust uses `.buildOneSidedRobustExpr()` (Phipson–Smyth `(b+1)/(B+1)`, `B = 2000`); directional Bayes uses `.buildDirectionalBayesExpr()` (log-scale `bf@bayesFactor$bf[1]` + unconstrained posterior median/ETI).
+  - `alternative` (`List`, default `two.sided`): Test direction (`two.sided`, `greater`, `less`). One-sided robust uses `.buildOneSidedRobustExpr()` (Phipson–Smyth `(b+1)/(B+1)`, `B = 2000`); directional Bayes uses `.buildDirectionalBayesExpr()` (log-scale quadrature and the unconstrained posterior median and equal-tailed interval).
   - `trimlevel` (`Number`, default `0.2`, `[0, 0.4]`): Symmetric tail trimming proportion for `robust` tests and robust centrality lines.
   - `bfprior` (`Number`, default `0.707`, `[0.1, 2]`): Cauchy prior scale *r* for Bayesian one-sample tests and parametric `bfMessage` captions.
   - `confLevel` (`Number`, default `0.95`, `[0.5, 0.999]`): Confidence / credible interval level formatted without rounding `99.9%` to `100%`.
@@ -126,7 +135,7 @@ Key R6 methods in `R/jjhistostats.b.R` (`jjhistostatsClass`):
 | `.prepareData()` | `dep` | Rejects factors via `jmvcore::reject()`, coerces with `jmvcore::toNumeric()`, sanitizes non-finite values to `NA_real_`. |
 | `.prepareOptions()` / `.prepareAesthetics()` | All statistical, label, bin, and centrality options | Normalizes resolved options (honoring `clinicalPreset`) into clean argument lists. |
 | `.buildOneSidedRobustExpr()` | `trimlevel`, `testValue`, `alternative`, `confLevel`, `digits`, `seed` | One-sided bootstrap-*t* on trimmed mean (`B = 2000`, Phipson–Smyth *p*-value, `.formatConfPct()`). |
-| `.buildDirectionalBayesExpr()` | `bfprior`, `testValue`, `alternative`, `confLevel`, `digits`, `seed` | Computes the directional log BF10 by log-space quadrature over the JZS g-mixture (`.exactDirectionalLogBF10()`), avoiding the cancellation in `ttestBF(nullInterval = )` at large |t|; draws posterior from unconstrained `ttestBF()` with finite-draw filter. |
+| `.buildDirectionalBayesExpr()` | `bfprior`, `testValue`, `alternative`, `confLevel`, `digits`, `seed` | Computes the directional log BF10 by log-space quadrature over the JZS g-mixture (`.exactDirectionalLogBF10()`), avoiding cancellation at large absolute t. The unrestricted posterior uses `ttestBF(x = x_vec - test_value, mu = 0)` with a finite-draw filter. |
 | `.patchRobustZeroP()` | `digits` | Replaces `WRS2::trimcibt` zero-exceedance floor (`<= 1e-300`) with `p < "0.005"` for all `digits` (`0..5`). |
 | `.generateSingleHistogram()` / `.generateHistogram()` | All `ggstatsplot` options + `dep`, `grvar`, `originaltheme` | Builds single/multi/grouped histograms; enforces `n < 3`, constancy, and `WRS2::trimse() <= 0` guards; tracks `private$.statsComputed`. |
 | `.generateClinicalWarnings()` / `.generatePerformanceWarnings()` | `dep`, `grvar`, `typestatistics`, `resultssubtitle`, `enableOneSampleTest`, `testValue`, `alternative`, `trimlevel`, `bfprior`, `bfMessage`, `addDistributionDiagnostics`, `subtitle`, `caption` | Emits severity-ranked warnings (zero-null, Shapiro–Wilk non-normality, Wilcoxon normal approx/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, small *n*/groups, missing data, outliers, pooled diagnostics) as native `jmvcore::Notice` banners. |

@@ -18,7 +18,25 @@ knitr::opts_chunk$set(
 
 # Overview
 
-`jjdotchart()` summarizes a continuous outcome across categories as point estimates with horizontal confidence intervals benchmarked against a user-specified reference value (`testvalue`). It supports parametric, nonparametric, robust (trimmed mean), and Bayesian one-sample group summaries, plus a sensitivity table comparing equal-weight (`1/k`), caseload-weighted (`n_g / N`, CR1 sandwich SE), and DerSimonian–Laird random-effects synthesis.
+`jjdotchart()` reduces each group to one point and displays an interval
+for that group's estimate. The main test compares the set of equally
+weighted group summaries with a reference value (`testvalue`). It requires
+at least three groups. It does not test differences between groups.
+
+## Try the saved benchmark in jamovi
+
+Open **Laboratory benchmarks and ranked summaries** in the Data Library
+(`jjstatsplot_lab_benchmark.omv`). Select **One mean per laboratory against
+30 hours**. There are 143 synthetic specimens from eight laboratories.
+The 30-hour benchmark is illustrative.
+
+1. In **Weighted sensitivity table**, compare the first two rows. Giving
+   each laboratory one vote yields **28.77 hours**. Weighting each laboratory
+   by its number of specimens yields **29.25 hours**, the overall specimen mean.
+2. Change the reference from 30 to 29 hours. The estimates now fall on opposite
+   sides of the reference. Check that the eight laboratory means are unchanged.
+3. Restore 30 hours. Decide whether your question concerns the average
+   laboratory or the average specimen before choosing an estimate.
 
 ## Example
 
@@ -42,9 +60,37 @@ res$weightsensitivity$asDF
 
 ## Key Interpretation Notes
 
-- The unweighted sensitivity row tests the `k` group summaries with a one-sample *t*-test; when a nonparametric, robust, or Bayesian main test is selected, its p-value may differ from the plot subtitle.
-- Groups with `n < 2` or zero within-group dispersion are excluded from inverse-variance random-effects weighting and noted in the table footnote.
-- All footnotes persist across saved `.omv` workbooks.
+- The unweighted sensitivity row always applies a one-sample *t*-test to the
+  group summaries. The main test can use a different method. The Bayesian
+  subtitle reports a Bayes factor.
+- Caseload weighting uses a cluster-robust CR1 standard error. Only for group
+  means is the caseload-weighted average guaranteed to equal the pooled mean.
+- The DerSimonian–Laird random-effects row weights estimates by precision
+  allowing for between-group heterogeneity. A group needs at least two
+  observations and a finite, positive standard error to enter this row.
+  Check how many groups contributed. Estimates of between-group heterogeneity
+  can be imprecise with few groups.
+
+## Check the distribution before using Bayesian mode
+
+Each **Kernel mode** is a peak in a smoothed distribution of the group's
+observations. Bootstrap resampling gives the interval. The Bayesian test
+then compares the mean of the group modes with the reference. The plotted
+points themselves are empirical estimates.
+
+Try a group containing 1 through 10 and 51 through 60. The two density
+peaks have equal height. Their midpoint, 30.5, lies in a gap. The table
+retains the group size and SD, leaves the mode and limits blank, and
+explains the tie. The chart shows the groups with a unique mode. The
+affected chart omits its center line and benchmark, and an ambiguous
+overall group prevents the weighting comparison. Other split panels can
+still show their own results.
+
+When only a bootstrap sample has a tie between separated maxima, the point
+remains visible. Its interval and bootstrap standard error are unavailable.
+Inspect the group distributions before interpreting a mode as a typical
+observation. Select a mean, median or trimmed mean when it better describes
+the scientific question.
 
 ## Menu Path in jamovi
 

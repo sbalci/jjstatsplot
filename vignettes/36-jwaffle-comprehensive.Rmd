@@ -195,7 +195,10 @@ Each panel rounds its proportions independently. A category may occupy no square
 even when its count is positive. Use the reported counts or proportions for rare
 categories and keep panel totals visible when comparing panels of different sizes.
 For arbitrary weights, label their sum as a weighted total and report the number
-of observed cases separately.
+of observed cases separately. The summary retains extra precision for weights
+below one. For example, weights 0.998, 0.001 and 0.001 give shares of 99.8%,
+0.1% and 0.1%. All 100 squares go to the first category, but the summary
+still reports both smaller weights. Use whole counts for case frequencies.
 
 ## Customizing Rows and Layout
 
@@ -226,7 +229,14 @@ print("Custom layout waffle charts created")
 
 ## Using Count Variables
 
-When you have aggregated data with counts:
+Open **Categorical displays with frequency counts** in the jamovi Data Library.
+Set **Groups** to *Outcome*, **Counts** to *Count* and **Facet By** to *Workflow*.
+The saved chart uses eight rows. Each grid still has 100 squares even though the
+workflow totals are 44, 46 and 48. In *C digital*, 36 of 48 specimens are
+complete, so 75 squares represent complete specimens. Change the row setting
+and check that the shares stay the same.
+
+The following R example aggregates one row per customer before plotting.
 
 ```{r count-variables}
 # Aggregate data first
@@ -712,7 +722,7 @@ best_practices <- data.frame(
     "Budget Allocation"
   ),
   Waffle_Advantage = c(
-    "Easy to see exact proportions",
+    "Easy to compare approximate shares",
     "Clear competitive positioning",
     "Intuitive population representation",
     "Simple visual comparison",

@@ -48,6 +48,23 @@ res$summary$asDF
 res$statistical_tests$asDF
 ```
 
+## Compare workflows and sites in the jamovi Data Library
+
+In **Categorical displays with frequency counts**, use *Workflow* for category,
+*Count* for value and *Outcome* for segment. Leave **Value Variable counts cases**
+enabled. The digital workflow has 36 complete specimens out of 48 (75%).
+Compare the same workflow in the waffle chart.
+
+In **Sparse categorical tables by laboratory site**, use *Review route* for
+category, *Count* for value, *Repeat stain* for segment and *Laboratory site*
+for panel. Compare repeat-stain percentages **within** each site. The absolute
+differences between routes are 31.5 percentage points at Central and 38.3 at
+Satellite. The 41.3-point range across all bars combines route and site
+differences. Read the site tests separately from the stratified test.
+Enable **Clinical Summary** to see the largest within-site difference, 38.3
+percentage points. The Satellite odds ratio interval has a small positive
+lower limit, about 0.0012. The table adds precision to preserve this value.
+
 ## Notes
 
 - Set `y_is_count = TRUE` when `y_var` contains frequency counts rather than continuous measurements.
@@ -55,7 +72,13 @@ res$statistical_tests$asDF
 - Horizontal faceted plots keep the 0–100% value axis fixed across panels.
 - With `exclude_missing = FALSE`, rows with a missing category, segment or panel are drawn as a `(Missing)` category, but they never enter a statistical test; a table footnote gives how many cases were left out.
 - The tests use the categories in their data order, so `sort_categories` changes only the display.
-- The Clinical Summary describes the largest difference in segment share in percentage points and quotes the test result when tests were run; it does not call a difference real without a test.
+- The **Most Variable Segment** statistic summarizes variability across all
+  nonempty bars, including differences between sites.
+- A bar with a zero total has undefined percentages, shown as blank cells.
+  A zero count within a nonempty bar contributes 0%.
+- If the stratified test is unavailable, inspect the test table for results
+  from individual panels. A panel with only one observed category cannot
+  support its own association test.
 
 ## Menu Path in jamovi
 

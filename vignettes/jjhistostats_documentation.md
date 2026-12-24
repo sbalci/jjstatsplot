@@ -2,17 +2,26 @@
 
 > For architecture, Mermaid data-flow diagrams, validation rules, and execution sequence, see [Developer Documentation](jjhistostats-documentation.md).
 
-This document maps every feature and option of `jjhistostats` (`version: 1.2.1`, menu group `JJStatsPlot`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
+This document maps the options of `jjhistostats` (menu group `JJStatsPlot`) from its `.a.yaml` schema and `.u.yaml` UI control to its target `.r.yaml` output and `R/jjhistostats.b.R` handler.
 
 ## Feature Summary
 
-`jjhistostats` provides single-variable, multi-variable, and grouped histogram analysis tailored to clinicopathological research. Features fall into six functional areas:
+`jjhistostats` provides single-variable, multi-variable, and grouped histogram analysis tailored to clinicopathological research. The five areas below cover the main controls.
 
 1. **Variables & Clinical Presets**: Continuous numeric outcome selection (`dep`), optional factor stratification (`grvar`), and four clinical presets (`lab_values`, `biomarkers`, `patient_chars`, `pathology_scores`) synchronized between client JavaScript and the R backend.
 2. **One-Sample Location Inference**: Parametric Student *t* (exact Hedges' *g* + noncentral-*t* CI), nonparametric Wilcoxon signed-rank (rank-biserial *r*), robust bootstrap-*t* on trimmed means (two-sided via `WRS2`, one-sided Phipson–Smyth via `.buildOneSidedRobustExpr`), and Bayesian one-sample *t*-test (overflow-safe log-scale BF and unconstrained posterior via `.buildDirectionalBayesExpr`), with deterministic `seed` control.
 3. **Histogram & Centrality Customization**: Manual/automatic bin widths (guarded at `max_bins = 5000`), bar fill/border/alpha aesthetics, vertical centrality line measure and styling, custom labels, dynamic sizing, and jamovi vs original `ggstatsplot` theming.
 4. **Publication-Ready Plots & Diagnostics**: Optional density-aligned histograms (overall and grouped) plus density, Q-Q, and ECDF distribution diagnostic plots.
 5. **Clinical Warnings & Interpretation**: Severity-ranked advisories in native notices (zero-null testing, Shapiro–Wilk non-normality, Wilcoxon normal approximation/pseudomedian/zero ties, robust trim/zero-SE, Bayes prior, missing data, small samples/groups, outliers, suppressed labels, pooled diagnostics) and an opt-in `interpretation` panel.
+
+## Nonzero benchmarks and Bayesian intervals
+
+For either a Bayesian subtitle or a parametric plot with `bfMessage = TRUE`,
+the analysis computes posterior draws for the difference from `testValue`.
+Compare `cholesterol` with `testValue = 200` against `cholesterol - 200`
+with `testValue = 0`. Keep the prior, direction and seed fixed. Check the
+posterior median and interval as well as log BF01. For the directional test,
+the posterior summary uses the unrestricted model.
 
 ## Feature Details
 

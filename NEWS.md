@@ -1,8 +1,25 @@
-# jjstatsplot 1.2.1 (2026-12-21)
+# jjstatsplot 1.2.1 (2026-12-24)
 
-## Pre-submission correctness review (2026-12-21)
+## Corrections that can change results or interpretation
 
-Each statistic, label and sentence was checked against an independent calculation. No result that a clinician could act on in a common configuration was wrong. The changes below fix edge cases and wording that could mislead.
+- **Scatter Plot and Hull Plot.** Scatter Plot now keeps all complete X and Y pairs when Shape or Size is incomplete and explains which mapping it skipped. Hull Plot distinguishes analyzed cases from visible points. A possible curved relationship is described as exploratory and identifies the response variable.
+- **Pie and Bar Charts.** Split pies retain pooled category colors and use the common category set for equal-proportion tests. Association tests use observed margins. Check the warning for panels incompatible with custom expected proportions. Bar Charts count pooled and split goodness-of-fit tests separately.
+- **Histogram and Dot Chart.** Bayesian intervals use the difference from the reference, including for a nonzero benchmark. Dot Chart identifies empirical kernel modes. Separate peaks of equal height leave the affected mode and benchmark unavailable. Ambiguous resamples no longer yield an interval across a trough.
+- **Repeated measurements.** Automatic Plot Selection identifies visits lost to missing scores. It handles unused subject levels in split analyses while retaining the check for an ID assigned to different panels.
+- **Line Chart.** Perfect Spearman associations with tied ranks use conditional permutation probabilities. A categorical comparison with zero within-group variation no longer reports a spurious finite ANOVA test.
+- **Segmented Total Bar and Waffle Charts.** Category contrasts stay within panels. Zero totals have undefined percentages. Panel tests remain identifiable if the stratified test cannot run. Small positive weights and Fisher limits retain meaningful precision.
+- **Other output.** Between-group and horizontal plots preserve fractional confidence levels. Unavailable bootstrap limits remain blank. Bayesian comparisons no longer claim Holm adjustment. Correlation Matrix identifies mixed partial and zero-order results, Ridge Plot labels skipped panels, and Arc Diagram distinguishes total incident distance from network position.
+- **Changing inputs.** Clearing a required variable removes earlier summaries in Scatter Plot, Hull Plot and Histogram. Between Groups also clears its report before a validation error. The saved random seed now controls the jitter of individual points in the main between-group plots.
+
+## Guided workbooks and interpretation
+
+- All 12 Data Library workbooks now open with a question or an example to check. The 50 saved analyses cover all 19 tools. Each workbook keeps its original observations.
+- Compare paired McNemar results in Bar and Pie Charts, Pearson and Spearman matrices with the same Holm adjustment, density and histogram ridges, and two layouts of one directed network.
+- The sparse-site lesson identifies Fisher’s test in both charts at Satellite. The proportion lesson uses equal weights of `1,1,1` to demonstrate rescaling. The repeated-measures lesson separates visit medians, paired differences and the companion mean trajectory.
+- The numeric Week chart omits the independent-row fitted band. The categorical Visit chart retains separate intervals at each visit. The longitudinal lesson distinguishes 252 visit rows, 84 paired changes and the subset meeting a fictional response rule.
+- The workbook guide and vignettes explain how to interpret missing plotting variables, absent visits, split categories, tied ranks and Bayesian summaries.
+
+## Changes since the 1.2.0 tag
 
 ### Changes in behaviour
 
@@ -118,7 +135,7 @@ Each statistic, label and sentence was checked against an independent calculatio
 ### Documentation
 
 - Vignettes and option descriptions corrected for all 19 analyses. Examples include non-existent `notices` outputs, wrong argument names (`plot_theme` → `theme_style` in `jjridges`), missing required arguments (`lollipop(highlight = NULL)`), waffle squares weighted by an unrelated column, and descriptions of the hull plot as clustering.
-- Every R chunk in the vignettes and the README was executed against this build. The only remaining errors are in chunks marked `eval = FALSE` that are deliberately schematic.
+- Some examples marked `eval = FALSE` are schematic. Use the guided workbooks for complete variable assignments.
 
 ## Statistical integrity, reload persistence, and theme fixes
 
