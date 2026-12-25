@@ -48,6 +48,12 @@ Lollipop charts are a modern and effective visualization tool that combines the 
 5. **Flexible Orientation**: Works well in both vertical and horizontal layouts
 6. **Highlighting Capability**: Easy to emphasize specific categories or outliers
 
+Enable **Conditional coloring** and set **Color threshold** to 30.
+Of 29.99, 30 and 30.01, only 30.01 exceeds the threshold. The labels and
+range preserve the difference around the cutoff. Color reflects the
+underlying values. A threshold supplied for display needs an independent
+justification before it can be used to judge performance.
+
 ## When to Use Lollipop Charts
 
 ### Ideal Clinical Scenarios

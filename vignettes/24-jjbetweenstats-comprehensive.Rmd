@@ -39,6 +39,10 @@ data("histopathology")
 
 The `jjbetweenstats` function is a wrapper around `ggstatsplot::ggbetweenstats()` that creates publication-ready box-violin plots comparing a continuous variable between independent groups (jamovi menu: JJStatsPlot > Categorical vs Continuous > Box-Violin Plots to Compare Between Groups).
 
+## Reading the result
+
+**Inspect the retained spread.** If every central value is identical after trimming, a group can have positive raw variance and zero Winsorized variance. A robust comparison may be unavailable. A rank test can still be estimable even when its bootstrap effect interval is unavailable.
+
 ## Key Features
 
 - **Statistical Testing**: Parametric (Welch's t-test / Welch's ANOVA by default; Student/Fisher with `varequal = TRUE`), non-parametric (Mann-Whitney U / Kruskal-Wallis), robust (Yuen's trimmed-means test / heteroscedastic trimmed-means ANOVA) and Bayesian (Bayes factor) methods
@@ -47,6 +51,12 @@ The `jjbetweenstats` function is a wrapper around `ggstatsplot::ggbetweenstats()
 - **Pairwise Comparisons**: Optional post-hoc tests (Games-Howell, Dunn, Yuen, or Bayesian t-tests depending on `typestatistics`). Dunn and Yuen p-values use the chosen adjustment method; Games-Howell p-values carry their own single-step studentized-range adjustment, so no second adjustment is applied
 - **Professional Output**: Publication-ready plots with statistical annotations; optional ggpubr alternative plot (`addGGPubrPlot`)
 - **Reproducibility.** Keep `seed` fixed to reproduce point jitter in the main chart and any resampling or Bayesian estimates. In the independent-groups workbook, change the seed on the Welch comparison to move the dots horizontally. The measured values and the Welch test stay the same.
+
+If the values are constant within every group, the parametric comparison
+has no within-group variance estimate above zero. Inspect the raw points
+and check whether the data are already aggregated. The distribution can
+still be displayed without a test subtitle or comparison brackets.
+With split panels, read the notice about any shared bracket setting.
 
 ## When to Use jjbetweenstats
 

@@ -18,6 +18,10 @@ knitr::opts_chunk$set(
 )
 ```
 
+## Reading the result
+
+**Check the weight interpretation.** Shortest paths use lengths within each connected component. An isolated transfer network cannot create a new path through the original network. A change in network size can still affect a normalized score.
+
 ## Introduction
 
 The `jjarcdiagram()` function in jjstatsplot provides elegant network visualization using arc diagrams. Arc diagrams are particularly effective for displaying hierarchical relationships, sequential connections, and network structures with minimal visual clutter.
@@ -76,7 +80,10 @@ Open **Workflow transfer network** in the jamovi Data Library. The two diagrams
 use *Source*, *Target* and *Transfers* as directed links weighted by strength.
 There are 12 links among seven stations and 134 moves. A specimen can move
 several times. The 24 transfers from Intake to Grossing give that link a path
-cost of 1/24. Review has 61 transfers across its incoming and outgoing links.
+cost of 1/24. Review has seven incident directed links (degree). Their weights add to 61
+transfers (strength). A workflow can rank first in strength with just two
+busy links while a different workflow leads in degree. Opposite directions
+between the same stations count as distinct directed links.
 
 Compare the first diagram with the second, which uses fixed node sizes and
 alphabetical order. Density stays at 12/42, about 0.286. A shortest path under

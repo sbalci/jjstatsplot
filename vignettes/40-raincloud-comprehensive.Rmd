@@ -48,6 +48,14 @@ res$comparison$asDF
 - Near-cutoff p-values retain extra decimal places so rounding never contradicts significance statements.
 - For repeated-measures/longitudinal raincloud plots with change scores and responder analysis, use `advancedraincloud()`.
 
+## Check within-group variation
+
+Three groups containing only 1s, only 2s and only 3s have different
+means but zero pooled residual variance. The ordinary ANOVA denominator
+is zero. Read the summaries without an F test or pooled contrasts. If
+only one group is constant, other groups can supply positive pooled
+variation. Welch's procedure has different variance requirements.
+
 ## Menu Path in jamovi
 
 **JJStatsPlot → Categorical vs Continuous → Raincloud Plot**

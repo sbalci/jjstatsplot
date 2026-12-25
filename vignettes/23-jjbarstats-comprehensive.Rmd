@@ -48,6 +48,20 @@ The `jjbarstats` function wraps `ggstatsplot::ggbarstats()` (one panel per level
 - **Pre-aggregated data**: supply a `counts` variable when each row is a cell count rather than one observation
 - **Clinical presets and report panels**: summary, assumptions and interpretation panels, plus an optional ggpubr balloon plot
 
+## Check the denominator and the null hypothesis
+
+When **Subgroup Analysis (Optional)** is set, a row without a subgroup label contributes to
+neither the pooled bars nor the panels. Pie Charts retain that row in
+the pooled chart if the other required fields are complete. To compare
+the same population, filter to the same complete records first and check
+the sums of **Frequency Counts**.
+
+The association test uses the table margins. Each within-bar test instead
+uses the specified proportions and that bar's total. If the expected
+positive fraction is 0.005, a bar containing 200 cases has one expected
+positive. A dense association table can still give this warning. Check the
+named group and panel before quoting an approximate p-value.
+
 ## When to Use jjbarstats
 
 Use `jjbarstats` when you need to:
@@ -204,6 +218,12 @@ jjbarstats(
 ## Proportion Tests Within Each Group
 
 `proportiontest = TRUE` adds a goodness-of-fit test of the outcome distribution inside each bar. By default the expected proportions are equal; `ratio` takes a comma-separated set of expected proportions (one positive value per outcome level). The entries can be probabilities, such as `0.5,0.3,0.2`, or relative weights, such as `5,3,2`. The analysis normalizes the values and matches them in factor-level order. Compare the named category-to-probability mapping in the output with your prespecified null distribution.
+
+Try two groups with 90 negative and 10 positive readings each. Set
+`proportiontest = TRUE`, leave the expected proportions equal, and turn off
+`resultssubtitle`. Both bars depart from 50/50, yet their observed proportions
+are identical. Turn the subtitle back on to see the separate association test.
+In this example the Pearson statistic for association is zero.
 
 When splitting by site, count both pooled and site-specific tests if you plan
 to interpret both. Two groups in each of two sites can give four tests in the

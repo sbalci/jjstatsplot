@@ -12,6 +12,16 @@ jjstatsplot computes the coefficients and uncertainty estimates. The plot uses
 `ggcorrplot` to display rounded values. Check the table for the method, sample
 size and interval for each pair.
 
+## What happens when the last control drops out?
+
+Take five complete rows with `x = 1:5`, `y = c(1, 2, 3, 5, 4)` and a third column containing only ones. The third column cannot adjust the relationship. Selecting partial Spearman correlation gives the zero-order test on those same rows. The rank correlation is 0.9. Ten of the 120 possible permutations are at least as extreme, giving a two-sided p-value of 0.0833.
+
+```{r dropped-control}
+cor.test(1:5, c(1, 2, 3, 5, 4), method = "spearman", exact = TRUE)$p.value
+```
+
+Check the retained sample before comparing a pairwise analysis with a complete-case analysis. For Bayesian output, a missing Bayes factor leaves the evidence threshold unevaluated for that pair. A posterior interval cannot supply the missing factor. See [R correlation tests](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html).
+
 ## Try the saved matrices in jamovi
 
 Open **Scatter plots and correlation matrices** in the Data Library
@@ -27,6 +37,12 @@ control. The remaining three variables yield three partial correlations.
 For the same pair as above, **Turnaround hours** is the control. The saved
 interval level also changes from 95% to 90%. To isolate the effect of
 adjustment, toggle **Partial correlations** in this matrix alone.
+
+Set **Decimal places** to zero, then restore two decimals. A coefficient
+of −0.49 may print as zero, but its cell still uses the underlying sign
+and magnitude. Read the table for the estimate. For perfect zero-order
+Spearman correlations the test counts possible extreme rank arrangements
+and leaves interval limits unavailable.
 
 ## Key Features
 

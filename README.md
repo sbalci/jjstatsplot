@@ -31,7 +31,7 @@ All analyses are in the **JJStatsPlot** menu of jamovi, under the submenu shown 
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Between Groups** | `jjbetweenstats` | Independent-groups comparison with violin plots, boxplots and raw data points: Welch/Student t-test or ANOVA, Mann-Whitney/Kruskal-Wallis, Yuen trimmed-means, or Bayesian tests, pairwise post-hoc tests, and effect sizes. |
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Within Groups** | `jjwithinstats` | Repeated measurements (2–4 time points or conditions): paired t-test/repeated-measures ANOVA, Wilcoxon signed-rank/Friedman, trimmed-means, or Bayesian tests with paired trajectory lines. |
 | **Categorical vs Continuous** | **Horizontal Box-Violin Comparison** | `jjdotplotstats` | Horizontal box-violin comparison of a continuous variable across groups with parametric, nonparametric, robust, and Bayesian statistics. |
-| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean or kernel mode) using Student-t, bootstrap, or Yuen trimmed-mean intervals and a test across equally weighted group summaries against a reference value when estimable. |
+| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean or kernel mode) using Student-t, bootstrap, or approximate trimmed-mean intervals (trimse) and a test across equally weighted group summaries against a reference value when estimable. |
 | **Categorical vs Continuous** | **Lollipop Chart** | `lollipop` | Rank individual values or group means, medians and totals. The chart is descriptive. |
 | **Categorical vs Continuous** | **Raincloud Plot** | `raincloud` | Integrated distribution display combining raw points, boxplot summary, and half-violin cloud, with optional normality, variance (Brown-Forsythe) and group-comparison tests. |
 | **Categorical vs Continuous** | **Advanced Raincloud Plot** | `advancedraincloud` | Enhanced raincloud plot supporting longitudinal (subject-linked) data, clinical cutoffs, reference ranges, MCID bands, effect sizes, and change scores. |
@@ -55,10 +55,23 @@ Open **File → Open → Data Library → jjstatsplot**. The 12 workbooks contai
 
 ## Checks before reporting
 
-- Check the plotted sample against the analysis sample. Scatter Plot keeps complete X and Y pairs when optional Shape or Size data are incomplete. Hull Plot reports any exclusions from its display.
+- Check the plotted sample against the analysis sample. Scatter Plot keeps complete X and Y pairs when optional Shape, Size or Alpha (opacity) data are incomplete. Hull Plot reports any exclusions from its display.
 - Check visit order and subject IDs. Automatic Plot Selection stops if all usable observations for a recorded visit disappear.
-- For split Pie Charts, compare observed and expected counts. For segmented bars, compare categories within each panel and check which denominators are positive.
+- Compare denominators before comparing charts. With **Subgroup Analysis** assigned in Bar Charts, a missing subgroup label excludes a row everywhere. With **Split By** assigned in Pie Charts, a missing split label excludes the row from panels only.
+- For a goodness-of-fit test, multiply each expected proportion by the panel total. A sparse expected count can make the Pearson approximation unreliable even when the association test is well supported.
+- For two continuous variables in Automatic Plot Selection, **Nonparametric** uses ranks and **Robust** uses 20% Winsorized Pearson correlation. The robust test and its percentile bootstrap interval use different methods and can disagree near a threshold.
+- Check within-group variation before interpreting a parametric comparison. If every group is constant, use the displayed distributions and investigate the data source.
 - In Bayesian analyses distinguish the reference value, group summary and posterior interval. Dot Chart uses empirical kernel modes. It withholds the affected benchmark when distinct peaks tie.
+
+### Three settings worth checking
+
+| Setting | Check before copying a result |
+| --- | --- |
+| **Partial correlations** | Count the remaining controls. A constant control supplies no adjustment. With none left, the result is a zero-order correlation on the retained rows. |
+| **Proportion test** | Identify the reference percentages and the group being tested. Two groups can both differ from a 50/50 split and still have identical proportions. |
+| **Confidence intervals** in Line Chart | Read the notice for each series. A fitted curve can be available even when its interval cannot be calculated. |
+
+After changing an input, resolve any validation error before exporting. Recheck the sample size, method and interval against the current selections.
 
 The [worked examples](https://github.com/sbalci/jjstatsplot/blob/master/vignettes/00-guided-workbooks.Rmd) show how to check the counts and reproduce selected tests in R.
 

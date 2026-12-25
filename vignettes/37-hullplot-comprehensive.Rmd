@@ -23,6 +23,10 @@ axes using `ggforce::geom_mark_hull`. Each observation already has a group
 label. The outlines provide a visual description and cannot establish that
 the variables classify new specimens accurately.
 
+## Reading the result
+
+**Check which groups contribute.** A singleton can appear as a point but cannot supply a within-group SD. Read the eligible group count beside the closest-centroid result. Distance alone cannot establish diagnostic separation.
+
 ## Try the saved hulls in jamovi
 
 Open **Scatter plots and correlation matrices** in the Data Library

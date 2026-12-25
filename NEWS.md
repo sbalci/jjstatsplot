@@ -1,8 +1,25 @@
 # jjstatsplot 1.2.1 (2026-12-24)
 
+## Additional checks for the 1.2.1 candidate
+
+- **Correlation Matrix** uses the zero-order test on the retained complete rows if no varying control remains. It separates unavailable Bayes factors from those below the evidence threshold. **Automatic Plot Selection** suppresses unavailable correlation inference on perfectly aligned data and explains omitted odds ratios.
+- **Within Groups** checks the variation in matched differences and residuals before adding test labels or contrasts to either figure. A visit called `x` works in the companion figure. **Between Groups** detects zero Winsorized variance and keeps a valid Kruskal–Wallis result when its bootstrap interval fails.
+- **Bar and Pie Charts** distinguish a within-group composition test from an association test. Blank split labels no longer interrupt bar rendering. Pie reports identify a skipped paired test when every pair agrees. **Segmented Total Bar Charts** qualify sparse approximations in the report and preserve nonzero minority shares.
+- **Dot Chart** shows the number of nonzero signed differences. **Waffle Charts** separate contributing rows from weight totals. **Hull Plot** gives the number of groups eligible for its distance calculation. **Arc Diagram** calculates weighted shortest paths independently in disconnected components.
+- **Line Chart** honors category order and identifies unavailable LOESS intervals. **Scatter Plot** checks smoothing and robust variation within panels. Correlation labels retain precision around .05. Lollipop comparisons distinguish consecutive large counts. Small values in Advanced Raincloud and Ridge Plot reports retain significant digits.
+- **Changing a selection** clears previous results before validation in Bar Charts, Correlation Matrix, Ridge Plot, Within Groups, Waffle Charts, Line Chart and Raincloud Plot.
+- **Language** support now includes a module-specific catalog with partial Turkish translations. Untranslated entries use English.
+
 ## Corrections that can change results or interpretation
 
-- **Scatter Plot and Hull Plot.** Scatter Plot now keeps all complete X and Y pairs when Shape or Size is incomplete and explains which mapping it skipped. Hull Plot distinguishes analyzed cases from visible points. A possible curved relationship is described as exploratory and identifies the response variable.
+- **Automatic Plot Selection.** Perfect Spearman correlations use attainable permutations, including tied ranks. No point interval is shown at the boundary. Adjusted split results use the same probabilities. Robust scatter plots use the same 20% Winsorized Pearson test and percentile bootstrap as Scatter Plot. Record the seed to reproduce the interval.
+- **Raincloud and Between Groups.** With zero residual variation across all groups, the parametric comparison and its dependent contrasts are unavailable. The distribution remains available. Within Groups now handles a measurement named `x` without losing the Friedman subtitle.
+- **Advanced Raincloud.** Clearing either axis or failing validation clears prior reports and plot state. Percentage bands on a log display exclude the offset for zeros before calculating their width.
+- **Categorical tests.** Bar and Pie Charts flag sparse expected counts for the specified proportions separately from association tests. Pooled notices identify the population when Split By is incomplete. Pie labels and Holm-adjusted segmented-bar notes retain precision around .05.
+- **Display precision.** Matrix colors and symbol sizes use unrounded coefficients. Incomplete opacity uses a fixed display and a notice. Lollipop labels preserve distinctions around thresholds. Waffle notices retain small positive shares when no tile is allocated.
+- **Reading estimates.** Dot Chart labels its existing approximate trimmed-mean intervals as trimse. Arc Diagram distinguishes incident link counts from summed transfer weights.
+
+- **Scatter Plot and Hull Plot.** Scatter Plot now keeps all complete X and Y pairs when Shape, Size or Alpha (opacity) is incomplete and explains which mapping it skipped. Hull Plot distinguishes analyzed cases from visible points. A possible curved relationship is described as exploratory and identifies the response variable.
 - **Pie and Bar Charts.** Split pies retain pooled category colors and use the common category set for equal-proportion tests. Association tests use observed margins. Check the warning for panels incompatible with custom expected proportions. Bar Charts count pooled and split goodness-of-fit tests separately.
 - **Histogram and Dot Chart.** Bayesian intervals use the difference from the reference, including for a nonzero benchmark. Dot Chart identifies empirical kernel modes. Separate peaks of equal height leave the affected mode and benchmark unavailable. Ambiguous resamples no longer yield an interval across a trough.
 - **Repeated measurements.** Automatic Plot Selection identifies visits lost to missing scores. It handles unused subject levels in split analyses while retaining the check for an ID assigned to different panels.

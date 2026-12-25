@@ -26,6 +26,10 @@ knitr::opts_chunk$set(
 
 The `jwaffle` function provides professional waffle chart visualizations for proportional data display. Waffle charts (also known as square pie charts) use a grid of squares to represent data proportions, making them particularly effective for displaying percentages, survey responses, and categorical distributions.
 
+## Reading the result
+
+**Check the weight units.** Multiplying all weights by the same positive constant preserves the shares. The total represents a case count only for genuine case frequencies. Use the sampling design when assessing the precision of normalized or survey weights.
+
 ## What are Waffle Charts?
 
 Waffle charts are a powerful alternative to traditional pie charts that offer several advantages:
@@ -43,6 +47,10 @@ Waffle charts are a powerful alternative to traditional pie charts that offer se
 - **Faceting Support**: Create multi-panel charts for complex data comparison
 - **Performance Optimized**: Within one analysis, prepared data, palettes and the plot are cached and reused when only unrelated options change
 - **Professional Styling**: Publication-ready output with customizable themes
+
+A positive group can receive no tiles. One case in 100,000 is 0.001%
+and will typically be absent on a 100-tile grid. Check the omission notice
+and use the count or percentage summary for small groups.
 
 ## Installation and Setup
 

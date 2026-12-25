@@ -52,6 +52,41 @@ res_cat <- statsplot2(
 )
 ```
 
+## Check the scatter plot inference
+
+In **Automatic Plot Selection by data type and design**, select the scatter
+plot of focus score and scan time. Compare **Nonparametric** with **Robust**
+and check the eligible pairs in each site. Restore **Parametric** afterwards.
+
+For a small rank example, let both variables contain 1, 1, 1, 2, 2. The
+Spearman coefficient is 1. There are ten ways to place the two high values
+on the second axis. Only one gives an absolute coefficient of 1, so the
+conditional permutation p-value is 0.10. A point interval would suggest
+unwarranted certainty. With two identical panels, Holm gives 0.20 for
+each and Benjamini–Hochberg gives 0.10.
+
+The robust test uses 20% Winsorized Pearson correlation. With 40 pairs,
+eight observations in each tail are clamped to the nearest retained value
+on each axis. The [test](https://rdrr.io/cran/WRS2/src/R/wincor.R) uses
+40 − 16 − 2 = 22 degrees of freedom. A percentile interval comes from 599
+resamples of pairs. Its coverage and the test's p-value can differ near a
+decision boundary. Use the same seed and cases to compare scatter plots.
+With very few distinct values or perfect alignment after Winsorization,
+the approximate test can give an extreme statistic. Check the raw pairs
+and the measurement types before drawing an inferential conclusion.
+
+### Read a panel with an unavailable estimate
+
+If one score is exactly twice the other, check whether the columns encode
+the same quantity in different units. For a perfectly aligned Pearson or
+Bayesian panel, the figure and summary flag the unavailable inference.
+Another split panel with variation can still return a result.
+
+In a sparse two-by-two table, a zero cell can put the estimated odds ratio
+or its interval on a boundary. Fisher's exact p-value can remain available.
+Report the four counts, the p-value and the reason for the missing estimate.
+An omitted estimate does not imply an odds ratio of one.
+
 ## Follow a slide through two ratings
 
 Open **Automatic Plot Selection by data type and design** in the Data Library.

@@ -22,6 +22,10 @@ knitr::opts_chunk$set(
 
 The `jjwithinstats` function is a powerful wrapper around the `ggstatsplot::ggwithinstats` function that creates publication-ready violin-box plots for within-subjects (repeated measures) designs. Within-subjects designs are fundamental in research where the same participants are measured at multiple time points or under different conditions, making this tool essential for longitudinal studies, clinical trials, and experimental research.
 
+## Reading the result
+
+**Check matched changes.** If every subject changes by exactly one unit at each visit, the visit means differ but the additive model has no residual variation. Inspect the measured changes and the data source. A withheld test is not evidence of no change. Some pairwise contrasts can be unavailable even when the overall comparison is valid.
+
 ## Key Features
 
 - **Repeated Measures Analysis**: Compare 2-4 measurements from the same subjects
@@ -30,6 +34,10 @@ The `jjwithinstats` function is a powerful wrapper around the `ggstatsplot::ggwi
 - **Pairwise Comparisons**: Multiple comparison corrections and effect size calculations
 - **Performance Optimized**: Enhanced caching and data preparation for faster rendering
 - **Publication-Ready**: High-quality outputs suitable for manuscripts and presentations
+
+Use one measurement per column, in visit order. A column named `x` can
+be used directly. With three visits and **Nonparametric** selected, check
+the Friedman result in the subtitle separately from the paired contrasts.
 
 ## Loading Required Libraries
 

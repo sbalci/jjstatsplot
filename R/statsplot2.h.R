@@ -292,7 +292,7 @@ statsplot2Base <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' plots, bar charts, and alluvial diagrams.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' # Continuous outcome across groups. Grade is stored as the numbers
 #' # 1-3; a numeric variable is analyzed as continuous, so convert it to
 #' # a factor first. A violin plot with a nonparametric comparison is drawn.

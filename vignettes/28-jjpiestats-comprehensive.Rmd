@@ -18,6 +18,23 @@ The `jjpiestats` function provides a comprehensive interface for creating pie ch
 - **Effect sizes**: Cramér's V (test of independence), Cohen's g (McNemar), and Pearson's C (goodness of fit)
 - **Reproducibility**: `seed` fixes the Bayesian results
 
+## Which rows and expected counts enter the test?
+
+With **Split By** assigned, a missing split label excludes a record from
+the panels. The pooled pie keeps it when the other required fields are
+complete. Bar Charts exclude it from both displays. Check the pooled totals
+and use a common filter to compare the two analyses on the same cases.
+
+For a single pie compare category counts with the specified composition.
+For a grouped pie distinguish the association test from the optional
+within-group proportion tests. Each expected count is the tested total
+times its normalized null proportion. If any expected count falls below
+five, review the affected group or panel before interpreting Pearson's
+approximation. In a two-category example with independent cases, an
+[exact binomial test](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html)
+can answer the same composition question separately. The automatic
+Fisher option addresses a sparse two-by-two association table.
+
 ## Installation and Setup
 
 ```{r setup}
@@ -115,6 +132,21 @@ The `typestatistics` parameter accepts four values, but for categorical counts o
 2. **"bayes"**: Bayesian contingency-table / proportion analysis
    - Reports the Bayes factor on the natural-log scale, log~e~(BF~01~): positive values favour independence (or equal proportions), negative values favour the alternative (BF~10~ = 1/BF~01~)
    - Uses default priors; user-specified priors are not supported
+
+### Which comparison does each p-value describe?
+
+For an independent grouped pie, set `proportiontest = TRUE` and
+`resultssubtitle = FALSE`. Each displayed test compares the counts in one
+pie with its expected composition. Two groups can both differ from an equal
+split and still have identical proportions. Restore the subtitle to examine
+the association across groups.
+
+For paired readings, open **Paired categorical readings** and check the
+off-diagonal counts. Here 14 pairs changed one way and four changed the other.
+Only these 18 pairs contribute to McNemar's statistic. If all pairs agree,
+report the observed agreement and the absence of discordant pairs. The
+expected proportion setting for a goodness-of-fit test is inactive in this
+paired comparison.
 
 ## Quick Start Examples
 

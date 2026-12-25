@@ -35,6 +35,26 @@ categories. The equal-proportions test retains the pooled outcome levels and col
 A custom null can be unavailable in a panel with missing levels. Check the notice
 before reporting which panels were tested.
 
+Try **Expected proportions** of `1,1,98` in the same pie. The expected
+counts are 1.38, 1.38 and 135.24. Read the warning and restore `1,1,1`.
+This warning concerns the assumed composition of one population. Fisher's
+test in the site exercise below addresses association between two variables.
+
+For a separate two-category example, suppose one positive result occurs
+among 100 independent specimens and the prespecified probability is 0.001.
+The expected positive count is 0.1. Compare the two-sided exact binomial
+test with Pearson's approximation in R.
+
+```{r small-expected-count}
+exact_p <- binom.test(1, 100, p = 0.001)$p.value
+pearson <- (1 - 0.1)^2 / 0.1 + (99 - 99.9)^2 / 99.9
+c(exact = exact_p, approximate = pchisq(pearson, df = 1, lower.tail = FALSE))
+```
+
+The exact result is about 0.095 and the approximation about 0.0044.
+The workbook keeps the chosen test. Any separate exact analysis should be
+identified in the report.
+
 ## Why do only 18 readings contribute to the test?
 
 In **Paired categorical readings**, keep **Paired/matched data** selected and
@@ -79,6 +99,19 @@ See [R's Fisher test documentation](https://stat.ethz.ch/R-manual/R-devel/librar
 Compare routes within each site before summarizing a spread across sites.
 The data alone cannot separate case selection from a review effect.
 
+### Why can two small p-values tell us nothing about a group difference?
+
+Imagine two independent laboratories with identical counts, 90 negative and 10 positive readings each. In each laboratory a 50/50 split is a poor description. The two laboratories nevertheless have exactly the same proportion of positive readings.
+
+```{r separate-nulls}
+lab <- rbind(A = c(negative = 90, positive = 10),
+             B = c(negative = 90, positive = 10))
+apply(lab, 1, function(counts) chisq.test(counts, p = c(.5, .5))$p.value)
+chisq.test(lab, correct = FALSE)$p.value
+```
+
+Check which question a Bar or Pie Chart answers before reporting its p-value. In the site workbook the common association test also assumes that the stratified approximation is adequate. Sparse expected counts make that approximation less reliable. Compare the site-specific results and carry the caution into any copied text.
+
 ## Which measurements are paired?
 
 - **Paired and repeated measurements** has 120 rows. Subtract Baseline from
@@ -91,7 +124,8 @@ The data alone cannot separate case selection from a review effect.
   threshold (%)** from 10 to 15 and compare the counts. The mean change stays
   at +6.73 points. At 10%, 52 of 84 meet the fictional rule, including only
   specimens already counted among the 78 increases. The rule has no validated
-  clinical meaning.
+  clinical meaning. Remove Score or Visit and check that all earlier results
+  disappear. Restore the field and check the specimen ID and baseline again.
 - In **Automatic Plot Selection by data type and design**, switch the alluvial
   style. Both displays pair the same two ratings on 144 slides. For long
   continuous data, cross-tabulate ID and visit after exclusions. A visit with
@@ -104,7 +138,7 @@ The data alone cannot separate case selection from a review effect.
 | --- | --- | --- |
 | Distributions and independent groups | Compare density and histogram ridges, then set the histogram bin width to 4. | The shape changes. Each workflow still contributes 40 specimens. The saved one-sided histogram compares a mean with a fictional 30 hours. To check a Bayesian result, compare a nonzero reference with the equivalent centered outcome tested against zero. |
 | Independent groups with skew and outliers | Compare Welch, Mann–Whitney and Yuen with the two long delays retained. | Arithmetic means, ranks and trimmed means answer different questions. Choose the target before comparing p-values. |
-| Scatter plots and correlation matrices | Compare Pearson with Spearman, keeping the three variables and Holm adjustment fixed. | Check the number of points against the analysis sample. An incomplete Shape or Size mapping switches to a fixed symbol or size to keep all complete pairs visible. Correlation alone cannot establish measurement agreement. |
+| Scatter plots and correlation matrices | Compare Pearson with Spearman, keeping the three variables and Holm adjustment fixed. | Check the number of points against the analysis sample. Incomplete Shape, Size or Alpha (opacity) mappings use a fixed display to keep all complete pairs visible. Correlation alone cannot establish measurement agreement. |
 | Laboratory benchmarks and ranked summaries | Compare one vote per laboratory with caseload weighting. | The pooled specimen mean is 29.25 hours. The eight laboratories contribute unequally to that mean. For the Bayesian option, tied separate peaks leave the group mode and benchmark unavailable. |
-| Workflow transfer network | Switch node order and size. | Both diagrams show 134 transfers on 12 directed links. A busy node need not lie on many shortest paths. |
+| Workflow transfer network | Switch node order and size. | Both diagrams show 134 transfers on 12 directed links. Count the seven links touching Review. Their weights sum to 61. A busy node need not lie on many shortest paths. |
 | Histopathology graph examples | Open the age comparison and check the grouping field. | The saved analysis uses `Grade`. The similarly named `Grade_Level` gives different groups. |

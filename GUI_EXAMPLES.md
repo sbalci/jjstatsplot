@@ -16,8 +16,15 @@ The 12 files contain 50 saved analyses across 19 tools. The workbook titles belo
 | In [Paired readings][paired], compare the bar with the grouped pie. | Both use `Specimens` as counts and the same two labels. The bar rounds the statistic to two decimals and the pie uses four. Both analyze 80 pairs and use 18 switches. |
 | In [Distributions][distributions], compare the last histogram ridges with density ridges. | The histogram uses `binwidth = 0` for automatic width, about 2.66 hours here. Try 4 hours. Each workflow still has 40 observations. |
 | In [Scatter and correlations][relationships], compare the two zero-order matrices. | Pearson uses the values and Spearman uses their ranks. Both use the same three variables, complete rows and Holm adjustment. The partial matrix changes several settings at once. |
-| In [Workflow transfer network][network], compare the two diagrams. | The second uses alphabetical order and fixed node size. Both retain 12 directed links, 134 transfers and the same network statistics. |
-| In [Long-format trajectories][longitudinal], increase the response threshold from 10% to 15%. | The number meeting the rule can fall. The 84 paired changes and their mean of +6.73 points stay the same. Restore 10% to recover 52 of 84. |
+| In [Workflow transfer network][network], compare the two diagrams. | The second uses alphabetical order and fixed node size. Both retain 12 directed links and 134 transfers. In each summary, Review has degree 7 and weighted strength 61. |
+| In [Long-format trajectories][longitudinal], increase the response threshold from 10% to 15%. | The number meeting the rule can fall. The 84 paired changes and their mean of +6.73 points stay the same. Restore 10% to recover 52 of 84. Remove Score, check that the old report clears, then restore Score and verify the result. |
+
+## Check a result after changing a setting
+
+- In [Scatter and correlations][relationships], open a copy of the partial matrix. Remove controls one at a time and check the method and number of complete rows. A reduction to two usable variables gives a zero-order result. Compare the same rows if you change the missing-data option.
+- In [Laboratory benchmarks][benchmark], switch the Dot Chart to the nonparametric analysis. Each point now represents a laboratory median. A median equal to the reference remains visible but contributes no signed rank. Compare the group count with the number of nonzero differences.
+- In [Sparse categorical tables][sparse], enable the summary of the segmented chart. The stratified test uses an approximation. Inspect the warning and each site's exact test before copying the conclusion. A site result addresses a different question from a common association across sites.
+- In [Long-format trajectories][longitudinal], check that the order in the categorical chart matches the order of the visit levels. The numeric chart uses the actual time gaps.
 
 ## Choose a workbook
 
@@ -29,7 +36,7 @@ The 12 files contain 50 saved analyses across 19 tools. The workbook titles belo
 | [Automatic Plot Selection by data type and design][automatic-designs] | Use one dataset of 144 slides to explore a split scatter plot, a horizontal group comparison, and a bar chart. Compare detailed and simplified flow diagrams of the same paired quality-control ratings. |
 | [Paired and repeated measurements][repeated] | Use one row per specimen. Compare two visits with paired mean changes and three visits with Friedman tests, Holm-adjusted pairwise comparisons and bootstrap median changes. |
 | [Long-format trajectories and changes][longitudinal] | Use one row per specimen and visit. Connect observations by specimen ID. Compare pooled and workflow-specific changes from baseline using a fictional responder threshold. Compare the visit-specific mean intervals with weekly means drawn without a fitted band. |
-| [Categorical displays with frequency counts][counts] | Compare bar, pie, donut, segmented bar and waffle plots of the same frequency data. Read the count and percentage columns in the native Segmented Total Bar tables. Inspect how the expected weights `1,1,1` become equal thirds. |
+| [Categorical displays with frequency counts][counts] | Compare bar, pie, donut, segmented bar and waffle plots of the same frequency data. Read the count and percentage columns in the native Segmented Total Bar tables. Compare the expected weights `1,1,1` with `1,1,98`. Check the warning for two expected counts of 1.38 before restoring equal thirds. |
 | [Sparse categorical tables by laboratory site][sparse] | Compare pooled and site-specific displays of repeat-stain counts. Inspect the balloon plot and use the Segmented Total Bar test table to compare stratified, Pearson and Fisher results. |
 | [Paired categorical readings][paired] | Set the initial and repeat readings and frequency counts. Compare the two directions of change in the bar and pie charts. |
 | [Laboratory benchmarks and ranked summaries][benchmark] | Compare equally weighted laboratory means with a fictional benchmark and inspect the weighted sensitivity table. Compare the lollipop rankings of means and medians at the same threshold. |

@@ -27,6 +27,10 @@ bootstrap interval, and Bayesian Pearson with a highest-density interval.
 The robust method differs from the percentage-bend correlation used by
 `ggscatterstats()` by default.
 
+## Reading the result
+
+**Inspect each panel.** A GAM smoother depends on the number of distinct x values within that panel. A subgroup can also retain useful variation when pooled Winsorization collapses the predictor, or lose it when the overall sample remains variable. Read the panel-specific warnings and count the complete pairs.
+
 ## Try the saved scatter plot in jamovi
 
 Open **Scatter plots and correlation matrices** in the Data Library
@@ -39,6 +43,12 @@ Move **Workflow** from **Color Variable** to **Split By**. Check for three
 sets of 40 observations and compare their associations with the pooled
 result. To test whether correlations differ across workflows, use a direct
 comparison of correlations. Restore **Workflow** to **Color Variable**.
+
+Try an incomplete **Alpha Variable (Optional)**. A missing opacity
+measurement cannot be ranked as high or low. The chart uses fixed opacity
+and identifies the skipped mapping while keeping complete X and Y pairs.
+For a robust comparison with Automatic Plot Selection, match the seed,
+split variable and complete cases as well as the statistical approach.
 
 ## Key Features
 

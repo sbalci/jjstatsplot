@@ -129,9 +129,11 @@ can be unreliable in small samples.
 
 - with a continuous X and `smooth = FALSE`: the 95% CI of a fitted linear regression
   (`lm`) line;
-- with `smooth = TRUE`: the 95% CI band of the LOESS smoother, for series with at least
-  4 distinct X values (an ungrouped series with fewer gets the linear-fit band; in a grouped
-  plot such a series is joined by a plain line without a band - a notice says which);
+- With `smooth = TRUE`, four distinct X values allow a LOESS curve. A band also
+  requires finite prediction limits. A short series can have a fitted curve and no
+  usable interval. Check the notice for the affected series. With fewer than four
+  X values an ungrouped series uses the linear-fit band and a grouped series uses a
+  plain line without a band. See [R LOESS predictions](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.loess.html).
 - with categorical X, a ribbon for the pointwise 95% *t* confidence intervals of
   the mean where each category has at least two observations within its group.
   A category with one observation leaves a gap in that group's ribbon while

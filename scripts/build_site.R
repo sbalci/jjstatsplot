@@ -25,7 +25,7 @@ SUFFIX <- ".pkgdown-hidden"
 # Root .md files that ARE site content and must stay visible to pkgdown.
 KEEP <- c("README.md", "NEWS.md", "LICENSE.md", "LICENCE.md",
           "CONTRIBUTING.md", "index.md", "CODE_OF_CONDUCT.md",
-          "SUPPORT.md", "cran-comments.md")
+          "SUPPORT.md", "cran-comments.md", "GUI_EXAMPLES.md")
 
 # Recover any files left hidden by a previous run that crashed mid-build.
 restore_leftovers <- function() {

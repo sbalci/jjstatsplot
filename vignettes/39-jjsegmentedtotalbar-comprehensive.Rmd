@@ -20,6 +20,10 @@ knitr::opts_chunk$set(
 
 `jjsegmentedtotalbar()` creates 100% stacked composition bar charts (`plot_type = "stacked"`) and Flerlage segmented total bars (`plot_type = "flerlage"`) with exact percentage labels, optional counts and panels. When the Value Variable counts cases (`y_is_count = TRUE`), it tests whether the composition differs between categories: Pearson chi-square with Cramér's V, an optional Fisher's exact test (with the conditional odds ratio and its CI for 2 × 2 tables, naming the odds it compares), and, with a Panel Variable, a Cochran–Mantel–Haenszel test plus one chi-square test per panel with Holm-adjusted p-values in a footnote.
 
+## Reading the result
+
+**Check sparse panels.** The stratified Cochran–Mantel–Haenszel result uses an asymptotic reference distribution. Check the expected counts within each panel. Fisher rows describe individual two-by-two panels. They do not replace a common association test. Report the approximation warning with the stratified estimate. See [R stratified tests](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/mantelhaen.test.html).
+
 ## Example
 
 ```{r jjsegmentedtotalbar-example}
@@ -79,6 +83,12 @@ lower limit, about 0.0012. The table adds precision to preserve this value.
 - If the stratified test is unavailable, inspect the test table for results
   from individual panels. A panel with only one observed category cannot
   support its own association test.
+
+A Holm-adjusted p-value close to 0.05 may be shown with extra digits.
+For example, 0.0498602 would round to 0.050 at three decimal places.
+Compare each adjusted value in the footnote with its panel's raw Pearson
+chi-square p-value. Holm adjusts across these panel tests. Testing whether
+effects differ across sites requires a separate analysis.
 
 ## Menu Path in jamovi
 

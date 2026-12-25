@@ -28,6 +28,23 @@ A raincloud plot is an excellent way to visualize the answer to this question.
    - Move `MeasurementA` to **Y-Axis Variable (Continuous)**.
    - Move `Group` to **X-Axis Variable (Groups)**.
 
+### How to read relative tolerance bands
+
+For a raw display the half-width is the chosen percentage of the absolute
+group mean. For a log display first back-transform the group mean. When a
+zero requires an offset of 0.01, subtract it before applying the percentage.
+
+```{r check-band-units}
+measurements <- c(0, 0.001, 0.002, 0.003)
+centre <- exp(mean(log(measurements + 0.01))) - 0.01
+centre * c(0.85, 1.15)
+```
+
+The 15% limits in measurement units are about 0.001229 and 0.001662.
+The plot maps both endpoints back to the log scale. A zero center has no
+relative width. Specify any acceptable variation independently of this
+display and justify it for the assay and intended use.
+
 ## Step 2: Equivalent R Code
 
 ```{r raincloud-plot}
