@@ -1,6 +1,8 @@
 # jjstatsplot
 
-## A statistical visualization bridge for jamovi based on ggstatsplot and modern R plotting packages
+Explore distributions, compare groups and follow repeated measurements
+in jamovi. Start with a saved example in the Data Library or reproduce
+it in R.
 
 [![R-CMD-check](https://github.com/sbalci/jjstatsplot/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sbalci/jjstatsplot/actions/workflows/R-CMD-check.yaml)
 [![jamovi](https://img.shields.io/badge/jamovi-module-blue)](https://www.jamovi.org)
@@ -9,7 +11,7 @@
 2)](https://img.shields.io/badge/license-GPL%20(%3E=%202)-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://www.serdarbalci.com/jjstatsplot/)
 
-## Statistical Visualization Made Simple
+## What the module does
 
 **jjstatsplot** brings
 [ggstatsplot](https://www.indrapatil.com/ggstatsplot/) and other R
@@ -23,7 +25,7 @@ comparisons, association, composition, trends, and networks.
 
 ------------------------------------------------------------------------
 
-## ✨ Key Features & Analysis Suite (19 Analyses)
+## Find an analysis
 
 All analyses are in the **JJStatsPlot** menu of jamovi, under the
 submenu shown below.
@@ -39,8 +41,8 @@ submenu shown below.
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Between Groups** | `jjbetweenstats` | Independent-groups comparison with violin plots, boxplots and raw data points: Welch/Student t-test or ANOVA, Mann-Whitney/Kruskal-Wallis, Yuen trimmed-means, or Bayesian tests, pairwise post-hoc tests, and effect sizes. |
 | **Categorical vs Continuous** | **Box-Violin Plots to Compare Within Groups** | `jjwithinstats` | Repeated measurements (2–4 time points or conditions): paired t-test/repeated-measures ANOVA, Wilcoxon signed-rank/Friedman, trimmed-means, or Bayesian tests with paired trajectory lines. |
 | **Categorical vs Continuous** | **Horizontal Box-Violin Comparison** | `jjdotplotstats` | Horizontal box-violin comparison of a continuous variable across groups with parametric, nonparametric, robust, and Bayesian statistics. |
-| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean, or mode) using Student-t, bootstrap, or Yuen trimmed-mean intervals and a test across equally weighted group summaries against a reference value when estimable. |
-| **Categorical vs Continuous** | **Lollipop Chart** | `lollipop` | Clean, high data-to-ink lollipop plots for comparing values (or group means/medians/sums) across categories. Descriptive; no tests. |
+| **Categorical vs Continuous** | **Dot Chart (Summary vs Reference Value)** | `jjdotchart` | Cleveland-style dot charts of group summaries (mean, median, trimmed mean or kernel mode) using Student-t, bootstrap, or approximate trimmed-mean intervals (trimse) and a test across equally weighted group summaries against a reference value when estimable. |
+| **Categorical vs Continuous** | **Lollipop Chart** | `lollipop` | Rank individual values or group means, medians and totals. The chart is descriptive. |
 | **Categorical vs Continuous** | **Raincloud Plot** | `raincloud` | Integrated distribution display combining raw points, boxplot summary, and half-violin cloud, with optional normality, variance (Brown-Forsythe) and group-comparison tests. |
 | **Categorical vs Continuous** | **Advanced Raincloud Plot** | `advancedraincloud` | Enhanced raincloud plot supporting longitudinal (subject-linked) data, clinical cutoffs, reference ranges, MCID bands, effect sizes, and change scores. |
 | **Categorical vs Categorical** | **Bar Charts** | `jjbarstats` | Stacked bar charts with Pearson’s chi-squared test and Cramér’s V, Fisher’s exact test on eligible sparse 2×2 tables, McNemar’s test for paired binary data, or a Bayesian contingency analysis. Check the test named in each split panel. |
@@ -48,15 +50,66 @@ submenu shown below.
 | **Categorical vs Categorical** | **Segmented Total Bar Charts** | `jjsegmentedtotalbar` | 100% stacked bars of segment composition within each category, with optional chi-squared/Fisher’s exact tests and standardized residuals. |
 | **Network** | **Arc Diagram** | `jjarcdiagram` | Network arc diagrams displaying connections and their strength between discrete entities (genes, patients, comorbidities), with network statistics. |
 | **Lines** | **Line Chart** | `linechart` | Trends over numeric, categorical or R `Date`/`POSIXct` x-values, with optional confidence bands and trend summaries. Trend inference assumes independent rows. |
-| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Routes by variable types and the user-selected design. Check that the resulting method answers your research question. |
+| **All-In-One** | **Automatic Plot Selection** | `statsplot2` | Routes by the measure type (Continuous variables are analysed as continuous; Nominal and Ordinal variables as categories) and the user-selected design. Set the measure type of coded categories before running it, and check that the resulting method answers your research question. |
 
 ## Practice with the jamovi workbooks
 
-Open the examples from **Open → Data Library → jjstatsplot**. Select a
-saved result to inspect its variable assignments and options. The
-workbook guide lists the arguments each example demonstrates. [Guided
-jamovi
-workbooks](https://www.serdarbalci.com/jjstatsplot/GUI_EXAMPLES.md)
+Open **File → Open → Data Library → jjstatsplot**. The 12 workbooks
+contain 50 saved analyses covering all 19 tools. Double-click a result
+to open its settings. Change one option at a time and use **Save As** to
+keep a separate copy. The [workbook
+index](https://www.serdarbalci.com/jjstatsplot/GUI_EXAMPLES.md) lists
+the variables and settings for every tool.
+
+| Question | Workbook | First check |
+|----|----|----|
+| Do long delays change the group comparison? | Independent groups with skew and outliers | Compare Welch, Mann–Whitney and Yuen on the same 44 specimens. Only the last test compares trimmed means. |
+| How many pairs changed? | Paired categorical readings | Compare McNemar’s test on the bar and pie charts. Four rows represent 80 pairs, of which 18 are discordant. |
+| What is the denominator? | Categorical displays with frequency counts | Assign Count. Nine rows represent 138 specimens. The digital workflow has 36 complete cases out of 48. |
+| How do visits relate to specimens? | Long-format trajectories and changes | Follow 84 IDs across 252 rows. The 52 meeting the example threshold are already included in the 78 increases. |
+
+## Checks before reporting
+
+- Check the plotted sample against the analysis sample. Scatter Plot
+  keeps complete X and Y pairs when optional Shape, Size or Alpha
+  (opacity) data are incomplete. Hull Plot reports any exclusions from
+  its display.
+- Check visit order and subject IDs. Automatic Plot Selection stops if
+  all usable observations for a recorded visit disappear.
+- Compare denominators before comparing charts. With **Subgroup
+  Analysis** assigned in Bar Charts, a missing subgroup label excludes a
+  row everywhere. With **Split By** assigned in Pie Charts, a missing
+  split label excludes the row from panels only.
+- For a goodness-of-fit test, multiply each expected proportion by the
+  panel total. A sparse expected count can make the Pearson
+  approximation unreliable even when the association test is well
+  supported.
+- For two continuous variables in Automatic Plot Selection,
+  **Nonparametric** uses ranks and **Robust** uses 20% Winsorized
+  Pearson correlation. The robust test and its percentile bootstrap
+  interval use different methods and can disagree near a threshold.
+- Check within-group variation before interpreting a parametric
+  comparison. If every group is constant, use the displayed
+  distributions and investigate the data source.
+- In Bayesian analyses distinguish the reference value, group summary
+  and posterior interval. Dot Chart uses empirical kernel modes. It
+  withholds the affected benchmark when distinct peaks tie.
+
+### Three settings worth checking
+
+| Setting | Check before copying a result |
+|----|----|
+| **Partial correlations** | Count the remaining controls. A constant control supplies no adjustment. With none left, the result is a zero-order correlation on the retained rows. |
+| **Proportion test** | Identify the reference percentages and the group being tested. Two groups can both differ from a 50/50 split and still have identical proportions. |
+| **Confidence intervals** in Line Chart | Read the notice for each series. A fitted curve can be available even when its interval cannot be calculated. |
+
+After changing an input, resolve any validation error before exporting.
+Recheck the sample size, method and interval against the current
+selections.
+
+The [worked
+examples](https://github.com/sbalci/jjstatsplot/blob/master/vignettes/00-guided-workbooks.Rmd)
+show how to check the counts and reproduce selected tests in R.
 
 ## Reproduce the analysis
 
@@ -94,7 +147,7 @@ the output uses resampling or posterior sampling.
 
 ### In jamovi (Recommended)
 
-1.  Open **jamovi 28.0.0 or later** for jjstatsplot 1.2.0.
+1.  Open **jamovi 28.0.0 or later**.
 2.  Click **Modules** (top right) → **jamovi library**.
 3.  Search for **jjstatsplot**.
 4.  Click **Install**.
@@ -177,13 +230,13 @@ If you use jjstatsplot in your research, please cite:
   title   = {jjstatsplot: Statistical Visualizations for jamovi},
   author  = {Serdar Balci},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   url     = {https://www.serdarbalci.com/jjstatsplot/}
 }
 ```
 
-Use the version shown by jamovi or `packageVersion("jjstatsplot")` for
-the results you cite.
+The example citation follows the package metadata. Use the version shown
+by jamovi or `packageVersion("jjstatsplot")` for the results you cite.
 
 And the umbrella ClinicoPath project:
 

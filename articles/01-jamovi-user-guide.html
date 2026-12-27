@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -83,7 +89,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-24</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/01-jamovi-user-guide.Rmd" class="external-link"><code>vignettes/01-jamovi-user-guide.Rmd</code></a></small>
       <div class="d-none name"><code>01-jamovi-user-guide.Rmd</code></div>
@@ -117,9 +123,9 @@ main analysis ribbon.</li>
 <h3 id="practice-with-the-data-library">Practice with the Data Library<a class="anchor" aria-label="anchor" href="#practice-with-the-data-library"></a>
 </h3>
 <p>Choose <strong>Open → Data Library → jjstatsplot</strong>. Open a
-workbook and click a saved result to inspect the assigned variables and
-settings. Change one option at a time and use <strong>Save As</strong>
-to keep your own copy. <a href="https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md" class="external-link">Guided
+workbook and double-click a saved result to inspect the assigned
+variables and settings. Change one option at a time and use <strong>Save
+As</strong> to keep your own copy. <a href="https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md" class="external-link">Guided
 workbook index</a></p>
 </div>
 <div class="section level3">
@@ -128,13 +134,11 @@ workbook index</a></p>
 <div class="section level4">
 <h4 id="clinical-scenario">Clinical Scenario<a class="anchor" aria-label="anchor" href="#clinical-scenario"></a>
 </h4>
-<p>Using the bundled <code>histopathology</code> dataset (also available
-as an example <code>.omv</code> workbook
-<code>histopathologyGraphsPlots.omv</code> inside the module), we can
-practice answering this descriptive research question:</p>
+<p>Use the bundled <code>histopathology</code> data to explore this
+question in the teaching sample.</p>
 <blockquote>
 <p><strong>Does patient age differ across tumor grade levels
-(<code>Grade_Level</code>: low, moderate, high)?</strong></p>
+(<code>Grade</code>, coded 1, 2 and 3)?</strong></p>
 </blockquote>
 </div>
 <div class="section level4">
@@ -150,10 +154,14 @@ and outliers</strong>.</li>
 <li>Verify that continuous variables (<code>Age</code>,
 <code>OverallTime</code>, <code>MeasurementA</code>) have the
 <strong>Continuous</strong> (ruler) measure type and categorical
-variables (<code>Group</code>, <code>Grade_Level</code>,
-<code>Sex</code>, <code>LVI</code>) have the <strong>Nominal</strong> or
+variables (<code>Group</code>, <code>Grade</code>, <code>Sex</code>,
+<code>LVI</code>) have the <strong>Nominal</strong> or
 <strong>Ordinal</strong> measure type.</li>
 </ol>
+<p>Double-click <strong>Age by histologic grade with pairwise
+tests</strong>. Check that 74, 75 and 99 ages contribute to grades 1, 2
+and 3, respectively. The separate field <code>Grade_Level</code> assigns
+different groups. Changing to that field changes the question.</p>
 </div>
 <div class="section level4">
 <h4 id="step-2-run-a-between-groups-box-violin-comparison">Step 2: Run a Between-Groups Box-Violin Comparison<a class="anchor" aria-label="anchor" href="#step-2-run-a-between-groups-box-violin-comparison"></a>
@@ -164,7 +172,7 @@ Continuous -&gt; Box-Violin Plots to Compare Between
 Groups</strong>.</li>
 <li>Drag <code>Age</code> into <strong>Dependent
 Variables</strong>.</li>
-<li>Drag <code>Grade_Level</code> into <strong>Grouping
+<li>Drag <code>Grade</code> into <strong>Grouping
 Variable</strong>.</li>
 <li>Under <strong>Statistical Analysis</strong>, select the test
 paradigm:
@@ -193,18 +201,21 @@ interpreting the p-values.</li>
 </ol>
 </div>
 <div class="section level4">
-<h4 id="equivalent-r-call-syntax-mode">Equivalent R Call (Syntax Mode)<a class="anchor" aria-label="anchor" href="#equivalent-r-call-syntax-mode"></a>
+<h4 id="reproduce-the-comparison-in-r">Reproduce the comparison in R<a class="anchor" aria-label="anchor" href="#reproduce-the-comparison-in-r"></a>
 </h4>
-<p>You can inspect or reproduce the exact jamovi call by turning on
-<strong>Syntax Mode</strong> in jamovi’s top-right menu
-(<code>⋮ -&gt; Syntax mode</code>):</p>
+<p>The example below adds axis labels. For the exact settings in the
+workbook, turn on <strong>Syntax Mode</strong> in jamovi’s top-right
+menu.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jjstatsplot"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">histopathology</span><span class="op">$</span><span class="va">Grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">Grade</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">Grade</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">$</span><span class="va">Age</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"Age"</span>,</span>
-<span>  group <span class="op">=</span> <span class="st">"Grade_Level"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"Grade"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  padjustmethod <span class="op">=</span> <span class="st">"holm"</span>,</span>
@@ -251,9 +262,9 @@ Bayesian estimation affects displayed numbers, the plot caption prints
 <code>Random seed: &lt;N&gt;</code> so colleagues can reproduce the
 calculation with the same data, settings, and software versions.</li>
 <li>
-<strong>Notices Panel</strong>: Any missing-data exclusions, small
-group sizes, or statistical assumption caveats are reported directly in
-the notices panel above or below the plot.</li>
+<strong>Notices Panel</strong>: Review any warnings and check the
+included group sizes against the source data. The observed association
+alone cannot establish that grade causes an age difference.</li>
 </ul>
 </div>
 <div class="section level4">

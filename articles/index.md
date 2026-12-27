@@ -2,6 +2,8 @@
 
 ### All vignettes
 
+- [Learn jjstatsplot with the Data
+  Library](https://www.serdarbalci.com/jjstatsplot/articles/00-guided-workbooks.md):
 - [Introduction to jjstatsplot: Statistical Visualizations for
   jamovi](https://www.serdarbalci.com/jjstatsplot/articles/01-introduction.md):
 - [jamovi User Guide for
@@ -53,5 +55,15 @@
   Analysis](https://www.serdarbalci.com/jjstatsplot/articles/34-jjwithinstats-comprehensive.md):
 - [Professional Waffle Charts with
   jwaffle](https://www.serdarbalci.com/jjstatsplot/articles/36-jwaffle-comprehensive.md):
+- [Hull Plots with
+  hullplot](https://www.serdarbalci.com/jjstatsplot/articles/37-hullplot-comprehensive.md):
+- [Dot Chart Benchmarking with
+  jjdotchart](https://www.serdarbalci.com/jjstatsplot/articles/38-jjdotchart-comprehensive.md):
+- [Segmented Total Bar Charts with
+  jjsegmentedtotalbar](https://www.serdarbalci.com/jjstatsplot/articles/39-jjsegmentedtotalbar-comprehensive.md):
+- [Raincloud Plots with
+  raincloud](https://www.serdarbalci.com/jjstatsplot/articles/40-raincloud-comprehensive.md):
+- [Automatic Plot Selection with
+  statsplot2](https://www.serdarbalci.com/jjstatsplot/articles/41-statsplot2-comprehensive.md):
 - [jjstatsplot: Statistical Visualization with Oncology
   Data](https://www.serdarbalci.com/jjstatsplot/articles/jjstatsplot-01-oncodatasets-examples.md):

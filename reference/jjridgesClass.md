@@ -16,8 +16,6 @@ internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
-- [`jjridgesClass$new()`](#method-jjridgesClass-initialize)
-
 - [`jjridgesClass$asSource()`](#method-jjridgesClass-asSource)
 
 - [`jjridgesClass$clone()`](#method-jjridgesClass-clone)
@@ -51,46 +49,7 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-
-------------------------------------------------------------------------
-
-### `jjridgesClass$new()`
-
-Initialize a new `jjridgesClass` analysis instance and scan the full
-input data frame for repeated clinical identifier columns prior to
-`jmvcore` variable subsetting.
-
-#### Usage
-
-    jjridgesClass$new(
-      options,
-      data = NULL,
-      datasetId = "",
-      analysisId = "",
-      revision = 0
-    )
-
-#### Arguments
-
-- `options`:
-
-  A `jjridgesOptions` object specifying analysis options.
-
-- `data`:
-
-  Optional data frame containing the input dataset.
-
-- `datasetId`:
-
-  Character string identifying the jamovi dataset.
-
-- `analysisId`:
-
-  Character string identifying the jamovi analysis instance.
-
-- `revision`:
-
-  Numeric revision counter maintained by jamovi.
+- `jjridgesBase$initialize()`
 
 ------------------------------------------------------------------------
 

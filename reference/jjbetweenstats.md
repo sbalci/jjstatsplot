@@ -198,7 +198,9 @@ jjbetweenstats(
 
 - ggpubrPalette:
 
-  Color palette for the companion publication plot.
+  Color palette for the companion publication plot. A journal palette
+  with fewer colors than groups (JAMA 7, NEJM 8, Lancet 9,
+  JCO/NPG/AAAS 10) falls back to the jamovi palette.
 
 - ggpubrAddStats:
 

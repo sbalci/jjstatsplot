@@ -12,8 +12,8 @@ workflows.
 ``` r
 
 # Install from GitHub
-if (!require(devtools)) install.packages("devtools")
-devtools::install_github("sbalci/jjstatsplot")
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+remotes::install_github("sbalci/jjstatsplot")
 
 # Install dependencies if needed
 install.packages(c("ggplot2", "ggstatsplot", "dplyr", "jmvcore"))
@@ -219,6 +219,65 @@ within_result <- jjwithinstats(
 )
 
 within_result$plot
+```
+
+#### 9. Additional Visualizations & All-In-One Analyses
+
+The remaining 11 shipped analyses follow the same jamovi R interface
+(`<fn>(data = ..., ...)`):
+
+- **Distributions:**
+  [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md)
+  (ridgeline densities & pairwise tests),
+  [`jwaffle()`](https://www.serdarbalci.com/jjstatsplot/reference/jwaffle.md)
+  (100-square proportional waffle charts)
+- **Categorical vs Continuous:**
+  [`raincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/raincloud.md)
+  (half-violin + box + dots),
+  [`advancedraincloud()`](https://www.serdarbalci.com/jjstatsplot/reference/advancedraincloud.md)
+  (longitudinal/change-score rainclouds),
+  [`jjdotchart()`](https://www.serdarbalci.com/jjstatsplot/reference/jjdotchart.md)
+  (summary vs reference benchmarking),
+  [`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)
+  (ordered categorical lollipops)
+- **Continuous vs Continuous & Lines:**
+  [`hullplot()`](https://www.serdarbalci.com/jjstatsplot/reference/hullplot.md)
+  (concave/convex group hulls),
+  [`linechart()`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)
+  (time-series/trend lines)
+- **Categorical vs Categorical:**
+  [`jjsegmentedtotalbar()`](https://www.serdarbalci.com/jjstatsplot/reference/jjsegmentedtotalbar.md)
+  (100% stacked composition bars)
+- **Network:**
+  [`jjarcdiagram()`](https://www.serdarbalci.com/jjstatsplot/reference/jjarcdiagram.md)
+  (weighted/directed arc diagrams)
+- **All-In-One:**
+  [`statsplot2()`](https://www.serdarbalci.com/jjstatsplot/reference/statsplot2.md)
+  (automatic plot selection by variable types and design)
+
+``` r
+
+jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", theme_style = "jamovi")
+jwaffle(data = transform(mtcars, cyl = factor(cyl)), groups = "cyl")
+raincloud(data = iris, dep_var = "Sepal.Width", group_var = "Species")
+advancedraincloud(data = iris, y_var = "Sepal.Length", x_var = "Species")
+jjdotchart(data = iris, dep = "Sepal.Length", group = "Species", testvalue = 5.8)
+lollipop(data = iris, dep = "Sepal.Length", group = "Species", highlight = NULL, aggregation = "mean")
+hullplot(data = iris, x_var = "Sepal.Length", y_var = "Sepal.Width", group_var = "Species")
+linechart(data = data.frame(t = 1:6, y = c(2, 3, 5, 4, 7, 8)), xvar = "t", yvar = "y")
+jjsegmentedtotalbar(
+  data = data.frame(
+    cohort = factor(rep(c("A", "B"), each = 2)),
+    status = factor(rep(c("Pos", "Neg"), 2)),
+    n = c(12, 8, 5, 15)
+  ),
+  x_var = "cohort", y_var = "n", fill_var = "status", y_is_count = TRUE
+)
+jjarcdiagram(
+  data = data.frame(source = c("A", "B"), target = c("B", "C"), weight = c(1, 2)),
+  source = "source", target = "target", weight = "weight"
+)
+statsplot2(data = iris, dep = "Sepal.Length", group = "Species", direction = "independent")
 ```
 
 ### Advanced Usage Patterns

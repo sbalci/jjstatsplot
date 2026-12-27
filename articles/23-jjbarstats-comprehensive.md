@@ -20,10 +20,11 @@ data("histopathology", package = "jjstatsplot")
 
 The `jjbarstats` function wraps
 [`ggstatsplot::ggbarstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggbarstats.html)
-(and `grouped_ggbarstats()` for split plots) to create stacked bar
-charts of one categorical variable across the levels of another, with an
-optional statistical test in the plot subtitle. In jamovi it is found
-under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
+(one panel per level of the split variable, combined into one figure) to
+create stacked bar charts of one categorical variable across the levels
+of another, with an optional statistical test in the plot subtitle. In
+jamovi it is found under **JJStatsPlot → Categorical vs Categorical →
+Bar Charts**.
 
 ### Key Features
 
@@ -47,6 +48,21 @@ under **JJStatsPlot → Categorical vs Categorical → Bar Charts**.
   cell count rather than one observation
 - **Clinical presets and report panels**: summary, assumptions and
   interpretation panels, plus an optional ggpubr balloon plot
+
+### Check the denominator and the null hypothesis
+
+When **Subgroup Analysis (Optional)** is set, a row without a subgroup
+label contributes to neither the pooled bars nor the panels. Pie Charts
+retain that row in the pooled chart if the other required fields are
+complete. To compare the same population, filter to the same complete
+records first and check the sums of **Frequency Counts**.
+
+The association test uses the table margins. Each within-bar test
+instead uses the specified proportions and that bar’s total. If the
+expected positive fraction is 0.005, a bar containing 200 cases has one
+expected positive. A dense association table can still give this
+warning. Check the named group and panel before quoting an approximate
+p-value.
 
 ### When to Use jjbarstats
 
@@ -158,8 +174,11 @@ jjbarstats(
 ```
 
 `bfmessage = TRUE` adds a caption with the Bayes factor in favour of the
-null hypothesis (BF01). BF01 \> 1 means the data are more likely under
-independence than under association; BF01 \< 1 favours association.
+null hypothesis, printed on the natural-log scale as log_(e)(BF₀₁). A
+positive value means the data are more likely under independence than
+under association; a negative value favours association. The caption
+appears only for an unpaired, non-Bayesian analysis with the subtitle
+switched on.
 
 ## Grouped Analysis with Splitting Variables
 
@@ -180,12 +199,13 @@ jjbarstats(
 )
 ```
 
-This creates separate bar charts for male and female patients. For
-unpaired frequentist analyses, split panels use Pearson’s test, which
-can be unreliable for sparse tables. The assumptions panel flags sparse
-strata. Panel tests are unadjusted for multiplicity. To assess whether a
-treatment association differs by gender, use a model with an interaction
-term.
+This creates separate bar charts for male and female patients. Each
+panel tests its own table: Pearson’s chi-squared test, or Fisher’s exact
+test when the panel’s own table is a sparse unpaired 2 × 2 (an expected
+count below 5). Sparse panels that are not 2 × 2 keep the chi-squared,
+and the assumptions panel flags them. Panel tests are unadjusted for
+multiplicity. To assess whether a treatment association differs by
+gender, use a model with an interaction term.
 
 ### Complex Grouped Analysis
 
@@ -205,12 +225,22 @@ jjbarstats(
 ### Paired / Matched Data (McNemar’s Test)
 
 For paired binary classifications, such as before and after re-staining
-or two ratings of the same specimen, set `paired = TRUE`. Use one row
-per pair and the same two category labels in both variables. McNemar’s
+or two ratings of the same specimen, set `paired = TRUE`. Use the same
+two category labels in both variables. Use one row per pair or one row
+per combination of readings with its frequency in `counts`. McNemar’s
 test uses the discordant pairs without continuity correction and reports
 Cohen’s g. The test is unavailable with fewer than ten pairs or with no
 discordant pairs. An ineligible split panel can still show descriptive
 bars.
+
+In **Paired categorical readings** in the jamovi Data Library, select
+*Initial reading* as the outcome, *Repeat reading* as the group and
+*Specimens* as the frequency. Keep pairing enabled. Four rows represent
+80 pairs. The 14 negative-to-positive and four positive-to-negative
+changes give $`\chi^2 = (14-4)^2/(14+4) = 5.56`$ and $`p = 0.0184`$. The
+test addresses a change in the positive proportion. Neither reading is a
+reference standard for diagnostic accuracy. Compare the same pairs in
+the saved pie chart.
 
 ``` r
 
@@ -241,6 +271,20 @@ analysis normalizes the values and matches them in factor-level order.
 Compare the named category-to-probability mapping in the output with
 your prespecified null distribution.
 
+Try two groups with 90 negative and 10 positive readings each. Set
+`proportiontest = TRUE`, leave the expected proportions equal, and turn
+off `resultssubtitle`. Both bars depart from 50/50, yet their observed
+proportions are identical. Turn the subtitle back on to see the separate
+association test. In this example the Pearson statistic for association
+is zero.
+
+When splitting by site, count both pooled and site-specific tests if you
+plan to interpret both. Two groups in each of two sites can give four
+tests in the split panels plus two pooled tests. The notice gives the
+total of six and the breakdown. A panel with just one observed group
+contributes no within-group test above the bar. Choose the family of
+comparisons and adjustment before examining results.
+
 ``` r
 
 jjbarstats(
@@ -248,7 +292,7 @@ jjbarstats(
   dep = test_result,            # 3 levels
   group = laboratory,
   proportiontest = TRUE,
-  ratio = "0.45,0.45,0.10",
+  ratio = "0.10,0.45,0.45",     # Indeterminate, Negative, Positive (factor-level order)
   resultssubtitle = TRUE
 )
 ```
@@ -436,9 +480,14 @@ across analyses.
 - The chi-squared approximation is unreliable when expected counts are
   small; the assumptions panel (`showAssumptions`) reports how many
   cells have expected counts below 5
-- The automatic Fisher subtitle applies to the overall unpaired 2 × 2
-  chart. For larger or stratified sparse tables, use an analysis suited
-  to the table and study design.
+- The automatic Fisher subtitle also applies within eligible split
+  panels. In **Sparse categorical tables by laboratory site**, use
+  *Repeat stain* by *Review route*, split by *Laboratory site*, with
+  *Count* as the frequency and pairing off. Central uses Pearson’s test
+  and Satellite uses Fisher’s exact test (3 of 7 versus 1 of 22,
+  $`p = 0.034`$). The saved bars show counts. Switch to percentages to
+  compare rates with different denominators. A panel test alone cannot
+  answer a question about association across sites.
 - Read the effect size and interval that appear with the specific test.
 
 ### Data Preparation Tips

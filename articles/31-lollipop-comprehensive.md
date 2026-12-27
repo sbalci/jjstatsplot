@@ -36,6 +36,12 @@ emphasis on individual values, making them ideal for:
 6.  **Highlighting Capability**: Easy to emphasize specific categories
     or outliers
 
+Enable **Conditional coloring** and set **Color threshold** to 30. Of
+29.99, 30 and 30.01, only 30.01 exceeds the threshold. The labels and
+range preserve the difference around the cutoff. Color reflects the
+underlying values. A threshold supplied for display needs an independent
+justification before it can be used to judge performance.
+
 ### When to Use Lollipop Charts
 
 #### Ideal Clinical Scenarios
@@ -131,7 +137,10 @@ consider (with a separate analysis):
 
 Lollipop charts excel at highlighting **outliers**:
 
-- **Statistical Outliers**: Values \> Q3 + 1.5×IQR or \< Q1 - 1.5×IQR
+- **Statistical Outliers**: The analysis warns about values more than
+  3×IQR beyond the quartiles (Tukey’s far-out rule), because these
+  stretch the axis; the common 1.5×IQR rule flags many more points and
+  is not what the notice uses
 - **Clinical Outliers**: Values outside clinical reference ranges
 - **Extreme values**: Observations to check against the data source and
   study context
@@ -955,7 +964,7 @@ cat("=== CHART LAYOUT RECOMMENDATIONS ===\n")
 cat("1. Use horizontal orientation for long category names\n")
 cat("2. Sort by value for ranking displays\n")
 cat("3. Include value labels for precise communication\n")
-cat("4. Add reference lines for clinical thresholds\n")
+cat("4. Use conditional coloring (colorThreshold) to mark a clinical threshold; lollipop draws no other reference line than the mean\n")
 cat("5. Use appropriate aspect ratios (width:height)\n")
 ```
 
@@ -965,8 +974,8 @@ cat("5. Use appropriate aspect ratios (width:height)\n")
 
 cat("=== STATISTICAL ANNOTATION GUIDELINES ===\n")
 cat("1. Include sample sizes when relevant\n")
-cat("2. Add confidence intervals for estimates\n")
-cat("3. Note statistical significance levels\n")
+cat("2. Report confidence intervals from a separate analysis (lollipop draws no error bars; use jjdotchart or raincloud for spread)\n")
+cat("3. Run any significance test separately; lollipop is descriptive and runs none\n")
 cat("4. Provide effect size measures\n")
 cat("5. Include relevant clinical thresholds\n")
 ```

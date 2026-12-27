@@ -126,11 +126,13 @@ raincloud(
 
 - x_label:
 
-  Custom label for X-axis. If empty, uses variable name.
+  Custom label for the horizontal axis (the value axis in the default
+  horizontal orientation). If empty, uses the variable name.
 
 - y_label:
 
-  Custom label for Y-axis. If empty, uses variable name.
+  Custom label for the vertical axis (the group axis in the default
+  horizontal orientation). If empty, uses the variable name.
 
 - show_statistics:
 
@@ -158,17 +160,22 @@ raincloud(
 
 - adjust_method:
 
-  Adjustment method applied to the reported p-value (useful for multiple
-  comparisons).
+  With three or more groups, a method other than None adds a pairwise
+  comparisons table whose p-values are adjusted by this method (Holm,
+  Bonferroni or Benjamini-Hochberg). The overall test p-value is never
+  adjusted.
 
 - effect_size:
 
-  If TRUE and two groups are present, reports Cohen's d effect size.
+  With exactly two groups and Welch's t-test (chosen directly or by
+  Automatic), reports Cohen's d standardised by the average-variance SD,
+  sqrt((s1^2 + s2^2) / 2), to match Welch's unpooled test. Not reported
+  for Wilcoxon, ANOVA, Kruskal-Wallis or more than two groups.
 
 - log_transform:
 
-  Apply log10 transformation to the Y-axis (requires all positive
-  values).
+  Draw the dependent-variable axis on a log10 scale (the horizontal axis
+  in the default horizontal orientation; requires all positive values).
 
 ## Value
 

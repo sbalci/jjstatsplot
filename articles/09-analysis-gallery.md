@@ -8,7 +8,8 @@ interpretations. The other analyses of the 19 (raincloud, advanced
 raincloud, ridge, hull, arc diagram, line chart, lollipop, dot chart,
 segmented total bar, automatic plot selection) have their own vignettes.
 Most analyses show the statistical test in the plot subtitle only when
-`resultssubtitle = TRUE` (off by default).
+`resultssubtitle = TRUE` (off by default; Scatter Plot shows it by
+default).
 
 ``` r
 
@@ -459,7 +460,7 @@ pie_grouped <- jjpiestats(
   grvar = "am"
 )
 
-pie_grouped$plot2
+pie_grouped$plot4
 ```
 
 #### Statistical Output
@@ -556,7 +557,6 @@ visualization.
 # Waffle chart
 waffle_basic <- jwaffle(
   data = mtcars_clean,
-  counts = "hp",
   groups = "cyl",
   facet = "am"
 )
@@ -566,7 +566,8 @@ waffle_basic$plot
 
 #### Interpretation Tips
 
-- **Visual proportion**: Each square represents equal units
+- **Visual proportion**: Each square is 1% of its panel’s total (100
+  squares per panel)
 - **Easy comparison**: Squares easier to compare than pie slices
 - **Pattern recognition**: Spatial arrangement shows patterns
 
@@ -618,6 +619,13 @@ by the functions.
 | Pie Chart | Categorical | Optional categorical | n \>= 5 |
 | Within-Subjects | 2–4 × Continuous (wide format) | None | n \>= 5 pairs |
 | Waffle Chart | Categorical | Optional categorical | n \>= 10 |
+| Advanced Raincloud (`advancedraincloud`) | Continuous | Categorical (optional ID/arm) | n \>= 5 per group |
+| Ridgeline Plot (`jjridges`) | Continuous | Categorical | n \>= 5 per group |
+| Hull Plot (`hullplot`) | 2 × Continuous | Categorical | n \>= 3 per group |
+| Segmented Total Bar (`jjsegmentedtotalbar`) | Categorical + count/value | Categorical | n \>= 5 per group |
+| Line Chart (`linechart`) | Continuous | Time/X (+ optional group) | n \>= 4 points |
+| Arc Diagram (`jjarcdiagram`) | Source & Target nodes | Optional weight/group | 2+ edges |
+| Automatic Plot Selection (`statsplot2`) | Any combination | Any combination | Design-dependent |
 
 ### Best Practices Summary
 

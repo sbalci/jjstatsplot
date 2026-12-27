@@ -2,6 +2,7 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  00-guided-workbooks: 00-guided-workbooks.html
   01-introduction: 01-introduction.html
   01-jamovi-user-guide: 01-jamovi-user-guide.html
   02-categorical-plots: 02-categorical-plots.html
@@ -26,8 +27,13 @@ articles:
   31-lollipop-comprehensive: 31-lollipop-comprehensive.html
   34-jjwithinstats-comprehensive: 34-jjwithinstats-comprehensive.html
   36-jwaffle-comprehensive: 36-jwaffle-comprehensive.html
+  37-hullplot-comprehensive: 37-hullplot-comprehensive.html
+  38-jjdotchart-comprehensive: 38-jjdotchart-comprehensive.html
+  39-jjsegmentedtotalbar-comprehensive: 39-jjsegmentedtotalbar-comprehensive.html
+  40-raincloud-comprehensive: 40-raincloud-comprehensive.html
+  41-statsplot2-comprehensive: 41-statsplot2-comprehensive.html
   jjstatsplot-01-oncodatasets-examples: jjstatsplot-01-oncodatasets-examples.html
-last_built: 2026-12-09T18:13Z
+last_built: 2026-12-27T09:52Z
 urls:
   reference: https://www.serdarbalci.com/jjstatsplot/reference
   article: https://www.serdarbalci.com/jjstatsplot/articles

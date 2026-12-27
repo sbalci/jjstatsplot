@@ -61,10 +61,9 @@ jjcorrmat(
 
 - bayesseed:
 
-  Seed for the Bayesian sampler. The Bayes factor and the median
-  posterior estimate come from an MCMC draw, so a fixed seed keeps the
-  table, the plot and repeat runs identical. Change it to confirm the
-  result is stable across draws.
+  Seed for Bayesian posterior sampling and robust bootstrap confidence
+  intervals. Keeping the seed fixed ensures the table, plot, and repeat
+  runs are reproducible. Change it to verify stability across draws.
 
 - matrixtype:
 

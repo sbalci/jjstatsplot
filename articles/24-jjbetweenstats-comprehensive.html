@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -83,7 +89,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/24-jjbetweenstats-comprehensive.Rmd" class="external-link"><code>vignettes/24-jjbetweenstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>24-jjbetweenstats-comprehensive.Rmd</code></div>
@@ -114,6 +120,15 @@ publication-ready box-violin plots comparing a continuous variable
 between independent groups (jamovi menu: JJStatsPlot &gt; Categorical vs
 Continuous &gt; Box-Violin Plots to Compare Between Groups).</p>
 <div class="section level3">
+<h3 id="reading-the-result">Reading the result<a class="anchor" aria-label="anchor" href="#reading-the-result"></a>
+</h3>
+<p><strong>Inspect the retained spread.</strong> If every central value
+is identical after trimming, a group can have positive raw variance and
+zero Winsorized variance. A robust comparison may be unavailable. A rank
+test can still be estimable even when its bootstrap effect interval is
+unavailable.</p>
+</div>
+<div class="section level3">
 <h3 id="key-features">Key Features<a class="anchor" aria-label="anchor" href="#key-features"></a>
 </h3>
 <ul>
@@ -135,15 +150,26 @@ per-endpoint p-values)</li>
 <li>
 <strong>Pairwise Comparisons</strong>: Optional post-hoc tests
 (Games-Howell, Dunn, Yuen, or Bayesian t-tests depending on
-<code>typestatistics</code>) with p-value adjustment</li>
+<code>typestatistics</code>). Dunn and Yuen p-values use the chosen
+adjustment method; Games-Howell p-values carry their own single-step
+studentized-range adjustment, so no second adjustment is applied</li>
 <li>
 <strong>Professional Output</strong>: Publication-ready plots with
 statistical annotations; optional ggpubr alternative plot
 (<code>addGGPubrPlot</code>)</li>
 <li>
-<strong>Reproducibility</strong>: <code>seed</code> fixes the random
-seed used for Bayesian/resampled results</li>
+<strong>Reproducibility.</strong> Keep <code>seed</code> fixed to
+reproduce point jitter in the main chart and any resampling or Bayesian
+estimates. In the independent-groups workbook, change the seed on the
+Welch comparison to move the dots horizontally. The measured values and
+the Welch test stay the same.</li>
 </ul>
+<p>If the values are constant within every group, the parametric
+comparison has no within-group variance estimate above zero. Inspect the
+raw points and check whether the data are already aggregated. The
+distribution can still be displayed without a test subtitle or
+comparison brackets. With split panels, read the notice about any shared
+bracket setting.</p>
 </div>
 <div class="section level3">
 <h3 id="when-to-use-jjbetweenstats">When to Use jjbetweenstats<a class="anchor" aria-label="anchor" href="#when-to-use-jjbetweenstats"></a>
@@ -172,7 +198,7 @@ seed used for Bayesian/resampled results</li>
 <span>  data <span class="op">=</span> <span class="va">clinical_lab_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">hemoglobin</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">treatment_group</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>This creates a violin plot showing the distribution of hemoglobin
 levels across different treatment groups, complete with appropriate
@@ -189,8 +215,14 @@ its own plot:</p>
 <span>  data <span class="op">=</span> <span class="va">clinical_lab_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">hemoglobin</span>, <span class="va">white_blood_cells</span>, <span class="va">platelet_count</span><span class="op">)</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">treatment_group</span>,</span>
-<span>  grvar <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showexplanations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  multiEndpointCorrection <span class="op">=</span> <span class="st">"holm"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>Here the copy-ready report adjusts the three overall p-values using
+Holm’s method. Plot subtitles retain the raw p-value for each outcome.
+Check the sample size per outcome because missing values can change
+which rows contribute.</p>
 </div>
 </div>
 <div class="section level2">
@@ -208,7 +240,8 @@ its own plot:</p>
 <span>  data <span class="op">=</span> <span class="va">biomarker_expression_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">protein_a_expression</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">tissue_type</span>,</span>
-<span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span></span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -219,7 +252,8 @@ its own plot:</p>
 <span>  data <span class="op">=</span> <span class="va">pharmacokinetics_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">peak_concentration</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">dose_level</span>,</span>
-<span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span></span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -230,7 +264,8 @@ its own plot:</p>
 <span>  data <span class="op">=</span> <span class="va">psychological_assessment_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">quality_of_life</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">intervention_group</span>,</span>
-<span>  typestatistics <span class="op">=</span> <span class="st">"robust"</span></span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"robust"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -241,9 +276,27 @@ its own plot:</p>
 <span>  data <span class="op">=</span> <span class="va">exercise_physiology_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">vo2_max</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">training_regimen</span>,</span>
-<span>  typestatistics <span class="op">=</span> <span class="st">"bayes"</span></span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"bayes"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>For three or more groups, Bayesian pairwise brackets report log BF01.
+A positive value favors the null and a negative value favors the
+alternative. Report these pairwise Bayes factors on the natural-log
+scale. The Holm adjustment applies only to p-values.</p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="compare-the-same-cases-across-methods">Compare the same cases across methods<a class="anchor" aria-label="anchor" href="#compare-the-same-cases-across-methods"></a>
+</h3>
+<p>Open <strong>Independent groups with skew and outliers</strong> in
+the Data Library. Keep all 44 specimens, including the two priority
+cases above 100 hours. Welch’s test compares the arithmetic means of
+38.50 and 40.65 hours for Priority and Routine. Mann–Whitney compares
+ranks. The displayed medians of 30.85 and 39.75 hours describe the
+groups, but differences in shape can also affect the rank test. To check
+Yuen’s 20% trimmed means, sort each group separately and omit the four
+smallest and four largest values from each group of 24 and 20. Choose
+the quantity relevant to the study before comparing p-values.</p>
 </div>
 </div>
 <div class="section level2">
@@ -302,7 +355,10 @@ groups); <code>"unbiased"</code> = Hedges’ g / partial omega-squared;
 <code>"eta"</code> and <code>"omega"</code> name the ANOVA effect sizes
 directly. Non-parametric tests report rank-biserial correlation (2
 groups) or epsilon-squared (3+ groups); robust tests report the
-explanatory measure of effect size (xi).</p>
+explanatory measure of effect size (xi) for 3+ groups and, for 2 groups,
+the Algina-Keselman-Penfield robust d with the pooled winsorized SD
+(first minus second group; 2000-draw bootstrap CI at the chosen
+confidence level).</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Cohen's d / partial eta-squared (biased)</span></span>
 <span><span class="fu"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span><span class="op">(</span></span>
@@ -486,13 +542,26 @@ violin-only figure, add the optional ggpubr plot:</p>
 <div class="section level3">
 <h3 id="multiple-comparison-corrections">Multiple Comparison Corrections<a class="anchor" aria-label="anchor" href="#multiple-comparison-corrections"></a>
 </h3>
-<p>Choose appropriate correction methods:</p>
+<p>In <strong>Distributions and independent groups</strong>, compare the
+two outcomes for the same three workflows. The Welch tests compare means
+across workflows. The Games–Howell brackets control family-wise error
+for pairwise comparisons within each outcome. Apply Holm separately to
+the two overall p-values when using the saved plots alone. The
+multiple-outcome example above shows how to obtain this adjustment
+directly in the report.</p>
+<p>For three or more parametric groups, any <code>padjustmethod</code>
+except <code>"none"</code> uses the Games–Howell procedure with its own
+adjustment. Choosing <code>"none"</code> gives unadjusted pairwise
+<em>t</em>-tests. To see the named p-value adjustments below, use Dunn’s
+rank comparisons after a Kruskal–Wallis test.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Conservative Bonferroni correction</span></span>
 <span><span class="fu"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">pharmacokinetics_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">clearance_rate</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">dose_level</span>,</span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  padjustmethod <span class="op">=</span> <span class="st">"bonferroni"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -502,6 +571,8 @@ violin-only figure, add the optional ggpubr plot:</p>
 <span>  data <span class="op">=</span> <span class="va">biomarker_expression_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">protein_a_expression</span>,</span>
 <span>  group <span class="op">=</span> <span class="va">tissue_type</span>,</span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  pairwisecomparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  padjustmethod <span class="op">=</span> <span class="st">"BH"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -519,7 +590,8 @@ violin-only figure, add the optional ggpubr plot:</p>
 <span>  pairwisedisplay <span class="op">=</span> <span class="st">"everything"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Remove statistical subtitle for cleaner plots</span></span>
+<code class="sourceCode R"><span><span class="co"># The statistical subtitle is off by default (resultssubtitle = FALSE);</span></span>
+<span><span class="co"># this plot shows the distribution only</span></span>
 <span><span class="fu"><a href="../reference/jjbetweenstats.html">jjbetweenstats</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">exercise_physiology_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="va">flexibility_score</span>,</span>
@@ -635,15 +707,17 @@ supported</li>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Main Test Results</strong>: Displayed in the plot
-subtitle</li>
+<strong>Main Test Results</strong>: Displayed in the plot subtitle
+when ‘Statistical results’ (<code>resultssubtitle = TRUE</code>) is
+ticked; it is off by default</li>
 <li>
 <strong>Effect sizes</strong>: Estimate the magnitude of a contrast.
 Interpret it against a threshold justified for the outcome and
 population</li>
 <li>
-<strong>Confidence Intervals</strong>: Show precision of
-estimates</li>
+<strong>Confidence intervals</strong> show precision. Preserve
+fractional percentages when reporting the level. For example,
+<code>conflevel = 0.975</code> requests a 97.5% interval.</li>
 <li>
 <strong>Pairwise Comparisons</strong>: Identify specific group
 differences</li>

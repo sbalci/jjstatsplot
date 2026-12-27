@@ -18,7 +18,7 @@ jjridges(
   scale = 1,
   bandwidth = "nrd0",
   bandwidth_value = 1,
-  binwidth = 1,
+  binwidth = 0,
   add_boxplot = FALSE,
   add_points = FALSE,
   point_alpha = 0.3,
@@ -115,7 +115,12 @@ jjridges(
 
 - binwidth:
 
-  Width of bins for histogram-style ridges.
+  Width of bins for histogram-style ridges, in the units of the X
+  variable. 0 (the default) chooses the width from the data
+  (Freedman-Diaconis rule, falling back to 30 equal bins); any positive
+  value is used as given. Very coarse (fewer than 5 bins) or very fine
+  (more than 500 bins) widths are reported, and widths giving more than
+  500 bins are widened to 500 bins.
 
 - add_boxplot:
 
@@ -256,8 +261,10 @@ jjridges(
 
 - add_density_values:
 
-  Display the X-axis location (mode) at each ridge's density peak,
-  computed with the active bandwidth setting.
+  Display the X-axis location of each ridge's kernel density peak (the
+  KDE mode), computed with the active bandwidth setting. On Histogram
+  Ridges this is the mode of the smooth density, not the tallest bin. No
+  label is drawn for a group with 2 or fewer observations.
 
 - custom_annotations:
 
@@ -281,10 +288,10 @@ jjridges(
   nonparametric tests, Cliff's delta, and Bonferroni correction. Age by
   Stage: parametric tests with Cohen's d and Holm correction. Tumor
   Size: nonparametric tests with Hodges-Lehmann shift and Holm
-  correction. Lab Values: robust tests with Hedges' g and FDR
-  correction. Survival Time: descriptive median and quartiles only
-  (ridge plots cannot account for right-censoring; use Kaplan-Meier /
-  log-rank for censored survival inference).
+  correction. Lab Values: robust (Yuen trimmed-means) tests with Cliff's
+  delta and FDR correction. Survival Time: descriptive median and
+  quartiles only (ridge plots cannot account for right-censoring; use
+  Kaplan-Meier / log-rank for censored survival inference).
 
 - showClinicalSummary:
 

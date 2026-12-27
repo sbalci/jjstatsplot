@@ -2,13 +2,56 @@
 
 ## Overview
 
-The `jjcorrmat` function provides a comprehensive interface for creating
-correlation matrices with advanced statistical analysis capabilities. It
-follows the
-[`ggstatsplot::ggcorrmat()`](https://www.indrapatil.com/ggstatsplot/reference/ggcorrmat.html)
-approach (coefficients from the `correlation` package, matrix drawn with
-`ggcorrplot`), offering both single and grouped (`grvar`) correlation
-matrix visualizations.
+[`jjcorrmat()`](https://www.serdarbalci.com/jjstatsplot/reference/jjcorrmat.md)
+displays a matrix for all observations or one per group (`grvar`).
+jjstatsplot computes the coefficients and uncertainty estimates. The
+plot uses `ggcorrplot` to display rounded values. Check the table for
+the method, sample size and interval for each pair.
+
+## What happens when the last control drops out?
+
+Take five complete rows with `x = 1:5`, `y = c(1, 2, 3, 5, 4)` and a
+third column containing only ones. The third column cannot adjust the
+relationship. Selecting partial Spearman correlation gives the
+zero-order test on those same rows. The rank correlation is 0.9. Ten of
+the 120 possible permutations are at least as extreme, giving a
+two-sided p-value of 0.0833.
+
+``` r
+
+cor.test(1:5, c(1, 2, 3, 5, 4), method = "spearman", exact = TRUE)$p.value
+```
+
+    ## [1] 0.08333333
+
+Check the retained sample before comparing a pairwise analysis with a
+complete-case analysis. For Bayesian output, a missing Bayes factor
+leaves the evidence threshold unevaluated for that pair. A posterior
+interval cannot supply the missing factor. See [R correlation
+tests](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html).
+
+## Try the saved matrices in jamovi
+
+Open **Scatter plots and correlation matrices** in the Data Library
+(`jjstatsplot_relationships.omv`). Compare **Marker score** with
+**Specimen volume** in the Pearson and Spearman matrices. Both include
+**Turnaround hours** as a third variable and use Holm adjustment across
+three pairs. Compare the coefficients, then the adjusted p-values. A
+crossed cell leaves uncertainty about the association.
+
+In **Winsorized partial matrix**, find the warning about **Sparse
+score**. After 20% Winsorization this variable is constant, so it cannot
+serve as a control. The remaining three variables yield three partial
+correlations. For the same pair as above, **Turnaround hours** is the
+control. The saved interval level also changes from 95% to 90%. To
+isolate the effect of adjustment, toggle **Partial correlations** in
+this matrix alone.
+
+Set **Decimal places** to zero, then restore two decimals. A coefficient
+of −0.49 may print as zero, but its cell still uses the underlying sign
+and magnitude. Read the table for the estimate. For perfect zero-order
+Spearman correlations the test counts possible extreme rank arrangements
+and leaves interval limits unavailable.
 
 ## Key Features
 
@@ -65,7 +108,17 @@ result_grouped <- jjcorrmat(
 
 # View the grouped plot
 result_grouped$plot2
+result_grouped$table$asDF
 ```
+
+With **Split By**, check the method within each group. If only two
+variables retain variation in one group, that group can fall back to a
+zero-order correlation while others still report partial correlations.
+The completion notice and analysis summary count each type separately
+when this happens. Use the method column and subgroup warning to
+identify which pairs underwent adjustment. A comparison between a
+zero-order and a partial coefficient also changes the adjustment
+variables.
 
 ## Function Parameters
 
@@ -170,9 +223,10 @@ The input data should be a data frame with:
 - **Continuous variables**: Numeric columns for correlation analysis
 - **Grouping variables**: Factor or character columns for stratified
   analysis
-- **Missing values**: `naHandling = "listwise"` (default) drops rows
-  with any missing selected variable; `"pairwise"` uses all available
-  data for each pair
+- For zero-order correlations, `naHandling = "listwise"` (default) uses
+  rows complete on all selected variables. With `"pairwise"`, each pair
+  uses its own complete rows. Partial correlations require complete rows
+  across the selected variables under either setting.
 
 ### Example Data Structure
 
@@ -199,12 +253,14 @@ str(jjcorrmat_test)
 
 ### Statistical Method Selection
 
-- **Use parametric** when variables are approximately normal
-- **Use nonparametric** for ordinal data or non-normal distributions
-- **Use robust** when there are outliers but you want parametric-like
-  interpretation
-- **Use Bayesian** when you want to quantify evidence for/against
-  correlations
+- Choose **Pearson** to measure linear association. Check the scatter
+  plot for curvature and influential points.
+- Choose **Spearman** to measure monotonic association using ranks.
+- Choose **robust** to measure linear association after limiting the
+  influence of extreme values. Check that the variables still vary after
+  Winsorization.
+- Choose **Bayesian** to quantify evidence for or against a Pearson
+  correlation under the stated prior.
 
 ### Interpretation Guidelines
 
@@ -232,7 +288,7 @@ str(jjcorrmat_test)
 
 ### Common Issues
 
-1.  **“Data contains no (complete) rows”**
+1.  **“Data contains no complete rows after filtering”**
     - Check for missing values in your variables
     - Ensure at least some complete cases exist
 2.  **No plot generated**
@@ -267,20 +323,22 @@ The `jjcorrmat` function is built on:
 
 - **ggcorrplot::ggcorrplot**: Draws each correlation matrix (one per
   `grvar` level in grouped mode)
-- **correlation** (easystats): For the correlation coefficients,
-  p-values and CIs
+- **jjstatsplot’s correlation engine**: coefficients, p-values and CIs
+  (Pearson as
+  [`stats::cor.test()`](https://rdrr.io/r/stats/cor.test.html), Spearman
+  with AS 89 p-values, 20% Winsorized Pearson as
+  [`WRS2::wincor()`](https://rdrr.io/pkg/WRS2/man/pbcor.html) with a
+  seeded bootstrap CI, exact partial-correlation degrees of freedom)
+- **BayesFactor** and **parameters**: Bayes factors, posterior medians
+  and HDI credible intervals for the Bayesian method
 - **jmvcore**: For data handling
 
 ## Conclusion
 
-The `jjcorrmat` function provides:
-
-- **Flexibility**: Multiple statistical methods and grouping options
-- **Reliability**: Comprehensive error handling and validation
-- **Usability**: Clear documentation and examples
-
-The function is well-suited for clinical research, biomarker analysis,
-and any scenario requiring robust correlation matrix visualization.
+Report the method, complete sample size, adjustment variables, interval
+level and multiplicity correction for each comparison of interest. A
+large correlation between measurements does not establish that the two
+methods agree.
 
 ## Session Information
 
@@ -311,9 +369,9 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
-    ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
-    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5
-    ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     
-    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   
+    ##  [5] xfun_0.64         cachem_1.1.0      knitr_1.53        htmltools_0.5.9  
+    ##  [9] rmarkdown_2.33    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
+    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.6
+    ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.6.0        bslib_0.12.0     
+    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.1.0   
     ## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -82,7 +88,7 @@
       <h1>jjdotplotstats: Comprehensive Dot Plot Analysis</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/26-jjdotplotstats-comprehensive.Rmd" class="external-link"><code>vignettes/26-jjdotplotstats-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>26-jjdotplotstats-comprehensive.Rmd</code></div>
@@ -171,7 +177,9 @@ themes, and statistical results display</li>
 <span>  data <span class="op">=</span> <span class="va">jjdotplotstats_test_data</span>,</span>
 <span>  dep <span class="op">=</span> <span class="st">"crp_level"</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"disease_severity"</span>,</span>
-<span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span></span>
+<span>  typestatistics <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  conflevel <span class="op">=</span> <span class="fl">0.95</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># View the plot</span></span>
@@ -188,7 +196,9 @@ themes, and statistical results display</li>
 <span>  group <span class="op">=</span> <span class="st">"disease_severity"</span>,</span>
 <span>  grvar <span class="op">=</span> <span class="st">"treatment_center"</span>,</span>
 <span>  typestatistics <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
-<span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  centralityplotting <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  centralitytype <span class="op">=</span> <span class="st">"nonparametric"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># View the grouped plot</span></span>
@@ -249,7 +259,12 @@ epsilon-squared (3+ groups)</li>
 heteroscedastic one-way ANOVA on 20% trimmed means (3+ groups)
 <ul>
 <li>Less influenced by outliers and heavy tails</li>
-<li>Effect size: explanatory measure of effect size (xi)</li>
+<li>Effect size: explanatory measure of effect size (xi) with 3+ groups;
+with 2 groups, the Algina-Keselman-Penfield robust d (AKP) standardized
+by the pooled winsorized SD (20% trimming), signed first group minus
+second like the Yuen t, with a 2000-draw percentile bootstrap interval
+at the chosen confidence level (not derived from the Yuen test); Split
+By panels use the same estimator</li>
 </ul>
 </li>
 <li>
@@ -262,6 +277,31 @@ supported</li>
 </ul>
 </li>
 </ol>
+</div>
+<div class="section level3">
+<h3 id="reading-the-reference-line-and-brackets">Reading the reference line and brackets<a class="anchor" aria-label="anchor" href="#reading-the-reference-line-and-brackets"></a>
+</h3>
+<p>In <strong>Distributions and independent groups</strong>, find the
+horizontal comparison of turnaround time by workflow. Toggle the 30-hour
+reference line. The test still compares workflows. To test a mean
+against 30 hours, inspect the one-sample histogram in the same
+workbook.</p>
+<p>For three or more parametric groups in this horizontal chart, the
+default <code>padjustmethod = "holm"</code> produces Games–Howell
+brackets with their own family-wise adjustment. Bonferroni and FDR
+instead apply to pairwise Welch <em>t</em>-tests. Selecting None leaves
+the pairwise p-values unadjusted.</p>
+</div>
+<div class="section level3">
+<h3 id="reading-confidence-intervals">Reading confidence intervals<a class="anchor" aria-label="anchor" href="#reading-confidence-intervals"></a>
+</h3>
+<p>With <code>conflevel = 0.95</code>, a 95% confidence procedure aims
+to cover the true parameter in 95% of repeated samples under its
+assumptions. Keep fractional levels such as 99.9% when reporting. For
+Kruskal–Wallis effect sizes, the analysis flags an unavailable bootstrap
+interval if estimation fails or resampling yields no spread. You can
+still report the test and point estimate. Check the group sizes and
+within-group variation before interpreting precision.</p>
 </div>
 <div class="section level3">
 <h3 id="effect-size-options">Effect Size Options<a class="anchor" aria-label="anchor" href="#effect-size-options"></a>
@@ -282,7 +322,12 @@ groups)</li>
 <strong>“omega”</strong>: Omega-squared with 3+ groups (Hedges’ g
 with 2 groups)</li>
 </ul>
-<p>These apply to the parametric test only.</p>
+<p>These apply to the parametric test only, in the single figure and in
+every Split By panel. With 2 groups, Cohen’s d and Hedges’ g are
+standardized by the square root of the average of the two group
+variances (not the pooled SD), consistent with Welch’s test, and are
+signed as the first group minus the second; the interpretation panel
+names the order.</p>
 </div>
 <div class="section level3">
 <h3 id="centrality-measures">Centrality Measures<a class="anchor" aria-label="anchor" href="#centrality-measures"></a>
@@ -318,7 +363,8 @@ displayed:</p>
 <span>    data <span class="op">=</span> <span class="va">jjdotplotstats_test_data</span>,</span>
 <span>    dep <span class="op">=</span> <span class="st">"crp_level"</span>,</span>
 <span>    group <span class="op">=</span> <span class="st">"disease_severity"</span>,</span>
-<span>    typestatistics <span class="op">=</span> <span class="va">method</span></span>
+<span>    typestatistics <span class="op">=</span> <span class="va">method</span>,</span>
+<span>    resultssubtitle <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
@@ -427,7 +473,7 @@ analysed variables are excluded</li>
 <span><span class="co"># - esr_level: Erythrocyte sedimentation rate (mm/hr)  </span></span>
 <span><span class="co"># - platelet_count: Platelet count (×10³/μL)</span></span>
 <span><span class="co"># - hemoglobin_level: Hemoglobin levels (g/dL)</span></span>
-<span><span class="co"># - disease_severity: Ordered factor (Healthy, Mild, Moderate, Severe)</span></span>
+<span><span class="co"># - disease_severity: Factor (levels Healthy, Mild, Moderate, Severe; stored unordered)</span></span>
 <span><span class="co"># - treatment_center: Factor (Center A, B, C, D)</span></span>
 <span><span class="co"># - gender: Factor (Male, Female)</span></span></code></pre></div>
 </div>
@@ -697,11 +743,11 @@ variables across groups.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## loaded via a namespace (and not attached):</span></span>
 <span><span class="co">##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    </span></span>
-<span><span class="co">##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  </span></span>
-<span><span class="co">##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       </span></span>
-<span><span class="co">## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5</span></span>
-<span><span class="co">## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     </span></span>
-<span><span class="co">## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   </span></span>
+<span><span class="co">##  [5] xfun_0.64         cachem_1.1.0      knitr_1.53        htmltools_0.5.9  </span></span>
+<span><span class="co">##  [9] rmarkdown_2.33    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       </span></span>
+<span><span class="co">## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.6</span></span>
+<span><span class="co">## [17] compiler_4.6.2    tools_4.6.2       ragg_1.6.0        bslib_0.12.0     </span></span>
+<span><span class="co">## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.1.0   </span></span>
 <span><span class="co">## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4</span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

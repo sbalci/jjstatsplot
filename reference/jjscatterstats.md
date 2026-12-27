@@ -110,7 +110,9 @@ jjscatterstats(
 
 - marginalType:
 
-  Add marginal distribution plots using ggExtra package.
+  Add marginal distribution plots using the ggExtra package. Applies
+  only to the Plot with Aesthetics panel; the main plot uses the
+  Marginal histograms option.
 
 - smoothMethod:
 
@@ -135,10 +137,11 @@ jjscatterstats(
 - seed:
 
   Random seed for the statistics computed by resampling or posterior
-  sampling (robust tests, Bayesian estimates, and some nonparametric
-  effect-size intervals). The plot caption names the seed whenever it
-  affected the numbers shown. The default reproduces the previous fixed
-  behavior.
+  sampling (the robust bootstrap confidence interval and the Bayesian
+  posterior estimates, including the Bayes factor caption). Spearman and
+  Pearson results do not depend on it. The plot caption names the seed
+  whenever it affected the numbers shown. The default reproduces the
+  previous fixed behavior.
 
 - mytitle:
 
@@ -169,6 +172,8 @@ jjscatterstats(
 - conflevel:
 
   Confidence level for confidence intervals (between 0.50 and 0.999).
+  The Summary judges statistical significance at alpha = 1 - confidence
+  level.
 
 - bfmessage:
 
@@ -253,9 +258,13 @@ jjscatterstats(
 
 - clinicalPreset:
 
-  Clinical analysis preset. An explicitly selected preset keeps its
-  preset settings for R callers; use clinicalPreset = "custom" for
-  manual settings. In jamovi, editing a preset-owned control
+  Clinical analysis preset. For R callers a preset other than "custom"
+  overrides the options it owns, even when they are passed explicitly in
+  the same call: "biomarker_correlation" sets typestatistics =
+  "nonparametric"; "treatment_response_analysis" sets typestatistics =
+  "robust" and marginal = TRUE; "publication_ready" sets originaltheme =
+  TRUE and resultssubtitle = TRUE. Use clinicalPreset = "custom" to set
+  those options yourself. In jamovi, editing a preset-owned control
   automatically selects Custom.
 
 ## Value

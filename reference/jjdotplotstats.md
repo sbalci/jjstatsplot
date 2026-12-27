@@ -86,13 +86,15 @@ jjdotplotstats(
   another for a three-or-more-group one. 'biased' and 'eta' both give
   Cohen's d with two groups and partial eta-squared with three or more;
   'unbiased' and 'omega' both give Hedges' g with two groups and partial
-  omega-squared with three or more. Rules of thumb: d and g small=0.2,
-  medium=0.5, large=0.8; eta-squared and omega-squared small=0.01,
-  medium=0.06, large=0.14. Two limits: it applies to the parametric test
+  omega-squared with three or more. With two groups, d and g are
+  standardised by the square root of the average of the two group
+  variances (not the pooled SD), consistent with Welch's test, and are
+  signed as the first group minus the second. Rules of thumb: d and g
+  small=0.2, medium=0.5, large=0.8; eta-squared and omega-squared
+  small=0.01, medium=0.06, large=0.14. It applies to the parametric test
   only - the nonparametric, robust and Bayesian tests each report one
-  fixed effect size of their own - and it reaches the single figure
-  only, since the Split By panels always use the statistics package
-  default. The analysis says so when either limit applies.
+  fixed effect size of their own - and the analysis says so. The Split
+  By panels use the same measure as the single figure.
 
 - pairwisedisplay:
 
@@ -188,10 +190,11 @@ jjdotplotstats(
 
 - conflevel:
 
-  Confidence level for intervals (0.95 = 95 percent confidence
-  interval). This represents the probability that the true population
-  parameter lies within the calculated interval. 95 percent is standard
-  for most analyses.
+  At 0.95, a frequentist confidence procedure aims to cover the true
+  parameter in 95 percent of repeated samples under its assumptions. In
+  a Bayesian analysis, a 95 percent credible interval contains 95
+  percent of the posterior probability for the parameter given the data,
+  model and prior.
 
 - k:
 

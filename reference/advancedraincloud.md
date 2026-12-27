@@ -96,7 +96,10 @@ advancedraincloud(
   Density on left, points on right. 'Right' (r): Density on right,
   points on left. 'Flanking' (f): Density on both sides. 'Flanking 1x1'
   (f1x1): Paired flanking for 1x1 comparisons. 'Flanking 2x2' (f2x2):
-  Grouped flanking for 2x2 comparisons.
+  Grouped flanking for 2x2 comparisons. 'Flanking 1x1' needs exactly two
+  X-axis groups; 'Flanking' and 'Flanking 2x2' need two X-axis groups
+  split by a Fill variable with exactly two levels. Any other design is
+  drawn with the left layout and a note says so.
 
 - likert_mode:
 
@@ -220,11 +223,17 @@ advancedraincloud(
 
 - population_type:
 
-  Type of analysis population for clinical trials.
+  Label for the analysis population (Intention-to-Treat, Per-Protocol,
+  Modified ITT, As-Treated). It only labels the plot and report and adds
+  a disclosure note; it does not select, exclude or reweight any
+  participant.
 
 - log_transform:
 
-  Apply log transformation to Y-axis values.
+  Analyse and plot the natural log of the Y-axis values, log(y), or
+  log(y + 0.01) when the variable contains zeros. Negative values are
+  rejected. Change scores and responder percentages still use the
+  original values.
 
 - outlier_method:
 
@@ -232,29 +241,38 @@ advancedraincloud(
 
 - show_cv_bands:
 
-  Display coefficient of variation bands for assay variability.
+  Display user-defined limits around each group mean. With log
+  transformation, back-transform the mean and subtract any offset for
+  zeros before applying the percentage in the original units. These
+  bands do not estimate variability or establish clinical acceptance
+  criteria.
 
 - cv_band_1:
 
-  First CV band percentage (typically 15 percent for analytical
-  variability).
+  Half-width of the first band as a percentage of the absolute mean
+  (typically 15 percent for analytical variability).
 
 - cv_band_2:
 
-  Second CV band percentage (typically 20 percent for biological
-  variability).
+  Half-width of the second band as a percentage of the absolute mean
+  (typically 20 percent for biological variability).
 
 - p_value_position:
 
-  Where to display p-values from group comparisons.
+  Where to show the group-comparison p-value: above the plot, in the
+  plot caption, only in the comparison table, or nowhere. The label
+  names the test that produced it.
 
 - journal_style:
 
-  Apply journal-specific formatting guidelines.
+  Approximate journal-like plot styling (base theme and font sizes
+  only). It does not implement any journal's full figure guidelines;
+  check the target journal's instructions.
 
 - generate_report:
 
-  Generate comprehensive clinical analysis report.
+  Add a short English summary report (sample size, group summaries and
+  the test result).
 
 - include_methods:
 

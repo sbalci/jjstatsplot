@@ -8,6 +8,13 @@ charts) use a grid of squares to represent data proportions, making them
 particularly effective for displaying percentages, survey responses, and
 categorical distributions.
 
+### Reading the result
+
+**Check the weight units.** Multiplying all weights by the same positive
+constant preserves the shares. The total represents a case count only
+for genuine case frequencies. Use the sampling design when assessing the
+precision of normalized or survey weights.
+
 ### What are Waffle Charts?
 
 Waffle charts are a powerful alternative to traditional pie charts that
@@ -37,6 +44,10 @@ offer several advantages:
   options change
 - **Professional Styling**: Publication-ready output with customizable
   themes
+
+A positive group can receive no tiles. One case in 100,000 is 0.001% and
+will typically be absent on a 100-tile grid. Check the omission notice
+and use the count or percentage summary for small groups.
 
 ### Installation and Setup
 
@@ -200,7 +211,11 @@ no squares even when its count is positive. Use the reported counts or
 proportions for rare categories and keep panel totals visible when
 comparing panels of different sizes. For arbitrary weights, label their
 sum as a weighted total and report the number of observed cases
-separately.
+separately. The summary retains extra precision for weights below one.
+For example, weights 0.998, 0.001 and 0.001 give shares of 99.8%, 0.1%
+and 0.1%. All 100 squares go to the first category, but the summary
+still reports both smaller weights. Use whole counts for case
+frequencies.
 
 ### Customizing Rows and Layout
 
@@ -232,7 +247,15 @@ print("Custom layout waffle charts created")
 
 ### Using Count Variables
 
-When you have aggregated data with counts:
+Open **Categorical displays with frequency counts** in the jamovi Data
+Library. Set **Groups** to *Outcome*, **Counts** to *Count* and **Facet
+By** to *Workflow*. The saved chart uses eight rows. Each grid still has
+100 squares even though the workflow totals are 44, 46 and 48. In *C
+digital*, 36 of 48 specimens are complete, so 75 squares represent
+complete specimens. Change the row setting and check that the shares
+stay the same.
+
+The following R example aggregates one row per customer before plotting.
 
 ``` r
 
@@ -741,7 +764,7 @@ best_practices <- data.frame(
     "Budget Allocation"
   ),
   Waffle_Advantage = c(
-    "Easy to see exact proportions",
+    "Easy to compare approximate shares",
     "Clear competitive positioning",
     "Intuitive population representation",
     "Simple visual comparison",

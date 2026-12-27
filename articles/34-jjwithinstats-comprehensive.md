@@ -11,6 +11,14 @@ multiple time points or under different conditions, making this tool
 essential for longitudinal studies, clinical trials, and experimental
 research.
 
+### Reading the result
+
+**Check matched changes.** If every subject changes by exactly one unit
+at each visit, the visit means differ but the additive model has no
+residual variation. Inspect the measured changes and the data source. A
+withheld test is not evidence of no change. Some pairwise contrasts can
+be unavailable even when the overall comparison is valid.
+
 ### Key Features
 
 - **Repeated Measures Analysis**: Compare 2-4 measurements from the same
@@ -25,6 +33,11 @@ research.
   faster rendering
 - **Publication-Ready**: High-quality outputs suitable for manuscripts
   and presentations
+
+Use one measurement per column, in visit order. A column named `x` can
+be used directly. With three visits and **Nonparametric** selected,
+check the Friedman result in the subtitle separately from the paired
+contrasts.
 
 ### Loading Required Libraries
 
@@ -241,6 +254,13 @@ result_bayes <- jjwithinstats(
 print(result_bayes)
 ```
 
+The robust effect size is the Algina-Keselman-Penfield (AKP)
+standardized difference on 20% trimmed means. With two measurements it
+is First minus Second; with three or more it is the mean of the pairwise
+AKP effects, each taken as earlier minus later. Its interval is a
+2000-draw percentile bootstrap at the chosen `conflevel` (for three or
+more measurements, the mean of the pairwise interval bounds).
+
 ## Pairwise Comparisons and Corrections
 
 ### Multiple Comparison Adjustments
@@ -320,6 +340,48 @@ result_omega <- jjwithinstats(
 )
 
 print(result_omega)
+```
+
+### Paired Changes Table
+
+Tick `pairedEffects = TRUE` to add a **Paired Changes** table that
+reports each contrast as Later minus Earlier (positive when values
+increase), the opposite sign to the plot subtitle. `pairedEstimator`
+chooses the mean change (t-based CI), the median change, or the
+Hodges-Lehmann pseudo-median (signed-rank CI).
+`pairedCIMethod = "bootstrap"` replaces the standard interval with a
+percentile bootstrap of `pairedBootstrap` draws, and
+`pairedTimeRatios = TRUE` adds geometric-mean ratios (log-scale t
+interval; positive values only). For parametric and nonparametric
+analyses the table adds a paired-test p-value: with two measurements the
+paired t or Wilcoxon test, and with three or more (when
+`pairwisecomparisons = TRUE`) paired t-tests or Durbin-Conover tests
+adjusted with `padjustmethod`. Robust and Bayesian analyses show no
+p-value in this table.
+
+In **Paired and repeated measurements**, each row holds one specimen’s
+three scores. For the two-visit comparison, subtract Baseline from Week
+4 within each of the 120 rows. The mean change is +3.03 points. Check
+the reversed contrast in the test subtitle. For three visits, Friedman
+uses ranks within specimens. The Holm adjustment covers the pairwise
+rank tests. The +6.23 points from Baseline to Week 8 is the median of
+the paired differences. Its bootstrap interval concerns that median. The
+companion trajectory shows one within-subject standard error around each
+visit mean.
+
+``` r
+
+jjwithinstats(
+  data = pairwise_data,
+  dep1 = "time_1",
+  dep2 = "time_2",
+  dep3 = "time_3",
+  typestatistics = "nonparametric",
+  pairedEffects = TRUE,
+  pairedEstimator = "hodges_lehmann",
+  pairwisecomparisons = TRUE,
+  padjustmethod = "holm"
+)
 ```
 
 ## Plot Customization
@@ -835,8 +897,10 @@ print(result_recovery)
 
 ### Statistical Considerations
 
-1.  **Sphericity**: For parametric tests with \>2 time points, consider
-    sphericity assumptions
+1.  **Sphericity**: For parametric tests with more than 2 time points,
+    the repeated-measures ANOVA applies the Greenhouse-Geisser
+    correction automatically (the fractional degrees of freedom in the
+    subtitle); no separate sphericity check is needed
 2.  **Effect Sizes**: Report effect sizes with confidence intervals
     alongside p-values; a non-significant p-value does not show that the
     measurements are equal

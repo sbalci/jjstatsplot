@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -83,7 +89,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/13-quick-reference.Rmd" class="external-link"><code>vignettes/13-quick-reference.Rmd</code></a></small>
       <div class="d-none name"><code>13-quick-reference.Rmd</code></div>
@@ -285,6 +291,43 @@ concave or convex polygonal hulls.</p>
 <code>Categorical vs Continuous</code> -&gt;
 <code>Lollipop Chart</code>; <code>JJStatsPlot</code> -&gt;
 <code>Network</code> -&gt; <code>Arc Diagram</code></p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="distribution-composition-plots-jjridges-jwaffle-jjsegmentedtotalbar">Distribution &amp; Composition Plots (<code>jjridges</code>,
+<code>jwaffle</code>, <code>jjsegmentedtotalbar</code>)<a class="anchor" aria-label="anchor" href="#distribution-composition-plots-jjridges-jwaffle-jjsegmentedtotalbar"></a>
+</h2>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, x_var <span class="op">=</span> <span class="st">"Sepal.Length"</span>, y_var <span class="op">=</span> <span class="st">"Species"</span>, theme_style <span class="op">=</span> <span class="st">"jamovi"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/jwaffle.html">jwaffle</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">mtcars</span>, cyl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span>, groups <span class="op">=</span> <span class="st">"cyl"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/jjsegmentedtotalbar.html">jjsegmentedtotalbar</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    cohort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Pos"</span>, <span class="st">"Neg"</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">8</span>, <span class="fl">5</span>, <span class="fl">15</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  x_var <span class="op">=</span> <span class="st">"cohort"</span>, y_var <span class="op">=</span> <span class="st">"n"</span>, fill_var <span class="op">=</span> <span class="st">"status"</span>, y_is_count <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="benchmarking-horizontal-comparison-longitudinal-lines-jjdotplotstats-jjdotchart-advancedraincloud-linechart-statsplot2">Benchmarking, Horizontal Comparison, Longitudinal &amp; Lines
+(<code>jjdotplotstats</code>, <code>jjdotchart</code>,
+<code>advancedraincloud</code>, <code>linechart</code>,
+<code>statsplot2</code>)<a class="anchor" aria-label="anchor" href="#benchmarking-horizontal-comparison-longitudinal-lines-jjdotplotstats-jjdotchart-advancedraincloud-linechart-statsplot2"></a>
+</h2>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/jjdotplotstats.html">jjdotplotstats</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, dep <span class="op">=</span> <span class="st">"Sepal.Length"</span>, group <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/jjdotchart.html">jjdotchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, dep <span class="op">=</span> <span class="st">"Sepal.Length"</span>, group <span class="op">=</span> <span class="st">"Species"</span>, testvalue <span class="op">=</span> <span class="fl">5.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/advancedraincloud.html">advancedraincloud</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, y_var <span class="op">=</span> <span class="st">"Sepal.Length"</span>, x_var <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/linechart.html">linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>t <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span>, xvar <span class="op">=</span> <span class="st">"t"</span>, yvar <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/statsplot2.html">statsplot2</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, dep <span class="op">=</span> <span class="st">"Sepal.Length"</span>, group <span class="op">=</span> <span class="st">"Species"</span>, direction <span class="op">=</span> <span class="st">"independent"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="pie-chart-jjpiestats">Pie Chart (<code>jjpiestats</code>)<a class="anchor" aria-label="anchor" href="#pie-chart-jjpiestats"></a>
+</h2>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/jjpiestats.html">jjpiestats</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">mtcars</span>, cyl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span>, dep <span class="op">=</span> <span class="st">"cyl"</span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

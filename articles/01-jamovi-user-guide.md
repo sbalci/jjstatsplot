@@ -19,22 +19,21 @@ and diagnostic notices in real time as you adjust options.
 
 ### Practice with the Data Library
 
-Choose **Open → Data Library → jjstatsplot**. Open a workbook and click
-a saved result to inspect the assigned variables and settings. Change
-one option at a time and use **Save As** to keep your own copy. [Guided
-workbook
+Choose **Open → Data Library → jjstatsplot**. Open a workbook and
+double-click a saved result to inspect the assigned variables and
+settings. Change one option at a time and use **Save As** to keep your
+own copy. [Guided workbook
 index](https://github.com/sbalci/jjstatsplot/blob/master/GUI_EXAMPLES.md)
 
 ### Complete Clinical Walkthrough
 
 #### Clinical Scenario
 
-Using the bundled `histopathology` dataset (also available as an example
-`.omv` workbook `histopathologyGraphsPlots.omv` inside the module), we
-can practice answering this descriptive research question:
+Use the bundled `histopathology` data to explore this question in the
+teaching sample.
 
-> **Does patient age differ across tumor grade levels (`Grade_Level`:
-> low, moderate, high)?**
+> **Does patient age differ across tumor grade levels (`Grade`, coded 1,
+> 2 and 3)?**
 
 #### Step 1: Open the Example Dataset in jamovi
 
@@ -46,15 +45,20 @@ can practice answering this descriptive research question:
     outliers**.
 3.  Verify that continuous variables (`Age`, `OverallTime`,
     `MeasurementA`) have the **Continuous** (ruler) measure type and
-    categorical variables (`Group`, `Grade_Level`, `Sex`, `LVI`) have
-    the **Nominal** or **Ordinal** measure type.
+    categorical variables (`Group`, `Grade`, `Sex`, `LVI`) have the
+    **Nominal** or **Ordinal** measure type.
+
+Double-click **Age by histologic grade with pairwise tests**. Check that
+74, 75 and 99 ages contribute to grades 1, 2 and 3, respectively. The
+separate field `Grade_Level` assigns different groups. Changing to that
+field changes the question.
 
 #### Step 2: Run a Between-Groups Box-Violin Comparison
 
 1.  On the main ribbon, click **JJStatsPlot -\> Categorical vs
     Continuous -\> Box-Violin Plots to Compare Between Groups**.
 2.  Drag `Age` into **Dependent Variables**.
-3.  Drag `Grade_Level` into **Grouping Variable**.
+3.  Drag `Grade` into **Grouping Variable**.
 4.  Under **Statistical Analysis**, select the test paradigm:
     - **Parametric** (Welch’s one-way ANOVA by default, or Fisher’s
       ANOVA if equal variances are assumed)
@@ -71,19 +75,22 @@ can practice answering this descriptive research question:
     panels, identify which tests belong to the same family before
     interpreting the p-values.
 
-#### Equivalent R Call (Syntax Mode)
+#### Reproduce the comparison in R
 
-You can inspect or reproduce the exact jamovi call by turning on
-**Syntax Mode** in jamovi’s top-right menu (`⋮ -> Syntax mode`):
+The example below adds axis labels. For the exact settings in the
+workbook, turn on **Syntax Mode** in jamovi’s top-right menu.
 
 ``` r
 
 data("histopathology", package = "jjstatsplot")
 
+histopathology$Grade <- factor(histopathology$Grade)
+table(histopathology$Grade[!is.na(histopathology$Age)])
+
 jjbetweenstats(
   data = histopathology,
   dep = "Age",
-  group = "Grade_Level",
+  group = "Grade",
   typestatistics = "parametric",
   pairwisecomparisons = TRUE,
   padjustmethod = "holm",
@@ -115,9 +122,9 @@ jjbetweenstats(
   estimation affects displayed numbers, the plot caption prints
   `Random seed: <N>` so colleagues can reproduce the calculation with
   the same data, settings, and software versions.
-- **Notices Panel**: Any missing-data exclusions, small group sizes, or
-  statistical assumption caveats are reported directly in the notices
-  panel above or below the plot.
+- **Notices Panel**: Review any warnings and check the included group
+  sizes against the source data. The observed association alone cannot
+  establish that grade causes an age difference.
 
 #### Step 4: Exporting Publication-Ready Figures
 

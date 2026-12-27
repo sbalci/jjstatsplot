@@ -70,7 +70,9 @@ result <- jjdotplotstats(
   data = jjdotplotstats_test_data,
   dep = "crp_level",
   group = "disease_severity",
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE,
+  conflevel = 0.95
 )
 
 # View the plot
@@ -88,7 +90,9 @@ result_grouped <- jjdotplotstats(
   group = "disease_severity",
   grvar = "treatment_center",
   typestatistics = "nonparametric",
-  centralityplotting = TRUE
+  resultssubtitle = TRUE,
+  centralityplotting = TRUE,
+  centralitytype = "nonparametric"
 )
 
 # View the grouped plot
@@ -123,12 +127,41 @@ The `typestatistics` parameter supports four different approaches:
 3.  **“robust”**: Yuen’s trimmed-means test (2 groups) or
     heteroscedastic one-way ANOVA on 20% trimmed means (3+ groups)
     - Less influenced by outliers and heavy tails
-    - Effect size: explanatory measure of effect size (xi)
+    - Effect size: explanatory measure of effect size (xi) with 3+
+      groups; with 2 groups, the Algina-Keselman-Penfield robust d (AKP)
+      standardized by the pooled winsorized SD (20% trimming), signed
+      first group minus second like the Yuen t, with a 2000-draw
+      percentile bootstrap interval at the chosen confidence level (not
+      derived from the Yuen test); Split By panels use the same
+      estimator
 4.  **“bayes”**: Bayesian t-test / ANOVA
     - Reports Bayes factors (BF01 = evidence for the null relative to
       the alternative; BF10 = 1/BF01)
     - Uses ggstatsplot’s default JZS (Cauchy) prior; user priors are not
       supported
+
+### Reading the reference line and brackets
+
+In **Distributions and independent groups**, find the horizontal
+comparison of turnaround time by workflow. Toggle the 30-hour reference
+line. The test still compares workflows. To test a mean against 30
+hours, inspect the one-sample histogram in the same workbook.
+
+For three or more parametric groups in this horizontal chart, the
+default `padjustmethod = "holm"` produces Games–Howell brackets with
+their own family-wise adjustment. Bonferroni and FDR instead apply to
+pairwise Welch *t*-tests. Selecting None leaves the pairwise p-values
+unadjusted.
+
+### Reading confidence intervals
+
+With `conflevel = 0.95`, a 95% confidence procedure aims to cover the
+true parameter in 95% of repeated samples under its assumptions. Keep
+fractional levels such as 99.9% when reporting. For Kruskal–Wallis
+effect sizes, the analysis flags an unavailable bootstrap interval if
+estimation fails or resampling yields no spread. You can still report
+the test and point estimate. Check the group sizes and within-group
+variation before interpreting precision.
 
 ### Effect Size Options
 
@@ -141,7 +174,12 @@ The `effsizetype` parameter controls effect size calculations:
 - **“eta”**: Eta-squared with 3+ groups (Cohen’s d with 2 groups)
 - **“omega”**: Omega-squared with 3+ groups (Hedges’ g with 2 groups)
 
-These apply to the parametric test only.
+These apply to the parametric test only, in the single figure and in
+every Split By panel. With 2 groups, Cohen’s d and Hedges’ g are
+standardized by the square root of the average of the two group
+variances (not the pooled SD), consistent with Welch’s test, and are
+signed as the first group minus the second; the interpretation panel
+names the order.
 
 ### Centrality Measures
 
@@ -168,7 +206,8 @@ for (method in methods) {
     data = jjdotplotstats_test_data,
     dep = "crp_level",
     group = "disease_severity",
-    typestatistics = method
+    typestatistics = method,
+    resultssubtitle = TRUE
   )
 }
 
@@ -273,7 +312,7 @@ str(jjdotplotstats_test_data)
 # - esr_level: Erythrocyte sedimentation rate (mm/hr)  
 # - platelet_count: Platelet count (×10³/μL)
 # - hemoglobin_level: Hemoglobin levels (g/dL)
-# - disease_severity: Ordered factor (Healthy, Mild, Moderate, Severe)
+# - disease_severity: Factor (levels Healthy, Mild, Moderate, Severe; stored unordered)
 # - treatment_center: Factor (Center A, B, C, D)
 # - gender: Factor (Male, Female)
 ```
@@ -455,9 +494,9 @@ sessionInfo()
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    ##  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
-    ##  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
-    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5
-    ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     
-    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   
+    ##  [5] xfun_0.64         cachem_1.1.0      knitr_1.53        htmltools_0.5.9  
+    ##  [9] rmarkdown_2.33    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
+    ## [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.6
+    ## [17] compiler_4.6.2    tools_4.6.2       ragg_1.6.0        bslib_0.12.0     
+    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.1.0   
     ## [25] rlang_1.3.0       fs_2.1.0          htmlwidgets_1.6.4

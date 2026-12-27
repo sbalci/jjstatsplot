@@ -43,8 +43,9 @@ All-In-One):
   dot charts with within-group intervals. The benchmark test uses one
   summary per group and gives each group equal weight.
 - **Raincloud Plot** (`raincloud`): Half-density clouds, boxplots, and
-  jittered raw observations with normality, Brown-Forsythe variance
-  homogeneity, and outlier diagnostics.
+  dot stacks of the raw observations, with Shapiro-Wilk normality tests,
+  outlier diagnostics, and a group comparison (Brown-Forsythe variance
+  checks inform the notes and the Automatic test choice).
 - **Advanced Raincloud Plot** (`advancedraincloud`): Longitudinal and
   clinical raincloud plots with baseline/follow-up change scores, MCID
   bands, and native summary tables.
@@ -63,7 +64,9 @@ All-In-One):
 - **Hull Plot** (`hullplot`): Bivariate scatter plots with concave or
   convex polygonal hulls
   ([`ggforce::geom_mark_hull`](https://ggforce.data-imaginist.com/reference/geom_mark_hull.html))
-  and cluster diagnostics.
+  around analyst-supplied groups, plus descriptive group summaries
+  (centroid separation index, IQR outliers, optional 95% data ellipses);
+  it does not perform clustering.
 
 #### 4. Categorical vs Categorical
 

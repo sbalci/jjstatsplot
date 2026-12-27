@@ -16,11 +16,23 @@ mydata <- data.frame(
 ## What it does
 
 [`jjridges()`](https://www.serdarbalci.com/jjstatsplot/reference/jjridges.md)
-draws ridgeline plots — overlapping density curves, one per group — so
-distributions can be compared by shape rather than by summary statistic
-alone. It is well suited to biomarker values across disease stages, lab
-results across independent cohorts, or whenever you want to inspect
-bimodality and skew that a box plot would hide.
+displays distributions as overlapping ridges. Compare the centre, spread
+and shape of each group, then check the individual observations.
+
+## Try the saved ridges in jamovi
+
+Open **Distributions and independent groups** in the Data Library
+(`jjstatsplot_distributions.omv`). In **Ridgelines with quartiles and
+observations**, find the median of **Turnaround hours** for each
+**Workflow**. Each workflow has 40 specimens. The saved Welch
+comparisons with Holm adjustment test differences in means, even though
+the plot marks quartiles.
+
+Compare **Histogram ridges with automatic bin width**. Change
+**Histogram bin width** from 0 to 2 hours, then restore 0. Check which
+apparent peaks persist across both bin widths and the density display.
+Both saved analyses use the same specimens. The histogram example has
+**Statistics** switched off.
 
 ## The two required variables
 
@@ -68,7 +80,14 @@ jjridges(
 `scale` sets ridge height (and therefore how much neighbouring ridges
 overlap). Density estimation is governed by `bandwidth` with
 `bandwidth_value` for a manual setting; `binwidth` applies when a
-histogram-style ridge is drawn.
+histogram-style ridge is drawn. It is in the units of `x_var`; the
+default `0` chooses the width from the data (Freedman-Diaconis rule),
+and a positive value is used as given (more than 500 bins are widened to
+500).
+
+A density peak reflects concentration of observations. A small, tightly
+clustered group can look taller than a large group. Use
+`add_sample_size = TRUE` to show each n.
 
 ``` r
 
@@ -114,7 +133,8 @@ ANOVA/Kruskal-Wallis is computed). Pick the test with `test_type`
 multiplicity correction with `p_adjust_method`, and the effect size with
 `effsize_type` (`d`, `g`, `eta`, `omega` for mean-based tests;
 `cliff_delta`, `hodges_lehmann` for the rank-based test). `seed` fixes
-any resampling.
+the Cliff’s delta bootstrap confidence interval and the jitter of the
+data points.
 
 ``` r
 
@@ -130,10 +150,12 @@ jjridges(
 ```
 
 A ridgeline plot compares *distributions*; read the pairwise p-values
-(adjusted for multiplicity when there are three or more groups) together
-with the effect sizes and the plot itself. A non-significant pair is not
-evidence that the two distributions are the same. All tests treat the
-observations as independent. For formal paired inference use
+together with the effect sizes and the plot itself. With three or more
+groups, set `p_adjust_method` (default `"none"`; an “Unadjusted
+p-values” notice appears otherwise). For `test_type = "bayes"` the
+Statistic column holds BF10 and there is no p-value. A non-significant
+pair is not evidence that the two distributions are the same. All tests
+treat the observations as independent. For formal paired inference use
 `jjwithinstats` with one column per visit or a repeated-measures model.
 Advanced Raincloud Plot with a longitudinal ID can visualize individual
 trajectories.
@@ -142,6 +164,14 @@ trajectories.
 
 `fill_var` colours the ridges by a second variable, `facet_var` splits
 into panels, and `reverse_order` flips the y ordering.
+
+When you split the display, compare the sample sizes within each panel.
+A group with fewer than two observations or a pair with no variability
+can leave an untestable comparison. The comparison label retains the
+panel name even when the statistic and p-value are blank. Match the
+label to the warning to see which observations to check. The chosen
+p-value correction uses the available p-values across panels. Filtering
+to one panel changes the family of comparisons.
 
 ``` r
 
@@ -168,7 +198,7 @@ jjridges(
   x_var         = "biomarker_expression",
   y_var         = "disease_stage",
   plot_title    = "Biomarker distribution by stage",
-  plot_subtitle = "Higher stages show a longer right tail",
+  plot_subtitle = "Compare the spread and right tail across stages",
   x_label       = "Expression (AU)",
   y_label       = "Disease stage",
   add_sample_size = TRUE,

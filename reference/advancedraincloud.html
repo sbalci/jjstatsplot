@@ -19,7 +19,7 @@ connectivity features."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,7 +30,8 @@ connectivity features."></head><body>
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -54,6 +55,11 @@ connectivity features."></head><body>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -171,7 +177,10 @@ covariate values.</p></dd>
 'Left' (l): Density on left, points on right. 'Right' (r): Density on
 right, points on left. 'Flanking' (f): Density on both sides. 'Flanking
 1x1' (f1x1): Paired flanking for 1x1 comparisons. 'Flanking 2x2' (f2x2):
-Grouped flanking for 2x2 comparisons.</p></dd>
+Grouped flanking for 2x2 comparisons. 'Flanking 1x1' needs exactly two
+X-axis groups; 'Flanking' and 'Flanking 2x2' need two X-axis groups split
+by a Fill variable with exactly two levels. Any other design is drawn with
+the left layout and a note says so.</p></dd>
 
 
 <dt id="arg-likert-mode">likert_mode<a class="anchor" aria-label="anchor" href="#arg-likert-mode"></a></dt>
@@ -306,11 +315,17 @@ exclusions.</p></dd>
 
 
 <dt id="arg-population-type">population_type<a class="anchor" aria-label="anchor" href="#arg-population-type"></a></dt>
-<dd><p>Type of analysis population for clinical trials.</p></dd>
+<dd><p>Label for the analysis population
+(Intention-to-Treat, Per-Protocol, Modified ITT, As-Treated). It only
+labels the plot and report and adds a disclosure note; it does not select,
+exclude or reweight any participant.</p></dd>
 
 
 <dt id="arg-log-transform">log_transform<a class="anchor" aria-label="anchor" href="#arg-log-transform"></a></dt>
-<dd><p>Apply log transformation to Y-axis values.</p></dd>
+<dd><p>Analyse and plot the natural log of the Y-axis values,
+log(y), or log(y + 0.01) when the variable contains zeros. Negative values
+are rejected. Change scores and responder percentages still use the
+original values.</p></dd>
 
 
 <dt id="arg-outlier-method">outlier_method<a class="anchor" aria-label="anchor" href="#arg-outlier-method"></a></dt>
@@ -318,30 +333,37 @@ exclusions.</p></dd>
 
 
 <dt id="arg-show-cv-bands">show_cv_bands<a class="anchor" aria-label="anchor" href="#arg-show-cv-bands"></a></dt>
-<dd><p>Display coefficient of variation bands for assay
-variability.</p></dd>
+<dd><p>Display user-defined limits around each group mean.
+With log transformation, back-transform the mean and subtract any offset
+for zeros before applying the percentage in the original units. These bands
+do not estimate variability or establish clinical acceptance criteria.</p></dd>
 
 
 <dt id="arg-cv-band-">cv_band_1<a class="anchor" aria-label="anchor" href="#arg-cv-band-"></a></dt>
-<dd><p>First CV band percentage (typically 15 percent for
-analytical variability).</p></dd>
+<dd><p>Half-width of the first band as a percentage of the
+absolute mean (typically 15 percent for analytical variability).</p></dd>
 
 
 <dt id="arg-cv-band-">cv_band_2<a class="anchor" aria-label="anchor" href="#arg-cv-band-"></a></dt>
-<dd><p>Second CV band percentage (typically 20 percent for
-biological variability).</p></dd>
+<dd><p>Half-width of the second band as a percentage of the
+absolute mean (typically 20 percent for biological variability).</p></dd>
 
 
 <dt id="arg-p-value-position">p_value_position<a class="anchor" aria-label="anchor" href="#arg-p-value-position"></a></dt>
-<dd><p>Where to display p-values from group comparisons.</p></dd>
+<dd><p>Where to show the group-comparison p-value: above
+the plot, in the plot caption, only in the comparison table, or nowhere.
+The label names the test that produced it.</p></dd>
 
 
 <dt id="arg-journal-style">journal_style<a class="anchor" aria-label="anchor" href="#arg-journal-style"></a></dt>
-<dd><p>Apply journal-specific formatting guidelines.</p></dd>
+<dd><p>Approximate journal-like plot styling (base theme and
+font sizes only). It does not implement any journal's full figure
+guidelines; check the target journal's instructions.</p></dd>
 
 
 <dt id="arg-generate-report">generate_report<a class="anchor" aria-label="anchor" href="#arg-generate-report"></a></dt>
-<dd><p>Generate comprehensive clinical analysis report.</p></dd>
+<dd><p>Add a short English summary report (sample size,
+group summaries and the test result).</p></dd>
 
 
 <dt id="arg-include-methods">include_methods<a class="anchor" aria-label="anchor" href="#arg-include-methods"></a></dt>

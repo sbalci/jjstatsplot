@@ -13,7 +13,7 @@ with inside plots, double ridgelines, and color gradients."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,7 +24,8 @@ with inside plots, double ridgelines, and color gradients."></head><body>
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -48,6 +49,11 @@ with inside plots, double ridgelines, and color gradients."></head><body>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -86,7 +92,7 @@ with inside plots, double ridgelines, and color gradients.</p>
 <span>  scale <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  bandwidth <span class="op">=</span> <span class="st">"nrd0"</span>,</span>
 <span>  bandwidth_value <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  binwidth <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  binwidth <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  add_boxplot <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_points <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  point_alpha <span class="op">=</span> <span class="fl">0.3</span>,</span>
@@ -185,7 +191,12 @@ smoothness of curves.</p></dd>
 
 
 <dt id="arg-binwidth">binwidth<a class="anchor" aria-label="anchor" href="#arg-binwidth"></a></dt>
-<dd><p>Width of bins for histogram-style ridges.</p></dd>
+<dd><p>Width of bins for histogram-style ridges, in the units of
+the X variable. 0 (the default) chooses the width from the data
+(Freedman-Diaconis rule, falling back to 30 equal bins); any positive value
+is used as given. Very coarse (fewer than 5 bins) or very fine (more than
+500 bins) widths are reported, and widths giving more than 500 bins are
+widened to 500 bins.</p></dd>
 
 
 <dt id="arg-add-boxplot">add_boxplot<a class="anchor" aria-label="anchor" href="#arg-add-boxplot"></a></dt>
@@ -333,8 +344,11 @@ is specified.</p></dd>
 
 
 <dt id="arg-add-density-values">add_density_values<a class="anchor" aria-label="anchor" href="#arg-add-density-values"></a></dt>
-<dd><p>Display the X-axis location (mode) at each
-ridge's density peak, computed with the active bandwidth setting.</p></dd>
+<dd><p>Display the X-axis location of each ridge's
+kernel density peak (the KDE mode), computed with the active bandwidth
+setting. On Histogram Ridges this is the mode of the smooth density, not
+the tallest bin. No label is drawn for a group with 2 or fewer
+observations.</p></dd>
 
 
 <dt id="arg-custom-annotations">custom_annotations<a class="anchor" aria-label="anchor" href="#arg-custom-annotations"></a></dt>
@@ -359,10 +373,10 @@ delta and FDR correction. Treatment Response: violin plots with
 nonparametric tests, Cliff's delta, and Bonferroni correction. Age by
 Stage: parametric tests with Cohen's d and Holm correction. Tumor Size:
 nonparametric tests with Hodges-Lehmann shift and Holm correction. Lab
-Values: robust tests with Hedges' g and FDR correction. Survival Time:
-descriptive median and quartiles only (ridge plots cannot account for
-right-censoring; use Kaplan-Meier / log-rank for censored survival
-inference).</p></dd>
+Values: robust (Yuen trimmed-means) tests with Cliff's delta and FDR
+correction. Survival Time: descriptive median and quartiles only (ridge
+plots cannot account for right-censoring; use Kaplan-Meier / log-rank for
+censored survival inference).</p></dd>
 
 
 <dt id="arg-showclinicalsummary">showClinicalSummary<a class="anchor" aria-label="anchor" href="#arg-showclinicalsummary"></a></dt>

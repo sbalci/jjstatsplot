@@ -1,8 +1,8 @@
 # Pie Charts
 
-Wrapper Function for ggstatsplot::ggpiestats and
-ggstatsplot::grouped_ggpiestats to generate Pie Charts with statistical
-analysis.
+Pie charts of a categorical outcome, alone or by a grouping variable,
+with statistical analysis. Wraps ggstatsplot::ggpiestats; with Split By,
+one ggpiestats panel is drawn per level and the panels are combined.
 
 ## Usage
 
@@ -20,6 +20,7 @@ jjpiestats(
   paired = FALSE,
   label = "percentage",
   digits = 2,
+  digitsperc = 0,
   conflevel = 0.95,
   proportiontest = FALSE,
   bfmessage = FALSE,
@@ -52,8 +53,10 @@ jjpiestats(
 - group:
 
   Optional grouping variable for creating contingency table analysis.
-  When specified, creates a 2x2 or 2xN contingency table and performs
-  association tests (Chi-square, Fisher's exact test, etc.).
+  When specified, cross-tabulates it against the outcome (any r x c
+  table) and tests the association: Pearson's chi-squared, Fisher's
+  exact test on a sparse 2x2 table, McNemar's test for paired data, or a
+  Bayesian contingency analysis.
 
 - grvar:
 
@@ -93,10 +96,10 @@ jjpiestats(
 
 - ratio:
 
-  A comma-separated list of expected proportions for the proportion test
-  (should sum to 1). For example: '0.5,0.5' for two equal groups or
-  '0.25,0.25,0.25,0.25' for four equal groups. Leave empty for equal
-  theoretical proportions.
+  A comma-separated list of expected proportions for the goodness-of-fit
+  and proportion tests (positive values, rescaled to sum to 1). For
+  example: '0.5,0.5' for two equal groups or '0.25,0.25,0.25,0.25' for
+  four equal groups. Leave empty for equal theoretical proportions.
 
 - paired:
 
@@ -111,6 +114,10 @@ jjpiestats(
 - digits:
 
   Number of digits after decimal point for statistical results.
+
+- digitsperc:
+
+  Number of decimal places for percentage labels.
 
 - conflevel:
 

@@ -55,7 +55,8 @@ Inherited methods
 
 ### `jjdotchartClass$init()`
 
-Initialize analysis options and guard non-finite reference values.
+Initialize the analysis; a non-numeric reference value is rejected in
+.run().
 
 #### Usage
 

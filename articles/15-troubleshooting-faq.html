@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -83,7 +89,7 @@
                         <h4 data-toc-skip class="author">Serdar Balci
 (ClinicoPath Project)</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-24</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/15-troubleshooting-faq.Rmd" class="external-link"><code>vignettes/15-troubleshooting-faq.Rmd</code></a></small>
       <div class="d-none name"><code>15-troubleshooting-faq.Rmd</code></div>
@@ -96,6 +102,62 @@
 </h2>
 <p>This guide addresses common issues when using
 <strong>jjstatsplot</strong> in jamovi or directly from R.</p>
+<div class="section level3">
+<h3 id="check-a-saved-example-before-reporting">Check a saved example before reporting<a class="anchor" aria-label="anchor" href="#check-a-saved-example-before-reporting"></a>
+</h3>
+<p>Start with <a href="00-guided-workbooks.html">the Data Library
+exercises</a> and keep a copy of the original workbook. If the result
+changes, compare the variable assignments, measure types, category
+order, missing rows and frequency counts first.</p>
+<div class="section level4">
+<h4 id="why-are-there-fewer-dots-than-observations">Why are there fewer dots than observations?<a class="anchor" aria-label="anchor" href="#why-are-there-fewer-dots-than-observations"></a>
+</h4>
+<p>Repeated values can overlap. In Scatter Plot check the notice if some
+complete X and Y pairs lack Shape or Size. The companion plot uses a
+fixed symbol or size for the affected mapping so the pairs stay visible.
+In Hull Plot, compare the analyzed and plotted counts. Missing optional
+fields can remove points from that display.</p>
+</div>
+<div class="section level4">
+<h4 id="why-did-automatic-plot-selection-stop-at-a-visit">Why did Automatic Plot Selection stop at a visit?<a class="anchor" aria-label="anchor" href="#why-did-automatic-plot-selection-stop-at-a-visit"></a>
+</h4>
+<p>Count usable scores by visit and ID. If no usable scores remain for
+an observed condition, review the named visit and panel. Correct data
+entry errors before rerunning the intended analysis. An unused ID level
+is harmless. One person assigned to multiple sites still requires
+review.</p>
+</div>
+<div class="section level4">
+<h4 id="why-is-a-pie-test-missing-in-a-panel">Why is a pie test missing in a panel?<a class="anchor" aria-label="anchor" href="#why-is-a-pie-test-missing-in-a-panel"></a>
+</h4>
+<p>Check whether a category is absent. For equal-proportion comparisons
+the split display retains the pooled outcome levels and colors. A custom
+vector may be incompatible with the observed categories in a panel.
+Check its warning and verify the planned categories. Consider whether a
+zero represents an eligible outcome that happened to be absent or an
+impossible combination.</p>
+</div>
+<div class="section level4">
+<h4 id="why-is-the-kernel-mode-or-its-interval-blank">Why is the kernel mode or its interval blank?<a class="anchor" aria-label="anchor" href="#why-is-the-kernel-mode-or-its-interval-blank"></a>
+</h4>
+<p>Tied separated density peaks have no unique mode. The Dot Chart keeps
+the group’s size and SD while omitting its point and withholding the
+affected benchmark. An ambiguous bootstrap resample can also prevent
+calculation of an interval for an otherwise visible point. Inspect the
+distribution before choosing a different summary.</p>
+</div>
+<div class="section level4">
+<h4 id="how-do-i-check-a-reported-result">How do I check a reported result?<a class="anchor" aria-label="anchor" href="#how-do-i-check-a-reported-result"></a>
+</h4>
+<p>Check the requested confidence level against the display, including
+decimal places. For Bayesian pairwise brackets, read the direction and
+scale of the Bayes factors. Holm adjustment applies to families of
+p-values. For a perfect Spearman association with tied ranks, the Line
+Chart reports the conditional permutation probability. With five pairs
+that probability can be as large as 0.1 even when the sample correlation
+equals one.</p>
+</div>
+</div>
 <div class="section level3">
 <h3 id="common-problems-in-jamovi">Common Problems in jamovi<a class="anchor" aria-label="anchor" href="#common-problems-in-jamovi"></a>
 </h3>
@@ -142,9 +204,11 @@ at a Line Chart visit has a value but supplies no within-visit
 variability for a confidence interval.</li>
 <li>
 <strong>Paired 2x2 tests (<code>jjbarstats</code>,
-<code>jjpiestats</code>)</strong>: Use one row per matched pair and the
-same two category labels in each column. The test uses only discordant
-pairs.</li>
+<code>jjpiestats</code>)</strong>: Use the same two labels in each
+column. For individual records use one row per pair. For a count table
+assign the number of pairs to <strong>Frequency Counts</strong>. In
+<strong>Paired categorical readings</strong>, four rows represent 80
+pairs and only the 18 discordant pairs enter the statistic.</li>
 <li>
 <strong>Within-subjects format
 (<code>jjwithinstats</code>)</strong>: Supply repeated measurements in
@@ -205,9 +269,8 @@ sample sizes before interpreting pooled and split results.</li>
 <li>
 <strong>Reproducibility of resampled or Bayesian intervals</strong>:
 Pass an explicit integer <code>seed</code> (named <code>bayesseed</code>
-in <code>jjcorrmat</code> and <code>jitter_seed</code> in
-<code>advancedraincloud</code>) to verify that borderline intervals or
-Bayes factors are stable across resamples.</li>
+in <code>jjcorrmat</code>) to verify that borderline intervals or Bayes
+factors are stable across resamples.</li>
 <li>
 <strong>Required <code>highlight</code> argument in
 <code><a href="../reference/lollipop.html">lollipop()</a></code></strong>: Because <code>highlight</code> is a

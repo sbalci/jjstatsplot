@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -84,7 +90,7 @@
 Visualization Using Grid-Based Charts</h3>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">last-modified</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/36-jwaffle-comprehensive.Rmd" class="external-link"><code>vignettes/36-jwaffle-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>36-jwaffle-comprehensive.Rmd</code></div>
@@ -100,6 +106,14 @@ visualizations for proportional data display. Waffle charts (also known
 as square pie charts) use a grid of squares to represent data
 proportions, making them particularly effective for displaying
 percentages, survey responses, and categorical distributions.</p>
+<div class="section level3">
+<h3 id="reading-the-result">Reading the result<a class="anchor" aria-label="anchor" href="#reading-the-result"></a>
+</h3>
+<p><strong>Check the weight units.</strong> Multiplying all weights by
+the same positive constant preserves the shares. The total represents a
+case count only for genuine case frequencies. Use the sampling design
+when assessing the precision of normalized or survey weights.</p>
+</div>
 <div class="section level3">
 <h3 id="what-are-waffle-charts">What are Waffle Charts?<a class="anchor" aria-label="anchor" href="#what-are-waffle-charts"></a>
 </h3>
@@ -146,6 +160,9 @@ unrelated options change</li>
 <strong>Professional Styling</strong>: Publication-ready output with
 customizable themes</li>
 </ul>
+<p>A positive group can receive no tiles. One case in 100,000 is 0.001%
+and will typically be absent on a 100-tile grid. Check the omission
+notice and use the count or percentage summary for small groups.</p>
 </div>
 <div class="section level3">
 <h3 id="installation-and-setup">Installation and Setup<a class="anchor" aria-label="anchor" href="#installation-and-setup"></a>
@@ -312,7 +329,11 @@ occupy no squares even when its count is positive. Use the reported
 counts or proportions for rare categories and keep panel totals visible
 when comparing panels of different sizes. For arbitrary weights, label
 their sum as a weighted total and report the number of observed cases
-separately.</p>
+separately. The summary retains extra precision for weights below one.
+For example, weights 0.998, 0.001 and 0.001 give shares of 99.8%, 0.1%
+and 0.1%. All 100 squares go to the first category, but the summary
+still reports both smaller weights. Use whole counts for case
+frequencies.</p>
 </div>
 <div class="section level3">
 <h3 id="customizing-rows-and-layout">Customizing Rows and Layout<a class="anchor" aria-label="anchor" href="#customizing-rows-and-layout"></a>
@@ -344,7 +365,16 @@ separately.</p>
 <div class="section level3">
 <h3 id="using-count-variables">Using Count Variables<a class="anchor" aria-label="anchor" href="#using-count-variables"></a>
 </h3>
-<p>When you have aggregated data with counts:</p>
+<p>Open <strong>Categorical displays with frequency counts</strong> in
+the jamovi Data Library. Set <strong>Groups</strong> to
+<em>Outcome</em>, <strong>Counts</strong> to <em>Count</em> and
+<strong>Facet By</strong> to <em>Workflow</em>. The saved chart uses
+eight rows. Each grid still has 100 squares even though the workflow
+totals are 44, 46 and 48. In <em>C digital</em>, 36 of 48 specimens are
+complete, so 75 squares represent complete specimens. Change the row
+setting and check that the shares stay the same.</p>
+<p>The following R example aggregates one row per customer before
+plotting.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Aggregate data first</span></span>
 <span><span class="va">brand_summary</span> <span class="op">&lt;-</span> <span class="va">market_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -879,7 +909,7 @@ member/non-member</li>
 <span>    <span class="st">"Budget Allocation"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  Waffle_Advantage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Easy to see exact proportions"</span>,</span>
+<span>    <span class="st">"Easy to compare approximate shares"</span>,</span>
 <span>    <span class="st">"Clear competitive positioning"</span>,</span>
 <span>    <span class="st">"Intuitive population representation"</span>,</span>
 <span>    <span class="st">"Simple visual comparison"</span>,</span>

@@ -5,6 +5,56 @@
 This guide addresses common issues when using **jjstatsplot** in jamovi
 or directly from R.
 
+### Check a saved example before reporting
+
+Start with [the Data Library
+exercises](https://www.serdarbalci.com/jjstatsplot/articles/00-guided-workbooks.md)
+and keep a copy of the original workbook. If the result changes, compare
+the variable assignments, measure types, category order, missing rows
+and frequency counts first.
+
+#### Why are there fewer dots than observations?
+
+Repeated values can overlap. In Scatter Plot check the notice if some
+complete X and Y pairs lack Shape or Size. The companion plot uses a
+fixed symbol or size for the affected mapping so the pairs stay visible.
+In Hull Plot, compare the analyzed and plotted counts. Missing optional
+fields can remove points from that display.
+
+#### Why did Automatic Plot Selection stop at a visit?
+
+Count usable scores by visit and ID. If no usable scores remain for an
+observed condition, review the named visit and panel. Correct data entry
+errors before rerunning the intended analysis. An unused ID level is
+harmless. One person assigned to multiple sites still requires review.
+
+#### Why is a pie test missing in a panel?
+
+Check whether a category is absent. For equal-proportion comparisons the
+split display retains the pooled outcome levels and colors. A custom
+vector may be incompatible with the observed categories in a panel.
+Check its warning and verify the planned categories. Consider whether a
+zero represents an eligible outcome that happened to be absent or an
+impossible combination.
+
+#### Why is the kernel mode or its interval blank?
+
+Tied separated density peaks have no unique mode. The Dot Chart keeps
+the group’s size and SD while omitting its point and withholding the
+affected benchmark. An ambiguous bootstrap resample can also prevent
+calculation of an interval for an otherwise visible point. Inspect the
+distribution before choosing a different summary.
+
+#### How do I check a reported result?
+
+Check the requested confidence level against the display, including
+decimal places. For Bayesian pairwise brackets, read the direction and
+scale of the Bayes factors. Holm adjustment applies to families of
+p-values. For a perfect Spearman association with tied ranks, the Line
+Chart reports the conditional permutation probability. With five pairs
+that probability can be as large as 0.1 even when the sample correlation
+equals one.
+
 ### Common Problems in jamovi
 
 #### “My plot is blank or only shows instructions”
@@ -35,9 +85,11 @@ or directly from R.
   can still show its descriptive distribution. A single observation at a
   Line Chart visit has a value but supplies no within-visit variability
   for a confidence interval.
-- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: Use one row per
-  matched pair and the same two category labels in each column. The test
-  uses only discordant pairs.
+- **Paired 2x2 tests (`jjbarstats`, `jjpiestats`)**: Use the same two
+  labels in each column. For individual records use one row per pair.
+  For a count table assign the number of pairs to **Frequency Counts**.
+  In **Paired categorical readings**, four rows represent 80 pairs and
+  only the 18 discordant pairs enter the statistic.
 - **Within-subjects format (`jjwithinstats`)**: Supply repeated
   measurements in **wide format** (one numeric column per timepoint in
   `dep1`, `dep2`, …), not stacked long format.
@@ -74,9 +126,9 @@ level and Bayes-factor setting once and re-save the file.
   the relevant plot name. Compare the displayed sample sizes before
   interpreting pooled and split results.
 - **Reproducibility of resampled or Bayesian intervals**: Pass an
-  explicit integer `seed` (named `bayesseed` in `jjcorrmat` and
-  `jitter_seed` in `advancedraincloud`) to verify that borderline
-  intervals or Bayes factors are stable across resamples.
+  explicit integer `seed` (named `bayesseed` in `jjcorrmat`) to verify
+  that borderline intervals or Bayes factors are stable across
+  resamples.
 - **Required `highlight` argument in
   [`lollipop()`](https://www.serdarbalci.com/jjstatsplot/reference/lollipop.md)**:
   Because `highlight` is a jamovi `Level` option, pass

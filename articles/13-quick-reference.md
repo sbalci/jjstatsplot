@@ -216,3 +216,41 @@ jjarcdiagram(
 
 **jamovi Locations:** `JJStatsPlot` -\> `Categorical vs Continuous` -\>
 `Lollipop Chart`; `JJStatsPlot` -\> `Network` -\> `Arc Diagram`
+
+------------------------------------------------------------------------
+
+## Distribution & Composition Plots (`jjridges`, `jwaffle`, `jjsegmentedtotalbar`)
+
+``` r
+
+jjridges(data = iris, x_var = "Sepal.Length", y_var = "Species", theme_style = "jamovi")
+jwaffle(data = transform(mtcars, cyl = factor(cyl)), groups = "cyl")
+jjsegmentedtotalbar(
+  data = data.frame(
+    cohort = factor(rep(c("A", "B"), each = 2)),
+    status = factor(rep(c("Pos", "Neg"), 2)),
+    n = c(12, 8, 5, 15)
+  ),
+  x_var = "cohort", y_var = "n", fill_var = "status", y_is_count = TRUE
+)
+```
+
+------------------------------------------------------------------------
+
+## Benchmarking, Horizontal Comparison, Longitudinal & Lines (`jjdotplotstats`, `jjdotchart`, `advancedraincloud`, `linechart`, `statsplot2`)
+
+``` r
+
+jjdotplotstats(data = iris, dep = "Sepal.Length", group = "Species")
+jjdotchart(data = iris, dep = "Sepal.Length", group = "Species", testvalue = 5.8)
+advancedraincloud(data = iris, y_var = "Sepal.Length", x_var = "Species")
+linechart(data = data.frame(t = 1:6, y = c(2, 3, 5, 4, 7, 8)), xvar = "t", yvar = "y")
+statsplot2(data = iris, dep = "Sepal.Length", group = "Species", direction = "independent")
+```
+
+## Pie Chart (`jjpiestats`)
+
+``` r
+
+jjpiestats(data = transform(mtcars, cyl = factor(cyl)), dep = "cyl")
+```

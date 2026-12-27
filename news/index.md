@@ -1,6 +1,514 @@
 # Changelog
 
-## jjstatsplot 1.2.0
+## jjstatsplot 1.2.1 (2026-12-24)
+
+### Additional checks for the 1.2.1 candidate
+
+- **Correlation Matrix** uses the zero-order test on the retained
+  complete rows if no varying control remains. It separates unavailable
+  Bayes factors from those below the evidence threshold. **Automatic
+  Plot Selection** suppresses unavailable correlation inference on
+  perfectly aligned data and explains omitted odds ratios.
+- **Within Groups** checks the variation in matched differences and
+  residuals before adding test labels or contrasts to either figure. A
+  visit called `x` works in the companion figure. **Between Groups**
+  detects zero Winsorized variance and keeps a valid Kruskal–Wallis
+  result when its bootstrap interval fails.
+- **Bar and Pie Charts** distinguish a within-group composition test
+  from an association test. Blank split labels no longer interrupt bar
+  rendering. Pie reports identify a skipped paired test when every pair
+  agrees. **Segmented Total Bar Charts** qualify sparse approximations
+  in the report and preserve nonzero minority shares.
+- **Dot Chart** shows the number of nonzero signed differences. **Waffle
+  Charts** separate contributing rows from weight totals. **Hull Plot**
+  gives the number of groups eligible for its distance calculation.
+  **Arc Diagram** calculates weighted shortest paths independently in
+  disconnected components.
+- **Line Chart** honors category order and identifies unavailable LOESS
+  intervals. **Scatter Plot** checks smoothing and robust variation
+  within panels. Correlation labels retain precision around .05.
+  Lollipop comparisons distinguish consecutive large counts. Small
+  values in Advanced Raincloud and Ridge Plot reports retain significant
+  digits.
+- **Changing a selection** clears previous results before validation in
+  Bar Charts, Correlation Matrix, Ridge Plot, Within Groups, Waffle
+  Charts, Line Chart and Raincloud Plot.
+- **Language** support now includes a module-specific catalog with
+  partial Turkish translations. Untranslated entries use English.
+
+### Corrections that can change results or interpretation
+
+- **Automatic Plot Selection.** Perfect Spearman correlations use
+  attainable permutations, including tied ranks. No point interval is
+  shown at the boundary. Adjusted split results use the same
+  probabilities. Robust scatter plots use the same 20% Winsorized
+  Pearson test and percentile bootstrap as Scatter Plot. Record the seed
+  to reproduce the interval.
+
+- **Raincloud and Between Groups.** With zero residual variation across
+  all groups, the parametric comparison and its dependent contrasts are
+  unavailable. The distribution remains available. Within Groups now
+  handles a measurement named `x` without losing the Friedman subtitle.
+
+- **Advanced Raincloud.** Clearing either axis or failing validation
+  clears prior reports and plot state. Percentage bands on a log display
+  exclude the offset for zeros before calculating their width.
+
+- **Categorical tests.** Bar and Pie Charts flag sparse expected counts
+  for the specified proportions separately from association tests.
+  Pooled notices identify the population when Split By is incomplete.
+  Pie labels and Holm-adjusted segmented-bar notes retain precision
+  around .05.
+
+- **Display precision.** Matrix colors and symbol sizes use unrounded
+  coefficients. Incomplete opacity uses a fixed display and a notice.
+  Lollipop labels preserve distinctions around thresholds. Waffle
+  notices retain small positive shares when no tile is allocated.
+
+- **Reading estimates.** Dot Chart labels its existing approximate
+  trimmed-mean intervals as trimse. Arc Diagram distinguishes incident
+  link counts from summed transfer weights.
+
+- **Scatter Plot and Hull Plot.** Scatter Plot now keeps all complete X
+  and Y pairs when Shape, Size or Alpha (opacity) is incomplete and
+  explains which mapping it skipped. Hull Plot distinguishes analyzed
+  cases from visible points. A possible curved relationship is described
+  as exploratory and identifies the response variable.
+
+- **Pie and Bar Charts.** Split pies retain pooled category colors and
+  use the common category set for equal-proportion tests. Association
+  tests use observed margins. Check the warning for panels incompatible
+  with custom expected proportions. Bar Charts count pooled and split
+  goodness-of-fit tests separately.
+
+- **Histogram and Dot Chart.** Bayesian intervals use the difference
+  from the reference, including for a nonzero benchmark. Dot Chart
+  identifies empirical kernel modes. Separate peaks of equal height
+  leave the affected mode and benchmark unavailable. Ambiguous resamples
+  no longer yield an interval across a trough.
+
+- **Repeated measurements.** Automatic Plot Selection identifies visits
+  lost to missing scores. It handles unused subject levels in split
+  analyses while retaining the check for an ID assigned to different
+  panels.
+
+- **Line Chart.** Perfect Spearman associations with tied ranks use
+  conditional permutation probabilities. A categorical comparison with
+  zero within-group variation no longer reports a spurious finite ANOVA
+  test.
+
+- **Segmented Total Bar and Waffle Charts.** Category contrasts stay
+  within panels. Zero totals have undefined percentages. Panel tests
+  remain identifiable if the stratified test cannot run. Small positive
+  weights and Fisher limits retain meaningful precision.
+
+- **Other output.** Between-group and horizontal plots preserve
+  fractional confidence levels. Unavailable bootstrap limits remain
+  blank. Bayesian comparisons no longer claim Holm adjustment.
+  Correlation Matrix identifies mixed partial and zero-order results,
+  Ridge Plot labels skipped panels, and Arc Diagram distinguishes total
+  incident distance from network position.
+
+- **Changing inputs.** Clearing a required variable removes earlier
+  summaries in Scatter Plot, Hull Plot and Histogram. Between Groups
+  also clears its report before a validation error. The saved random
+  seed now controls the jitter of individual points in the main
+  between-group plots.
+
+### Guided workbooks and interpretation
+
+- All 12 Data Library workbooks now open with a question or an example
+  to check. The 50 saved analyses cover all 19 tools. Each workbook
+  keeps its original observations.
+- Compare paired McNemar results in Bar and Pie Charts, Pearson and
+  Spearman matrices with the same Holm adjustment, density and histogram
+  ridges, and two layouts of one directed network.
+- The sparse-site lesson identifies Fisher’s test in both charts at
+  Satellite. The proportion lesson uses equal weights of `1,1,1` to
+  demonstrate rescaling. The repeated-measures lesson separates visit
+  medians, paired differences and the companion mean trajectory.
+- The numeric Week chart omits the independent-row fitted band. The
+  categorical Visit chart retains separate intervals at each visit. The
+  longitudinal lesson distinguishes 252 visit rows, 84 paired changes
+  and the subset meeting a fictional response rule.
+- The workbook guide and vignettes explain how to interpret missing
+  plotting variables, absent visits, split categories, tied ranks and
+  Bayesian summaries.
+
+### Changes since the 1.2.0 tag
+
+#### Changes in behaviour
+
+- **Automatic Plot Selection (`statsplot2`) follows the measure type.**
+  A numeric (Continuous) variable is analysed as continuous and a
+  Nominal/Ordinal variable as categorical. Before, a numeric variable
+  with 15 or fewer distinct whole numbers was turned into a category. In
+  a small series, integer age by sex then received a 12 × 2 chi-squared
+  test instead of Welch’s t-test. The `forceContinuous` option is
+  removed. A numeric variable with 5 or fewer distinct values now gets a
+  hint to change its measure type if it is a code. R users pass
+  [`factor()`](https://rdrr.io/r/base/factor.html).
+- **Robust two-group effect size** (`jjbetweenstats`, `jjdotplotstats`,
+  `statsplot2`, main plot and Split By panels): the
+  Algina–Keselman–Penfield *d* now uses the pooled winsorized SD
+  (`WRS2::akp.effect(EQVAR = TRUE)`). Reordering the groups now flips
+  only its sign. Before, the magnitude also changed (−1.74 vs 0.84),
+  because the first group’s SD was used. Yuen’s *t* is signed like the
+  effect (first group minus second). The interval is a 2,000-draw
+  percentile bootstrap at the selected confidence level, and a note
+  names the estimator.
+- **Within-subject robust effect size** (`jjwithinstats`): the AKP
+  interval now uses the selected confidence level with 2,000 draws. It
+  was always 95% from 100 draws.
+- **Ridge plot histogram bins** (`jjridges`): the bin width is chosen
+  from the data by default (Freedman–Diaconis; `binwidth = 0`). The
+  previous fixed width of 1 unit drew one bar per group for variables on
+  a 0–0.05 scale. A value you enter still overrides the automatic width,
+  and bin counts are capped at 500 with a warning.
+- **Raincloud axis labels follow the drawn axes.** In the default
+  horizontal layout, the text typed as “X-Axis Label” appeared on the
+  vertical (group) axis and “Y-Axis Label” on the horizontal (value)
+  axis. “X-Axis Label” now always titles the horizontal axis. Empty
+  labels still show the variable names.
+- **Hull Plot statistics no longer depend on the Color and Size
+  variables.** A row with no Color or Size value was dropped from the
+  Group Statistics table, the outlier analysis and the summary, not only
+  from the plot (group n 20 became 10). These now use every row with x,
+  y and a group. A separate notice counts the rows that are not drawn.
+- **Correlation Matrix Spearman intervals** now use the Bonett–Wright
+  standard error, √((1 + ρ²/2)/(n − 3)), as the Scatter Plot already
+  did. The same pair of variables now gets the same interval in both
+  analyses. Before, the Correlation Matrix used the
+  Fieller–Hartley–Pearson standard error.
+- **Pie Charts:**
+  - Slice labels have their own “Percentage decimal places” option
+    (`digitsperc`, default 0), as in Bar Charts. “Decimal places” now
+    sets only the statistics. Labels that read “33.33%” now read “33%”,
+    including in saved workbooks.
+  - Expected proportions that do not sum to 1 (for example “1,1,2”) are
+    rescaled with a notice, as in Bar Charts. Before, they were rejected
+    and equal proportions were used.
+- **Ridge plot “Lab Values by Group” preset** reports Cliff’s delta
+  beside Yuen’s trimmed-means test, instead of Hedges’ *g*, which
+  measures a different quantity (untrimmed means).
+- **Histogram** accepts an Ordinal integer variable (tumor grade,
+  severity score), as the Correlation Matrix does. Nominal variables are
+  still refused.
+- **Box-Violin Within Groups:** the two-measurement ggpubr comparison
+  prints the paired-test p-value instead of significance stars.
+- **Advanced Raincloud change scores and responders** use the measured
+  values of every complete case. Log transformation and outlier handling
+  (winsorizing or trimming) now affect only the plot and the descriptive
+  tables. In one example the mean change was −7.11 instead of −8.64, and
+  2 responders were counted instead of 3.
+
+#### Corrected results and text
+
+- **p-values next to 0.05 keep their side of the threshold.** Bar
+  Charts, Pie Charts, Horizontal Box-Violin (pairwise and Kruskal-Wallis
+  subtitles), Dot Chart, the Scatter Plot aesthetics subtitle and
+  Histogram one-sided robust tests no longer print p = 0.0455 as “p =
+  0.05”. With “Decimal places” set to 0, the extra digits are no longer
+  added to every p below 0.5 (p = 1 × 10⁻⁵ had been printed “p = 0.00”).
+- **Bar Charts with Split By:** a panel whose own 2 × 2 table is sparse
+  shows Fisher’s exact test, as Pie Charts and Automatic Plot Selection
+  already did. Before, it showed an invalid Pearson χ² (p = 0.01 where
+  Fisher gives 0.027).
+- **Segmented Total Bar Charts:**
+  - The Fisher conditional odds ratio is computed in the original level
+    order, so sorting the bars no longer inverts it (1.42 ↔︎ 0.71). The
+    text names the comparison.
+  - With “Exclude missing values” off, the “(Missing)” category is still
+    drawn but never enters a test (before: p = 0.19 became p = 3 ×
+    10⁻⁶).
+  - The copy-ready summary quotes the test that was run instead of
+    “Distribution patterns varied across categories”. When Fisher’s
+    exact test is ticked, the summary quotes it, not Pearson’s χ² (p =
+    0.077, not 0.021, on a sparse 2 × 2). On a sparse table without it,
+    the summary says the χ² p-value is unreliable.
+  - The redundant “Mean Percentage” row is removed, and a note gives
+    Holm-adjusted p-values across panels.
+- **Line Chart:** a text (character) X from R is joined in natural order
+  (“Week 2” before “Week 10”) instead of alphabetical order. For every
+  categorical X, a notice states the order in which the points are
+  joined. Factor level order set in jamovi is unchanged. The band notice
+  describes the band that is actually drawn. In the Data Summary table,
+  the text “Y Range” row is replaced by numeric “Y Minimum” and “Y
+  Maximum” rows (a negative range used to read “-5 - -1”).
+- **Ridge plot:**
+  - The About panel no longer says “taller = more observations”. Every
+    ridge has the same area whatever its sample size.
+  - With a Fill variable, the mean and median lines are drawn per fill
+    level in that level’s colour, on the matching violin.
+  - Effect sizes are labelled “Eta/Omega squared (Welch)” and the
+    Bayesian statistic “BF10”.
+  - “Hedge’s g” is corrected to “Hedges’ g”.
+- **Horizontal Box-Violin Comparison:**
+  - A group with one observation no longer stops the robust plot under
+    default settings. Pairwise brackets are removed with a notice.
+  - Split By panels report the selected effect size (Cohen’s *d* / η²)
+    instead of always Hedges’ *g* / ω².
+  - Two-group effect sizes state their direction.
+- **Box-Violin Between Groups:**
+  - A journal palette with fewer colours than groups (JAMA 7; JCO, NPG
+    and AAAS 10) no longer hides the extra groups. It falls back to the
+    jamovi palette with a note.
+  - Split By panels with 3 or more groups show the Bayes factor caption.
+  - The variance check is named the Brown–Forsythe test.
+  - When one Split By panel cannot support pairwise comparisons (for
+    example, a group of one under robust statistics), the brackets are
+    removed from every panel, because one setting applies to all of
+    them. Data Diagnostics now names that panel. Before, the brackets
+    disappeared without explanation.
+- **Advanced Raincloud:**
+  - The Flanking layouts need two X groups, and ‘Flanking’ and ‘Flanking
+    2×2’ also need a two-level Fill. Any other design is drawn with the
+    standard layout and a notice, instead of a malformed figure.
+  - The p-value caption names its test, and the MCID bands are
+    explained.
+- **Raincloud:** the Brown–Forsythe note reads “p \< 0.001”, not “p = \<
+  0.001”. A blank Cohen’s *d* with 3 or more groups is explained. The
+  interpretation no longer says a bell-shaped cloud “indicates”
+  normality.
+- **Dot Chart:** the subtitle count is labelled k_groups (group
+  summaries, not observations). A Split By panel with only two groups
+  explains why no test is shown.
+- **Histogram:**
+  - One-sided tests say so in the subtitle.
+  - The missing-data count accounts for the Split By variable.
+  - The `lab_values` preset no longer switches on a Bayes factor caption
+    that cannot appear.
+- **Correlation Matrix:** Bayes factors use the full Jeffreys scale (≥
+  30 “very strong”, ≥ 100 “extreme”). A non-significant matrix is no
+  longer read as evidence that the variables are unrelated.
+- **Scatter Plot:** estimates and intervals are no longer printed in
+  scientific notation. A robust bootstrap interval that disagrees with
+  its significance test is pointed out.
+- **Pie Charts:** with the subtitle off, the summary no longer names a
+  chi-squared test that was not run.
+- **Bar Charts:**
+  - A subtitle that shows Fisher’s test is described with an odds ratio,
+    not Cramér’s V.
+  - The Bayesian template says “credible interval”.
+  - The paired-data reminder is now an INFO notice.
+  - “Expected proportions” is used only by the proportion tests. When
+    they are off, or the analysis is Bayesian, the box is disabled and a
+    notice says the values were ignored. Before, a notice reported them
+    as matched to the categories, while the plot was unchanged.
+- **Box-Violin Within Groups:** the error bars of the “Line Plot (mean
+  trajectory)” ggpubr plot are now 1 within-subject standard error
+  (Cousineau–Morey), and a caption says so. They were an unlabeled
+  between-subject standard error, which does not describe the
+  uncertainty of the change.
+- **Lollipop:** with no aggregation, the extreme rows are labelled
+  “Group With the Highest/Lowest Single Value”, and the summary no
+  longer says the groups were “compared”.
+- **Hull Plot and Arc Diagram:** marketing wording and claims of
+  clustering, “group cohesion” or a hub’s “central role” are replaced by
+  descriptive wording.
+- **Automatic Plot Selection:**
+  - Subjects without an observation at every condition are reported
+    separately from missing values.
+  - Two-group effect sizes state their direction.
+  - The repeated-measures fallback no longer draws a confidence band
+    that assumes independent rows.
+- **Split By plots get room for every panel.** Bar Charts, Histogram,
+  Box-Violin Between Groups, Correlation Matrix, Horizontal Box-Violin
+  Comparison, Dot Chart, Pie Charts, Scatter Plot, Waffle Charts and
+  Automatic Plot Selection sized their grouped plot when jamovi had not
+  yet sent any rows, so the plot was always one panel wide and the panel
+  subtitles overlapped. The size now comes from the Split By variable’s
+  levels.
+
+#### Smaller corrections (module audit, 2026-12-22)
+
+- **Silent fallbacks now say so.**
+  - When the pooled-SD robust effect size cannot be computed, Box-Violin
+    Between Groups and Horizontal Box-Violin Comparison name the
+    first-group-SD estimate that is shown. Before, they still said
+    “pooled”.
+  - When Bar Charts and Pie Charts cannot run the expected-count check,
+    they say so instead of reporting “no issue detected”.
+  - The Line Chart linearity test is skipped, with a note, when its
+    model cannot be fitted. Before, it compared models that are not
+    nested.
+  - A failed Scatter Plot aesthetics correlation, or a failed Arc
+    Diagram, shows its error on the plot.
+- **Fewer and better-placed notices:**
+  - These are now INFO instead of WARNING:
+    - informational Advanced Raincloud notes (population declaration,
+      log-scale MCID, zero offset);
+    - the Automatic Plot Selection reshape note;
+    - the Box-Violin Within Groups preset guidance, now one entry per
+      preset.
+  - Arc Diagram group conflicts are one notice listing the first 10
+    nodes, not one per node.
+  - Line Chart no longer warns about unequal follow-up intervals for a
+    numeric X, which is plotted to scale.
+  - Histogram Bayesian notices appear only when statistics are shown and
+    make no timing claims. Its outlier note no longer calls skewed tail
+    values errors.
+  - Pie Charts and Bar Charts raise the “Expected proportions” notice
+    only when the proportions feed a test.
+  - The Ridge plot repeated-ID check, which could not run inside jamovi,
+    is removed; the assumptions text says each row must be an
+    independent subject.
+- **Labels that said more than the analysis does:**
+  - Advanced Raincloud “CV” bands are relabelled “±15% of mean”: they
+    are tolerance limits, not the data’s coefficient of variation.
+  - Horizontal Box-Violin “Holm (recommended)” now says Games-Howell is
+    used for parametric 3+ groups.
+  - Raincloud “Log-transform Y-axis” is now “Log scale for the dependent
+    variable”, and “P-value adjustment” is now “Pairwise comparisons
+    (p-value adjustment)”.
+  - Lollipop “Color scheme” is now “Lollipop color”, because it sets one
+    hue.
+  - Ridge plot peak labels are marked as the KDE mode and are not drawn
+    for groups of 2 or fewer.
+  - The Hull Plot no longer implies it discovers groups.
+- **p-values:**
+  - The Box-Violin Between Groups Welch companion label keeps p = 0.0496
+    below 0.05.
+  - In the Scatter Plot, an exact p = 0 prints “p \< 0.001” in the
+    subtitle, as in the Summary.
+- **Pie Charts:**
+  - With a grouping variable, the summary and Methods sentence name the
+    overall pie’s goodness-of-fit test and its null.
+  - The setup panel no longer always says “(cached)”.
+- **Segmented Total Bar Charts:**
+  - With a single panel, the summary quotes the χ² test shown.
+  - The percentage-format and label-threshold controls are enabled
+    whenever a preset draws percentage labels.
+- **Plots:**
+  - Raincloud clouds, boxes and dots line up when the Color variable
+    differs from the group.
+  - Weighted Waffle counts are rounded to 2 decimals.
+  - The default Waffle palette for 4 or more categories is the
+    colour-blind-safe Okabe–Ito set.
+- **Other fixes:**
+  - A Correlation Matrix variable name containing braces is reported
+    correctly.
+  - Correlation Matrix warns when a Pearson coefficient is driven by one
+    point or by curvature.
+  - Scatter Plot warns when a Nominal integer variable’s codes are
+    correlated.
+  - In Horizontal Box-Violin, a group name containing “&” is escaped
+    once.
+- **Translation readiness:** sentences that were assembled from English
+  fragments are now complete translatable sentences. English output is
+  unchanged.
+
+#### Documentation
+
+- Vignettes and option descriptions corrected for all 19 analyses.
+  Examples include non-existent `notices` outputs, wrong argument names
+  (`plot_theme` → `theme_style` in `jjridges`), missing required
+  arguments (`lollipop(highlight = NULL)`), waffle squares weighted by
+  an unrelated column, and descriptions of the hull plot as clustering.
+- Some examples marked `eval = FALSE` are schematic. Use the guided
+  workbooks for complete variable assignments.
+
+### Statistical integrity, reload persistence, and theme fixes
+
+- **Dataset weights protection (`weightsSupport: none`):** All 19
+  analyses now explicitly declare `weightsSupport: none` so jamovi
+  active dataset weights cannot silently duplicate rows, double-weight
+  frequency counts (`jjbarstats`, `jjpiestats`, `jwaffle`,
+  `jjsegmentedtotalbar`), or break repeated-measures/longitudinal
+  uniqueness checks (`jjwithinstats`, `advancedraincloud`, `statsplot2`,
+  `jjarcdiagram`).
+- **Saved-analysis (`.omv`) table footnote persistence:** Added
+  `init = FALSE` to `.run()`-time `Table$setNote()` calls across
+  `jjwithinstats`, `jjdotchart`, `lollipop`, `jjcorrmat`, `hullplot`,
+  `jjridges`, `raincloud`, and `advancedraincloud` so seed, method,
+  heterogeneity, aggregation, and follow-up footnotes survive reopening
+  saved `.omv` workbooks. Replaced `htmlEscape()` inside table notes
+  with plain-text `.safeNoteText()` so neither literal `&lt;` entities
+  nor `[...]` context truncation occur.
+- **jamovi theme & color-scale compatibility:** Added shared
+  `.extractThemeOnly()` and applied it in `jjscatterstats::plot3`,
+  `jjcorrmat`, `jjbarstats`, `jjsegmentedtotalbar`, `linechart`, and
+  `statsplot2` so jamovi’s bundled discrete scales no longer crash
+  continuous/multi-level aesthetics or overwrite user-selected palettes.
+  Added `jamovi` theme support in `jjridges` and `raincloud` (from
+  unreleased commits after 1.2.0).
+- **Panel toggle invalidation:** Added missing visibility checkboxes to
+  `clearWith` in `hullplot`, `jjarcdiagram`, `jjcorrmat`, `jjdotchart`,
+  `jjwithinstats`, and `jjhistostats` so toggling tables, notes, or
+  companion plots on/off updates immediately.
+- **Statistical & edge-case repairs:**
+  - `jjbetweenstats`: Bayesian 3+-group copy-ready Methods text now
+    matches the actual `conf.method` (HDI vs ETI); near-cutoff p-values
+    (`0.0499`) preserve extra digits beside significance verdicts;
+    wrapped secondary-axis
+    [`bquote()`](https://rdrr.io/r/base/bquote.html) in
+    [`as.expression()`](https://rdrr.io/r/base/expression.html).
+  - `jjwithinstats`: Sanitized paired-change notes, cleared unused notes
+    with `NULL`, and added UI `enable:` guards for `effsizetype`,
+    `bfmessage`, `pairedBootstrap`, `ggpubrPalette`, and
+    `ggpubrShowLines`.
+  - `jjdotplotstats`: Added parametric 3+-group Bayes factor caption
+    fallback on Split-By panels.
+  - `lollipop`: Escaped `<LOD>` labels in `summary`, preserved
+    `haven_labelled` value labels, and applied `colorScheme` to lollipop
+    stems.
+  - `jjscatterstats`: Adaptive GAM spline basis (`k`) with `lm` fallback
+    when `x` has `< 4` unique values; guarded `ggpubrPlot2` when `grvar`
+    duplicates an ordinal-numeric axis; gated `marginalType` in UI.
+  - `jjcorrmat`: Enabled `bayesseed` (renamed “Random seed”) for both
+    Bayesian and robust correlations.
+  - `hullplot`: Excluded empty/whitespace group levels before outlier
+    detection; fixed missing space in separation note; gated
+    `point_size` on `(!size_var)`.
+  - `linechart`: Keyed group palettes by factor levels so
+    `smooth = TRUE` with `< 4`-point strata keeps consistent colors and
+    legend order.
+  - `jjarcdiagram`: Enabled `sortDecreasing` under presets that sort by
+    degree.
+  - `jjhistostats`, `jjridges`, `advancedraincloud`: Bounded random seed
+    options to valid 32-bit signed integers (`max: 2147483647`);
+    validated `jjridges` gradient colors with fallback warnings;
+    deduplicated `fill_var == facet_var` stratum labels; fixed
+    `advancedraincloud` `responder_threshold = 0` floating-point
+    tolerance on large baselines, unpaired arm-switching check, and
+    `<LOD>` escaping in `missingDataTable`.
+  - `jwaffle`: Prevented `.plot()` from resetting or re-emitting notices
+    during rendering.
+  - `raincloud` & `advancedraincloud`: Near-cutoff p-value formatting
+    preserves side of `0.05`; gated `raincloud` component sizes on
+    parent checkboxes.
+  - `jjbarstats`, `jjpiestats`, `statsplot2`: Added
+    `.aliasReservedCols()` so user columns named `perc`, `counts`,
+    `.label`, `.p.label`, or `n` do not crash `ggbarstats`/`ggpiestats`;
+    fixed `jjbarstats` subgroup missing-level chi-square check and
+    unused 0-count 3rd category in paired `counts`; rejected
+    `counts == dep/group/grvar` and re-validated NA-collapsed levels in
+    `jjpiestats`; distinguished auto-swapped 2×2 Fisher panels from
+    larger sparse Split-By panels in `jjpiestats` notices; added
+    `statsplot2::.init()` plot sizing and 2-axis alluvial legend/y-axis
+    titles.
+  - `jjsegmentedtotalbar`: Fixed horizontal faceted plots to use
+    `scales = "free_x"` (pre-flip category axis) instead of `"free_y"`
+    (which freed bar lengths); wrapped failed-test message in `.()`.
+- **Shared helpers & references:** Extracted `.noticeText()` and
+  `.renderNativeNotices()` to `R/utils-native-notices.R` with `refs`
+  support, NA filtering, case-insensitive tag stripping, and
+  duplicate-ref merging; guarded `fixRobustPairedAKP()` against
+  degenerate zero-variance repeated-measures data; updated
+  `easyalluvial`, `ggalluvial`, and `ggplot2` bibliographic references.
+- **Packaging & documentation:** Fixed installed-package `R CMD check`
+  error in `test-jjstatsplot-low-C-audit.R`; added `^scripts$` to
+  `.Rbuildignore`; updated `R/jjstatsplot-package.R` and removed
+  duplicate `histopathology` roxygen; restored `date-released` in
+  `CITATION.cff`; fixed vignette frontmatter issues (`36-jwaffle`,
+  `31-jjscatterstats`, `08-advancedraincloud`, `14-r-programming-guide`,
+  `jjhistostats_documentation.md`); added dedicated `.Rmd` vignettes for
+  `hullplot`, `jjdotchart`, `jjsegmentedtotalbar`, `raincloud`, and
+  `statsplot2`; updated overview vignettes (`09-analysis-gallery`,
+  `13-quick-reference`, `14-r-programming-guide`) to cover all 19
+  analyses.
+
+## jjstatsplot 1.2.0 (2026-12-09)
 
 ### Statistical results and interpretation
 
@@ -28,72 +536,54 @@
 - Advanced Raincloud now excludes genuine missing factor values from the
   analysis and counts them as missing. A named level such as `"NA"`
   remains a group.
-
 - Line Chart fits trends and confidence bands with large numeric or
   date-time X values while preserving the original time units.
-
 - Pie Charts preserves categories labeled `<NA>`, rejects a variable
   paired with itself, and checks frequency totals before expanding them
   into rows. The Analysis settings control describes the notice shown in
   the results.
-
 - Hull Plot retains valid data ellipses when users express the same
   values in different units.
-
 - Scatter Plot confirms completion only when a correlation was computed
   and limits p-value adjustment advice to plots that display frequentist
   tests.
-
 - Horizontal Box-Violin Comparison applies the selected palette to
   points and violin fills.
-
 - Histogram rejects unusable manual bin widths with a clear message.
-
 - Arc Diagram explains how betweenness and hub ranking behave in
   disconnected networks.
-
 - Automatic Plot Selection requires matched subjects for long-format
   categorical transitions and keeps the original split groups when
   reshaping repeated observations.
-
 - Scatter Plot and Correlation Matrix exclude genuinely missing split
   values from subgroup results. Scatter Plot displays the number of
   complete pairs in its split notice. Correlation Matrix uses consistent
   strength labels and explains what subgroup p-values can establish.
-
 - Bar Charts checks McNemar eligibility within each split panel and uses
   the observed categories for the subgroup association test. Bar and Pie
   Charts describe the tests actually reported in their results.
-
 - Between-Groups Comparison keeps descriptive plots available when a
   group has zero variance and Welch’s ANOVA is undefined.
-
 - Advanced Raincloud explains when a clinical cutoff cannot be drawn on
   the selected log scale. Ridgeline Plot distinguishes unavailable
   comparisons from completed tests.
-
 - Raincloud Plot uses a factor’s stored numeric values when available.
-
 - Scatter Plot leaves empty plots and summaries when the selected
   variables have no complete pairs. Segmented Total Bar warns when
   stratum odds ratios point in opposite directions, including zero and
   infinite estimates.
-
 - Pie Charts, Between-Groups Comparison, Horizontal Box-Violin
   Comparison, and Within-Subject Comparison explain the statistics
   actually shown. Horizontal Box-Violin Comparison no longer gives an
   independence-based risk percentage for overlapping pairwise
   comparisons.
-
 - Within-Subject Comparison applies the individual-points setting to the
   paired companion figure. Hull Plot’s generated R syntax handles column
   names containing spaces and distinguishes an unavailable ellipse from
   an analysis failure.
-
 - Lollipop Chart uses each value’s own scale for threshold colors and
   lowest-group ties. Lollipop and Waffle Chart give specific feedback
   for entirely missing inputs.
-
 - Line Chart, Arc Diagram, Lollipop Chart, Raincloud Plot, and Ridgeline
   Plot clear obsolete results or notices when inputs change. Correlation
   Matrix, Within-Subject Comparison, and Line Chart preserve labels such

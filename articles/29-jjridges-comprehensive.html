@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -82,7 +88,7 @@
       <h1>jjridges: Ridgeline Plots</h1>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/29-jjridges-comprehensive.Rmd" class="external-link"><code>vignettes/29-jjridges-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>29-jjridges-comprehensive.Rmd</code></div>
@@ -103,12 +109,25 @@
 <div class="section level2">
 <h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
 </h2>
-<p><code><a href="../reference/jjridges.html">jjridges()</a></code> draws ridgeline plots — overlapping density
-curves, one per group — so distributions can be compared by shape rather
-than by summary statistic alone. It is well suited to biomarker values
-across disease stages, lab results across independent cohorts, or
-whenever you want to inspect bimodality and skew that a box plot would
-hide.</p>
+<p><code><a href="../reference/jjridges.html">jjridges()</a></code> displays distributions as overlapping ridges.
+Compare the centre, spread and shape of each group, then check the
+individual observations.</p>
+</div>
+<div class="section level2">
+<h2 id="try-the-saved-ridges-in-jamovi">Try the saved ridges in jamovi<a class="anchor" aria-label="anchor" href="#try-the-saved-ridges-in-jamovi"></a>
+</h2>
+<p>Open <strong>Distributions and independent groups</strong> in the
+Data Library (<code>jjstatsplot_distributions.omv</code>). In
+<strong>Ridgelines with quartiles and observations</strong>, find the
+median of <strong>Turnaround hours</strong> for each
+<strong>Workflow</strong>. Each workflow has 40 specimens. The saved
+Welch comparisons with Holm adjustment test differences in means, even
+though the plot marks quartiles.</p>
+<p>Compare <strong>Histogram ridges with automatic bin width</strong>.
+Change <strong>Histogram bin width</strong> from 0 to 2 hours, then
+restore 0. Check which apparent peaks persist across both bin widths and
+the density display. Both saved analyses use the same specimens. The
+histogram example has <strong>Statistics</strong> switched off.</p>
 </div>
 <div class="section level2">
 <h2 id="the-two-required-variables">The two required variables<a class="anchor" aria-label="anchor" href="#the-two-required-variables"></a>
@@ -179,7 +198,13 @@ variable; one ridge per level.</li>
 neighbouring ridges overlap). Density estimation is governed by
 <code>bandwidth</code> with <code>bandwidth_value</code> for a manual
 setting; <code>binwidth</code> applies when a histogram-style ridge is
-drawn.</p>
+drawn. It is in the units of <code>x_var</code>; the default
+<code>0</code> chooses the width from the data (Freedman-Diaconis rule),
+and a positive value is used as given (more than 500 bins are widened to
+500).</p>
+<p>A density peak reflects concentration of observations. A small,
+tightly clustered group can look taller than a large group. Use
+<code>add_sample_size = TRUE</code> to show each n.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">mydata</span>,</span>
@@ -223,7 +248,8 @@ multiplicity correction with <code>p_adjust_method</code>, and the
 effect size with <code>effsize_type</code> (<code>d</code>,
 <code>g</code>, <code>eta</code>, <code>omega</code> for mean-based
 tests; <code>cliff_delta</code>, <code>hodges_lehmann</code> for the
-rank-based test). <code>seed</code> fixes any resampling.</p>
+rank-based test). <code>seed</code> fixes the Cliff’s delta bootstrap
+confidence interval and the jitter of the data points.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">mydata</span>,</span>
@@ -235,13 +261,16 @@ rank-based test). <code>seed</code> fixes any resampling.</p>
 <span>  effsize_type    <span class="op">=</span> <span class="st">"cliff_delta"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>A ridgeline plot compares <em>distributions</em>; read the pairwise
-p-values (adjusted for multiplicity when there are three or more groups)
-together with the effect sizes and the plot itself. A non-significant
-pair is not evidence that the two distributions are the same. All tests
-treat the observations as independent. For formal paired inference use
-<code>jjwithinstats</code> with one column per visit or a
-repeated-measures model. Advanced Raincloud Plot with a longitudinal ID
-can visualize individual trajectories.</p>
+p-values together with the effect sizes and the plot itself. With three
+or more groups, set <code>p_adjust_method</code> (default
+<code>"none"</code>; an “Unadjusted p-values” notice appears otherwise).
+For <code>test_type = "bayes"</code> the Statistic column holds BF10 and
+there is no p-value. A non-significant pair is not evidence that the two
+distributions are the same. All tests treat the observations as
+independent. For formal paired inference use <code>jjwithinstats</code>
+with one column per visit or a repeated-measures model. Advanced
+Raincloud Plot with a longitudinal ID can visualize individual
+trajectories.</p>
 </div>
 <div class="section level2">
 <h2 id="splitting-and-colouring">Splitting and colouring<a class="anchor" aria-label="anchor" href="#splitting-and-colouring"></a>
@@ -249,6 +278,13 @@ can visualize individual trajectories.</p>
 <p><code>fill_var</code> colours the ridges by a second variable,
 <code>facet_var</code> splits into panels, and
 <code>reverse_order</code> flips the y ordering.</p>
+<p>When you split the display, compare the sample sizes within each
+panel. A group with fewer than two observations or a pair with no
+variability can leave an untestable comparison. The comparison label
+retains the panel name even when the statistic and p-value are blank.
+Match the label to the warning to see which observations to check. The
+chosen p-value correction uses the available p-values across panels.
+Filtering to one panel changes the family of comparisons.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jjridges.html">jjridges</a></span><span class="op">(</span></span>
 <span>  data          <span class="op">=</span> <span class="va">mydata</span>,</span>
@@ -272,7 +308,7 @@ palette for anything destined for publication.</p>
 <span>  x_var         <span class="op">=</span> <span class="st">"biomarker_expression"</span>,</span>
 <span>  y_var         <span class="op">=</span> <span class="st">"disease_stage"</span>,</span>
 <span>  plot_title    <span class="op">=</span> <span class="st">"Biomarker distribution by stage"</span>,</span>
-<span>  plot_subtitle <span class="op">=</span> <span class="st">"Higher stages show a longer right tail"</span>,</span>
+<span>  plot_subtitle <span class="op">=</span> <span class="st">"Compare the spread and right tail across stages"</span>,</span>
 <span>  x_label       <span class="op">=</span> <span class="st">"Expression (AU)"</span>,</span>
 <span>  y_label       <span class="op">=</span> <span class="st">"Disease stage"</span>,</span>
 <span>  add_sample_size <span class="op">=</span> <span class="cn">TRUE</span>,</span>

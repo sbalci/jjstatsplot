@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -56,6 +57,11 @@
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul>
 </li>
@@ -83,7 +89,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/vignettes/09-analysis-gallery.Rmd" class="external-link"><code>vignettes/09-analysis-gallery.Rmd</code></a></small>
       <div class="d-none name"><code>09-analysis-gallery.Rmd</code></div>
@@ -100,7 +106,8 @@ interpretations. The other analyses of the 19 (raincloud, advanced
 raincloud, ridge, hull, arc diagram, line chart, lollipop, dot chart,
 segmented total bar, automatic plot selection) have their own vignettes.
 Most analyses show the statistical test in the plot subtitle only when
-<code>resultssubtitle = TRUE</code> (off by default).</p>
+<code>resultssubtitle = TRUE</code> (off by default; Scatter Plot shows
+it by default).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/jjstatsplot/">jjstatsplot</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -632,7 +639,7 @@ variables.</p>
 <span>  grvar <span class="op">=</span> <span class="st">"am"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">pie_grouped</span><span class="op">$</span><span class="va">plot2</span></span></code></pre></div>
+<span><span class="va">pie_grouped</span><span class="op">$</span><span class="va">plot4</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="statistical-output-6">Statistical Output<a class="anchor" aria-label="anchor" href="#statistical-output-6"></a>
@@ -757,7 +764,6 @@ visualization.</p>
 <code class="sourceCode R"><span><span class="co"># Waffle chart</span></span>
 <span><span class="va">waffle_basic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jwaffle.html">jwaffle</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">mtcars_clean</span>,</span>
-<span>  counts <span class="op">=</span> <span class="st">"hp"</span>,</span>
 <span>  groups <span class="op">=</span> <span class="st">"cyl"</span>,</span>
 <span>  facet <span class="op">=</span> <span class="st">"am"</span></span>
 <span><span class="op">)</span></span>
@@ -769,8 +775,8 @@ visualization.</p>
 </h4>
 <ul>
 <li>
-<strong>Visual proportion</strong>: Each square represents equal
-units</li>
+<strong>Visual proportion</strong>: Each square is 1% of its panel’s
+total (100 squares per panel)</li>
 <li>
 <strong>Easy comparison</strong>: Squares easier to compare than pie
 slices</li>
@@ -883,6 +889,48 @@ enforced by the functions.</p>
 <td>Categorical</td>
 <td>Optional categorical</td>
 <td>n &gt;= 10</td>
+</tr>
+<tr class="even">
+<td>Advanced Raincloud (<code>advancedraincloud</code>)</td>
+<td>Continuous</td>
+<td>Categorical (optional ID/arm)</td>
+<td>n &gt;= 5 per group</td>
+</tr>
+<tr class="odd">
+<td>Ridgeline Plot (<code>jjridges</code>)</td>
+<td>Continuous</td>
+<td>Categorical</td>
+<td>n &gt;= 5 per group</td>
+</tr>
+<tr class="even">
+<td>Hull Plot (<code>hullplot</code>)</td>
+<td>2 × Continuous</td>
+<td>Categorical</td>
+<td>n &gt;= 3 per group</td>
+</tr>
+<tr class="odd">
+<td>Segmented Total Bar (<code>jjsegmentedtotalbar</code>)</td>
+<td>Categorical + count/value</td>
+<td>Categorical</td>
+<td>n &gt;= 5 per group</td>
+</tr>
+<tr class="even">
+<td>Line Chart (<code>linechart</code>)</td>
+<td>Continuous</td>
+<td>Time/X (+ optional group)</td>
+<td>n &gt;= 4 points</td>
+</tr>
+<tr class="odd">
+<td>Arc Diagram (<code>jjarcdiagram</code>)</td>
+<td>Source &amp; Target nodes</td>
+<td>Optional weight/group</td>
+<td>2+ edges</td>
+</tr>
+<tr class="even">
+<td>Automatic Plot Selection (<code>statsplot2</code>)</td>
+<td>Any combination</td>
+<td>Any combination</td>
+<td>Design-dependent</td>
 </tr>
 </tbody>
 </table>

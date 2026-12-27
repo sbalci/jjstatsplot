@@ -3,8 +3,8 @@
 Bar charts of one or more categorical outcomes by a grouping variable,
 with the test in the subtitle: Pearson's chi-squared, Fisher's exact
 test on a sparse 2x2 table, McNemar's test for paired data, or a
-Bayesian contingency analysis. Wraps ggstatsplot::ggbarstats and
-ggstatsplot::grouped_ggbarstats.
+Bayesian contingency analysis. Wraps ggstatsplot::ggbarstats; with Split
+By, one ggbarstats panel is drawn per level and the panels are combined.
 
 ## Usage
 
@@ -94,8 +94,9 @@ jjbarstats(
 - paired:
 
   Logical indicating whether data came from a within-subjects or
-  repeated measures design study. If TRUE, McNemar's test will be used.
-  If FALSE, Pearson's chi-square test will be used.
+  repeated measures design study. If TRUE, McNemar's test will be used
+  (frequentist analyses only; the Bayesian analysis has no paired
+  version). If FALSE, Pearson's chi-square test will be used.
 
 - label:
 
@@ -117,8 +118,9 @@ jjbarstats(
 
 - bfmessage:
 
-  Display Bayes Factor in favor of the null hypothesis. Only relevant
-  for parametric test.
+  Display a Bayes factor in favor of the null hypothesis as a caption.
+  Shown only for an unpaired, non-Bayesian analysis with the statistical
+  results subtitle switched on.
 
 - conflevel:
 

@@ -1,5 +1,12 @@
 # Network Visualization with jjarcdiagram
 
+## Reading the result
+
+**Check the weight interpretation.** Shortest paths use lengths within
+each connected component. An isolated transfer network cannot create a
+new path through the original network. A change in network size can
+still affect a normalized score.
+
 ## Introduction
 
 The
@@ -14,7 +21,9 @@ structures with minimal visual clutter.
 - **Multiple Network Types**: Social networks, organizational
   hierarchies, gene regulation, supply chains
 - **Flexible Layouts**: Horizontal and vertical arrangements
-- **Dynamic Sizing**: Nodes sized by degree centrality or fixed values
+- **Dynamic Sizing**: Nodes sized on a log scale by weighted strength
+  (Strength mode with a weight variable) or by unweighted connection
+  count (no weights, or Distance mode), or at a fixed size
 - **Group Coloring**: Automatic color assignment based on categorical
   variables
 - **Weight Visualization**: With `arcWidth = "weight"`, arc widths are
@@ -58,7 +67,7 @@ connections:
 
 ### Optional Variables:
 
-- **Edge Weight**: Numeric values representing connection strength
+- **Edge Weight**: Numeric values representing strength or distance
 - **Node Groups**: Categorical variable for color coding nodes
 
 ### Data Format:
@@ -70,6 +79,23 @@ connections:
 - Self-loops (source = target) are removed before plotting and
   statistics
 - Groups can be any categorical variable
+
+## Follow a transfer through the workflow
+
+Open **Workflow transfer network** in the jamovi Data Library. The two
+diagrams use *Source*, *Target* and *Transfers* as directed links
+weighted by strength. There are 12 links among seven stations and 134
+moves. A specimen can move several times. The 24 transfers from Intake
+to Grossing give that link a path cost of 1/24. Review has seven
+incident directed links (degree). Their weights add to 61 transfers
+(strength). A workflow can rank first in strength with just two busy
+links while a different workflow leads in degree. Opposite directions
+between the same stations count as distinct directed links.
+
+Compare the first diagram with the second, which uses fixed node sizes
+and alphabetical order. Density stays at 12/42, about 0.286. A shortest
+path under reciprocal transfer counts describes network structure. It
+cannot establish which station delays a specimen.
 
 ## Basic Arc Diagram
 
@@ -559,11 +585,17 @@ The network statistics provide valuable insights:
 
 - **Network Density**: Ratio of actual to possible connections (0-1
   scale)
-- **Connectivity**: Whether all nodes can reach each other
-- **Degree / Strength Centrality**: Number of connections per node; when
-  edges are weighted the app reports strength (sum of edge weights;
-  summed distances in distance mode)
-- **Betweenness Centrality**: Nodes that act as bridges between others
+- **Connectivity.** The weak connectivity check ignores edge direction.
+  Two nodes in the same component may have no directed path from one to
+  the other.
+- **Degree and strength.** Degree counts links. Strength sums incident
+  weights. In distance mode the reported sum describes lengths of
+  adjacent links. Even with equal link counts, the largest sum cannot
+  establish which node is farthest from others along shortest paths. An
+  indirect route may be shorter than a direct link.
+- **Betweenness.** This counts shortest paths through a node, sharing
+  credit between equally short paths. Several nodes may tie for the
+  highest value.
 
 ## Customization and Styling
 

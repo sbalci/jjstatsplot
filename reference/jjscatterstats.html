@@ -11,7 +11,7 @@ correlation analysis and optional marginal distributions."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,7 +22,8 @@ correlation analysis and optional marginal distributions."></head><body>
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/00-guided-workbooks.html">Learn jjstatsplot with the Data Library</a></li>
+    <li><a class="dropdown-item" href="../articles/01-introduction.html">Introduction to jjstatsplot: Statistical Visualizations for jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-jamovi-user-guide.html">jamovi User Guide for jjstatsplot</a></li>
     <li><a class="dropdown-item" href="../articles/02-categorical-plots.html">Visualizing Categorical Data with Bar Charts</a></li>
     <li><a class="dropdown-item" href="../articles/03-continuous-comparisons.html">Continuous Variable Comparisons: Between Groups, Distributions and Paired Data</a></li>
@@ -46,6 +47,11 @@ correlation analysis and optional marginal distributions."></head><body>
     <li><a class="dropdown-item" href="../articles/31-lollipop-comprehensive.html">Lollipop Charts for Clinical Categorical Data Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/34-jjwithinstats-comprehensive.html">jjwithinstats: Comprehensive Within-Subjects Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/36-jwaffle-comprehensive.html">Professional Waffle Charts with jwaffle</a></li>
+    <li><a class="dropdown-item" href="../articles/37-hullplot-comprehensive.html">Hull Plots with hullplot</a></li>
+    <li><a class="dropdown-item" href="../articles/38-jjdotchart-comprehensive.html">Dot Chart Benchmarking with jjdotchart</a></li>
+    <li><a class="dropdown-item" href="../articles/39-jjsegmentedtotalbar-comprehensive.html">Segmented Total Bar Charts with jjsegmentedtotalbar</a></li>
+    <li><a class="dropdown-item" href="../articles/40-raincloud-comprehensive.html">Raincloud Plots with raincloud</a></li>
+    <li><a class="dropdown-item" href="../articles/41-statsplot2-comprehensive.html">Automatic Plot Selection with statsplot2</a></li>
     <li><a class="dropdown-item" href="../articles/jjstatsplot-01-oncodatasets-examples.html">jjstatsplot: Statistical Visualization with Oncology Data</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -178,7 +184,9 @@ overlapping labels.</p></dd>
 
 
 <dt id="arg-marginaltype">marginalType<a class="anchor" aria-label="anchor" href="#arg-marginaltype"></a></dt>
-<dd><p>Add marginal distribution plots using ggExtra package.</p></dd>
+<dd><p>Add marginal distribution plots using the ggExtra
+package. Applies only to the Plot with Aesthetics panel; the main plot uses
+the Marginal histograms option.</p></dd>
 
 
 <dt id="arg-smoothmethod">smoothMethod<a class="anchor" aria-label="anchor" href="#arg-smoothmethod"></a></dt>
@@ -204,8 +212,9 @@ selected confidence level.</p></dd>
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Random seed for the statistics computed by resampling or
-posterior sampling (robust tests, Bayesian estimates, and some
-nonparametric effect-size intervals). The plot caption names the seed
+posterior sampling (the robust bootstrap confidence interval and the
+Bayesian posterior estimates, including the Bayes factor caption). Spearman
+and Pearson results do not depend on it. The plot caption names the seed
 whenever it affected the numbers shown. The default reproduces the previous
 fixed behavior.</p></dd>
 
@@ -238,7 +247,8 @@ sample size) on the plots.</p></dd>
 
 <dt id="arg-conflevel">conflevel<a class="anchor" aria-label="anchor" href="#arg-conflevel"></a></dt>
 <dd><p>Confidence level for confidence intervals (between 0.50
-and 0.999).</p></dd>
+and 0.999). The Summary judges statistical significance at alpha = 1 -
+confidence level.</p></dd>
 
 
 <dt id="arg-bfmessage">bfmessage<a class="anchor" aria-label="anchor" href="#arg-bfmessage"></a></dt>
@@ -326,10 +336,14 @@ interpretation.</p></dd>
 
 
 <dt id="arg-clinicalpreset">clinicalPreset<a class="anchor" aria-label="anchor" href="#arg-clinicalpreset"></a></dt>
-<dd><p>Clinical analysis preset. An explicitly selected
-preset keeps its preset settings for R callers; use clinicalPreset =
-"custom" for manual settings. In jamovi, editing a preset-owned control
-automatically selects Custom.</p></dd>
+<dd><p>Clinical analysis preset. For R callers a preset
+other than "custom" overrides the options it owns, even when they are
+passed explicitly in the same call: "biomarker_correlation" sets
+typestatistics = "nonparametric"; "treatment_response_analysis" sets
+typestatistics = "robust" and marginal = TRUE; "publication_ready" sets
+originaltheme = TRUE and resultssubtitle = TRUE. Use clinicalPreset =
+"custom" to set those options yourself. In jamovi, editing a preset-owned
+control automatically selects Custom.</p></dd>
 
 </dl></div>
     <div class="section level2">

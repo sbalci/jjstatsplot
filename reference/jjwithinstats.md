@@ -237,7 +237,8 @@ jjwithinstats(
 - ggpubrPlotType:
 
   Type of ggpubr plot for within-subjects data. Paired plot shows
-  individual trajectories.
+  individual trajectories. Line plot shows the mean at each measurement
+  with error bars of 1 within-subject (Cousineau-Morey) standard error.
 
 - ggpubrPalette:
 

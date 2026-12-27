@@ -26,6 +26,14 @@ variable between independent groups (jamovi menu: JJStatsPlot \>
 Categorical vs Continuous \> Box-Violin Plots to Compare Between
 Groups).
 
+### Reading the result
+
+**Inspect the retained spread.** If every central value is identical
+after trimming, a group can have positive raw variance and zero
+Winsorized variance. A robust comparison may be unavailable. A rank test
+can still be estimable even when its bootstrap effect interval is
+unavailable.
+
 ### Key Features
 
 - **Statistical Testing**: Parametric (Welch’s t-test / Welch’s ANOVA by
@@ -39,12 +47,23 @@ Groups).
   p-values)
 - **Grouped Analysis**: Separate panels per level of `grvar`
 - **Pairwise Comparisons**: Optional post-hoc tests (Games-Howell, Dunn,
-  Yuen, or Bayesian t-tests depending on `typestatistics`) with p-value
-  adjustment
+  Yuen, or Bayesian t-tests depending on `typestatistics`). Dunn and
+  Yuen p-values use the chosen adjustment method; Games-Howell p-values
+  carry their own single-step studentized-range adjustment, so no second
+  adjustment is applied
 - **Professional Output**: Publication-ready plots with statistical
   annotations; optional ggpubr alternative plot (`addGGPubrPlot`)
-- **Reproducibility**: `seed` fixes the random seed used for
-  Bayesian/resampled results
+- **Reproducibility.** Keep `seed` fixed to reproduce point jitter in
+  the main chart and any resampling or Bayesian estimates. In the
+  independent-groups workbook, change the seed on the Welch comparison
+  to move the dots horizontally. The measured values and the Welch test
+  stay the same.
+
+If the values are constant within every group, the parametric comparison
+has no within-group variance estimate above zero. Inspect the raw points
+and check whether the data are already aggregated. The distribution can
+still be displayed without a test subtitle or comparison brackets. With
+split panels, read the notice about any shared bracket setting.
 
 ### When to Use jjbetweenstats
 
@@ -70,7 +89,7 @@ jjbetweenstats(
   data = clinical_lab_data,
   dep = hemoglobin,
   group = treatment_group,
-  grvar = NULL
+  resultssubtitle = TRUE
 )
 ```
 
@@ -90,9 +109,16 @@ jjbetweenstats(
   data = clinical_lab_data,
   dep = c(hemoglobin, white_blood_cells, platelet_count),
   group = treatment_group,
-  grvar = NULL
+  resultssubtitle = TRUE,
+  showexplanations = TRUE,
+  multiEndpointCorrection = "holm"
 )
 ```
+
+Here the copy-ready report adjusts the three overall p-values using
+Holm’s method. Plot subtitles retain the raw p-value for each outcome.
+Check the sample size per outcome because missing values can change
+which rows contribute.
 
 ## Advanced Statistical Options
 
@@ -108,7 +134,8 @@ jjbetweenstats(
   data = biomarker_expression_data,
   dep = protein_a_expression,
   group = tissue_type,
-  typestatistics = "parametric"
+  typestatistics = "parametric",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -120,7 +147,8 @@ jjbetweenstats(
   data = pharmacokinetics_data,
   dep = peak_concentration,
   group = dose_level,
-  typestatistics = "nonparametric"
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -132,7 +160,8 @@ jjbetweenstats(
   data = psychological_assessment_data,
   dep = quality_of_life,
   group = intervention_group,
-  typestatistics = "robust"
+  typestatistics = "robust",
+  resultssubtitle = TRUE
 )
 ```
 
@@ -144,9 +173,27 @@ jjbetweenstats(
   data = exercise_physiology_data,
   dep = vo2_max,
   group = training_regimen,
-  typestatistics = "bayes"
+  typestatistics = "bayes",
+  resultssubtitle = TRUE
 )
 ```
+
+For three or more groups, Bayesian pairwise brackets report log BF01. A
+positive value favors the null and a negative value favors the
+alternative. Report these pairwise Bayes factors on the natural-log
+scale. The Holm adjustment applies only to p-values.
+
+### Compare the same cases across methods
+
+Open **Independent groups with skew and outliers** in the Data Library.
+Keep all 44 specimens, including the two priority cases above 100 hours.
+Welch’s test compares the arithmetic means of 38.50 and 40.65 hours for
+Priority and Routine. Mann–Whitney compares ranks. The displayed medians
+of 30.85 and 39.75 hours describe the groups, but differences in shape
+can also affect the rank test. To check Yuen’s 20% trimmed means, sort
+each group separately and omit the four smallest and four largest values
+from each group of 24 and 20. Choose the quantity relevant to the study
+before comparing p-values.
 
 ## Grouped Analysis
 
@@ -204,7 +251,10 @@ jjbetweenstats(
 partial omega-squared; `"eta"` and `"omega"` name the ANOVA effect sizes
 directly. Non-parametric tests report rank-biserial correlation (2
 groups) or epsilon-squared (3+ groups); robust tests report the
-explanatory measure of effect size (xi).
+explanatory measure of effect size (xi) for 3+ groups and, for 2 groups,
+the Algina-Keselman-Penfield robust d with the pooled winsorized SD
+(first minus second group; 2000-draw bootstrap CI at the chosen
+confidence level).
 
 ``` r
 
@@ -410,7 +460,19 @@ jjbetweenstats(
 
 ### Multiple Comparison Corrections
 
-Choose appropriate correction methods:
+In **Distributions and independent groups**, compare the two outcomes
+for the same three workflows. The Welch tests compare means across
+workflows. The Games–Howell brackets control family-wise error for
+pairwise comparisons within each outcome. Apply Holm separately to the
+two overall p-values when using the saved plots alone. The
+multiple-outcome example above shows how to obtain this adjustment
+directly in the report.
+
+For three or more parametric groups, any `padjustmethod` except `"none"`
+uses the Games–Howell procedure with its own adjustment. Choosing
+`"none"` gives unadjusted pairwise *t*-tests. To see the named p-value
+adjustments below, use Dunn’s rank comparisons after a Kruskal–Wallis
+test.
 
 ``` r
 
@@ -419,6 +481,8 @@ jjbetweenstats(
   data = pharmacokinetics_data,
   dep = clearance_rate,
   group = dose_level,
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE,
   pairwisecomparisons = TRUE,
   padjustmethod = "bonferroni"
 )
@@ -431,6 +495,8 @@ jjbetweenstats(
   data = biomarker_expression_data,
   dep = protein_a_expression,
   group = tissue_type,
+  typestatistics = "nonparametric",
+  resultssubtitle = TRUE,
   pairwisecomparisons = TRUE,
   padjustmethod = "BH"
 )
@@ -452,7 +518,8 @@ jjbetweenstats(
 
 ``` r
 
-# Remove statistical subtitle for cleaner plots
+# The statistical subtitle is off by default (resultssubtitle = FALSE);
+# this plot shows the distribution only
 jjbetweenstats(
   data = exercise_physiology_data,
   dep = flexibility_score,
@@ -545,10 +612,14 @@ jjbetweenstats(
 
 ### Understanding the Statistical Output
 
-1.  **Main Test Results**: Displayed in the plot subtitle
+1.  **Main Test Results**: Displayed in the plot subtitle when
+    ‘Statistical results’ (`resultssubtitle = TRUE`) is ticked; it is
+    off by default
 2.  **Effect sizes**: Estimate the magnitude of a contrast. Interpret it
     against a threshold justified for the outcome and population
-3.  **Confidence Intervals**: Show precision of estimates
+3.  **Confidence intervals** show precision. Preserve fractional
+    percentages when reporting the level. For example,
+    `conflevel = 0.975` requests a 97.5% interval.
 4.  **Pairwise Comparisons**: Identify specific group differences
 
 ### Reporting Results

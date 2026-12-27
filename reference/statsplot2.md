@@ -1,11 +1,13 @@
 # Automatic Plot Selection
 
 Automatically selects and generates the most appropriate statistical
-visualization based on variable data types. Features enhanced error
-messages with contextual guidance, robust data validation, and
-comprehensive fallback options. Supports both independent and repeated
-measures designs with various plot types including violin plots, scatter
-plots, bar charts, and alluvial diagrams.
+visualization based on variable data types (numeric variables are
+continuous; nominal and ordinal variables are categorical). Features
+enhanced error messages with contextual guidance, robust data
+validation, and comprehensive fallback options. Supports both
+independent and repeated measures designs with various plot types
+including violin plots, scatter plots, bar charts, and alluvial
+diagrams.
 
 ## Usage
 
@@ -18,7 +20,6 @@ statsplot2(
   subjectID = NULL,
   direction = "independent",
   distribution = "p",
-  forceContinuous = FALSE,
   alluvsty = "t1",
   showSummary = FALSE,
   showExplanations = FALSE,
@@ -70,17 +71,11 @@ statsplot2(
   Statistical approach: "p" = parametric, "np" = nonparametric, "r" =
   robust, "bf" = Bayes factor.
 
-- forceContinuous:
-
-  If TRUE, every numeric variable is treated as continuous. By default a
-  numeric variable with 15 or fewer distinct whole-number values is
-  treated as categorical (a notice reports this), which changes the plot
-  type and the test used.
-
 - alluvsty:
 
   Style for alluvial diagrams: "t1" = ggalluvial with stratum labels,
-  "t2" = easyalluvial with automatic variable selection.
+  "t2" = easyalluvial (alluvial_wide) of the selected variables, colored
+  by the first time point.
 
 - showSummary:
 
@@ -143,11 +138,13 @@ A results object containing:
 
 ``` r
 if (FALSE) { # \dontrun{
-# Continuous outcome across groups: Grade is stored as the numbers
-# 1-3, so it is read as categorical (a notice says so) and a violin
-# plot with a nonparametric comparison is drawn.
+# Continuous outcome across groups. Grade is stored as the numbers
+# 1-3; a numeric variable is analyzed as continuous, so convert it to
+# a factor first. A violin plot with a nonparametric comparison is drawn.
+histo <- histopathology
+histo$Grade <- factor(histo$Grade)
 statsplot2(
-    data = histopathology,
+    data = histo,
     dep = "Age",
     group = "Grade",
     distribution = "np",
@@ -156,7 +153,7 @@ statsplot2(
 
 # One panel per level of a third variable
 statsplot2(
-    data = histopathology,
+    data = histo,
     dep = "Age",
     group = "Grade",
     grvar = "Sex"

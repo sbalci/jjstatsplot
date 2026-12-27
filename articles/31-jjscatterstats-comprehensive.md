@@ -2,14 +2,47 @@
 
 ## Introduction to jjscatterstats
 
-The `jjscatterstats` function is a powerful wrapper around
+[`jjscatterstats()`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md)
+draws the main scatter plots with
 [`ggstatsplot::ggscatterstats()`](https://www.indrapatil.com/ggstatsplot/reference/ggscatterstats.html)
 and
-[`ggstatsplot::grouped_ggscatterstats()`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggscatterstats.html)
-that provides comprehensive scatter plot analysis with statistical
-testing capabilities. This function is particularly useful for exploring
-relationships between continuous variables in clinical and research
-settings.
+[`ggstatsplot::grouped_ggscatterstats()`](https://www.indrapatil.com/ggstatsplot/reference/grouped_ggscatterstats.html).
+jjstatsplot calculates the annotations and Summary. The available
+methods include Pearson with a Fisher-*z* interval, Spearman with a
+Bonett–Wright interval, 20% Winsorized Pearson with Wilcox degrees of
+freedom and a seeded bootstrap interval, and Bayesian Pearson with a
+highest-density interval. The robust method differs from the
+percentage-bend correlation used by `ggscatterstats()` by default.
+
+### Reading the result
+
+**Inspect each panel.** A GAM smoother depends on the number of distinct
+x values within that panel. A subgroup can also retain useful variation
+when pooled Winsorization collapses the predictor, or lose it when the
+overall sample remains variable. Read the panel-specific warnings and
+count the complete pairs.
+
+### Try the saved scatter plot in jamovi
+
+Open **Scatter plots and correlation matrices** in the Data Library
+(`jjstatsplot_relationships.omv`). In **Scatter plot with marginal
+histograms**, examine **Marker score** and **Specimen volume** for 120
+synthetic specimens. The companion **Plot with Aesthetics** colours the
+same pairs by **Workflow**. The colour groups share one pooled
+correlation.
+
+Move **Workflow** from **Color Variable** to **Split By**. Check for
+three sets of 40 observations and compare their associations with the
+pooled result. To test whether correlations differ across workflows, use
+a direct comparison of correlations. Restore **Workflow** to **Color
+Variable**.
+
+Try an incomplete **Alpha Variable (Optional)**. A missing opacity
+measurement cannot be ranked as high or low. The chart uses fixed
+opacity and identifies the skipped mapping while keeping complete X and
+Y pairs. For a robust comparison with Automatic Plot Selection, match
+the seed, split variable and complete cases as well as the statistical
+approach.
 
 ### Key Features
 
@@ -114,11 +147,11 @@ print(result_robust)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  The relationship is not a straight line: a curved fit explains 38% of
-#>  the variation where a straight one explains 18%. This correlation
-#>  measures only the linear part, so it understates a real association
-#>  here - a coefficient near zero does NOT mean the two variables are
-#>  unrelated. Read the scatter plot itself before concluding anything.
+#>  Possible curvature. We checked both directions. The stronger quadratic
+#>  fit, predicting 'Sepal.Width' from 'Petal.Length', explains 38% of the
+#>  variation in this sample compared with 18% for a straight line. Chance
+#>  can produce this pattern. Inspect the scatter plot before interpreting
+#>  the correlation.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
 #> 
@@ -219,11 +252,10 @@ print(result_mtcars)
 #>  than testing one pre-specified comparison, adjust the p-values (Holm
 #>  or FDR) before drawing conclusions.
 #> 
-#>  The relationship is not a straight line: a curved fit explains 76% of
-#>  the variation where a straight one explains 60%. This correlation
-#>  measures only the linear part, so it understates a real association
-#>  here - a coefficient near zero does NOT mean the two variables are
-#>  unrelated. Read the scatter plot itself before concluding anything.
+#>  Possible curvature. We checked both directions. The stronger quadratic
+#>  fit, predicting 'mpg' from 'hp', explains 76% of the variation in this
+#>  sample compared with 60% for a straight line. Chance can produce this
+#>  pattern. Inspect the scatter plot before interpreting the correlation.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
 #> 
@@ -352,11 +384,11 @@ print(result_no_stats)
 #> 
 #>  SCATTER PLOT
 #> 
-#>  The relationship is not a straight line: a curved fit explains 38% of
-#>  the variation where a straight one explains 13%. This correlation
-#>  measures only the linear part, so it understates a real association
-#>  here - a coefficient near zero does NOT mean the two variables are
-#>  unrelated. Read the scatter plot itself before concluding anything.
+#>  Possible curvature. We checked both directions. The stronger quadratic
+#>  fit, predicting 'Sepal.Width' from 'Petal.Width', explains 38% of the
+#>  variation in this sample compared with 13% for a straight line. Chance
+#>  can produce this pattern. Inspect the scatter plot before interpreting
+#>  the correlation.
 #> 
 #>  You have selected to use a scatter plot with correlation analysis.
 ```
@@ -395,6 +427,13 @@ print(performance_result)
 ## Edge Cases and Data Validation
 
 ### Handling Missing Values
+
+The main plot and **Plot with Aesthetics** use complete X–Y pairs. If
+**Size Variable** or **Shape Variable** is missing for any such pair,
+the plot uses a fixed size or shape and a notice identifies the affected
+variable. Other valid display settings remain active. The points, fitted
+line and correlation still use the same pairs. To analyze a particular
+subset, filter it explicitly and report the exclusions.
 
 ``` r
 
@@ -462,6 +501,15 @@ A non-significant correlation does not show that the variables are
 unrelated (the study may be underpowered, or the relationship
 non-monotonic), and a correlation alone does not establish causation.
 
+Treat the curvature notice as a prompt to inspect the data. It compares
+a straight line with a quadratic curve in both directions and reports
+the larger in-sample quadratic R². Read the named response and predictor
+in the notice. The response may be the variable on the horizontal axis.
+Spearman uses ranks for this check. Chance patterns can trigger the
+notice, so it cannot establish a nonlinear relationship in the
+population. Inspect the plot for influential observations and subgroup
+patterns.
+
 ### Visualization Guidelines
 
 1.  **Choose appropriate variables**: Both x and y should be continuous
@@ -473,8 +521,9 @@ non-monotonic), and a correlation alone does not establish causation.
 
 ### Performance Tips
 
-1.  **Large datasets**: Very large datasets render slowly (every point
-    is drawn); consider sampling for exploration
+1.  For large datasets, consider a reproducible sample for visual
+    exploration. Report the sample used and fit the intended analysis on
+    the full eligible dataset.
 2.  **Grouping variables**: Limit grouping variables to reasonable
     numbers of levels (\< 10)
 
@@ -521,23 +570,22 @@ result_simple <- jjscatterstats(
 
 ## Summary
 
-The `jjscatterstats` function provides a comprehensive solution for
-scatter plot analysis with:
-
-- Multiple statistical testing approaches
-- Flexible grouping capabilities
-- Extensive customization options
-- Robust error handling and validation
-
-This makes it an excellent choice for exploratory data analysis,
-clinical research, and statistical reporting in the jamovi environment.
+When reporting a scatter plot, specify the two variables, the method,
+the eligible pairs, any grouping and the interval. For two measurement
+methods on the same specimen, also examine the paired differences.
+Strong correlation can coexist with systematic measurement bias.
 
 ### Function Reference
 
-For complete parameter documentation, see:
+For the options of this analysis, see
+[`?jjscatterstats`](https://www.serdarbalci.com/jjstatsplot/reference/jjscatterstats.md).
+The plotting layer comes from:
 
 - [ggstatsplot::ggscatterstats](https://indrajeetpatil.github.io/ggstatsplot/reference/ggscatterstats.html)
 - [ggstatsplot::grouped_ggscatterstats](https://indrajeetpatil.github.io/ggstatsplot/reference/grouped_ggscatterstats.html)
+
+The statistics differ from the defaults of those functions as described
+in the introduction.
 
 ``` r
 
@@ -564,19 +612,19 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dplyr_1.2.1       ggplot2_4.0.5     jjstatsplot_1.2.0
+#> [1] dplyr_1.2.1       ggplot2_4.0.5     jjstatsplot_1.2.1
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] RColorBrewer_1.1-3        ggrain_0.1.2             
-#>   [3] jsonlite_2.0.0            datawizard_1.5.0         
+#>   [3] jsonlite_2.1.0            datawizard_1.5.0         
 #>   [5] correlation_0.8.8         magrittr_2.0.5           
-#>   [7] farver_2.1.2              rmarkdown_2.32           
-#>   [9] fs_2.1.0                  ragg_1.5.2               
-#>  [11] vctrs_0.7.3               effectsize_1.0.3         
+#>   [7] farver_2.1.2              rmarkdown_2.33           
+#>   [9] fs_2.1.0                  ragg_1.6.0               
+#>  [11] vctrs_0.7.4               effectsize_1.0.3         
 #>  [13] rstatix_1.1.0             htmltools_0.5.9          
 #>  [15] forcats_1.0.1             polynom_1.4-1            
-#>  [17] curl_8.2.0                distributional_0.9.0     
-#>  [19] haven_2.6.0               broom_1.0.13             
+#>  [17] curl_8.3.0                distributional_0.9.0     
+#>  [19] haven_2.6.1               broom_1.0.13             
 #>  [21] Formula_1.2-6             sass_0.5.0               
 #>  [23] parallelly_1.50.0         bslib_0.12.0             
 #>  [25] htmlwidgets_1.6.4         desc_1.4.3               
@@ -585,11 +633,11 @@ sessionInfo()
 #>  [31] mime_0.13                 lifecycle_1.0.5          
 #>  [33] pkgconfig_2.0.3           Matrix_1.7-6             
 #>  [35] R6_2.6.1                  fastmap_1.2.0            
-#>  [37] future_1.83.0             shiny_1.15.0             
+#>  [37] future_1.83.0             shiny_1.16.1             
 #>  [39] BayesFactor_0.9.12-4.8    digest_0.6.39            
 #>  [41] reshape_0.8.10            patchwork_1.3.2          
 #>  [43] textshaping_1.1.0         ggpubr_1.0.0             
-#>  [45] labeling_0.4.3            progressr_1.1.0          
+#>  [45] labeling_0.4.3            progressr_1.2.0          
 #>  [47] WRS2_1.1-7                timechange_0.4.0         
 #>  [49] mgcv_1.9-4                polyclip_1.10-7          
 #>  [51] abind_1.4-8               compiler_4.6.2           
@@ -598,7 +646,7 @@ sessionInfo()
 #>  [57] viridis_0.6.5             carData_3.0-6            
 #>  [59] Rttf2pt1_1.3.14           ggforce_0.6.0            
 #>  [61] ggsignif_0.6.4            MASS_7.3-66              
-#>  [63] lava_1.11                 ggpp_0.6.1               
+#>  [63] lava_1.12                 ggpp_0.6.1               
 #>  [65] tools_4.6.2               otel_0.3.0               
 #>  [67] extrafontdb_1.1           httpuv_1.6.17            
 #>  [69] future.apply_1.21.0       statsExpressions_2.2.2   
@@ -617,26 +665,26 @@ sessionInfo()
 #>  [95] lattice_0.23-1            survival_3.8-12          
 #>  [97] ggstatsplot_1.1.4         tidyselect_1.2.1         
 #>  [99] easyalluvial_0.4.1        miniUI_0.1.2             
-#> [101] pbapply_1.7-5             knitr_1.52               
+#> [101] pbapply_1.7-5             knitr_1.53               
 #> [103] gridExtra_2.3.1           waffle_1.0.2             
-#> [105] xfun_0.63                 hardhat_1.4.4            
+#> [105] xfun_0.64                 hardhat_1.4.4            
 #> [107] jmvcore_28.3              timeDate_4052.112        
 #> [109] DT_0.34.0                 stringi_1.8.9            
 #> [111] yaml_2.3.12               boot_1.3-32              
 #> [113] evaluate_1.0.5            codetools_0.2-20         
 #> [115] extrafont_0.20            tibble_3.3.1             
-#> [117] cli_3.6.6                 RcppParallel_6.2.1       
+#> [117] cli_3.6.6                 RcppParallel_6.2.2       
 #> [119] rpart_4.1.27              xtable_1.8-8             
-#> [121] parameters_0.31.0         systemfonts_1.3.5        
+#> [121] parameters_0.32.0         systemfonts_1.3.6        
 #> [123] jquerylib_0.1.4           Rcpp_1.1.2               
-#> [125] globals_0.20.0            coda_0.19-4.1            
+#> [125] globals_0.21.0            coda_0.19-4.1            
 #> [127] parallel_4.6.2            rstantools_2.7.1         
 #> [129] MatrixModels_0.5-4        pkgdown_2.2.1            
 #> [131] gower_1.0.2               bayestestR_0.20.0        
-#> [133] ggalluvial_0.12.6         listenv_1.1.0            
+#> [133] ggalluvial_0.12.6         listenv_1.2.0            
 #> [135] viridisLite_0.4.3         mvtnorm_1.5-0            
 #> [137] ipred_0.9-16              scales_1.4.0             
 #> [139] prodlim_2026.03.11        ggridges_0.5.7           
-#> [141] insight_1.7.0             purrr_1.2.2              
+#> [141] insight_1.8.0             purrr_1.3.0              
 #> [143] rlang_1.3.0               cowplot_1.2.0
 ```

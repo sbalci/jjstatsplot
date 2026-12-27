@@ -43,8 +43,9 @@ jjbarstats(
 - **Sparse counts.** For an unpaired 2 × 2 table with an expected count
   below 5, the overall chart subtitle gives Fisher’s exact $`p`$-value
   and, where estimable, a conditional odds ratio with its confidence
-  interval. Split panels retain Pearson’s test and flag sparse expected
-  counts.
+  interval. Split panels test their own table the same way: a sparse
+  unpaired 2 × 2 panel shows Fisher’s exact test, and other sparse
+  panels keep Pearson’s test and are flagged.
 - **Paired data.** Enable **Paired/matched data (McNemar’s test)**
   (`paired = TRUE`) for paired binary classifications with the same
   category labels. A counts column, if used, must tally whole pairs in

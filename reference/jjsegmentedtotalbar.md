@@ -105,7 +105,8 @@ jjsegmentedtotalbar(
 
 - show_counts:
 
-  Whether to display raw count values on segments.
+  Whether to display the raw value of each segment (alone or with its
+  percentage).
 
 - label_threshold:
 
@@ -191,7 +192,9 @@ jjsegmentedtotalbar(
 
 - show_statistical_tests:
 
-  Whether to perform chi-square tests for proportion differences.
+  Whether to run a Pearson chi-square test of independence with Cramer's
+  V (with a Panel Variable, a Cochran-Mantel-Haenszel test plus one
+  chi-square test per panel). Requires y_is_count = TRUE.
 
 - fisher_exact:
 
@@ -204,7 +207,10 @@ jjsegmentedtotalbar(
 
 - exclude_missing:
 
-  Whether to exclude rows with missing values in key variables.
+  Whether to exclude rows with a missing category, segment or panel
+  value. When FALSE, they are shown as a '(Missing)' category in the
+  chart and composition table but are still excluded from the
+  statistical tests.
 
 - showInterpretation:
 

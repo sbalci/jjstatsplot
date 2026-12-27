@@ -1,12 +1,9 @@
 # Line Charts for Clinical Time Series and Trend Analysis (linechart)
 
-> **Note:**
-> [`linechart()`](https://www.serdarbalci.com/jjstatsplot/reference/linechart.md)
-> is designed primarily for use within **jamovi’s GUI** (`JJStatsPlot`
-> -\> `Lines` -\> `Line Chart`). The R examples below reproduce every
-> option, statistical table, assumption check and jamovi Notice. The
-> example datasets `linechart_simple`, `linechart_grouped`,
-> `linechart_clinical` and `linechart_long` ship with jjstatsplot.
+> Open **JJStatsPlot → Lines → Line Chart** in jamovi. The examples
+> below show how to use the same analysis from R. The example datasets
+> `linechart_simple`, `linechart_grouped`, `linechart_clinical` and
+> `linechart_long` ship with jjstatsplot.
 
 > ### Changed in 1.0.52 - reference lines
 >
@@ -27,13 +24,11 @@ for clinicopathological and clinical research, combining:
 - **Observed trajectories** (`points`, `smooth` LOESS curves,
   `confidence` 95% bands, and `showRefline` clinical thresholds -
   including `refline = 0` for change-from-baseline or log fold-change).
-- **Trend and association statistics** (`trendline = TRUE`): Pearson *r*
-  with Fisher-*z* 95% confidence intervals, Spearman rank correlation
-  (disclosing exact vs asymptotic inference for ties and *N* \>= 1,290),
-  OLS regression slope and *R*-squared, copy-ready APA/SAMPL reporting
-  sentences, per-group stratified trends when `groupby` is set, and
-  one-way ANOVA (*F* with degrees of freedom) for categorical X-axis
-  visits.
+- **Trend and association statistics** (`trendline = TRUE`) include
+  Pearson *r* with a Fisher-*z* 95% interval, Spearman rank correlation,
+  the OLS regression slope and *R*-squared, and group trends when
+  `groupby` is set. Categorical X uses a one-way ANOVA that assumes
+  independent groups.
 - **Assumption diagnostics and native jamovi Notices**: nested
   polynomial partial *F*-test for linearity, Spearman $`|e|`$
   constant-variance check, Shapiro-Wilk residual normality check (with
@@ -46,6 +41,24 @@ for clinicopathological and clinical research, combining:
   palette integration, Okabe-Ito 8-colour colourblind-safe palette
   (`colorPalette = "colorblind"`), Viridis, Tableau 10 (`"clinical"`),
   and high-contrast `publication` styling.
+
+### Try the saved trajectories in jamovi
+
+Open **Long-format trajectories and changes** in the Data Library
+(`jjstatsplot_longitudinal.omv`). The 252 rows represent three visits
+for each of 84 synthetic specimens, with 28 specimens per workflow.
+
+1.  In **Visit means with pointwise intervals**, check the **Score**
+    mean and interval for each **Workflow** at each visit. Toggle
+    **Confidence intervals** off and back on. The means stay fixed.
+2.  In **Weekly means without a fitted trend band**, the numeric
+    **Week** axis joins the observed means. Leave **Confidence
+    intervals** off. Turning it on here would add uncertainty around a
+    fitted line.
+3.  Both examples leave **Linear trend analysis** off because the
+    specimens recur. For a change from baseline, return to the Advanced
+    Raincloud analysis and check how **Specimen** links the three
+    visits.
 
 ### When to Use Line Charts
 
@@ -88,8 +101,8 @@ for clinicopathological and clinical research, combining:
 
 ### Linear Trends
 
-With `trendline = TRUE`, `linechart` fits a **linear regression** of the
-outcome on X:
+For continuous X, `trendline = TRUE` fits a **linear regression** of the
+outcome on X.
 
 ``` math
 Y = \beta_0 + \beta_1 \times Time + \epsilon
@@ -108,13 +121,27 @@ The relationship between time and outcome is quantified by:
 - **Spearman correlation**: for monotonic (rank-based) relationships
 - **R-squared**: proportion of variance explained by X
 
+For perfectly aligned or reversed ranks with ties, Line Chart computes
+an exact two-sided permutation p-value. For example, let X be 1, 1, 1,
+2, 2 and Y be 1, 1, 1, 3, 3. The ranks align perfectly. Under random
+pairing only one of the ten distinct arrangements of Y is this extreme,
+giving p = 0.10. The same pairs give this result in **Scatter Plot** and
+**Correlation Matrix** with Spearman selected. For other tied ranks, the
+asymptotic approximation can be unreliable in small samples.
+
 ### Confidence Intervals
 
 `linechart` displays **95% confidence bands** (`confidence = TRUE`):
 
 - with a continuous X and `smooth = FALSE`: the 95% CI of a fitted
   linear regression (`lm`) line;
-- with `smooth = TRUE`: the 95% CI band of the LOESS smoother;
+- With `smooth = TRUE`, four distinct X values allow a LOESS curve. A
+  band also requires finite prediction limits. A short series can have a
+  fitted curve and no usable interval. Check the notice for the affected
+  series. With fewer than four X values an ungrouped series uses the
+  linear-fit band and a grouped series uses a plain line without a band.
+  See [R LOESS
+  predictions](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.loess.html).
 - with categorical X, a ribbon for the pointwise 95% *t* confidence
   intervals of the mean where each category has at least two
   observations within its group. A category with one observation leaves
@@ -124,11 +151,13 @@ The relationship between time and outcome is quantified by:
 Prediction intervals (bounds for future individual observations) are not
 drawn.
 
-> **Repeated measures caveat.** The correlation, slope and *p*-values in
-> the Correlation Analysis table treat every row as an independent
-> observation. When the same patients are measured at several visits,
-> those calculations ignore within-patient dependence and can give
-> misleading uncertainty. Use a longitudinal model for inference.
+> **Repeated measures.** Trend tests, fitted bands and categorical ANOVA
+> assume independent observations. For repeated observations, display
+> the visit means and use a paired analysis or longitudinal model for
+> change. A separate interval at each visit can describe that visit’s
+> mean when each independent specimen contributes once per visit. It
+> gives no interval for a paired change. Serial dependence in time
+> series also warrants a suitable model.
 
 ### Interpretation Guidelines
 
@@ -138,25 +167,26 @@ a prespecified change that matters to patients.
 
 | Absolute Pearson correlation | Strength    |
 |:-----------------------------|:------------|
-| \< 0.10                      | Negligible  |
-| 0.10–\<0.30                  | Weak        |
-| 0.30–\<0.50                  | Moderate    |
-| 0.50–\<0.70                  | Strong      |
-| 0.70–1.00                    | Very strong |
+| \< 0.30                      | Negligible  |
+| 0.30–\<0.50                  | Weak        |
+| 0.50–\<0.70                  | Moderate    |
+| 0.70–\<0.90                  | Strong      |
+| 0.90–1.00                    | Very strong |
 
-Conventional (arbitrary) correlation-strength labels used by linechart;
-these bands are rules of thumb, not thresholds {.table}
+Correlation-strength labels used by linechart (Mukaka, 2012); these
+bands are descriptive conventions, not clinical thresholds {.table}
 
-For a simple linear fit with an intercept, $`R^2=r^2`$. The displayed
-$`R^2`$ labels have their own cutoffs. Neither label establishes
-predictive performance on new data.
+For a simple linear fit with an intercept, $`R^2=r^2`$, so linechart
+labels $`R^2`$ on the same bands, applied to $`\sqrt{R^2}`$. Neither
+label establishes predictive performance on new data.
 
 | R² (Variance Explained) | Label shown by linechart |
 |:------------------------|:-------------------------|
-| \< 10%                  | Very small               |
-| 10% - 25%               | Small                    |
-| 25% - 50%               | Medium                   |
-| \>= 50%                 | Large                    |
+| \< 0.09                 | Negligible               |
+| 0.09–\<0.25             | Weak                     |
+| 0.25–\<0.49             | Moderate                 |
+| 0.49–\<0.81             | Strong                   |
+| ≥ 0.81                  | Very strong              |
 
 R-squared labels used by linechart (conventions, not clinical
 thresholds) {.table}
@@ -186,14 +216,15 @@ res_basic <- linechart(
 )
 
 res_basic$summary$asDF
-#>                          statistic count    value    details
-#> "n_obs"     Number of Observations   100       NA       <NA>
-#> "n_x"      Number of X-axis Points   100       NA       <NA>
-#> "n_groups"        Number of Groups     1       NA       <NA>
-#> "y_mean"                    Y Mean    NA 75.41257       <NA>
-#> "y_median"                Y Median    NA 76.20022       <NA>
-#> "y_sd"        Y Standard Deviation    NA 15.31314       <NA>
-#> "y_range"                  Y Range    NA       NA 45.7 - 104
+#>                          statistic count     value details
+#> "n_obs"     Number of Observations   100        NA      NA
+#> "n_x"      Number of X-axis Points   100        NA      NA
+#> "n_groups"        Number of Groups     1        NA      NA
+#> "y_mean"                    Y Mean    NA  75.41257      NA
+#> "y_median"                Y Median    NA  76.20022      NA
+#> "y_sd"        Y Standard Deviation    NA  15.31314      NA
+#> "y_min"                  Y Minimum    NA  45.71772      NA
+#> "y_max"                  Y Maximum    NA 103.95555      NA
 ```
 
 ``` r
@@ -231,15 +262,16 @@ res_grouped <- linechart(
 )
 
 res_grouped$summary$asDF
-#>                             statistic count    value
-#> "n_obs"        Number of Observations   146       NA
-#> "n_x"         Number of X-axis Points    50       NA
-#> "n_groups"           Number of Groups     3       NA
-#> "group_names"             Group Names    NA       NA
-#> "y_mean"                       Y Mean    NA 82.58692
-#> "y_median"                   Y Median    NA 87.24852
-#> "y_sd"           Y Standard Deviation    NA 25.25776
-#> "y_range"                     Y Range    NA       NA
+#>                             statistic count     value
+#> "n_obs"        Number of Observations   146        NA
+#> "n_x"         Number of X-axis Points    50        NA
+#> "n_groups"           Number of Groups     3        NA
+#> "group_names"             Group Names    NA        NA
+#> "y_mean"                       Y Mean    NA  82.58692
+#> "y_median"                   Y Median    NA  87.24852
+#> "y_sd"           Y Standard Deviation    NA  25.25776
+#> "y_min"                     Y Minimum    NA  14.54015
+#> "y_max"                     Y Maximum    NA 130.19969
 #>                                         details
 #> "n_obs"                                    <NA>
 #> "n_x"                                      <NA>
@@ -248,7 +280,8 @@ res_grouped$summary$asDF
 #> "y_mean"                                   <NA>
 #> "y_median"                                 <NA>
 #> "y_sd"                                     <NA>
-#> "y_range"                            14.5 - 130
+#> "y_min"                                    <NA>
+#> "y_max"                                    <NA>
 res_grouped$correlation$asDF[, c("measure", "value", "ci_lower", "ci_upper", "pvalue")]
 #>                                         measure      value   ci_lower
 #> "pearson"                   Pearson Correlation -0.3725785 -0.5044926
@@ -319,7 +352,8 @@ Common clinical references:
   function
 - **Blood pressure**: a prespecified value appropriate for the setting
   and measurement protocol
-- **Pain score thresholds**: \<=3/10 for adequate pain control
+- For pain scores, use a prespecified reference appropriate to the scale
+  and study.
 - **Quality metrics**: infection rates, readmission benchmarks
 
 ### 4. Categorical Visits (One-Way ANOVA) and LOESS Smoothing
@@ -328,7 +362,18 @@ When `xvar` is a factor (for example ordered clinic visits), `linechart`
 preserves factor ordering (reordering numeric-label factors numerically
 while keeping `ordered` class), connects single-group levels cleanly,
 and reports a one-way ANOVA *F*-statistic with degrees of freedom when
-`trendline = TRUE`.
+`trendline = TRUE`. A character X from R is put in natural order (“Week
+2” before “Week 10”). For any categorical X an information notice states
+the order in which the points are joined; if that is not the
+chronological order, reorder the factor levels (in jamovi: the data
+editor’s level list).
+
+The next example samples **different individuals at each visit**. Each
+category contains 12 independent scores. Check for variation within
+categories before reading the ANOVA. If every category has zero internal
+variation, the residual mean square is zero. The ANOVA row explains why
+*F* and its p-value are blank. Inspect the source values, especially if
+group means were copied into individual rows.
 
 ``` r
 
@@ -359,7 +404,7 @@ res_cat$correlation$asDF[, c("measure", "value", "pvalue", "interpretation")]
 #> "anova"    ANOVA F-statistic (df 3, 44) 53.35758 1.050721e-14
 #> "validity"         Statistical Validity       NA           NA
 #>                                                                                                                                                                                                                                                                                                                                                             interpretation
-#> "anova"                                                                                                                                                                                                                           Significant differences between groups were detected (p < 0.05). Post-hoc testing is recommended to identify specific group differences.
+#> "anova"                                                                                                                                                                                                                    Significant differences between the X-axis categories were detected (p < 0.05). Post-hoc testing is needed to identify which categories differ.
 #> "validity" IMPORTANT LIMITATION: these statistics assume independent observations and pool across any groups. For longitudinal data with repeated measures or grouped cohorts they may overstate significance or mask within-group patterns (Simpson's paradox). Consider patient-level summaries, group-specific models, or mixed-effects models in specialised software.
 ```
 
@@ -396,8 +441,8 @@ print(res_smooth$plot)
 
 **Reading the confidence band:**
 
-- It shows the precision of the fitted line or group means; it is wider
-  with smaller groups.
+- Width depends on sample size, variability and, for a fitted line, the
+  distribution of X.
 - Overlap of two 95% CIs is *not* a test - CIs can overlap while the
   difference is significant, so do not read overlap as “no difference”.
 
@@ -434,23 +479,21 @@ data.frame(
 #> 2      smallSampleCI
 #> 3    excludedMissing
 #> 4  excludedNonFinite
-#> 5   unequalIntervals
-#> 6 confidenceBandInfo
+#> 5 confidenceBandInfo
 #>                                                                                                                                                                                                                                                                             content
 #> 1                                                                                                                                                                                          Less than 5 data points available for trend analysis (n = 4). Results may be unreliable.
 #> 2                                                                                                                                                                                         Small sample size (< 10 observations; n = 4) may produce unreliable confidence intervals.
 #> 3                                                                                                                                                                                                           1 row(s) were excluded because of missing values; 4 rows were analyzed.
 #> 4                                                                                        1 row(s) held infinite values (Inf or -Inf) and were excluded; 4 rows were analyzed. Infinite values are usually a division by zero or a log of zero upstream - check the source variable.
-#> 5                                                                                                                                                                                       Unequal time intervals detected. Trend interpretation should account for irregular spacing.
-#> 6 The shaded band is the 95% confidence interval of a straight-line (linear regression) fit, while the plotted line connects the observed values. The band therefore describes a linear trend, not the line you see; enable Smooth line if you want the band and the line to match.
+#> 5 The shaded band is the 95% confidence interval of a straight-line (linear regression) fit, while the plotted line connects the observed values. The band therefore describes a linear trend, not the line you see; enable Smooth line if you want the band and the line to match.
 ```
 
 ## Clinical Examples (Simulated Data)
 
-The three cohorts below are simulated, so the numbers you see are
-illustrations, not findings. Each patient is measured at several visits,
-so the pooled correlation and *p*-values in these examples carry the
-repeated-measures caveat above.
+The following simulations assign the outcome patterns in advance. Each
+patient contributes several visits. The examples leave independent-row
+trend tests and fitted confidence bands off. All reference lines are
+illustrative and provide no treatment guidance.
 
 ### Example 1: Haemoglobin Monitoring During Cancer Treatment
 
@@ -516,8 +559,8 @@ hemoglobin_result <- linechart(
   xvar = "visit_week",
   yvar = "hemoglobin_g_dl",
   groupby = "treatment_group",
-  confidence = TRUE,
-  trendline = TRUE,
+  confidence = FALSE,
+  trendline = FALSE,
   points = TRUE,
   showRefline = TRUE,
   refline = 12,
@@ -528,45 +571,37 @@ hemoglobin_result <- linechart(
   colorPalette = "clinical"
 )
 
-hemoglobin_result$correlation$asDF[, c("measure", "value", "ci_lower", "ci_upper", "pvalue")]
-#>                                      measure       value   ci_lower   ci_upper
-#> "pearson"                Pearson Correlation  0.28936711  0.2101198 0.36483680
-#> "r2"                 R-squared (Effect Size)  0.08373332         NA         NA
-#> "slope"                     Regression Slope  0.06247368         NA         NA
-#> "copy"                    Copy-Ready Summary          NA         NA         NA
-#> "spearman" Spearman Correlation (Rank-based)  0.27527330         NA         NA
-#> "group_1"   Group Trend: Control (Pearson r) -0.09352260 -0.2415125 0.05871866
-#> "group_2"  Group Trend: EPO_High (Pearson r)  0.48801220  0.3634583 0.59542606
-#> "group_3"   Group Trend: EPO_Low (Pearson r)  0.43036611  0.3114052 0.53604629
-#> "validity"              Statistical Validity          NA         NA         NA
-#>                  pvalue
-#> "pearson"  7.085841e-12
-#> "r2"                 NA
-#> "slope"    7.085841e-12
-#> "copy"               NA
-#> "spearman" 7.610757e-11
-#> "group_1"  2.279001e-01
-#> "group_2"  1.948836e-11
-#> "group_3"  1.322279e-10
-#> "validity"           NA
+hemoglobin_result$summary$asDF
+#>                             statistic count     value
+#> "n_obs"        Number of Observations   540        NA
+#> "n_x"         Number of X-axis Points     6        NA
+#> "n_groups"           Number of Groups     3        NA
+#> "group_names"             Group Names    NA        NA
+#> "y_mean"                       Y Mean    NA  9.873889
+#> "y_median"                   Y Median    NA  9.800000
+#> "y_sd"           Y Standard Deviation    NA  1.216051
+#> "y_min"                     Y Minimum    NA  6.900000
+#> "y_max"                     Y Maximum    NA 14.100000
+#>                                  details
+#> "n_obs"                             <NA>
+#> "n_x"                               <NA>
+#> "n_groups"                          <NA>
+#> "group_names" Control, EPO_High, EPO_Low
+#> "y_mean"                            <NA>
+#> "y_median"                          <NA>
+#> "y_sd"                              <NA>
+#> "y_min"                             <NA>
+#> "y_max"                             <NA>
 print(hemoglobin_result$plot)
 ```
 
 ![](30-linechart-comprehensive_files/figure-html/hemoglobin-analysis-1.png)
 
-**Interpretation:**
-
-1.  **Visual patterns**: the control group declines slightly or stays
-    low; EPO low dose improves gradually; EPO high dose rises more
-    steeply, crossing the illustrative reference line.
-2.  **Statistics** (simulated data; your values will differ): positive
-    per-group slopes for the EPO groups, a small negative slope for
-    control. Pooled correlation and *p*-values assume independent rows.
-3.  **Clinical reading**: in this simulated example the EPO groups rise
-    faster than control; a real claim that EPO *causes* recovery needs a
-    randomised design and a longitudinal model, not a line chart. The
-    reference line helps identify where group means cross the specified
-    reference.
+Compare the first and last means within each simulated group. The
+simulation assigns a small negative slope to control and positive slopes
+to the two EPO groups. Check whether any group mean reaches the
+illustrative line by week 16. These programmed differences provide no
+evidence of treatment efficacy.
 
 ### Example 2: Blood Pressure Response to Interventions
 
@@ -628,8 +663,8 @@ bp_result <- linechart(
   xvar = "month",
   yvar = "systolic_bp",
   groupby = "intervention",
-  confidence = TRUE,
-  trendline = TRUE,
+  confidence = FALSE,
+  trendline = FALSE,
   showRefline = TRUE,
   refline = 140,
   reflineLabel = "Illustrative blood pressure reference",
@@ -645,14 +680,10 @@ print(bp_result$plot)
 
 ![](30-linechart-comprehensive_files/figure-html/bp-analysis-1.png)
 
-**What to look for:**
-
-1.  **Intervention comparisons**: lifestyle - gradual, sustained
-    reduction; medication - rapid initial improvement, then plateau;
-    combined - the largest overall reduction in this simulation.
-2.  **Clinical milestones**: time to reach target BP (\<140 mmHg),
-    magnitude of reduction from baseline, sustainability of
-    improvements.
+Compare each group’s starting mean and change through month 7. The
+programmed reductions differ by group and month. The 140 mmHg line is an
+example reference. A group mean cannot tell you how many individuals
+crossed it.
 
 ### Example 3: Biomarker Response to Immunotherapy
 
@@ -720,7 +751,7 @@ biomarker_result <- linechart(
   xvar = "visit_day",
   yvar = "il6_pg_ml",
   groupby = "response_type",
-  confidence = TRUE,
+  confidence = FALSE,
   smooth = TRUE, # smoothed lines for biomarker data
   xlabel = "Days Since Treatment Start",
   ylabel = "IL-6 (pg/mL)",
@@ -733,11 +764,10 @@ print(biomarker_result$plot)
 
 ![](30-linechart-comprehensive_files/figure-html/biomarker-analysis-1.png)
 
-**Response patterns** in this simulation: responders show a progressive
-decline in the inflammatory marker, non-responders stable levels with
-minimal change, and progressive disease increasing inflammatory
-activity. Early biomarker changes may predict long-term response and can
-complement imaging and clinical assessments.
+The simulation uses the response label to generate each trajectory.
+Compare the smoothed lines with the observed means at days 0 and 168.
+The separation here cannot establish whether an early measurement
+predicts later response in new patients.
 
 ## Clinical Applications by Specialty
 
@@ -751,13 +781,13 @@ complement imaging and clinical assessments.
 
 Oncology Line Chart Applications {.table}
 
-| Clinical Scenario | Outcome Measures | Clinical Targets | Typical Timeline |
+| Clinical Scenario | Outcome Measures | Descriptive comparison | Example timeline |
 |:---|:---|:---|:---|
-| Blood pressure management | SBP/DBP (mmHg) | \<140/90 mmHg | Months to years |
-| Lipid control monitoring | LDL cholesterol (mg/dL) | \<70 mg/dL (high risk) | 3-6 month intervals |
-| Heart failure progression | EF%, BNP levels | Stable/improved EF | Quarterly assessments |
-| Post-MI recovery | Exercise capacity, LVEF | Return to baseline function | 6-12 months post-MI |
-| Device monitoring | ICD/pacemaker parameters | Appropriate device function | Continuous monitoring |
+| Blood pressure management | SBP/DBP (mmHg) | Change from baseline | Months to years |
+| Lipid control monitoring | LDL cholesterol (mg/dL) | Absolute and relative change | 3-6 month intervals |
+| Heart failure progression | EF%, BNP levels | Change in EF | Quarterly assessments |
+| Post-MI recovery | Exercise capacity, LVEF | Change in exercise capacity | 6-12 months post-MI |
+| Device monitoring | ICD/pacemaker parameters | Within-device variation | Continuous monitoring |
 
 Cardiology Monitoring Applications {.table}
 
@@ -834,25 +864,16 @@ publication_chart <- linechart(
 
 ### Statistical Reporting
 
-With `trendline = TRUE` the correlation table gives Pearson *r* with its
-95% CI and *p*-value, *R*-squared, the regression slope with its
-*p*-value, and a Copy-Ready Summary sentence. A typical report:
+With continuous X and independent observations, `trendline = TRUE`
+provides Pearson *r*, its 95% interval and p-value, *R*-squared and the
+regression slope with its p-value. Specify the time unit and check the
+fitted relationship. In grouped data the `Group Trend` rows display
+Pearson *r* as the estimate and give the slope in the interpretation.
 
-    "Hemoglobin levels showed a significant positive correlation with time
-    (r = 0.78, 95% CI: 0.65-0.87, p < 0.001), with an average increase
-    of 0.45 g/dL per month."
-
-When the same patients contribute several visits, say that these
-statistics treat the observations as independent.
-
-For groups, report the per-group slopes from the `Group Trend` rows:
-
-    "Pain scores decreased in both treatment groups over 12 weeks (experimental
-    slope = -0.8 points/week; control slope = -0.3 points/week)."
-
-Two separate significant slopes do **not** show that the slopes differ:
-that needs a test of the group x time interaction in a longitudinal
-(e.g. mixed-effects) model, which `linechart` does not fit.
+For repeated visits, report the number of patients as well as the number
+of observations. Describe means at each visit and use a longitudinal
+model for inference. To compare rates of change between groups, estimate
+a group-by-time interaction and its uncertainty in that model.
 
 ## Troubleshooting
 
@@ -1033,24 +1054,21 @@ so the line is not an individual trajectory. Use
 1.  **Clear axis labels** with units
 2.  **Legible font sizes** (minimum 10pt)
 3.  **Colourblind-friendly palettes** (`colorPalette = "colorblind"`)
-4.  **Statistical information** (*p*-values, confidence intervals)
+4.  **Uncertainty estimates** appropriate to the study design
 5.  **Sample sizes** for each group and time point
 6.  **Reference lines** for clinical thresholds
 
-For a journal figure, `theme = "publication"`,
-`colorPalette = "colorblind"`, an empty `title` (the caption carries it)
-and `confidence = TRUE` are a good start; for projection, increase
-`width`/`height` and use a clear reference line.
+For a journal figure, try `theme = "publication"`,
+`colorPalette = "colorblind"` and an empty `title` when the caption
+carries the title. Include an interval only when it answers the question
+and its assumptions suit the data.
 
 ### Caption Template
 
-    Figure 1. Treatment response over time by intervention group.
-    Lines join the mean primary endpoint value at each visit over 24 weeks of
-    follow-up; the shaded band is the 95% CI. Control group (n=45, blue),
-    Intervention group (n=43, red). Dotted horizontal line indicates clinical
-    significance threshold (threshold value). [If slopes are compared,
-    name the model used, e.g. a linear mixed-effects model fitted
-    outside linechart.]
+    Figure 1. Mean score by workflow at baseline, week 4 and week 8.
+    Lines join visit means for 84 synthetic specimens, with 28 per workflow.
+    Shaded bands show pointwise 95% intervals for the mean at each visit.
+    The same specimens contribute to all three visits.
 
 State which band is shown: with a continuous time axis it is the 95% CI
 of the fitted linear (or LOESS) line, with categorical visits the
