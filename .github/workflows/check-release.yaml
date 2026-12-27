@@ -13,7 +13,14 @@ jobs:
   R-CMD-check:
       # Skip this entire job if the commit message includes "WIP"
     if: "!contains(github.event.head_commit.message, 'WIP')"
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.config.os }}
+    name: ${{ matrix.config.os }} (release)
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: macos-latest}
+          - {os: windows-latest}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes

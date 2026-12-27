@@ -1421,7 +1421,7 @@ test_that("robust repeated-measures plots with 3+ conditions show the AKP effect
   p2 <- built(sp)
   expect_match(shown(p2), sprintf('"%.2f"', oracle[["Effect.Size"]]), fixed = TRUE)
   # the copy-ready sentence reads this table through extract_stats()
-  expect_equal(p2$plot_env$subtitle_df$estimate[1], oracle[["Effect.Size"]], tolerance = 1e-8)
+  expect_equal(ggstatsplot::extract_stats(p2)$subtitle_data$estimate[1], oracle[["Effect.Size"]], tolerance = 1e-8)
 })
 
 # Release review 2026-12-06 [MEDIUM]: the change-score and response tables of advancedraincloud pooled
@@ -1509,7 +1509,7 @@ test_that("statsplot2 reports Fisher's exact test for a sparse factor-by-factor 
   sub <- paste(deparse(p$labels$subtitle), collapse = " ")
   expect_match(sub, "Fisher", fixed = TRUE)
   expect_match(sub, formatC(fisher_p, format = "f", digits = 3), fixed = TRUE)
-  expect_equal(p$plot_env$subtitle_df$p.value, fisher_p)
+  expect_equal(ggstatsplot::extract_stats(p)$subtitle_data$p.value, fisher_p)
   sentence <- sp$results$summary$content
   expect_match(sentence, "Fisher&#39;s exact test", fixed = TRUE)
   expect_match(sentence, sprintf("p = %s", formatC(fisher_p, format = "f", digits = 3)), fixed = TRUE)

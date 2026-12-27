@@ -17,9 +17,15 @@ concurrency:
 
 jobs:
   R-CMD-check:
-    name: Ubuntu / R release
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    name: ${{ matrix.config.name }} / R release
+    runs-on: ${{ matrix.config.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: macos-latest, name: macOS}
+          - {os: windows-latest, name: Windows}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: "yes"
@@ -48,7 +54,7 @@ jobs:
           args: 'c("--no-manual", "--ignore-vignettes")'
           build_args: 'c("--no-manual", "--no-build-vignettes")'
           upload-results: true
-          artifact-name: jjstatsplot-R-CMD-check
+          artifact-name: jjstatsplot-R-CMD-check-${{ matrix.config.os }}
 
       - name: Run source-tree tests
         # Dependency audits need the original R/ sources and NAMESPACE.
