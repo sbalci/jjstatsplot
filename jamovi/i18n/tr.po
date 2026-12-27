@@ -14009,7 +14009,7 @@ msgstr ""
 
 #: R/raincloud.b.R
 msgid "missing"
-msgstr "Eksik"
+msgstr "eksik"
 
 #: R/raincloud.b.R
 msgid "Missing by variable:"
