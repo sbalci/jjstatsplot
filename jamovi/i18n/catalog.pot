@@ -1516,6 +1516,10 @@ msgstr ""
 msgid "`Bar Chart Grouped by {grvar}`"
 msgstr ""
 
+#: jjcorrmat/results/plot2.title
+msgid "`Correlation Matrix by {grvar}`"
+msgstr ""
+
 #: jjhistostats/results/plot2.title
 msgid "`Histogram Split by ${grvar}`"
 msgstr ""
@@ -6166,11 +6170,6 @@ msgid ""
 "duplicate subject/time records before analysis."
 msgstr ""
 
-#: jjcorrmat/results/plot2.title
-#: jjcorrmat/results/plot.title
-msgid "Chart"
-msgstr ""
-
 #: lollipop/ui[1].label
 msgid "Chart Configuration"
 msgstr ""
@@ -7787,6 +7786,7 @@ msgstr ""
 #: jjcorrmat/options.title
 #: jjcorrmat/ui.title
 #: jjcorrmat/results.title
+#: jjcorrmat/results/plot.title
 msgid "Correlation Matrix"
 msgstr ""
 

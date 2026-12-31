@@ -878,6 +878,9 @@
             "`Bar Chart Grouped by {grvar}`": [
                 "`{grvar} Değişkenine Göre Gruplandırılmış Çubuk Grafik`"
             ],
+            "`Correlation Matrix by {grvar}`": [
+                "`{grvar} Değişkenine Göre Korelasyon Matrisi`"
+            ],
             "`Histogram Split by ${grvar}`": [
                 ""
             ],
@@ -3486,9 +3489,6 @@
                 ""
             ],
             "Change scores require one observation per subject and time point. Resolve duplicate subject/time records before analysis.": [
-                ""
-            ],
-            "Chart": [
                 ""
             ],
             "Chart Configuration": [

@@ -1,6 +1,8 @@
 # jjstatsplot 1.2.3 (2026-12-27)
 
-- No analysis or default has changed since 1.2.1. Results change only with ggstatsplot 1.1.4 or later, as described below.
+- No statistic or default has changed since 1.2.1.
+- **Advanced Raincloud Plot:** the Percentage and Missing Percentage columns hold proportions (0.667 instead of 66.7) and are no longer rounded. jamovi shows them as percentages, with the number format chosen in its settings. R scripts that read `responseTable$percent` or `missingDataTable$percent` need this change. Re-run saved analyses that show these tables.
+- **Correlation Matrix:** the plots are titled *Correlation Matrix* and *Correlation Matrix by* the grouping variable. Both were called *Chart*.
 - **Bar Charts, Pie Charts and Automatic Plot Selection** work with ggstatsplot 1.1.4, which stores its statistics in a new place. Without this change, a p-value of 0.046 could be drawn as 0.05 with that version, and some corrected statistics in the subtitle were not applied.
 - Version 1.2.2 corrected a Turkish translation and updated the version number and release date.
 
