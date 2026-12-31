@@ -54,7 +54,7 @@ retains `mapresamples` for compatibility with saved analyses.
 | `showWeightedTable` | `Bool` | `FALSE` | Weighted sensitivity table |
 | `centralityplotting` | `Bool` | `FALSE` | Also mark the center of the plotted points (solid blue line) |
 | `centralitytype` | `List` | `parametric` | Central Tendency Measure (`parametric`, `nonparametric`, `robust`, `bayes`) |
-| `originaltheme` | `Bool` | `FALSE` | Original ggstatsplot theme |
+| `originaltheme` | `Bool` | `FALSE` | ggstatsplot theme |
 | `mytitle` | `String` | `''` | Plot Title |
 | `xtitle` | `String` | `''` | X-axis Label (Measurement) |
 | `ytitle` | `String` | `''` | Y-axis Label (Groups) |

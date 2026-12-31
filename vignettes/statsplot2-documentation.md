@@ -36,7 +36,7 @@
 | `sampleThreshold` | `Integer` | `10000` | Sample Above (rows) |
 | `sampleSize` | `Integer` | `5000` | Rows To Keep |
 | `seed` | `Integer` | `42` | Random Seed |
-| `originaltheme` | `Bool` | `FALSE` | Original ggstatsplot theme |
+| `originaltheme` | `Bool` | `FALSE` | ggstatsplot theme |
 
 For a wide-format categorical transition diagram, select the baseline category
 as `group` and the follow-up category as `dep`. Either visit may have a single

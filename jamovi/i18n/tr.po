@@ -11,14 +11,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
-#: raincloud/options/color_palette/separator_prism.title
-msgid "--- GraphPad Prism Palettes ---"
-msgstr ""
-
-#: raincloud/options/plot_theme/separator_theme.title
-msgid "--- GraphPad Prism Themes ---"
-msgstr ""
-
 #: R/jjpiestats.b.R
 msgid "-1.10 to +1.10 (BF01 1/3 to 3): Anecdotal / inconclusive evidence"
 msgstr ""
@@ -186,6 +178,15 @@ msgstr ""
 "'Etki Büyüklüğü Ölçütü' yalnızca parametrik test için geçerlidir. {test} "
 "testi kendi etki büyüklüğünü raporladığından seçiminiz kullanılmamıştır."
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"'Equal variances' is enabled despite significant variance heterogeneity "
+"(Brown-Forsythe test); untick 'Equal variances' to use Welch's test: {items}."
+msgstr ""
+"Anlamlı varyans heterojenliğine rağmen (Brown-Forsythe testi) 'Eşit "
+"varyanslar' seçili; Welch testini kullanmak için 'Eşit varyanslar' seçimini "
+"kaldırın: {items}."
+
 #: R/jjbarstats.b.R
 msgid ""
 "\"Bayesian contingency analysis provided {strength} evidence {direction} "
@@ -227,10 +228,6 @@ msgstr ""
 msgid "({level}% credible interval {lo} to {hi})"
 msgstr ""
 
-#: R/raincloud.b.R
-msgid "({n} further row(s) removed for non-finite or non-numeric values in {var})"
-msgstr ""
-
 #: R/jjdotchart.b.R
 msgid ""
 "({nexcl} group(s) with n < 2 or zero within-group dispersion were excluded "
@@ -265,32 +262,8 @@ msgstr ""
 
 #: R/raincloud.b.R
 msgid ""
-"(some groups have n < 10; estimates may be imprecise and assumptions need "
-"careful assessment)"
-msgstr ""
-
-#: R/raincloud.b.R
-msgid ""
 "(summary statistics and group comparisons are grouped by {grp} and pooled "
 "across {facet})"
-msgstr ""
-
-#: R/raincloud.b.R
-msgid ""
-"(the faceting variable is the same as the grouping variable, so each panel "
-"contains a single group and the groups can no longer be compared side by "
-"side)"
-msgstr ""
-
-#: R/raincloud.b.R
-msgid ""
-"(the grouping variable has {n} levels; a near-continuous grouping variable "
-"yields an unreadable plot and unreliable tests - consider a categorical "
-"grouping variable)"
-msgstr ""
-
-#: R/raincloud.b.R
-msgid "(unbalanced groups; interpret comparisons cautiously)"
 msgstr ""
 
 #: R/jjbarstats.b.R
@@ -391,14 +364,6 @@ msgid ""
 "pre-specified."
 msgstr ""
 
-#: R/hullplot.b.R
-msgid "{count} potential outlier detected"
-msgstr ""
-
-#: R/hullplot.b.R
-msgid "{count} potential outliers detected"
-msgstr ""
-
 #: R/jjbarstats.b.R
 #: R/jjdotchart.b.R
 msgid "{dep} by {group}"
@@ -454,6 +419,14 @@ msgid ""
 "remove this message."
 msgstr ""
 
+#: R/advancedraincloud.b.R
+msgid ""
+"{excluded} of {total} observations ({pct}%) were excluded because the "
+"subject ID, group or outcome value was missing."
+msgstr ""
+"{total} gözlemden {excluded} tanesi (%{pct}), olgu kimliği, grup veya sonuç "
+"değeri eksik olduğu için analiz dışı bırakıldı."
+
 #: R/linechart.b.R
 msgid ""
 "{excluded} row(s) held infinite values (Inf or -Inf) and were excluded; "
@@ -499,6 +472,10 @@ msgstr ""
 #: R/jjdotplotstats.b.R
 msgid "{group} (n = {n}, median = {median}, IQR = {iqr})"
 msgstr ""
+
+#: R/jjbetweenstats.b.R
+msgid "{group} (n = {n}, skewness = {skew}, excess kurtosis = {kurt})"
+msgstr "{group} (n = {n}, çarpıklık = {skew}, fazla basıklık = {kurt})"
 
 #: R/jjridges.b.R
 msgid "{group} (n={n}): Mean={mean} (SD={sd}), Median={median} (IQR: {q1}-{q3})"
@@ -602,8 +579,10 @@ msgstr ""
 "kanıt eşiğini karşılıyor (BF<sub>10</sub> ≥ 3)."
 
 #: R/jjbetweenstats.b.R
-msgid "{method} (could not be computed for this data; see Data Diagnostics)"
-msgstr "{method} (bu veri için hesaplanamadı; Veri Tanılaması bölümüne bakın)"
+msgid ""
+"{method} (could not be computed for this data; see the message above the "
+"results)"
+msgstr "{method} (bu veri için hesaplanamadı; sonuçların üstündeki iletiye bakın)"
 
 #: R/jjbetweenstats.b.R
 msgid ""
@@ -700,6 +679,27 @@ msgstr ""
 msgid "{n} data points"
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"{n} dependent variables are tested without correction for multiple "
+"endpoints: under independent null hypotheses, the family-wise error rate "
+"rises from 5% to approximately {fwer}%. Select a correction method for "
+"manual threshold guidance, or interpret unadjusted p-values cautiously as "
+"exploratory."
+msgstr ""
+"{n} bağımlı değişken, çoklu sonlanım düzeltmesi yapılmadan test ediliyor: "
+"bağımsız sıfır hipotezleri altında aile bazlı hata oranı %5'ten yaklaşık "
+"%{fwer} düzeyine yükselir. Manuel eşik kılavuzu için bir düzeltme yöntemi "
+"seçin veya düzeltilmemiş p-değerlerini keşifsel olarak dikkatle yorumlayın."
+
+#: R/raincloud.b.R
+msgid ""
+"{n} further row(s) were removed for non-finite or non-numeric values in "
+"{var}."
+msgstr ""
+"{var} değişkeninde sonlu veya sayısal olmayan değerler nedeniyle {n} satır "
+"daha çıkarıldı."
+
 #: R/hullplot.b.R
 msgid "{n} groups defined by {groupVar}"
 msgstr ""
@@ -730,10 +730,6 @@ msgstr ""
 
 #: R/hullplot.b.R
 msgid "{n} observations ({pct}% of total)"
-msgstr ""
-
-#: R/raincloud.b.R
-msgid "{n} outliers detected"
 msgstr ""
 
 #: R/jjcorrmat.b.R
@@ -958,12 +954,8 @@ msgid "{nobs} observations across {nx} distinct X values."
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "{node} ({value} {unit})"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "{node} ({value})"
-msgstr ""
+msgid "{node} ({unit})"
+msgstr "{node} ({unit})"
 
 #: R/statsplot2.b.R
 msgid ""
@@ -1178,6 +1170,10 @@ msgid "{var} must have at least one segment"
 msgstr ""
 
 #: R/jjbetweenstats.b.R
+msgid "{var}, group '{level}'"
+msgstr "{var}, '{level}' grubu"
+
+#: R/jjbetweenstats.b.R
 msgid ""
 "{var}: 'Equal variances' is enabled despite significant variance "
 "heterogeneity (Brown-Forsythe test {pClause}); untick 'Equal variances' to "
@@ -1208,14 +1204,6 @@ msgstr ""
 
 #: R/jjbetweenstats.b.R
 msgid ""
-"{var}: Group '{level}' has zero variance; parametric assumptions are "
-"violated."
-msgstr ""
-"{var}: '{level}' grubunun varyansı sıfır; parametrik varsayımlar ihlal "
-"ediliyor."
-
-#: R/jjbetweenstats.b.R
-msgid ""
 "{var}: Large sample (n = {n}) in group '{level}' shows substantial "
 "non-normality (skewness = {skew}, excess kurtosis = {kurt}). Visual "
 "inspection or a robust/nonparametric approach is recommended."
@@ -1223,10 +1211,6 @@ msgstr ""
 "{var}: '{level}' grubundaki geniş örneklem (n = {n}) belirgin normal dışı "
 "dağılım gösteriyor (çarpıklık = {skew}, basıklık fazlalığı = {kurt}). Görsel "
 "inceleme veya sağlam (robust)/parametrik olmayan yaklaşım önerilir."
-
-#: R/jjbetweenstats.b.R
-msgid "{var}: Minimum group size is {n} (recommend >= 3)."
-msgstr "{var}: En küçük grup örneklem büyüklüğü {n} (önerilen >= 3)."
 
 #: R/jjbetweenstats.b.R
 msgid "{var}: Minimum group size is {n} (recommend ≥3)"
@@ -1318,9 +1302,11 @@ msgstr "%"
 
 #: R/jjbarstats.b.R
 msgid ""
-"%.2f (small), %.2f (medium), %.2f (large); Cohen's cut-offs divided by the "
+"%.2f (small), %.2f (medium), %.2f (large); Cohen's cutoffs divided by the "
 "square root of min(rows, columns) - 1 = %d"
 msgstr ""
+"%.2f (küçük), %.2f (orta), %.2f (büyük); Cohen'in eşik değerlerinin "
+"min(satır, sütun) - 1 = %d sayısının kareköküne bölünmüş hâli"
 
 #: R/raincloud.b.R
 msgid "%d data points"
@@ -1408,15 +1394,6 @@ msgid ""
 "values. Because Intention-to-Treat retains all randomized participants, "
 "these results represent a complete-case analysis rather than strict ITT "
 "unless missing outcomes are accounted for separately."
-msgstr ""
-
-#: R/advancedraincloud.b.R
-msgid ""
-"%d of %d supplied rows (%.1f%%) were excluded before analysis because of "
-"missing values in the selected variables. An intention-to-treat analysis "
-"retains all randomized participants, so these results are a COMPLETE-CASE "
-"analysis and should not be reported as ITT without imputation or another "
-"accounting for the missing outcomes."
 msgstr ""
 
 #: R/advancedraincloud.b.R
@@ -2084,10 +2061,6 @@ msgid ""
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "<h3> Analysis Summary</h3>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
 msgid "<h3> Arc Diagram Network Visualization</h3>"
 msgstr ""
 
@@ -2104,15 +2077,7 @@ msgid "<h3> Network Analysis Glossary</h3>"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "<h3> Network Statistics</h3>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
 msgid "<h4> Biological Pathway Network Analysis</h4>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<h4> Clinical Interpretation:</h4>"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
@@ -2153,18 +2118,6 @@ msgstr ""
 
 #: R/jjarcdiagram.b.R
 msgid "<h4> Patient Similarity Network Analysis</h4>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<h4>Basic Metrics:</h4>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<h4>Centrality Measures:</h4>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<h4>Group Distribution (Node Counts):</h4>"
 msgstr ""
 
 #: R/jjcorrmat.b.R
@@ -2384,16 +2337,6 @@ msgstr ""
 
 #: R/jjarcdiagram.b.R
 msgid ""
-"<li><strong>Number of Edges:</strong> %d (%d distinct node pairs; density "
-"below is computed on the distinct pairs)</li>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<li><strong>Number of Edges:</strong> %d</li>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid ""
 "<li><strong>Self-loops:</strong> Connections from a node to itself are "
 "automatically detected and removed</li>"
 msgstr ""
@@ -2487,12 +2430,6 @@ msgstr ""
 msgid ""
 "<p><strong> Central Hub:</strong> The same tied entities serve as both the "
 "most connected nodes and the main bridges in the network.</p>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid ""
-"<p><strong> Error:</strong> Could not calculate valid centrality measures. "
-"Network may be too disconnected or contain invalid data.</p>"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
@@ -2597,10 +2534,6 @@ msgid ""
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "<p><strong>Status:</strong> Network analysis completed successfully.</p>"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
 msgid ""
 "<p><strong>Strength and betweenness:</strong> The same nodes lead both "
 "measures. Degree counts incident links separately.</p>"
@@ -2642,10 +2575,6 @@ msgid ""
 "<strong>'{var}' is not normally distributed</strong> (Shapiro-Wilk {p}), but "
 "the subtitle is reporting a <strong>parametric one-sample t-test</strong>, "
 "which assumes approximate normality."
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<strong>{group}:</strong> {n} nodes"
 msgstr ""
 
 #: R/linechart.b.R
@@ -2945,10 +2874,6 @@ msgid ""
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "<strong>Is Connected:</strong> {status}"
-msgstr ""
-
-#: R/jjarcdiagram.b.R
 msgid ""
 "<strong>Key Findings:</strong> The entities %s are the most connected nodes "
 "in this network, with %.0f direct connections each."
@@ -3026,40 +2951,6 @@ msgstr "Her iki eksende <strong>marjinal dağılımlar</strong>"
 msgid "<strong>Medians:</strong> Center lines show typical values in each group"
 msgstr ""
 
-#: R/jjbetweenstats.b.R
-msgid ""
-"<strong>Multiple Endpoint Bayesian Analysis:</strong><br>You are evaluating "
-"{n} dependent variables simultaneously. Each plot reports its own Bayes "
-"factor (log_e BF_01) and posterior credible interval under an independent "
-"prior; consider prior calibration on model probabilities when interpreting "
-"evidence across multiple endpoints."
-msgstr ""
-"<strong>Çoklu Sonlanım Bayesyen Analizi:</strong><br>Aynı anda {n} bağımlı "
-"değişkeni değerlendiriyorsunuz. Her grafik bağımsız bir önsel dağılım "
-"altında kendi Bayes faktörünü (log_e BF_01) ve sonsal inanılırlık aralığını "
-"raporlar; birden fazla sonlanımda kanıtları yorumlarken model "
-"olasılıklarında önsel kalibrasyonu göz önünde bulundurun."
-
-#: R/jjbetweenstats.b.R
-msgid ""
-"<strong>Multiple Endpoint Testing Without Correction:</strong><br>You are "
-"testing {n} dependent variables simultaneously without adjustment. Under "
-"independent null hypotheses, this inflates the family-wise error rate from "
-"5% to approximately {fwer}%.<br><strong>Recommendation:</strong> Select a "
-"correction method for manual threshold guidance, or interpret unadjusted "
-"p-values cautiously as exploratory."
-msgstr ""
-"<strong>Düzeltmesiz Çoklu Sonlanım Testi:</strong><br>Düzeltme olmaksızın "
-"aynı anda {n} bağımlı değişkeni test ediyorsunuz. Bağımsız sıfır hipotezleri "
-"altında bu durum aile bazlı hata oranını %5'ten yaklaşık %{fwer} düzeyine "
-"yükseltir.<br><strong>Öneri:</strong> Manuel eşik kılavuzu için bir düzeltme "
-"yöntemi seçin veya düzeltilmemiş p-değerlerini keşifsel olarak dikkatle "
-"yorumlayın."
-
-#: R/jjarcdiagram.b.R
-msgid "<strong>Network Density:</strong> {density} ({phrase})"
-msgstr ""
-
 #: R/jjarcdiagram.b.R
 msgid ""
 "<strong>Network Overview:</strong> This network contains {nodes} entities "
@@ -3124,10 +3015,6 @@ msgstr ""
 msgid ""
 "<strong>Note:</strong> Statistical approach option does not apply to "
 "descriptive alluvial diagrams."
-msgstr ""
-
-#: R/jjarcdiagram.b.R
-msgid "<strong>Number of Nodes:</strong> {n}"
 msgstr ""
 
 #: R/jjhistostats.b.R
@@ -3405,10 +3292,6 @@ msgstr ""
 "edilmiş değerlerle hesaplansa bile çizgi, özgün ölçümlere en küçük kareler "
 "yöntemiyle uygulanan doğrusal regresyonu gösterir."
 
-#: R/jjarcdiagram.b.R
-msgid "<strong>Ungrouped (missing):</strong> {n} nodes"
-msgstr ""
-
 #: R/jjhistostats.b.R
 msgid "<strong>Variability:</strong> SD = {sd}, IQR = {iqr}"
 msgstr ""
@@ -3591,16 +3474,25 @@ msgstr "%20 Winsorize edilmiş Pearson r = {est}"
 msgid ""
 "20%% Winsorization collapsed {vars} to zero variance (common when at least "
 "80%% of observations share one value), so no robust correlations could be "
-"computed. Switch Statistical Approach to Nonparametric (Spearman) instead."
+"computed. Choose Spearman (nonparametric) as the type of statistic instead."
 msgstr ""
+"%%20 Winsorize işlemi sonrasında {vars} için varyans sıfıra düştü "
+"(gözlemlerin en az %%80'i aynı değeri paylaştığında sık görülür); bu nedenle "
+"sağlam korelasyonlar hesaplanamadı. İstatistik türü olarak Spearman "
+"(parametrik olmayan) seçin."
 
 #: R/jjcorrmat.b.R
 msgid ""
 "20%% Winsorization collapsed %s to zero variance (common when at least 80%% "
 "of observations share one value, e.g., zero-inflated scores). Correlations "
-"involving this variable are undefined under Robust; consider Spearman "
-"(Nonparametric) instead."
+"involving this variable are undefined for the Winsorized Pearson method; "
+"consider Spearman (nonparametric) instead."
 msgstr ""
+"%%20 Winsorize işlemi sonrasında %s için varyans sıfıra düştü (gözlemlerin "
+"en az %%80'i aynı değeri paylaştığında, örneğin çok sayıda sıfır içeren "
+"skorlarda sık görülür). Bu değişkeni içeren korelasyonlar Winsorize Pearson "
+"yönteminde tanımsızdır; bunun yerine Spearman (parametrik olmayan) yöntemini "
+"değerlendirin."
 
 #: R/advancedraincloud.b.R
 msgid "5th/95th percentile trimming"
@@ -3974,9 +3866,14 @@ msgstr "En kısa yol hesaplanırken bir uyarı alındı. {detail}"
 msgid ""
 "A single observation drives the Pearson correlation of {pairs}: dropping one "
 "point changes r by more than 0.2 or leaves a variable with no variation. "
-"Inspect those points on the plot, or use the Robust (Winsorized Pearson) or "
-"Nonparametric (Spearman) approach, which are far less sensitive to them."
+"Inspect those points on the plot, or use the Winsorized Pearson (robust) or "
+"Spearman (nonparametric) correlation, which are far less sensitive to them."
 msgstr ""
+"{pairs} için Pearson korelasyonunu tek bir gözlem belirliyor: bir noktanın "
+"çıkarılması r değerini 0.2'den fazla değiştiriyor veya bir değişkende "
+"değişkenlik bırakmıyor. Bu noktaları grafikte inceleyin veya bunlara çok "
+"daha az duyarlı olan Winsorize Pearson (sağlam) ya da Spearman (parametrik "
+"olmayan) korelasyonunu kullanın."
 
 #: R/jjdotchart.b.R
 msgid ""
@@ -4273,11 +4170,6 @@ msgstr ""
 msgid "Add color and size variables for enhanced visualization"
 msgstr ""
 
-#: jjbarstats/options/originaltheme.title
-#: jjpiestats/options/originaltheme.title
-msgid "Add GGStatsPlot layer"
-msgstr "GGStatsPlot katmanı ekle"
-
 #: jjsegmentedtotalbar/options/add_outline.description.jamovi
 msgid "Add white borders around each segment for clarity."
 msgstr ""
@@ -4452,6 +4344,7 @@ msgid "All categories show equally balanced distributions across segments"
 msgstr ""
 
 #: jjbetweenstats/options/pairwisedisplay/everything.title
+#: jjwithinstats/options/pairwisedisplay/everything.title
 msgid "All comparisons"
 msgstr "Tüm karşılaştırmalar"
 
@@ -4556,9 +4449,12 @@ msgstr ""
 msgid ""
 "an uncorrected Pearson chi-squared is unreliable at these expected counts. "
 "Fisher's exact test on this table gives <strong>%s</strong>; quote that "
-"value (or enable 'Statistical results in subtitle' to display it on the "
-"chart)."
+"value (or enable 'Statistical results' to display it on the chart)."
 msgstr ""
+"düzeltilmemiş Pearson ki-kare testi bu beklenen sayılarda güvenilir "
+"değildir. Bu tabloda Fisher kesin testinin sonucu <strong>%s</strong>; bu "
+"değeri bildirin (veya grafikte göstermek için 'İstatistiksel sonuçlar' "
+"seçeneğini etkinleştirin)."
 
 #: advancedraincloud/ui[2].label
 msgid "Analysis & Comparisons"
@@ -4566,12 +4462,6 @@ msgstr ""
 
 #: jjarcdiagram/results/assumptions.title
 msgid "Analysis Assumptions & Guidelines"
-msgstr ""
-
-#: R/jjwithinstats.b.R
-msgid ""
-"Analysis cannot proceed with the current data. See the Messages panel for "
-"the reason."
 msgstr ""
 
 #: R/jjridges.b.R
@@ -4671,6 +4561,7 @@ msgstr "Analiz Özeti"
 #: jjbarstats/ui[5][0][0]/showSummary.label
 #: jjpiestats/options/showSummary.title
 #: jjpiestats/ui[4][0][0]/showSummary.label
+#: jjscatterstats/options/showSummary.title
 #: jwaffle/options/showSummaries.title
 #: jwaffle/ui[3][0][0]/showSummaries.label
 msgid "Analysis summary"
@@ -4777,7 +4668,6 @@ msgid "ANOVA F-statistic (df {df1}, {df2})"
 msgstr ""
 
 #: jjarcdiagram/ui[4].label
-#: jjscatterstats/ui[8][1].label
 #: jwaffle/ui[1][1].label
 msgid "Appearance"
 msgstr ""
@@ -4916,10 +4806,6 @@ msgid ""
 "their relationship is linear."
 msgstr ""
 
-#: R/jjbetweenstats.b.R
-msgid "Assumption & Data Quality Warnings"
-msgstr "Varsayım ve Veri Kalitesi Uyarıları"
-
 #: R/jjridges.b.R
 msgid "Assumption Check Failed"
 msgstr ""
@@ -5008,6 +4894,10 @@ msgid ""
 msgstr ""
 "En az bir kontrastta artık değişkenlik yok. Küresellik düzeltmesi "
 "uygulanamayabilir. Genel testi yorumlamadan önce ölçümleri inceleyin."
+
+#: R/raincloud.b.R
+msgid "At least one of these two groups has no usable values."
+msgstr "Bu iki gruptan en az birinde kullanılabilir değer yok."
 
 #: R/jjwithinstats.b.R
 msgid ""
@@ -5332,17 +5222,8 @@ msgstr ""
 msgid "Basic three-layer visualization (violin + box + points)"
 msgstr ""
 
-#: jjcorrmat/options/typestatistics/bayes.title
-#: jjpiestats/options/typestatistics/bayes.title
-msgid "Bayes"
-msgstr ""
-
 #: jjhistostats/options/typestatistics/bayes.title
 msgid "Bayes (Bayesian one-sample t-test)"
-msgstr ""
-
-#: jjwithinstats/options/centralitytype/bayes.title
-msgid "bayes (MAP estimator)"
 msgstr ""
 
 #: jjhistostats/options/centralitytype/bayes.title
@@ -5353,14 +5234,9 @@ msgstr ""
 msgid "Bayes factor"
 msgstr ""
 
-#: jjdotplotstats/options/bfmessage.title
-#: jjpiestats/ui[2][1][0]/bfmessage.label
-msgid "Bayes factor caption"
-msgstr "Bayes faktörü alt yazısı"
-
 #: jjscatterstats/options/bfmessage.title
 msgid "Bayes factor for the null (BF01)"
-msgstr ""
+msgstr "Yokluk hipotezi lehine Bayes faktörü (BF01)"
 
 #: R/jjridges.b.R
 msgid ""
@@ -5373,15 +5249,14 @@ msgid "Bayes Factor Interpretation (log<sub>e</sub> BF<sub>01</sub>):"
 msgstr ""
 
 #: jjbarstats/options/bfmessage.title
+#: jjbarstats/ui[2][1][0]/bfmessage.label
 #: jjbetweenstats/options/bfmessage.title
+#: jjdotplotstats/options/bfmessage.title
 #: jjpiestats/options/bfmessage.title
+#: jjpiestats/ui[2][1][0]/bfmessage.label
 #: jjwithinstats/options/bfmessage.title
 msgid "Bayes factor message"
 msgstr "Bayes faktörü mesajı"
-
-#: jjbarstats/ui[2][1][0]/bfmessage.label
-msgid "Bayes factor message (parametric test)"
-msgstr "Bayes faktörü mesajı (parametrik test)"
 
 #: R/jjcorrmat.b.R
 msgid ""
@@ -5446,6 +5321,7 @@ msgstr "BayesFactor paketi kullanılamıyor"
 #: R/statsplot2.b.R
 #: jjbarstats/options/typestatistics/bayes.title
 #: jjbetweenstats/options/typestatistics/bayes.title
+#: jjpiestats/options/typestatistics/bayes.title
 #: jjridges/options/test_type/bayes.title
 msgid "Bayesian"
 msgstr "Bayesçi"
@@ -5473,10 +5349,6 @@ msgstr ""
 #: jjdotplotstats/options/typestatistics/bayes.title
 msgid "Bayesian (JZS Bayes factors and posterior estimation)"
 msgstr "Bayesyen (JZS Bayes faktörleri ve sonsal kestirim)"
-
-#: R/jjdotplotstats.b.R
-msgid "Bayesian (MAP) estimate"
-msgstr ""
 
 #: R/jjridges.b.R
 msgid "Bayesian (unavailable)"
@@ -5523,10 +5395,6 @@ msgid ""
 "0.707) and report the median posterior estimate, an HDI credible interval at "
 "the selected level (not a confidence interval), and BF<sub>10</sub>; no "
 "p-value is defined."
-msgstr ""
-
-#: R/jjdotplotstats.b.R
-msgid "Bayesian Estimate"
 msgstr ""
 
 #: jjdotplotstats/options/centralitytype/bayes.title
@@ -5581,6 +5449,7 @@ msgid ""
 msgstr ""
 
 #: R/jjcorrmat.b.R
+#: jjcorrmat/options/typestatistics/bayes.title
 msgid "Bayesian Pearson"
 msgstr ""
 
@@ -5677,6 +5546,8 @@ msgid "Benjamini-Hochberg"
 msgstr "Benjamini-Hochberg"
 
 #: jjbetweenstats/options/padjustmethod/BH.title
+#: jjcorrmat/options/padjustmethod/BH.title
+#: jjwithinstats/options/padjustmethod/BH.title
 msgid "Benjamini-Hochberg (BH)"
 msgstr "Benjamini-Hochberg (BH)"
 
@@ -5690,6 +5561,17 @@ msgstr "Benjamini-Hochberg (yanlış keşif oranı)"
 msgid "Benjamini-Hochberg (FDR)"
 msgstr "Benjamini-Hochberg (FDR)"
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"Benjamini-Hochberg correction for {n} dependent variables: find the largest "
+"rank i whose p-value is at most (i/{n}) × 0.05 and treat the endpoints up to "
+"that rank as discoveries. The plot subtitles themselves are not adjusted."
+msgstr ""
+"{n} bağımlı değişken için Benjamini-Hochberg düzeltmesi: p-değeri en fazla "
+"(i/{n}) × 0.05 olan en büyük i sırasını bulun ve bu sıraya kadar olan "
+"sonlanımları keşif olarak kabul edin. Grafik alt başlıklarındaki değerler "
+"düzeltilmemiştir."
+
 #: jjbetweenstats/options/multiEndpointCorrection/fdr.title
 msgid "Benjamini-Hochberg FDR"
 msgstr ""
@@ -5699,6 +5581,8 @@ msgid "Benjamini-Yekutieli"
 msgstr "Benjamini-Yekutieli"
 
 #: jjbetweenstats/options/padjustmethod/BY.title
+#: jjcorrmat/options/padjustmethod/BY.title
+#: jjwithinstats/options/padjustmethod/BY.title
 msgid "Benjamini-Yekutieli (BY)"
 msgstr "Benjamini-Yekutieli (BY)"
 
@@ -5775,21 +5659,9 @@ msgstr ""
 msgid "BF10 &lt; 1/3: Moderate or stronger evidence for the null hypothesis"
 msgstr ""
 
-#: jjwithinstats/options/padjustmethod/BH.title
-msgid "BH"
-msgstr "BH"
-
-#: jjcorrmat/options/padjustmethod/BH.title
-msgid "BH (FDR)"
-msgstr ""
-
 #: jjdotplotstats/options/effsizetype/unbiased.title
 msgid "Bias-corrected - Hedges' g with 2 groups, omega-squared with 3+"
 msgstr "Yanlılık düzeltmeli - 2 grupta Hedges g, 3+ grupta omega-kare"
-
-#: jjwithinstats/options/effsizetype/biased.title
-msgid "biased"
-msgstr ""
 
 #: jjhistostats/ui[2][1].label
 msgid "Bin appearance"
@@ -5912,13 +5784,10 @@ msgstr "Bonett-Wright"
 #: jjbetweenstats/options/multiEndpointCorrection/bonferroni.title
 #: jjcorrmat/options/padjustmethod/bonferroni.title
 #: jjridges/options/p_adjust_method/bonferroni.title
+#: jjwithinstats/options/padjustmethod/bonferroni.title
 #: raincloud/options/adjust_method/bonferroni.title
 msgid "Bonferroni"
 msgstr "Bonferroni"
-
-#: jjwithinstats/options/padjustmethod/bonferroni.title
-msgid "bonferroni"
-msgstr "bonferroni"
 
 #: jjdotplotstats/options/padjustmethod/bonferroni.title
 msgid "Bonferroni (most conservative)"
@@ -5927,6 +5796,16 @@ msgstr "Bonferroni (en tutucu)"
 #: R/jjridges.b.R
 msgid "Bonferroni correction"
 msgstr "Bonferroni Düzeltmesi"
+
+#: R/jjbetweenstats.b.R
+msgid ""
+"Bonferroni correction for {n} dependent variables: compare each p-value in "
+"the plot subtitles with {adj} instead of 0.05. The plot subtitles themselves "
+"are not adjusted."
+msgstr ""
+"{n} bağımlı değişken için Bonferroni düzeltmesi: grafik alt başlıklarındaki "
+"her p-değerini 0.05 yerine {adj} ile karşılaştırın. Grafik alt "
+"başlıklarındaki değerler düzeltilmemiştir."
 
 #: R/jjbetweenstats.b.R
 #: R/jjdotplotstats.b.R
@@ -6095,11 +5974,6 @@ msgid ""
 "But with n = {n} the normality check below could not be run, so symmetry "
 "here is not evidence of a normal distribution."
 msgstr ""
-
-#: jjcorrmat/options/padjustmethod/BY.title
-#: jjwithinstats/options/padjustmethod/BY.title
-msgid "BY"
-msgstr "BY"
 
 #: jjarcdiagram/options/nodeSize/degree.title
 #: jjarcdiagram/options/sortNodes/degree.title
@@ -6326,8 +6200,8 @@ msgid "Center line across plotted points"
 msgstr "Çizilen noktalar genelinde merkez çizgisi"
 
 #: jjdotplotstats/options/centralityparameter.title
-msgid "Central tendency display"
-msgstr "Merkezi Eğilim Gösterimi"
+msgid "Central tendency display (no longer used)"
+msgstr "Merkezi eğilim gösterimi (artık kullanılmıyor)"
 
 #: R/jjwithinstats.b.R
 msgid "Central tendency displayed"
@@ -6379,6 +6253,10 @@ msgstr "Merkezi eğilim işaretleri"
 msgid "Centrality measure"
 msgstr ""
 
+#: R/jjarcdiagram.b.R
+msgid "Centrality Not Available"
+msgstr "Merkezilik hesaplanamadı"
+
 #: jjdotplotstats/ui[3].label
 msgid "Centrality Options"
 msgstr "Merkezi Eğilim Seçenekleri"
@@ -6386,14 +6264,6 @@ msgstr "Merkezi Eğilim Seçenekleri"
 #: jjwithinstats/options/centralitypath.title
 msgid "Centrality path"
 msgstr ""
-
-#: R/jjdotplotstats.b.R
-msgid ""
-"Centrality plotting is enabled but the centrality parameter is set to none, "
-"so no centrality lines will be displayed."
-msgstr ""
-"Merkezi eğilim çizimi etkinleştirilmiş ancak merkezi eğilim parametresi yok "
-"olarak ayarlandığından merkezi eğilim çizgisi gösterilmeyecektir."
 
 #: jjbetweenstats/options/centralitytype.title
 #: jjwithinstats/options/centralitytype.title
@@ -6422,7 +6292,6 @@ msgstr ""
 msgid "Change estimate"
 msgstr ""
 
-#: R/advancedraincloud.b.R
 #: advancedraincloud/results/change_analysis.title
 msgid "Change Score Analysis"
 msgstr ""
@@ -6958,10 +6827,6 @@ msgstr ""
 msgid "Clinical Preset Info"
 msgstr ""
 
-#: jjhistostats/ui[1][0].label
-msgid "Clinical presets"
-msgstr "Klinik ön ayarlar"
-
 #: jjscatterstats/ui[9].label
 msgid "Clinical Presets & Options"
 msgstr ""
@@ -6989,10 +6854,6 @@ msgstr "Klinik Araştırma Uygulamaları:"
 
 #: R/raincloud.b.R
 msgid "Clinical Research:"
-msgstr ""
-
-#: jjwithinstats/ui[1][0].label
-msgid "Clinical Scenario"
 msgstr ""
 
 #: R/jjridges.b.R
@@ -7077,6 +6938,7 @@ msgid "Cohen's d"
 msgstr "Cohen's d"
 
 #: jjbetweenstats/options/effsizetype/biased.title
+#: jjwithinstats/options/effsizetype/biased.title
 msgid "Cohen's d / partial eta-squared (biased)"
 msgstr "Cohen d / kısmi eta-kare (yanlı)"
 
@@ -7130,6 +6992,7 @@ msgstr ""
 #: R/jjsegmentedtotalbar.b.R
 #: advancedraincloud/options/color_palette.title
 #: hullplot/options/color_palette.title
+#: hullplot/ui[2][0][1]/color_palette.label
 #: jjbarstats/options/palette.title
 #: jjbarstats/ui[3][0][0]/palette.label
 #: jjdotplotstats/options/colorpalette.title
@@ -7141,10 +7004,6 @@ msgstr ""
 #: raincloud/ui[3][0]/color_palette.label
 msgid "Color palette"
 msgstr "Renk paleti"
-
-#: hullplot/ui[2][0][2].label
-msgid "Color Palette (clinical = color-blind safe)"
-msgstr ""
 
 #: R/advancedraincloud.b.R
 msgid "Color palette generation failed, so default colors were used: {error}"
@@ -7216,6 +7075,10 @@ msgstr ""
 #: raincloud/ui[3].label
 msgid "Colors & Themes"
 msgstr ""
+
+#: hullplot/ui[2][0][1].label
+msgid "Colors and theme"
+msgstr "Renkler ve tema"
 
 #: R/jjridges.b.R
 msgid ""
@@ -7539,6 +7402,7 @@ msgid "Comparison Groups (x-axis)"
 msgstr ""
 
 #: raincloud/options/comparison_method.title
+#: raincloud/ui[5][2][0]/comparison_method.label
 msgid "Comparison method"
 msgstr "Karşılaştırma yöntemi"
 
@@ -7558,12 +7422,6 @@ msgstr ""
 
 #: R/advancedraincloud.b.R
 msgid ""
-"Complete case analysis performed - observations with missing ID, group, or "
-"outcome values were excluded."
-msgstr ""
-
-#: R/advancedraincloud.b.R
-msgid ""
 "Complete case analysis performed. Observations with missing values in any "
 "required variable were excluded."
 msgstr ""
@@ -7573,13 +7431,9 @@ msgid "Complete cases (all measurements present): {n}"
 msgstr ""
 
 #: jjsegmentedtotalbar/ui[11][0]/exclude_missing.label
-#: statsplot2/ui[3][0]/excl.label
+#: statsplot2/ui[3]/excl.label
 msgid "Complete cases only"
 msgstr "Yalnızca eksiksiz gözlemler"
-
-#: R/advancedraincloud.b.R
-msgid "Complete cases:"
-msgstr ""
 
 #: R/hullplot.b.R
 msgid "Complete Cases:"
@@ -8202,8 +8056,17 @@ msgid ""
 "would be misleading whenever they differ in direction."
 msgstr ""
 
+#: R/jjarcdiagram.b.R
+msgid ""
+"Could not calculate valid centrality measures. Network may be too "
+"disconnected or contain invalid data."
+msgstr ""
+"Geçerli merkezilik ölçümleri hesaplanamadı. Ağ çok kopuk olabilir veya "
+"geçersiz veri içerebilir."
+
 #: R/jjsegmentedtotalbar.b.R
 #: R/statsplot2.b.R
+#: jjarcdiagram/results/networkStats.columns.title
 #: jjsegmentedtotalbar/results/composition_table.columns.title
 #: jjsegmentedtotalbar/results/detailed_stats.columns.title
 #: linechart/results/summary.columns.title
@@ -8373,9 +8236,11 @@ msgstr ""
 msgid ""
 "Cramér's V measures how strong the association is on a scale from 0 (none) "
 "to 1 (perfect), and its confidence interval shows how loosely this sample "
-"pins that value down; switch on 'Statistical results in subtitle' to display "
-"them."
+"pins that value down; switch on 'Statistical results' to display them."
 msgstr ""
+"Cramér V, ilişkinin gücünü 0 (yok) ile 1 (tam) arasında ölçer; güven aralığı "
+"ise bu örneklemin değeri ne kadar belirsiz tahmin ettiğini gösterir. Bunları "
+"görüntülemek için 'İstatistiksel sonuçlar' seçeneğini etkinleştirin."
 
 #: R/jjbarstats.b.R
 msgid ""
@@ -8518,10 +8383,6 @@ msgstr "İnanılırlık Düzeyi:"
 #: R/hullplot.b.R
 msgid "Critical Reminder: Exploratory vs. Inferential Analysis"
 msgstr ""
-
-#: R/jjbetweenstats.b.R
-msgid "Critical Statistical Validity Warnings"
-msgstr "Kritik İstatistiksel Geçerlilik Uyarıları"
 
 #: R/jjpiestats.b.R
 msgid "Current configuration"
@@ -8674,10 +8535,6 @@ msgstr "Kesikli kırmızı çizgi: Referans Değeri = {tv}"
 msgid "Data aggregation"
 msgstr ""
 
-#: R/advancedraincloud.b.R
-msgid "Data Cleaning Summary"
-msgstr ""
-
 #: R/jjbetweenstats.b.R
 #: R/jjscatterstats.b.R
 #: R/jjwithinstats.b.R
@@ -8686,7 +8543,6 @@ msgid "Data contains no (complete) rows"
 msgstr "Veride (eksiksiz) satır yok"
 
 #: R/jjcorrmat.b.R
-#: R/jjdotplotstats.b.R
 msgid ""
 "Data contains no complete rows after filtering. Please check for missing "
 "values."
@@ -8712,10 +8568,6 @@ msgstr ""
 msgid "Data contains no rows."
 msgstr "Veri setinde hiç satır bulunmuyor."
 
-#: R/jjbetweenstats.b.R
-msgid "Data Diagnostics & Notes"
-msgstr "Veri Tanılaması ve Notlar"
-
 #: R/jjwithinstats.b.R
 msgid "Data dimensions are invalid"
 msgstr ""
@@ -8740,12 +8592,6 @@ msgstr ""
 #: R/jjwithinstats.b.R
 msgid "Data Format:"
 msgstr ""
-
-#: jjbarstats/ui[2][0].label
-#: jjpiestats/ui[2][0].label
-#: statsplot2/ui[3][0].label
-msgid "Data Handling"
-msgstr "Veri İşleme"
 
 #: R/lollipop.b.R
 msgid "Data Handling Notes:"
@@ -9010,6 +8856,10 @@ msgstr ""
 msgid "Density distributions on both sides for comparison"
 msgstr ""
 
+#: R/jjarcdiagram.b.R
+msgid "Density is computed on the distinct pairs"
+msgstr "Yoğunluk, farklı düğüm çiftleri üzerinden hesaplanır"
+
 #: jjhistostats/results/densityPlot.title
 msgid "Density Plot"
 msgstr ""
@@ -9155,6 +9005,7 @@ msgstr ""
 msgid "Detailed Statistics"
 msgstr ""
 
+#: jjarcdiagram/results/networkStats.columns.title
 #: jjsegmentedtotalbar/results/detailed_stats.columns.title
 #: linechart/results/summary.columns.title
 #: lollipop/results/summary.columns.title
@@ -9370,6 +9221,10 @@ msgstr ""
 msgid "Distance (higher = longer path)"
 msgstr ""
 
+#: R/jjarcdiagram.b.R
+msgid "Distinct Node Pairs"
+msgstr "Farklı düğüm çiftleri"
+
 #: package/analyses/jwaffle.menuSubgroup
 #: package/analyses/jjhistostats.menuSubgroup
 #: package/analyses/jjridges.menuSubgroup
@@ -9478,15 +9333,11 @@ msgstr ""
 msgid "Donut chart not split"
 msgstr ""
 
-#: jjpiestats/ui[3][2].label
-msgid "Donut Chart Options"
-msgstr ""
-
 #: jjpiestats/options/ggpubrDonutPalette.title
 msgid "Donut Chart Palette"
 msgstr ""
 
-#: jjpiestats/ui[3][2][0]/ggpubrDonutPalette.label
+#: jjpiestats/ui[3][2]/ggpubrDonutPalette.label
 msgid "Donut color palette"
 msgstr ""
 
@@ -9881,6 +9732,7 @@ msgid "effect size"
 msgstr ""
 
 #: raincloud/options/effect_size.title
+#: raincloud/ui[5][2][0]/effect_size.label
 msgid "Effect size (2 groups)"
 msgstr ""
 
@@ -10034,11 +9886,11 @@ msgstr ""
 
 #: R/jjdotplotstats.b.R
 msgid ""
-"Enable 'Statistical results in plot' or 'Assumptions and interpretation' to "
-"display the selected effect size or confidence level."
+"Enable 'Statistical results' or 'Assumptions and interpretation' to display "
+"the selected effect size or confidence level."
 msgstr ""
-"Seçilen etki büyüklüğünü veya güven düzeyini görüntülemek için 'Grafikte "
-"istatistiksel sonuçlar' ya da 'Varsayımlar ve yorumlama' seçeneğini "
+"Seçilen etki büyüklüğünü veya güven düzeyini görüntülemek için "
+"'İstatistiksel sonuçlar' ya da 'Varsayımlar ve yorumlama' seçeneğini "
 "etkinleştirin."
 
 #: R/jjridges.b.R
@@ -10172,10 +10024,6 @@ msgstr ""
 msgid "Estimator-specific interval"
 msgstr ""
 
-#: jjwithinstats/options/effsizetype/eta.title
-msgid "eta"
-msgstr ""
-
 #: jjridges/options/effsize_type/eta.title
 msgid "Eta squared"
 msgstr ""
@@ -10259,10 +10107,6 @@ msgid ""
 "omitted because the paired test and standardized effect size are unavailable."
 msgstr ""
 
-#: jjwithinstats/options/pairwisedisplay/everything.title
-msgid "everything"
-msgstr ""
-
 #: R/advancedraincloud.b.R
 msgid "Evidence against the null at 0.05"
 msgstr ""
@@ -10342,10 +10186,6 @@ msgstr ""
 
 #: R/advancedraincloud.b.R
 msgid "Excluded (incomplete):"
-msgstr ""
-
-#: R/advancedraincloud.b.R
-msgid "Excluded (missing data):"
 msgstr ""
 
 #: R/advancedraincloud.b.R
@@ -10440,10 +10280,6 @@ msgstr ""
 msgid "Explanation"
 msgstr "Açıklama"
 
-#: statsplot2/options/showExplanations.title
-msgid "Explanation and interpretation"
-msgstr ""
-
 #: R/jjscatterstats.b.R
 #: R/jjsegmentedtotalbar.b.R
 #: R/jjwithinstats.b.R
@@ -10457,6 +10293,7 @@ msgstr ""
 #: jjwithinstats/results/explanations.title
 #: jwaffle/options/showExplanations.title
 #: jwaffle/ui[3][0][0]/showExplanations.label
+#: statsplot2/options/showExplanations.title
 msgid "Explanations"
 msgstr "Açıklamalar"
 
@@ -10612,16 +10449,13 @@ msgid ""
 msgstr ""
 
 #: jjbetweenstats/options/padjustmethod/fdr.title
-msgid "False discovery rate (FDR)"
-msgstr "Yanlış keşif oranı (YKO / FDR)"
+#: jjwithinstats/options/padjustmethod/fdr.title
+msgid "False discovery rate (same as Benjamini-Hochberg)"
+msgstr "Yanlış keşif oranı (Benjamini-Hochberg ile aynı)"
 
 #: jjridges/options/p_adjust_method/fdr.title
 msgid "FDR"
 msgstr "FDR"
-
-#: jjwithinstats/options/padjustmethod/fdr.title
-msgid "fdr"
-msgstr "fdr"
 
 #: R/jjridges.b.R
 msgid "FDR correction"
@@ -10647,6 +10481,10 @@ msgstr ""
 #: R/jjcorrmat.b.R
 msgid "fewer than 3 non-missing values: {vars}"
 msgstr ""
+
+#: R/jjbetweenstats.b.R
+msgid "Fewer than 3 valid observations: {items}."
+msgstr "Geçerli gözlem sayısı 3'ten az: {items}."
 
 #: R/jjcorrmat.b.R
 msgid ""
@@ -10916,8 +10754,10 @@ msgid ""
 msgstr ""
 
 #: R/jjhistostats.b.R
-msgid "For biomarker data, evaluate reference ranges and clinical cut-offs."
+msgid "For biomarker data, evaluate reference ranges and clinical cutoffs."
 msgstr ""
+"Biyobelirteç verilerinde referans aralıklarını ve klinik eşik değerleri "
+"değerlendirin."
 
 #: R/jjbetweenstats.b.R
 msgid ""
@@ -11069,6 +10909,7 @@ msgid "Frequency counts must be finite whole numbers."
 msgstr "Frekans sayımları sonlu tam sayılar olmalıdır."
 
 #: jjbarstats/options/typestatistics/parametric.title
+#: jjpiestats/options/typestatistics/parametric.title
 msgid "Frequentist (chi-squared)"
 msgstr "Frekansçı (ki-kare)"
 
@@ -11186,15 +11027,20 @@ msgstr ""
 "negatif değerler grup farkını (H1), pozitif değerler ise fark olmadığı "
 "yönündeki sıfır hipotezini (H0) destekler."
 
+#: jjbarstats/options/originaltheme.title
 #: jjbarstats/ui[3][0][0]/originaltheme.label
+#: jjbetweenstats/options/originaltheme.title
+#: jjcorrmat/options/originaltheme.title
+#: jjdotchart/options/originaltheme.title
+#: jjdotplotstats/options/originaltheme.title
+#: jjhistostats/options/originaltheme.title
+#: jjpiestats/options/originaltheme.title
 #: jjpiestats/ui[3][0][0]/originaltheme.label
+#: jjscatterstats/options/originaltheme.title
 #: jjwithinstats/options/originaltheme.title
+#: statsplot2/options/originaltheme.title
 msgid "ggstatsplot theme"
 msgstr "ggstatsplot teması"
-
-#: jjscatterstats/options/originaltheme.title
-msgid "GGStatsPlot theme layer"
-msgstr ""
 
 #: advancedraincloud/options/effect_size_type/glass_delta.title
 msgid "Glass's delta"
@@ -11260,10 +11106,12 @@ msgstr ""
 
 #: advancedraincloud/results/summaryTable.columns.title
 #: hullplot/results/statistics.columns.title
+#: hullplot/results/outliers.columns.title
 #: jjcorrmat/results/table.columns.title
 #: jjdotchart/results/summary.columns.title
 #: jjridges/results/statistics.columns.title
 #: raincloud/results/statistics.columns.title
+#: raincloud/results/outliers.columns.title
 #: raincloud/results/normality.columns.title
 msgid "Group"
 msgstr "Grup"
@@ -11285,6 +11133,7 @@ msgid "Group By (Optional)"
 msgstr ""
 
 #: raincloud/options/comparison_test.title
+#: raincloud/ui[5][2][0]/comparison_test.label
 msgid "Group comparison test"
 msgstr ""
 
@@ -11305,12 +11154,8 @@ msgid "Group Comparisons"
 msgstr ""
 
 #: advancedraincloud/options/show_comparisons.title
-#: raincloud/ui[5][3][0].label
+#: raincloud/ui[5][2][0].label
 msgid "Group comparisons"
-msgstr ""
-
-#: R/advancedraincloud.b.R
-msgid "Group comparisons require at least 2 groups."
 msgstr ""
 
 #: R/jjarcdiagram.b.R
@@ -11598,6 +11443,14 @@ msgid ""
 "meaningful for these groups."
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"Groups with zero variance (all values are identical); parametric normality "
+"and variance assumptions are violated: {items}."
+msgstr ""
+"Varyansı sıfır olan gruplar (tüm değerler aynı); parametrik normallik ve "
+"varyans varsayımları ihlal ediliyor: {items}."
+
 #: R/jjdotchart.b.R
 msgid "Groups without a unique kernel mode have no plotted point."
 msgstr "Çekirdek yoğunluğunun tek bir modu bulunmayan gruplar için nokta çizilmez."
@@ -11635,6 +11488,7 @@ msgid "Hedges' g"
 msgstr "Hedges' g"
 
 #: jjbetweenstats/options/effsizetype/unbiased.title
+#: jjwithinstats/options/effsizetype/unbiased.title
 msgid "Hedges' g / partial omega-squared (unbiased)"
 msgstr "Hedges g / kısmi omega-kare (yansız)"
 
@@ -11676,12 +11530,12 @@ msgid ""
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "Highest Betweenness:"
-msgstr ""
+msgid "Highest Betweenness"
+msgstr "En yüksek aradalık"
 
 #: R/jjarcdiagram.b.R
-msgid "Highest Degree:"
-msgstr ""
+msgid "Highest Degree"
+msgstr "En yüksek derece"
 
 #: R/jjsegmentedtotalbar.b.R
 msgid "Highest negative association: {r} → {c}"
@@ -11700,8 +11554,8 @@ msgid "Highest values found in: {grp}"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "Highest Weighted Strength:"
-msgstr "En yüksek ağırlıklı güç:"
+msgid "Highest Weighted Strength"
+msgstr "En yüksek ağırlıklı güç"
 
 #: lollipop/options/highlight.title
 #: lollipop/ui[0][1]/highlight.label
@@ -11713,6 +11567,7 @@ msgid "Highlight Level Not Found"
 msgstr ""
 
 #: raincloud/options/show_outliers.title
+#: raincloud/ui[5][1][0]/show_outliers.label
 msgid "Highlight outliers"
 msgstr ""
 
@@ -11803,12 +11658,9 @@ msgstr ""
 #: R/jjcorrmat.b.R
 #: jjbetweenstats/options/padjustmethod/hochberg.title
 #: jjcorrmat/options/padjustmethod/hochberg.title
+#: jjwithinstats/options/padjustmethod/hochberg.title
 msgid "Hochberg"
 msgstr "Hochberg"
-
-#: jjwithinstats/options/padjustmethod/hochberg.title
-msgid "hochberg"
-msgstr "hochberg"
 
 #: R/jjridges.b.R
 msgid ""
@@ -11840,13 +11692,10 @@ msgstr ""
 #: jjbetweenstats/options/multiEndpointCorrection/holm.title
 #: jjcorrmat/options/padjustmethod/holm.title
 #: jjridges/options/p_adjust_method/holm.title
+#: jjwithinstats/options/padjustmethod/holm.title
 #: raincloud/options/adjust_method/holm.title
 msgid "Holm"
 msgstr "Holm"
-
-#: jjwithinstats/options/padjustmethod/holm.title
-msgid "holm"
-msgstr "holm"
 
 #: jjdotplotstats/options/padjustmethod/holm.title
 msgid "Holm (Games-Howell for parametric, 3+ groups)"
@@ -11856,15 +11705,23 @@ msgstr ""
 msgid "Holm correction"
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"Holm correction for {n} dependent variables: compare the smallest p-value "
+"with {first}, the second smallest with {second}, and so on, and stop at the "
+"first one that exceeds its threshold. The plot subtitles themselves are not "
+"adjusted."
+msgstr ""
+"{n} bağımlı değişken için Holm düzeltmesi: en küçük p-değerini {first}, "
+"ikinci en küçüğü {second} ile karşılaştırarak devam edin ve eşiğini aşan ilk "
+"değerde durun. Grafik alt başlıklarındaki değerler düzeltilmemiştir."
+
 #: R/jjcorrmat.b.R
 #: jjbetweenstats/options/padjustmethod/hommel.title
 #: jjcorrmat/options/padjustmethod/hommel.title
+#: jjwithinstats/options/padjustmethod/hommel.title
 msgid "Hommel"
 msgstr "Hommel"
-
-#: jjwithinstats/options/padjustmethod/hommel.title
-msgid "hommel"
-msgstr "hommel"
 
 #: R/jjbetweenstats.b.R
 msgid "Homogeneity of variances across groups."
@@ -11945,9 +11802,9 @@ msgstr ""
 msgid "Hull boundary expansion"
 msgstr ""
 
-#: hullplot/ui[1][0][2].label
-msgid "Hull Boundary Expansion (larger = more padding)"
-msgstr ""
+#: hullplot/ui[1][0]/hull_expand.label
+msgid "Hull boundary expansion (0-1, larger = more padding)"
+msgstr "Zarf sınırı genişletme (0-1, büyük değer = daha fazla boşluk)"
 
 #: R/hullplot.b.R
 msgid ""
@@ -11960,6 +11817,10 @@ msgstr ""
 #: hullplot/options/hull_concavity.title
 msgid "Hull concavity"
 msgstr ""
+
+#: hullplot/ui[1][0]/hull_concavity.label
+msgid "Hull concavity (1-20, lower values follow the points more closely)"
+msgstr "Zarf içbükeyliği (1-20, küçük değerler noktaları daha yakından izler)"
 
 #: package/analyses/hullplot.title
 #: package/analyses/hullplot.menuTitle
@@ -12029,10 +11890,6 @@ msgid ""
 "around grouped data points"
 msgstr ""
 
-#: hullplot/ui[1][0][0].label
-msgid "Hull shape (lower values follow the points more closely)"
-msgstr ""
-
 #: hullplot/ui[1].label
 msgid "Hull Shape & Appearance"
 msgstr ""
@@ -12042,9 +11899,9 @@ msgstr ""
 msgid "Hull transparency"
 msgstr ""
 
-#: hullplot/ui[1][0][1].label
-msgid "Hull Transparency (0 = invisible, 1 = solid)"
-msgstr ""
+#: hullplot/ui[1][0]/hull_alpha.label
+msgid "Hull transparency (0 = invisible, 1 = solid)"
+msgstr "Zarf saydamlığı (0 = görünmez, 1 = opak)"
 
 #: R/hullplot.b.R
 msgid "Hypothesis Generation:"
@@ -12126,10 +11983,6 @@ msgid ""
 "grouped cohorts they may overstate significance or mask within-group "
 "patterns (Simpson's paradox). Consider patient-level summaries, "
 "group-specific models, or mixed-effects models in specialised software."
-msgstr ""
-
-#: R/advancedraincloud.b.R
-msgid "IMPORTANT:"
 msgstr ""
 
 #: R/jjpiestats.b.R
@@ -12576,7 +12429,6 @@ msgstr ""
 msgid "Invalid standard error calculation"
 msgstr ""
 
-#: R/raincloud.b.R
 #: raincloud/results/statistics.columns.title
 msgid "IQR"
 msgstr "IQR"
@@ -12598,6 +12450,10 @@ msgstr "AAD Yöntemi"
 #: R/raincloud.b.R
 msgid "IQR Method: Values beyond 1.5 × IQR from Q1/Q3."
 msgstr ""
+
+#: R/jjarcdiagram.b.R
+msgid "Is Connected"
+msgstr "Bağlantılı mı"
 
 #: R/jjarcdiagram.b.R
 msgid "Isolated Node"
@@ -12968,6 +12824,14 @@ msgid ""
 "Consider grouping similar segments."
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"Large samples show substantial non-normality. Visual inspection or a "
+"robust/nonparametric approach is recommended: {items}."
+msgstr ""
+"Büyük örneklemlerde normallikten belirgin sapma var. Görsel inceleme veya "
+"sağlam/parametrik olmayan bir yaklaşım önerilir: {items}."
+
 #: R/hullplot.b.R
 msgid "Larger groups (n > 10) provide more stable hull boundaries"
 msgstr ""
@@ -12989,10 +12853,9 @@ msgid "Largest standardized residual (below Bonferroni |z| = {z}): {r} → {c} {
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "Largest Summed Edge Distance:"
-msgstr ""
+msgid "Largest Summed Edge Distance"
+msgstr "En büyük toplam kenar uzaklığı"
 
-#: jjarcdiagram/ui[3][0].label
 #: jwaffle/ui[1][0].label
 msgid "Layout"
 msgstr "Yerleşim"
@@ -13242,7 +13105,7 @@ msgid "log scale"
 msgstr ""
 
 #: raincloud/options/log_transform.title
-#: raincloud/ui[5][4]/log_transform.label
+#: raincloud/ui[5][0]/log_transform.label
 msgid "Log scale for the dependent variable"
 msgstr ""
 
@@ -13492,15 +13355,12 @@ msgid ""
 msgstr ""
 
 #: jjbetweenstats/options/centralitytype/bayes.title
+#: jjwithinstats/options/centralitytype/bayes.title
 msgid "MAP estimator (Bayesian)"
 msgstr "MAP tahmincisi (Bayesyen)"
 
 #: jjscatterstats/ui[5][1].label
 msgid "Marginal Colors"
-msgstr ""
-
-#: jjscatterstats/ui[7][0].label
-msgid "Marginal distributions (this panel only)"
 msgstr ""
 
 #: R/jjscatterstats.b.R
@@ -13519,9 +13379,9 @@ msgstr ""
 msgid "Marginal plot type"
 msgstr ""
 
-#: jjscatterstats/ui[5][0].label
-msgid "Marginal Settings"
-msgstr ""
+#: jjscatterstats/ui[7][0]/marginalType.label
+msgid "Marginal plot type (this panel only)"
+msgstr "Kenar grafiği türü (yalnızca bu panel)"
 
 #: R/jjbarstats.b.R
 #: R/jjpiestats.b.R
@@ -13665,10 +13525,10 @@ msgstr ""
 
 #: R/advancedraincloud.b.R
 #: R/jjdotchart.b.R
-#: R/jjdotplotstats.b.R
 #: advancedraincloud/results/summaryTable.columns.title
 #: hullplot/results/statistics.columns.title
 #: jjdotchart/options/centralitytype/parametric.title
+#: jjdotplotstats/options/centralityparameter/mean.title
 #: jjridges/results/statistics.columns.title
 #: lollipop/options/aggregation/mean.title
 #: raincloud/results/statistics.columns.title
@@ -13676,7 +13536,6 @@ msgid "Mean"
 msgstr "Ortalama"
 
 #: R/jjdotchart.b.R
-#: R/jjdotplotstats.b.R
 msgid "mean"
 msgstr "ortalama"
 
@@ -13684,11 +13543,8 @@ msgstr "ortalama"
 msgid "Mean (average value, sensitive to outliers)"
 msgstr "Ortalama (aritmetik ortalama, aykırı değerlere duyarlı)"
 
-#: jjwithinstats/options/centralitytype/parametric.title
-msgid "mean (parametric)"
-msgstr ""
-
 #: jjbetweenstats/options/centralitytype/parametric.title
+#: jjwithinstats/options/centralitytype/parametric.title
 msgid "Mean (parametric)"
 msgstr "Ortalama (parametrik)"
 
@@ -13748,6 +13604,7 @@ msgstr ""
 msgid "means"
 msgstr "ortalamalar"
 
+#: jjarcdiagram/results/networkStats.columns.title
 #: jjhistostats/ui[3][0].label
 #: jjsegmentedtotalbar/results/detailed_stats.columns.title
 #: linechart/results/correlation.columns.title
@@ -13809,9 +13666,9 @@ msgstr ""
 
 #: R/advancedraincloud.b.R
 #: R/jjdotchart.b.R
-#: R/jjdotplotstats.b.R
 #: advancedraincloud/results/summaryTable.columns.title
 #: jjdotchart/options/centralitytype/nonparametric.title
+#: jjdotplotstats/options/centralityparameter/median.title
 #: jjridges/results/statistics.columns.title
 #: lollipop/options/aggregation/median.title
 #: raincloud/results/statistics.columns.title
@@ -13819,7 +13676,6 @@ msgid "Median"
 msgstr "Medyan"
 
 #: R/jjdotchart.b.R
-#: R/jjdotplotstats.b.R
 msgid "median"
 msgstr "medyan"
 
@@ -13827,11 +13683,8 @@ msgstr "medyan"
 msgid "Median (middle value, robust to outliers)"
 msgstr "Ortanca (orta değer, aykırı değerlere dayanıklı)"
 
-#: jjwithinstats/options/centralitytype/nonparametric.title
-msgid "median (nonparametric)"
-msgstr ""
-
 #: jjbetweenstats/options/centralitytype/nonparametric.title
+#: jjwithinstats/options/centralitytype/nonparametric.title
 msgid "Median (nonparametric)"
 msgstr "Ortanca (parametrik olmayan)"
 
@@ -14008,10 +13861,6 @@ msgid "Mirrored version with density on right, data on left"
 msgstr ""
 
 #: R/raincloud.b.R
-msgid "missing"
-msgstr "eksik"
-
-#: R/raincloud.b.R
 msgid "Missing by variable:"
 msgstr ""
 
@@ -14173,10 +14022,6 @@ msgstr ""
 msgid "Modified ITT"
 msgstr ""
 
-#: R/raincloud.b.R
-msgid "Modified Z-Score"
-msgstr ""
-
 #: raincloud/options/outlier_method/modified_zscore.title
 msgid "Modified Z-Score (unscaled MAD)"
 msgstr ""
@@ -14196,8 +14041,8 @@ msgid "Most balanced category:"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "Most Connected (Unweighted):"
-msgstr ""
+msgid "Most Connected (Unweighted)"
+msgstr "En çok bağlantılı (ağırlıksız)"
 
 #: R/jjsegmentedtotalbar.b.R
 msgid "Most Variable Segment"
@@ -14237,10 +14082,6 @@ msgstr ""
 #: jjbetweenstats/options/multiEndpointCorrection.title
 msgid "Multiple endpoint correction"
 msgstr ""
-
-#: jjbetweenstats/ui[1][3].label
-msgid "Multiple Endpoint Guidance"
-msgstr "Çoklu Sonlanım Kılavuzu"
 
 #: R/jjbetweenstats.b.R
 msgid "Multiple Endpoint Testing:"
@@ -14410,6 +14251,10 @@ msgid ""
 "Interpret with caution and consider qualitative assessment instead of "
 "quantitative metrics."
 msgstr ""
+
+#: jjarcdiagram/results/networkInterpretation.title
+msgid "Network Interpretation"
+msgstr "Ağın yorumu"
 
 #: R/jjarcdiagram.b.R
 msgid ""
@@ -14594,10 +14439,8 @@ msgid ""
 msgstr "Tüm örneklem için korelasyon özeti mevcut değil. Yukarıdaki bildirime bakın."
 
 #: R/jjcorrmat.b.R
-msgid ""
-"No correlations could be computed for group \"%s\"; it is omitted from the "
-"table."
-msgstr ""
+msgid "No correlations could be computed for group \"%s\"; its rows are blank."
+msgstr "\"%s\" grubu için korelasyon hesaplanamadı; bu grubun satırları boş."
 
 #: R/jjcorrmat.b.R
 msgid ""
@@ -14705,6 +14548,10 @@ msgstr ""
 #: R/jjbetweenstats.b.R
 msgid "No major sample-size, variance, or normality warnings were triggered."
 msgstr "Önemli bir örneklem büyüklüğü, varyans veya normallik uyarısı tetiklenmedi."
+
+#: R/jjarcdiagram.b.R
+msgid "No node was assigned to this group"
+msgstr "Bu gruba atanan düğüm yok"
 
 #: R/jjhistostats.b.R
 msgid "No non-missing values, so there is no distribution to describe."
@@ -14837,18 +14684,19 @@ msgstr ""
 #: R/jjbetweenstats.b.R
 msgid ""
 "No test statistic is displayed: the Bayesian test could not be computed for "
-"this data, so the plot subtitle is empty (see Data Diagnostics)."
+"this data, so the plot subtitle is empty (see the message above the results)."
 msgstr ""
 "Test istatistiği gösterilmiyor: bu veri için Bayesyen test "
-"hesaplanamadığından grafik alt başlığı boş (Veri Tanılaması bölümüne bakın)."
+"hesaplanamadığından grafik alt başlığı boş (sonuçların üstündeki iletiye "
+"bakın)."
 
 #: R/jjbetweenstats.b.R
 msgid ""
 "No test statistic is displayed: the plot subtitle could not be computed for "
-"this data (see Data Diagnostics)."
+"this data (see the message above the results)."
 msgstr ""
 "Test istatistiği gösterilmiyor: bu veri için grafik alt başlığı "
-"hesaplanamadı (Veri Tanılaması bölümüne bakın)."
+"hesaplanamadı (sonuçların üstündeki iletiye bakın)."
 
 #: R/advancedraincloud.b.R
 #: R/raincloud.b.R
@@ -14890,6 +14738,10 @@ msgid ""
 msgstr ""
 "Analiz için geçerli veri yok. Değişken seçimlerinizi ve verilerinizi kontrol "
 "edin."
+
+#: R/jjbetweenstats.b.R
+msgid "No variation (all values are identical): {items}."
+msgstr "Değişkenlik yok (tüm değerler aynı): {items}."
 
 #: R/jjcorrmat.b.R
 msgid "no variation: {vars}"
@@ -14941,8 +14793,12 @@ msgid "Nodes"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
-msgid "nodes"
-msgstr ""
+msgid "Nodes in Group '{group}'"
+msgstr "'{group}' grubundaki düğümler"
+
+#: R/jjarcdiagram.b.R
+msgid "Nodes Without a Group Label"
+msgstr "Grup etiketi olmayan düğümler"
 
 #: R/jjdotchart.b.R
 msgid "non-finite Bayes factor or posterior interval"
@@ -14968,6 +14824,14 @@ msgstr ""
 msgid "Non-finite values removed"
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"Non-normal distributions detected (Shapiro-Wilk, consider nonparametric or "
+"robust approach): {items}."
+msgstr ""
+"Normal olmayan dağılımlar saptandı (Shapiro-Wilk, parametrik olmayan veya "
+"sağlam bir yaklaşımı değerlendirin): {items}."
+
 #: R/jjridges.b.R
 msgid "Non-numeric values detected in quantiles"
 msgstr ""
@@ -14981,15 +14845,12 @@ msgstr ""
 msgid "Non-parametric Test Assumptions"
 msgstr ""
 
-#: jjwithinstats/options/pairwisedisplay/non-significant.title
-msgid "non-significant"
-msgstr ""
-
 #: R/jjcorrmat.b.R
 msgid "non-significant at"
 msgstr ""
 
 #: jjbetweenstats/options/pairwisedisplay/non-significant.title
+#: jjwithinstats/options/pairwisedisplay/non-significant.title
 msgid "Non-significant only"
 msgstr "Yalnızca anlamlı olmayanlar"
 
@@ -14999,22 +14860,19 @@ msgstr "Yalnızca anlamlı olmayanlar"
 #: jjbetweenstats/options/padjustmethod/none.title
 #: jjcorrmat/options/padjustmethod/none.title
 #: jjdotplotstats/options/pairwisedisplay/none.title
+#: jjdotplotstats/options/centralityparameter/none.title
 #: jjridges/options/p_adjust_method/none.title
 #: jjridges/options/legend_position/none.title
 #: jjscatterstats/options/marginalType/none.title
 #: jjsegmentedtotalbar/options/legend_position/none.title
 #: jjsegmentedtotalbar/options/outline_color/none.title
+#: jjwithinstats/options/padjustmethod/none.title
 msgid "None"
 msgstr "Yok"
 
 #: R/jjbetweenstats.b.R
-#: jjwithinstats/options/padjustmethod/none.title
 msgid "none"
 msgstr "yok"
-
-#: jjdotplotstats/options/centralityparameter/none.title
-msgid "None (no central line)"
-msgstr "Yok (merkez çizgisi yok)"
 
 #: R/jjarcdiagram.b.R
 msgid "none (no node lies on a shortest path between two others)"
@@ -15045,8 +14903,6 @@ msgstr ""
 #: R/jjpiestats.b.R
 #: R/jjridges.b.R
 #: R/statsplot2.b.R
-#: jjcorrmat/options/typestatistics/nonparametric.title
-#: jjpiestats/options/typestatistics/nonparametric.title
 msgid "Nonparametric"
 msgstr ""
 
@@ -15073,6 +14929,10 @@ msgstr ""
 #: jjwithinstats/options/typestatistics/nonparametric.title
 msgid "Nonparametric (Rank-Based)"
 msgstr ""
+
+#: jjpiestats/options/typestatistics/nonparametric.title
+msgid "Nonparametric (same chi-squared test)"
+msgstr "Parametrik olmayan (aynı ki-kare testi)"
 
 #: statsplot2/options/distribution/np.title
 msgid "Nonparametric (skewed data, Mann-Whitney, Wilcoxon)"
@@ -15111,10 +14971,6 @@ msgstr ""
 msgid "Normal Reference"
 msgstr ""
 
-#: raincloud/ui[5][2][0].label
-msgid "Normality Assessment"
-msgstr ""
-
 #: R/statsplot2.b.R
 msgid "Normality Check"
 msgstr ""
@@ -15142,6 +14998,7 @@ msgstr ""
 msgid "Normality:"
 msgstr "Normallik:"
 
+#: R/jjarcdiagram.b.R
 #: R/linechart.b.R
 msgid "Not available"
 msgstr "Mevcut değil"
@@ -15608,6 +15465,10 @@ msgstr ""
 "Test istatistikleri, p-değerleri ve etki büyüklükleri için gösterilen "
 "ondalık basamak sayısı (0 - 5)."
 
+#: R/jjarcdiagram.b.R
+msgid "Number of Edges"
+msgstr "Kenar sayısı"
+
 #: R/linechart.b.R
 #: R/lollipop.b.R
 msgid "Number of Groups"
@@ -15616,6 +15477,10 @@ msgstr ""
 #: R/advancedraincloud.b.R
 msgid "Number of groups:"
 msgstr ""
+
+#: R/jjarcdiagram.b.R
+msgid "Number of Nodes"
+msgstr "Düğüm sayısı"
 
 #: R/linechart.b.R
 #: R/lollipop.b.R
@@ -15766,10 +15631,6 @@ msgstr ""
 #: jjdotplotstats/options/colorpalette/okabeito.title
 msgid "Okabe-Ito (color-blind safe)"
 msgstr "Okabe-Ito (renk körlüğüne uygun)"
-
-#: jjwithinstats/options/effsizetype/omega.title
-msgid "omega"
-msgstr ""
 
 #: jjridges/options/effsize_type/omega.title
 msgid "Omega squared"
@@ -16048,6 +15909,14 @@ msgid ""
 "three"
 msgstr "yalnızca iki grup özeti mevcut; tek örneklem testi en az üç özet gerektirir"
 
+#: R/raincloud.b.R
+msgid ""
+"Only two groups have data, so the group comparison test is the only "
+"comparison and no separate pairwise test was run."
+msgstr ""
+"Yalnızca iki grupta veri var; bu nedenle grup karşılaştırma testi tek "
+"karşılaştırmadır ve ayrı bir ikili test yapılmadı."
+
 #: R/jjsegmentedtotalbar.b.R
 msgid "Opposing Stratum Directions (Effect Modification)"
 msgstr ""
@@ -16164,15 +16033,6 @@ msgstr ""
 msgid "Original dataset:"
 msgstr ""
 
-#: jjbetweenstats/options/originaltheme.title
-#: jjcorrmat/options/originaltheme.title
-#: jjdotchart/options/originaltheme.title
-#: jjdotplotstats/options/originaltheme.title
-#: jjhistostats/options/originaltheme.title
-#: statsplot2/options/originaltheme.title
-msgid "Original ggstatsplot theme"
-msgstr "Orijinal ggstatsplot teması"
-
 #: lollipop/options/sortBy/original.title
 msgid "Original Order"
 msgstr ""
@@ -16206,23 +16066,12 @@ msgstr ""
 msgid "Outlier Consideration:"
 msgstr ""
 
-#: raincloud/ui[5][1][0].label
-msgid "Outlier Detection"
-msgstr "Aykırı Değer Saptama"
-
 #: hullplot/options/outlier_detection.title
 msgid "Outlier detection"
 msgstr "Aykırı değer saptama"
 
-#: R/raincloud.b.R
-msgid "Outlier Detection ({method} Method)"
-msgstr ""
-
-#: R/hullplot.b.R
-msgid "Outlier Detection (IQR Method)"
-msgstr "Aykırı değer saptama (IQR yöntemi)"
-
 #: raincloud/options/outlier_method.title
+#: raincloud/ui[5][1][0]/outlier_method.label
 msgid "Outlier detection method"
 msgstr ""
 
@@ -16251,6 +16100,12 @@ msgid ""
 "percentiles computed across the pooled sample. Pooled thresholds can "
 "attenuate large between-group location shifts."
 msgstr ""
+
+#: hullplot/results/outliers.columns.title
+#: raincloud/ui[5][1][0].label
+#: raincloud/results/outliers.columns.title
+msgid "Outliers"
+msgstr "Aykırı değerler"
 
 #: R/hullplot.b.R
 msgid "Outliers are points beyond 1.5 × IQR from Q1/Q3 (R type-7 quartiles)."
@@ -16521,8 +16376,8 @@ msgid ""
 "categories combined."
 msgstr ""
 
-#: jjbarstats/ui[2][0][0]/paired.label
-#: jjpiestats/ui[2][0][0]/paired.label
+#: jjbarstats/ui[2][0]/paired.label
+#: jjpiestats/ui[2][0]/paired.label
 msgid "Paired/matched data (McNemar's test)"
 msgstr "Eşleştirilmiş veri (McNemar testi)"
 
@@ -16574,6 +16429,7 @@ msgid "Pairwise comparisons"
 msgstr "İkili karşılaştırmalar"
 
 #: raincloud/options/adjust_method.title
+#: raincloud/ui[5][2][0]/adjust_method.label
 msgid "Pairwise comparisons (p-value adjustment)"
 msgstr ""
 
@@ -16748,8 +16604,6 @@ msgstr ""
 
 #: R/jjridges.b.R
 #: R/statsplot2.b.R
-#: jjcorrmat/options/typestatistics/parametric.title
-#: jjpiestats/options/typestatistics/parametric.title
 #: jjridges/options/test_type/parametric.title
 msgid "Parametric"
 msgstr ""
@@ -16907,7 +16761,9 @@ msgstr ""
 msgid "partial eta-squared"
 msgstr "kısmi eta-kare"
 
+#: R/jjwithinstats.b.R
 #: jjbetweenstats/options/effsizetype/eta.title
+#: jjwithinstats/options/effsizetype/eta.title
 msgid "Partial eta-squared (ANOVA)"
 msgstr "Kısmi eta-kare (ANOVA)"
 
@@ -16915,7 +16771,9 @@ msgstr "Kısmi eta-kare (ANOVA)"
 msgid "partial omega-squared"
 msgstr "kısmi omega-kare"
 
+#: R/jjwithinstats.b.R
 #: jjbetweenstats/options/effsizetype/omega.title
+#: jjwithinstats/options/effsizetype/omega.title
 msgid "Partial omega-squared (ANOVA)"
 msgstr "Kısmi omega-kare (ANOVA)"
 
@@ -16998,6 +16856,10 @@ msgstr ""
 #: jjscatterstats/options/ggpubrCorrMethod/pearson.title
 msgid "Pearson"
 msgstr ""
+
+#: jjcorrmat/options/typestatistics/parametric.title
+msgid "Pearson (parametric)"
+msgstr "Pearson (parametrik)"
 
 #: R/linechart.b.R
 msgid "Pearson Correlation"
@@ -17481,16 +17343,13 @@ msgid "Plot Theme"
 msgstr ""
 
 #: hullplot/options/plot_theme.title
+#: hullplot/ui[2][0][1]/plot_theme.label
 #: linechart/ui[3][0]/theme.label
 #: lollipop/options/theme.title
 #: lollipop/ui[2][0]/theme.label
 #: raincloud/ui[3][0]/plot_theme.label
 msgid "Plot theme"
 msgstr "Grafik teması"
-
-#: hullplot/ui[2][0][3].label
-msgid "Plot Theme (clinical = publication ready)"
-msgstr ""
 
 #: jjridges/options/plot_title.title
 #: jjsegmentedtotalbar/options/plot_title.title
@@ -17512,9 +17371,9 @@ msgstr "Grafik Başlığı"
 msgid "Plot title"
 msgstr "Grafik başlığı"
 
-#: hullplot/ui[3][0][0].label
-msgid "Plot Title (leave empty for default)"
-msgstr ""
+#: hullplot/ui[3][0]/plot_title.label
+msgid "Plot title (leave empty for default)"
+msgstr "Grafik başlığı (varsayılan için boş bırakın)"
 
 #: jjridges/options/plot_type.title
 #: jjsegmentedtotalbar/options/plot_type.title
@@ -17640,12 +17499,12 @@ msgstr ""
 msgid "Point size"
 msgstr ""
 
+#: hullplot/ui[2][0][0]/point_size.label
+msgid "Point size (0.5-10)"
+msgstr "Nokta boyutu (0.5-10)"
+
 #: lollipop/ui[2][1]/pointSize.label
 msgid "Point size (1-10)"
-msgstr ""
-
-#: hullplot/ui[2][0][0].label
-msgid "Point Size (larger numbers = bigger points)"
 msgstr ""
 
 #: jjscatterstats/ui[3][0].label
@@ -17665,14 +17524,15 @@ msgstr ""
 msgid "Point transparency"
 msgstr ""
 
-#: hullplot/ui[2][0][1].label
-msgid "Point Transparency (0 = invisible, 1 = solid)"
-msgstr ""
+#: hullplot/ui[2][0][0]/point_alpha.label
+msgid "Point transparency (0 = invisible, 1 = solid)"
+msgstr "Nokta saydamlığı (0 = görünmez, 1 = opak)"
 
 #: R/jjridges.b.R
 msgid "Point transparency (point_alpha) must be a finite number between 0 and 1."
 msgstr ""
 
+#: hullplot/ui[2][0][0].label
 #: jjwithinstats/options/point.title
 #: linechart/options/points.title
 msgid "Points"
@@ -17803,6 +17663,10 @@ msgstr ""
 #: R/jjdotplotstats.b.R
 msgid "Potential outliers detected within groups in {name}: {count}."
 msgstr "{name} değişkeninde grup içi olası aykırı değerler saptandı: {count}."
+
+#: R/jjbetweenstats.b.R
+msgid "Potential outliers detected within groups: {items}."
+msgstr "Gruplar içinde olası aykırı değerler saptandı: {items}."
 
 #: R/statsplot2.b.R
 msgid "Power is very low and asymptotic p-values can be inaccurate at this size"
@@ -18549,10 +18413,6 @@ msgid ""
 "imprecise"
 msgstr ""
 
-#: jjdotplotstats/ui[5][1].label
-msgid "Reproducibility"
-msgstr "Tekrarlanabilirlik"
-
 #: R/jjbetweenstats.b.R
 msgid "Requested confidence level:"
 msgstr "İstenen güven düzeyi:"
@@ -18728,7 +18588,7 @@ msgstr "{grvar} değişkenine göre tabakalandırılmış sonuçlar"
 msgid "Results subtitle: <strong>Enabled (shows statistics on plot)</strong>"
 msgstr ""
 
-#: R/jjbetweenstats.b.R
+#: jjbetweenstats/results/clinicalSummary.title
 msgid "Results Summary"
 msgstr "Sonuç özeti"
 
@@ -18930,8 +18790,6 @@ msgstr ""
 #: R/jjpiestats.b.R
 #: R/jjridges.b.R
 #: R/statsplot2.b.R
-#: jjcorrmat/options/typestatistics/robust.title
-#: jjpiestats/options/typestatistics/robust.title
 #: jjridges/options/test_type/robust.title
 msgid "Robust"
 msgstr ""
@@ -18960,9 +18818,9 @@ msgstr ""
 msgid "Robust (Outlier-Resistant)"
 msgstr ""
 
-#: jjwithinstats/options/centralitytype/robust.title
-msgid "robust (trimmed mean)"
-msgstr ""
+#: jjpiestats/options/typestatistics/robust.title
+msgid "Robust (same chi-squared test)"
+msgstr "Sağlam (aynı ki-kare testi)"
 
 #: jjhistostats/options/centralitytype/robust.title
 msgid "Robust (Trimmed Mean)"
@@ -18987,6 +18845,14 @@ msgstr ""
 #: R/jjbetweenstats.b.R
 msgid "robust ANOVA (trimmed means)"
 msgstr "sağlam ANOVA (budanmış ortalamalar)"
+
+#: R/jjbetweenstats.b.R
+msgid ""
+"Robust comparisons are unavailable because a required Winsorized variance is "
+"zero or undefined after 20% trimming: {items}."
+msgstr ""
+"%20 budamadan sonra gerekli bir Winsorize varyans sıfır veya tanımsız "
+"olduğundan sağlam karşılaştırmalar yapılamıyor: {items}."
 
 #: R/jjbetweenstats.b.R
 msgid ""
@@ -19741,14 +19607,6 @@ msgstr ""
 msgid "Show how continuous measures vary by pathological categories"
 msgstr ""
 
-#: jjdotplotstats/options/centralityparameter/mean.title
-msgid "Show line (measure from Central tendency measure; old setting 'mean')"
-msgstr ""
-
-#: jjdotplotstats/options/centralityparameter/median.title
-msgid "Show line (measure from Central tendency measure; old setting 'median')"
-msgstr ""
-
 #: R/jjridges.b.R
 msgid ""
 "Show median (center line) and quartiles (box boundaries) for each group "
@@ -19827,10 +19685,6 @@ msgstr "Anlamlılık düzeyi"
 msgid "Significance level must be between 0 and 1."
 msgstr ""
 
-#: jjwithinstats/options/pairwisedisplay/significant.title
-msgid "significant"
-msgstr ""
-
 #: R/jjsegmentedtotalbar.b.R
 msgid "Significant association between {x} and {fill} (p < {alpha})"
 msgstr ""
@@ -19860,6 +19714,7 @@ msgid ""
 msgstr ""
 
 #: jjbetweenstats/options/pairwisedisplay/significant.title
+#: jjwithinstats/options/pairwisedisplay/significant.title
 msgid "Significant only"
 msgstr "Yalnızca anlamlı olanlar"
 
@@ -20161,6 +20016,14 @@ msgstr ""
 msgid "Some custom colors ignored"
 msgstr ""
 
+#: R/raincloud.b.R
+msgid ""
+"Some groups have fewer than 10 observations; estimates may be imprecise and "
+"assumptions need careful assessment."
+msgstr ""
+"Bazı gruplarda 10'dan az gözlem var; tahminlerin kesinliği düşük olabilir ve "
+"varsayımlar dikkatle değerlendirilmelidir."
+
 #: R/hullplot.b.R
 msgid "Some groups have no data ellipse"
 msgstr ""
@@ -20267,6 +20130,10 @@ msgstr ""
 #: jjscatterstats/options/ggpubrCorrMethod/spearman.title
 msgid "Spearman"
 msgstr ""
+
+#: jjcorrmat/options/typestatistics/nonparametric.title
+msgid "Spearman (nonparametric)"
+msgstr "Spearman (parametrik olmayan)"
 
 #: R/jjcorrmat.b.R
 msgid ""
@@ -20697,22 +20564,18 @@ msgstr ""
 msgid "Statistical precision (decimal places)"
 msgstr "İstatistiksel Hassasiyet (Ondalık Basamak)"
 
+#: jjbarstats/options/resultssubtitle.title
+#: jjbarstats/ui[3][0][0]/resultssubtitle.label
 #: jjbetweenstats/options/resultssubtitle.title
+#: jjdotchart/options/resultssubtitle.title
+#: jjdotplotstats/options/resultssubtitle.title
 #: jjhistostats/options/resultssubtitle.title
 #: jjpiestats/options/resultssubtitle.title
+#: jjpiestats/ui[3][0][0]/resultssubtitle.label
 #: jjscatterstats/options/resultssubtitle.title
 #: jjwithinstats/options/resultssubtitle.title
 msgid "Statistical results"
 msgstr "İstatistiksel sonuçlar"
-
-#: jjdotchart/options/resultssubtitle.title
-#: jjdotplotstats/options/resultssubtitle.title
-msgid "Statistical results in plot"
-msgstr "Grafikte istatistiksel sonuçlar"
-
-#: jjbarstats/options/resultssubtitle.title
-msgid "Statistical results in subtitle"
-msgstr "Alt başlıkta istatistiksel sonuçlar"
 
 #: R/linechart.b.R
 msgid ""
@@ -20850,7 +20713,6 @@ msgid ""
 "Always report effect sizes and consider biological relevance."
 msgstr ""
 
-#: jjarcdiagram/ui[5][0].label
 #: jjridges/options/show_stats.title
 #: jjridges/ui[3][0]/show_stats.label
 msgid "Statistics"
@@ -20913,11 +20775,6 @@ msgstr ""
 msgid "Statistics enabled"
 msgstr ""
 
-#: jjbarstats/ui[3][0][0]/resultssubtitle.label
-#: jjpiestats/ui[3][0][0]/resultssubtitle.label
-msgid "Statistics in plot subtitle"
-msgstr "Grafik alt başlığında istatistikler"
-
 #: jjarcdiagram/results/todo.title
 msgid "Status"
 msgstr "Durum"
@@ -20970,8 +20827,12 @@ msgid ""
 "Strength labels follow Mukaka (2012): |r| below 0.30 negligible, 0.30 to "
 "0.50 weak, 0.50 to 0.70 moderate, 0.70 to 0.90 strong, 0.90 or above very "
 "strong. These bands and the Bayes factor thresholds (BF<sub>10</sub> ≥ 3; "
-"Jeffreys, 1961) are descriptive conventions, not clinical decision cut-offs."
+"Jeffreys, 1961) are descriptive conventions, not clinical decision cutoffs."
 msgstr ""
+"Güç etiketleri Mukaka'ya (2012) göredir: |r| 0.30'un altında ihmal "
+"edilebilir, 0.30-0.50 zayıf, 0.50-0.70 orta, 0.70-0.90 güçlü, 0.90 ve üzeri "
+"çok güçlü. Bu aralıklar ve Bayes faktörü eşikleri (BF<sub>10</sub> ≥ 3; "
+"Jeffreys, 1961) tanımlayıcı kabullerdir; klinik karar eşikleri değildir."
 
 #: R/linechart.b.R
 msgid ""
@@ -21192,23 +21053,19 @@ msgstr "Özet"
 msgid "summary"
 msgstr "özet"
 
-#: jjscatterstats/options/showSummary.title
-msgid "Summary (natural-language)"
-msgstr ""
-
 #: R/jjarcdiagram.b.R
 msgid "Summary could not be generated"
 msgstr ""
 
 #: advancedraincloud/results/summaryTable.title
 #: advancedraincloud/results/statistics.title
-#: raincloud/ui[5][0][0].label
 #: raincloud/results/statistics.title
 msgid "Summary Statistics"
 msgstr ""
 
 #: advancedraincloud/options/show_statistics.title
 #: raincloud/options/show_statistics.title
+#: raincloud/ui[5][0]/show_statistics.label
 msgid "Summary statistics"
 msgstr "Özet istatistikler"
 
@@ -21295,11 +21152,14 @@ msgstr ""
 
 #: R/jjbarstats.b.R
 msgid ""
-"Switch on 'Statistical results in subtitle' to display "
-"log<sub>e</sub>(BF<sub>01</sub>), where negative values support an "
-"association and positive values support independence, together with the "
-"posterior effect-size credible interval."
+"Switch on 'Statistical results' to display log<sub>e</sub>(BF<sub>01</sub>), "
+"where negative values support an association and positive values support "
+"independence, together with the posterior effect-size credible interval."
 msgstr ""
+"log<sub>e</sub>(BF<sub>01</sub>) değerini ve etki büyüklüğünün sonsal "
+"inanılırlık aralığını görüntülemek için 'İstatistiksel sonuçlar' seçeneğini "
+"etkinleştirin; negatif değerler ilişkiyi, pozitif değerler bağımsızlığı "
+"destekler."
 
 #: R/statsplot2.b.R
 msgid "Switching variables (<code>{groupVar}</code> as dependent)"
@@ -21459,11 +21319,11 @@ msgid "Test failed: {msg}"
 msgstr ""
 
 #: raincloud/options/normality_test.title
+#: raincloud/ui[5][0]/normality_test.label
 msgid "Test for normality"
 msgstr ""
 
 #: jjbetweenstats/ui[1][0].label
-#: jjdotplotstats/ui[1][0].label
 #: jjpiestats/ui[2][1].label
 #: jjwithinstats/ui[1][1].label
 msgid "Test Method"
@@ -22273,6 +22133,15 @@ msgstr ""
 msgid "the explanatory measure of effect size (xi)"
 msgstr "açıklayıcı etki büyüklüğü ölçütü (xi)"
 
+#: R/raincloud.b.R
+msgid ""
+"The faceting variable is the same as the grouping variable, so each panel "
+"contains a single group and the groups can no longer be compared side by "
+"side."
+msgstr ""
+"Panel değişkeni gruplama değişkeniyle aynı; bu nedenle her panelde tek bir "
+"grup var ve gruplar yan yana karşılaştırılamıyor."
+
 #: R/jjdotplotstats.b.R
 msgid ""
 "The figure displays log_e(BF_01), the natural logarithm of the Bayes factor "
@@ -22379,6 +22248,16 @@ msgid ""
 "legibly; consider pooling categories or splitting the chart."
 msgstr ""
 
+#: R/raincloud.b.R
+msgid ""
+"The grouping variable has {n} levels. A near-continuous grouping variable "
+"yields an unreadable plot and unreliable tests; consider a categorical "
+"grouping variable."
+msgstr ""
+"Gruplama değişkeninin {n} düzeyi var. Sürekliye yakın bir gruplama değişkeni "
+"okunamayan bir grafiğe ve güvenilir olmayan testlere yol açar; kategorik bir "
+"gruplama değişkeni kullanmayı değerlendirin."
+
 #: R/hullplot.b.R
 msgid ""
 "The Grouping Variable must differ from the X and Y variables ('{var}' is "
@@ -22405,6 +22284,14 @@ msgid ""
 "The largest difference in a segment's share between categories in the same "
 "panel was {pp} percentage points."
 msgstr ""
+
+#: R/raincloud.b.R
+msgid ""
+"The largest group is more than five times the size of the smallest; "
+"interpret the comparisons cautiously."
+msgstr ""
+"En büyük grup, en küçük grubun beş katından daha büyük; karşılaştırmaları "
+"dikkatle yorumlayın."
 
 #: R/lollipop.b.R
 msgid ""
@@ -22614,6 +22501,10 @@ msgstr ""
 #: R/jjdotplotstats.b.R
 msgid "the pairs that reached significance"
 msgstr "anlamlılığa ulaşan grup çiftleri"
+
+#: R/raincloud.b.R
+msgid "The pairwise comparisons could not be computed for this data."
+msgstr "İkili karşılaştırmalar bu veri için hesaplanamadı."
 
 #: R/jjbetweenstats.b.R
 msgid ""
@@ -22932,6 +22823,10 @@ msgid ""
 "samples without ties."
 msgstr ""
 
+#: R/jjbetweenstats.b.R
+msgid "The smallest group has fewer than 3 observations (recommend ≥3): {items}."
+msgstr "En küçük grupta 3'ten az gözlem var (önerilen ≥3): {items}."
+
 #: R/jjdotplotstats.b.R
 msgid ""
 "The Split By variable '{grvar}' is missing for {count} observation(s); those "
@@ -23199,10 +23094,6 @@ msgid ""
 "kernel density shapes and dispersion statistics are degenerate."
 msgstr ""
 
-#: jjcorrmat/ui[3][1].label
-msgid "Theme"
-msgstr ""
-
 #: jjridges/ui[5].label
 msgid "Theme & Labels"
 msgstr ""
@@ -23220,8 +23111,8 @@ msgid "Theme style"
 msgstr "Tema biçemi"
 
 #: R/jjscatterstats.b.R
-msgid "Theme: <strong>Original ggstatsplot theme</strong>"
-msgstr ""
+msgid "Theme: <strong>ggstatsplot theme</strong>"
+msgstr "Tema: <strong>ggstatsplot teması</strong>"
 
 #: R/jjscatterstats.b.R
 msgid ""
@@ -23542,6 +23433,14 @@ msgid ""
 "'https://www.indrapatil.com/ggstatsplot/reference/grouped_ggpiestats.html' "
 "target='_blank'>grouped_ggpiestats</a>."
 msgstr ""
+
+#: R/hullplot.b.R
+#: R/jjcorrmat.b.R
+#: R/jjdotchart.b.R
+#: R/jjridges.b.R
+#: R/raincloud.b.R
+msgid "This group has no usable values."
+msgstr "Bu grupta kullanılabilir değer yok."
 
 #: R/jjscatterstats.b.R
 msgid "This indicates a moderate negative association."
@@ -23988,17 +23887,9 @@ msgstr ""
 msgid "Trim proportion must be between 0 and 0.4."
 msgstr ""
 
-#: R/jjdotplotstats.b.R
-msgid "Trimmed Mean"
-msgstr ""
-
 #: jjdotchart/options/centralitytype/robust.title
 msgid "Trimmed mean"
 msgstr "Budanmış ortalama"
-
-#: R/jjdotplotstats.b.R
-msgid "trimmed mean"
-msgstr ""
 
 #: R/jjdotchart.b.R
 msgid "Trimmed mean ({pct}%)"
@@ -24013,6 +23904,7 @@ msgid "Trimmed Mean (average excluding extreme values)"
 msgstr "Budanmış Ortalama (uç değerler dışlandıktan sonraki ortalama)"
 
 #: jjbetweenstats/options/centralitytype/robust.title
+#: jjwithinstats/options/centralitytype/robust.title
 msgid "Trimmed mean (robust)"
 msgstr "Budanmış ortalama (sağlam)"
 
@@ -24137,10 +24029,6 @@ msgstr ""
 
 #: R/statsplot2.b.R
 msgid "Unbalanced group sizes detected."
-msgstr ""
-
-#: jjwithinstats/options/effsizetype/unbiased.title
-msgid "unbiased"
 msgstr ""
 
 #: jjdotplotstats/options/effsizetype/biased.title
@@ -24375,6 +24263,7 @@ msgstr ""
 msgid "Validation:"
 msgstr "Doğrulama:"
 
+#: jjarcdiagram/results/networkStats.columns.title
 #: jjsegmentedtotalbar/results/detailed_stats.columns.title
 #: linechart/results/summary.columns.title
 #: linechart/results/correlation.columns.title
@@ -24683,6 +24572,14 @@ msgid ""
 "two-sided 95% CIs on non-negative F effect sizes can touch 0 when 0.025 < p "
 "< 0.05)."
 msgstr ""
+
+#: R/jjbetweenstats.b.R
+msgid ""
+"Variances differ significantly between groups (Unequal variances: "
+"Brown-Forsythe test, i.e. median-centered Levene): {items}."
+msgstr ""
+"Varyanslar gruplar arasında anlamlı olarak farklı (Eşit olmayan varyanslar: "
+"Brown-Forsythe testi, yani medyan merkezli Levene): {items}."
 
 #: jjsegmentedtotalbar/options/orientation/vertical.title
 #: lollipop/options/orientation/vertical.title
@@ -25329,6 +25226,10 @@ msgid ""
 "percentile bootstrap confidence intervals (599 resamples)."
 msgstr ""
 
+#: jjcorrmat/options/typestatistics/robust.title
+msgid "Winsorized Pearson (robust)"
+msgstr "Winsorize Pearson (sağlam)"
+
 #: R/jjcorrmat.b.R
 #: R/utils-jj-correlations.R
 msgid "Winsorized Pearson correlation"
@@ -25826,9 +25727,9 @@ msgstr ""
 msgid "X-axis label"
 msgstr "X ekseni etiketi"
 
-#: hullplot/ui[3][0][1].label
-msgid "X-Axis Label (leave empty for variable name)"
-msgstr ""
+#: hullplot/ui[3][0]/x_label.label
+msgid "X-axis label (leave empty for variable name)"
+msgstr "X ekseni etiketi (değişken adı için boş bırakın)"
 
 #: jjdotchart/options/xtitle.title
 msgid "X-axis label (measurement)"
@@ -25975,9 +25876,9 @@ msgstr ""
 msgid "Y-axis label (groups)"
 msgstr "Y ekseni etiketi (gruplar)"
 
-#: hullplot/ui[3][0][2].label
-msgid "Y-Axis Label (leave empty for variable name)"
-msgstr ""
+#: hullplot/ui[3][0]/y_label.label
+msgid "Y-axis label (leave empty for variable name)"
+msgstr "Y ekseni etiketi (değişken adı için boş bırakın)"
 
 #: jjscatterstats/options/ysidefill.title
 msgid "Y-axis marginal fill color"
@@ -26058,6 +25959,18 @@ msgstr ""
 "uygulamadığınız sürece her frekansçı test düzeltilmemiş α = 0.05 eşiğini "
 "kullanır."
 
+#: R/jjbetweenstats.b.R
+msgid ""
+"You are evaluating {n} dependent variables simultaneously. Each plot reports "
+"its own Bayes factor (log_e BF_01) and posterior credible interval under an "
+"independent prior; consider prior calibration on model probabilities when "
+"interpreting evidence across multiple endpoints."
+msgstr ""
+"Aynı anda {n} bağımlı değişkeni değerlendiriyorsunuz. Her grafik bağımsız "
+"bir önsel dağılım altında kendi Bayes faktörünü (log_e BF_01) ve sonsal "
+"inanılırlık aralığını raporlar; birden fazla sonlanımda kanıtları "
+"yorumlarken model olasılıklarında önsel kalibrasyonu göz önünde bulundurun."
+
 #: R/jjscatterstats.b.R
 msgid "You can modify these settings manually or select 'Custom' preset."
 msgstr ""
@@ -26081,18 +25994,6 @@ msgstr ""
 msgid "You want to detect bimodality or subgroups within categories"
 msgstr ""
 
-#: R/jjdotplotstats.b.R
-msgid ""
-"Your two central-tendency settings disagree: 'Central Tendency Display' "
-"still carries the legacy value '{legacy}' while 'Central Tendency Measure' "
-"selects {selected}. The plot shows the {drawn}, because 'Central Tendency "
-"Display' only decides whether a line is drawn at all."
-msgstr ""
-"İki merkezi eğilim ayarınız birbiriyle uyuşmuyor: 'Merkezi Eğilim Gösterimi' "
-"eski '{legacy}' değerini taşırken 'Merkezi Eğilim Ölçütü' {selected} "
-"seçeneğini belirlemektedir. 'Merkezi Eğilim Gösterimi' yalnızca çizginin "
-"çizilip çizilmeyeceğini belirlediğinden grafikte {drawn} gösterilmektedir."
-
 #: R/jjridges.b.R
 msgid "Yuen (robust)"
 msgstr ""
@@ -26109,7 +26010,6 @@ msgid ""
 "selected."
 msgstr ""
 
-#: R/raincloud.b.R
 #: raincloud/options/outlier_method/zscore.title
 msgid "Z-Score"
 msgstr "Z-Puanı"

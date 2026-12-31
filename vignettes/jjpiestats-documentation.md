@@ -27,7 +27,7 @@
 | `grvar` | `Variable` | `NULL` | Split By (Optional) |
 | `typestatistics` | `List` | `parametric` | Type of Statistic |
 | `seed` | `Integer` | `20250101` | Random seed |
-| `originaltheme` | `Bool` | `FALSE` | Add GGStatsPlot layer |
+| `originaltheme` | `Bool` | `FALSE` | ggstatsplot theme |
 | `counts` | `Variable` | `NULL` | Counts Variable (Optional) |
 | `ratio` | `String` | `` | Expected Proportions (Optional) |
 | `paired` | `Bool` | `FALSE` | Paired/Repeated measures |

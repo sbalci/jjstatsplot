@@ -65,7 +65,7 @@ the posterior summary uses the unrestricted model.
 | Plot caption | `caption` | Plot caption | `plot`, `plot2`, native notices | `.prepareOptions`, `.generateSingleHistogram`, `.generateClinicalWarnings` |
 | Panel width (px) | `plotwidth` | Plot width | `plot`, `plot2`, `ggpubrPlot` | `.init` |
 | Panel height (px) | `plotheight` | Plot height | `plot`, `plot2`, `ggpubrPlot`, `ggpubrPlot2` | `.init` |
-| Original `ggstatsplot` theme | `originaltheme` | Original ggstatsplot theme | `plot`, `plot2` | `.cleanGgtheme`, `.generateSingleHistogram` |
+| Original `ggstatsplot` theme | `originaltheme` | ggstatsplot theme | `plot`, `plot2` | `.cleanGgtheme`, `.generateSingleHistogram` |
 | **Publication-Ready Plots** | | | | |
 | Enable `ggpubr` histogram | `addGGPubrPlot` | Publication-ready histogram | `ggpubrPlot`, `ggpubrPlot2` | `.init`, `.plotGGPubr`, `.plotGGPubr2` |
 | `ggpubr` fill color | `ggpubrPalette` | Fill color | `ggpubrPlot`, `ggpubrPlot2` | `.plotGGPubr`, `.plotGGPubr2` |
