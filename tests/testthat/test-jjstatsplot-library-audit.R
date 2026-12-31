@@ -2282,3 +2282,18 @@ test_that("the plot theme lists offer jamovi's theme without losing the plot's c
   for (x in list(ridge(), rain(), lolli(theme = "minimal")))
     expect_false(identical(x$panel, "#123456"))
 })
+
+# ggstatsplot 1.1.4 moved its statistics tables from plot_env into plot_env$stats_output. The 1.2.3 bump
+# dropped the module's support for that (jjstatsplot db09c40) because it was never in the umbrella.
+test_that("plot statistics are read and corrected in both ggstatsplot layouts", {
+  old <- list(plot_env = list2env(list(subtitle_df = data.frame(p.value = 0.5)), parent = emptyenv()))
+  new <- list(plot_env = list2env(list(stats_output = list(subtitle_df = data.frame(p.value = 0.5))), parent = emptyenv()))
+  for (p in list(old, new)) {
+    expect_identical(.jjGetPlotStat(p, "subtitle_df")$p.value, 0.5)
+    .jjSetPlotStat(p, "subtitle_df", data.frame(p.value = 0.1))
+    expect_identical(.jjGetPlotStat(p, "subtitle_df")$p.value, 0.1)
+    expect_null(.jjGetPlotStat(p, "caption_df"))
+  }
+  expect_identical(new$plot_env$stats_output$subtitle_df$p.value, 0.1)
+  expect_null(.deleteTableRows(NULL))
+})

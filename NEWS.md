@@ -1,3 +1,9 @@
+# jjstatsplot 1.2.3 (2026-12-27)
+
+- No analysis or default has changed since 1.2.1. Results change only with ggstatsplot 1.1.4 or later, as described below.
+- **Bar Charts, Pie Charts and Automatic Plot Selection** work with ggstatsplot 1.1.4, which stores its statistics in a new place. Without this change, a p-value of 0.046 could be drawn as 0.05 with that version, and some corrected statistics in the subtitle were not applied.
+- Version 1.2.2 corrected a Turkish translation and updated the version number and release date.
+
 # jjstatsplot 1.2.1 (2026-12-24)
 
 ## Additional checks for the 1.2.1 candidate
