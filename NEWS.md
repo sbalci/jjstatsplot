@@ -1,3 +1,9 @@
+# jjstatsplot 1.2.4 (2027-01-01)
+
+- The module updater and `scripts/build_jmo.R` now verify that the packaged palette
+  data are available for bar, pie, between-group and repeated-measures plots.
+- Refreshed the Data Library examples and their saved plots.
+
 # jjstatsplot 1.2.3 (2026-12-27)
 
 - No default setting has changed since 1.2.1, and no test, estimate or p-value is calculated differently. The changes below affect what is shown, where it is shown, and how R scripts read some results.
