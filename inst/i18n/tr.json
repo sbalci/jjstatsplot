@@ -2106,7 +2106,7 @@
                 ""
             ],
             "Adjusted p": [
-                ""
+                "Düzeltilmiş p"
             ],
             "Advanced": [
                 "Gelişmiş"
@@ -5802,7 +5802,7 @@
                 ""
             ],
             "Fill Variable (Optional)": [
-                ""
+                "Dolgu Değişkeni (İsteğe Bağlı)"
             ],
             "Fill Variable:": [
                 ""
@@ -8646,7 +8646,7 @@
                 ""
             ],
             "Number of rows": [
-                ""
+                "Satır sayısı"
             ],
             "Number of rows must be a positive integer between 1 and 50.": [
                 ""
@@ -14106,7 +14106,7 @@
                 ""
             ],
             "Wilcoxon rank-sum test": [
-                ""
+                "Wilcoxon sıra toplamı testi"
             ],
             "Wilcoxon rank-sum test ({mode}).": [
                 ""

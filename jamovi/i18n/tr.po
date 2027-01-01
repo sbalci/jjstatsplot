@@ -4192,7 +4192,7 @@ msgstr ""
 
 #: raincloud/results/pairwise.columns.title
 msgid "Adjusted p"
-msgstr ""
+msgstr "Düzeltilmiş p"
 
 #: statsplot2/ui[4].label
 msgid "Advanced"
@@ -10485,7 +10485,7 @@ msgstr ""
 #: jjridges/options/fill_var.title
 #: jjridges/ui[0][2].label
 msgid "Fill Variable (Optional)"
-msgstr ""
+msgstr "Dolgu Değişkeni (İsteğe Bağlı)"
 
 #: R/jjridges.b.R
 msgid "Fill Variable:"
@@ -12677,7 +12677,12 @@ msgid ""
 "automatically (currently running: {test}). Select 'Robust' to reduce the "
 "influence of outliers common in clinical laboratory values, and enable "
 "'Central tendency lines' to see the overall trend."
-msgstr "Laboratuvar değerleri (yalnızca rehberlik): hazır ayarlar seçenekleri kendiliğinden değiştirmez (şu an çalışan: {test}). Klinik laboratuvar değerlerinde sık görülen aykırı değerlerin etkisini azaltmak için 'Robust' seçeneğini seçin ve genel eğilimi görmek için 'Merkezi eğilim çizgileri' seçeneğini etkinleştirin."
+msgstr ""
+"Laboratuvar değerleri (yalnızca rehberlik): hazır ayarlar seçenekleri "
+"kendiliğinden değiştirmez (şu an çalışan: {test}). Klinik laboratuvar "
+"değerlerinde sık görülen aykırı değerlerin etkisini azaltmak için 'Robust' "
+"seçeneğini seçin ve genel eğilimi görmek için 'Merkezi eğilim çizgileri' "
+"seçeneğini etkinleştirin."
 
 #: R/jjwithinstats.b.R
 msgid ""
@@ -15403,7 +15408,7 @@ msgstr ""
 
 #: jwaffle/ui[1][0][0]/rows.label
 msgid "Number of rows"
-msgstr ""
+msgstr "Satır sayısı"
 
 #: R/jwaffle.b.R
 msgid "Number of rows must be a positive integer between 1 and 50."
@@ -25087,7 +25092,7 @@ msgstr ""
 #: R/advancedraincloud.b.R
 #: R/raincloud.b.R
 msgid "Wilcoxon rank-sum test"
-msgstr ""
+msgstr "Wilcoxon sıra toplamı testi"
 
 #: R/raincloud.b.R
 msgid "Wilcoxon rank-sum test ({mode})."
