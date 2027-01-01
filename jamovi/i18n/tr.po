@@ -5797,6 +5797,7 @@ msgstr ""
 #: R/jjbetweenstats.b.R
 #: R/jjdotplotstats.b.R
 #: R/jjwithinstats.b.R
+#: R/statsplot2.b.R
 msgid "Bootstrap interval unavailable"
 msgstr "Bootstrap aralığı kullanılamıyor"
 
@@ -10033,6 +10034,13 @@ msgstr ""
 #: R/jjdotplotstats.b.R
 msgid "every pair of groups"
 msgstr "tüm grup çiftleri"
+
+#: R/statsplot2.b.R
+msgid ""
+"Every subject has essentially the same difference across conditions, so test "
+"statistics and effect sizes (including rank-biserial correlation) are "
+"withheld."
+msgstr ""
 
 #: R/jjwithinstats.b.R
 msgid ""
@@ -16254,6 +16262,10 @@ msgstr "Uyumsuz çift bulunmadığı için eşleştirilmiş karşılaştırma ya
 
 #: R/jjbarstats.b.R
 msgid "Paired Data Assumption"
+msgstr ""
+
+#: R/statsplot2.b.R
+msgid "Paired differences are constant"
 msgstr ""
 
 #: R/jjwithinstats-paired-effects.R
@@ -22633,6 +22645,10 @@ msgid ""
 "<strong>down-weighting the influence of outliers</strong>, using Wilcox's "
 "adjusted degrees of freedom (df = n - 2g - 2) and a seeded "
 "percentile-bootstrap confidence interval."
+msgstr ""
+
+#: R/jjwithinstats.b.R
+msgid "the robust effect size confidence interval is not finite for these tied data"
 msgstr ""
 
 #: R/jjwithinstats.b.R

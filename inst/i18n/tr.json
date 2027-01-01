@@ -5534,6 +5534,9 @@
             "every pair of groups": [
                 "tüm grup çiftleri"
             ],
+            "Every subject has essentially the same difference across conditions, so test statistics and effect sizes (including rank-biserial correlation) are withheld.": [
+                ""
+            ],
             "Every subject has the same value at every measurement. The plot subtitle is omitted because the paired test and standardized effect size are unavailable.": [
                 ""
             ],
@@ -9158,6 +9161,9 @@
             "Paired Data Assumption": [
                 ""
             ],
+            "Paired differences are constant": [
+                ""
+            ],
             "Paired differences overflowed; rescale the measurements before analysis.": [
                 ""
             ],
@@ -12699,6 +12705,9 @@
                 ""
             ],
             "The robust (20% two-sided Winsorized Pearson) correlation coefficient measures the association between the two variables while <strong>down-weighting the influence of outliers</strong>, using Wilcox's adjusted degrees of freedom (df = n - 2g - 2) and a seeded percentile-bootstrap confidence interval.": [
+                ""
+            ],
+            "the robust effect size confidence interval is not finite for these tied data": [
                 ""
             ],
             "the robust effect size is not finite for these data": [

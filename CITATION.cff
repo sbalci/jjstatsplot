@@ -12,8 +12,8 @@ authors:
     family-names: Balci
     email: serdarbalci@serdarbalci.com
     orcid: 'https://orcid.org/0000-0002-7852-3851'
-version: "1.2.3"
-date-released: '2026-12-27'
+version: "1.2.4"
+date-released: '2027-01-01'
 repository-code: 'https://github.com/sbalci/jjstatsplot'
 url: 'https://www.serdarbalci.com/jjstatsplot/'
 abstract: >-
