@@ -1061,9 +1061,6 @@
             "<br>Welcome to ClinicoPath Arc Diagram": [
                 ""
             ],
-            "<br>You have selected to use a correlation matrix to compare continuous variables.<br><hr>": [
-                ""
-            ],
             "<code>BayesFactor::ttestBF()</code> assumes equal population variances (pooled Student t likelihood) and within-group normality. When variances differ sharply across unequal group sizes, cross-check with Welch or robust tests.": [
                 ""
             ],
@@ -3048,6 +3045,9 @@
                 ""
             ],
             "black": [
+                ""
+            ],
+            "blank": [
                 ""
             ],
             "Blended (source-target midpoint)": [
@@ -8669,12 +8669,6 @@
             "Note: the plot subtitle fell back to the package default ({reason}), so 'Equal variances', 'Parametric effect size' and 'Decimal places' did not affect the reported statistic. Welch's variant and the default effect size were used.": [
                 ""
             ],
-            "Note: The plot X-axis (dependent variable) uses a log10 scale; summary statistics, outlier analysis, normality tests, and group comparisons are computed on the original (untransformed) scale. The box and whiskers are drawn from the log10 values, so they need not agree with the outlier markers, which use the selected outlier rule on the original values.": [
-                ""
-            ],
-            "Note: The plot Y-axis uses a log10 scale; summary statistics, outlier analysis, normality tests, and group comparisons are computed on the original (untransformed) scale. The box and whiskers are drawn from the log10 values, so they need not agree with the outlier markers, which use the selected outlier rule on the original values.": [
-                ""
-            ],
             "Note: the pooled-SD Algina-Keselman-Penfield effect size could not be computed (the winsorized variance or a bootstrap limit is not finite). The effect size shown is the statsExpressions default, scaled by the first group's winsorized standard deviation, so its size depends on the group order.": [
                 ""
             ],
@@ -8927,6 +8921,9 @@
             "Only one non-missing value, so spread and distribution shape are undefined.": [
                 ""
             ],
+            "Only one panel has observations, so there is no stratified test.": [
+                ""
+            ],
             "Only show labels for segments above this percentage threshold.": [
                 ""
             ],
@@ -8937,6 +8934,9 @@
                 ""
             ],
             "Only the descriptive scatter plot is available.": [
+                ""
+            ],
+            "Only this group has usable values, so its trend is the overall correlation above.": [
                 ""
             ],
             "Only three groups contribute to the Bayes factor. The result can be sensitive to individual groups and the prior.": [
@@ -10296,9 +10296,6 @@
                 ""
             ],
             "Reading the figure": [
-                ""
-            ],
-            "Ready for analysis: Violin Plot comparing {n} repeated measurements.": [
                 ""
             ],
             "Reciprocal of the sum (or average) shortest-path distance from a node to all other reachable nodes. Higher closeness means the node can reach others more quickly. <strong>Note:</strong> Not reported in this module; in disconnected graphs, infinite inter-component distances yield zero or undefined closeness rather than Inf.": [
@@ -12746,6 +12743,12 @@
             "the plot subtitle uses the package default ({reason}), so 'Effect size type' does not affect the reported statistic.": [
                 ""
             ],
+            "The plot X-axis (dependent variable) uses a log10 scale; summary statistics, outlier analysis, normality tests, and group comparisons are computed on the original (untransformed) scale. The box and whiskers are drawn from the log10 values, so they need not agree with the outlier markers, which use the selected outlier rule on the original values.": [
+                ""
+            ],
+            "The plot Y-axis uses a log10 scale; summary statistics, outlier analysis, normality tests, and group comparisons are computed on the original (untransformed) scale. The box and whiskers are drawn from the log10 values, so they need not agree with the outlier markers, which use the selected outlier rule on the original values.": [
+                ""
+            ],
             "The plots summarize the distributions by group.": [
                 ""
             ],
@@ -13203,6 +13206,9 @@
                 ""
             ],
             "This sentence is ready to copy into your research report": [
+                ""
+            ],
+            "This test has no result; a message above the results says why.": [
                 ""
             ],
             "This tool automatically selects the most appropriate statistical visualization based on your variable types.": [

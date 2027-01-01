@@ -1909,12 +1909,6 @@ msgstr ""
 msgid "<br>Welcome to ClinicoPath Arc Diagram"
 msgstr ""
 
-#: R/jjcorrmat.b.R
-msgid ""
-"<br>You have selected to use a correlation matrix to compare continuous "
-"variables.<br><hr>"
-msgstr ""
-
 #: R/jjridges.b.R
 msgid ""
 "<code>BayesFactor::ttestBF()</code> assumes equal population variances "
@@ -4620,6 +4614,8 @@ msgid ""
 "test."
 msgstr ""
 
+#: R/advancedraincloud.b.R
+#: R/jjridges.b.R
 #: R/raincloud.b.R
 msgid "At least one of these two groups has no usable values."
 msgstr ""
@@ -5455,6 +5451,10 @@ msgstr ""
 
 #: jjhistostats/options/bincolor.default
 msgid "black"
+msgstr ""
+
+#: R/jjsegmentedtotalbar.b.R
+msgid "blank"
 msgstr ""
 
 #: jjarcdiagram/options/arcColorMode/gradient.title
@@ -11827,6 +11827,7 @@ msgstr ""
 #: jjpiestats/ui[4][0][0]/showInterpretation.label
 #: jjridges/options/showInterpretation.title
 #: jjridges/ui[8][0]/showInterpretation.label
+#: raincloud/options/show_interpretation.title
 msgid "Interpretation guide"
 msgstr ""
 
@@ -14779,24 +14780,6 @@ msgid ""
 "were used."
 msgstr ""
 
-#: R/raincloud.b.R
-msgid ""
-"Note: The plot X-axis (dependent variable) uses a log10 scale; summary "
-"statistics, outlier analysis, normality tests, and group comparisons are "
-"computed on the original (untransformed) scale. The box and whiskers are "
-"drawn from the log10 values, so they need not agree with the outlier "
-"markers, which use the selected outlier rule on the original values."
-msgstr ""
-
-#: R/raincloud.b.R
-msgid ""
-"Note: The plot Y-axis uses a log10 scale; summary statistics, outlier "
-"analysis, normality tests, and group comparisons are computed on the "
-"original (untransformed) scale. The box and whiskers are drawn from the "
-"log10 values, so they need not agree with the outlier markers, which use the "
-"selected outlier rule on the original values."
-msgstr ""
-
 #: R/jjdotplotstats.b.R
 msgid ""
 "Note: the pooled-SD Algina-Keselman-Penfield effect size could not be "
@@ -15238,6 +15221,10 @@ msgstr ""
 msgid "Only one non-missing value, so spread and distribution shape are undefined."
 msgstr ""
 
+#: R/jjsegmentedtotalbar.b.R
+msgid "Only one panel has observations, so there is no stratified test."
+msgstr ""
+
 #: jjsegmentedtotalbar/options/label_threshold.description.jamovi
 msgid "Only show labels for segments above this percentage threshold."
 msgstr ""
@@ -15255,6 +15242,12 @@ msgstr ""
 
 #: R/statsplot2.b.R
 msgid "Only the descriptive scatter plot is available."
+msgstr ""
+
+#: R/linechart.b.R
+msgid ""
+"Only this group has usable values, so its trend is the overall correlation "
+"above."
 msgstr ""
 
 #: R/jjdotchart.b.R
@@ -17457,10 +17450,6 @@ msgstr ""
 
 #: R/jjdotplotstats.b.R
 msgid "Reading the figure"
-msgstr ""
-
-#: R/jjwithinstats.b.R
-msgid "Ready for analysis: Violin Plot comparing {n} repeated measurements."
 msgstr ""
 
 #: R/jjarcdiagram.b.R
@@ -21704,6 +21693,24 @@ msgid ""
 "does not affect the reported statistic."
 msgstr ""
 
+#: R/raincloud.b.R
+msgid ""
+"The plot X-axis (dependent variable) uses a log10 scale; summary statistics, "
+"outlier analysis, normality tests, and group comparisons are computed on the "
+"original (untransformed) scale. The box and whiskers are drawn from the "
+"log10 values, so they need not agree with the outlier markers, which use the "
+"selected outlier rule on the original values."
+msgstr ""
+
+#: R/raincloud.b.R
+msgid ""
+"The plot Y-axis uses a log10 scale; summary statistics, outlier analysis, "
+"normality tests, and group comparisons are computed on the original "
+"(untransformed) scale. The box and whiskers are drawn from the log10 values, "
+"so they need not agree with the outlier markers, which use the selected "
+"outlier rule on the original values."
+msgstr ""
+
 #: R/jjbetweenstats.b.R
 msgid "The plots summarize the distributions by group."
 msgstr ""
@@ -22484,10 +22491,12 @@ msgid ""
 "target='_blank'>grouped_ggpiestats</a>."
 msgstr ""
 
+#: R/advancedraincloud.b.R
 #: R/hullplot.b.R
 #: R/jjcorrmat.b.R
 #: R/jjdotchart.b.R
 #: R/jjridges.b.R
+#: R/linechart.b.R
 #: R/raincloud.b.R
 msgid "This group has no usable values."
 msgstr ""
@@ -22597,6 +22606,10 @@ msgstr ""
 
 #: R/raincloud.b.R
 msgid "This sentence is ready to copy into your research report"
+msgstr ""
+
+#: R/jjsegmentedtotalbar.b.R
+msgid "This test has no result; a message above the results says why."
 msgstr ""
 
 #: R/statsplot2.b.R

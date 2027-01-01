@@ -63,7 +63,7 @@
 | `comparison` | `Table` | `Group Comparison Test` | Welch's t / Wilcoxon / ANOVA / Welch's ANOVA / Kruskal-Wallis, with Cohen's d (two groups, Welch's t only) |
 | `pairwise` | `Table` | `Pairwise Comparisons` | Adjusted pairwise p-values, three or more groups with an adjustment method selected |
 | `comparisonReport` | `Html` | `Copy-Ready Result` | One-sentence result for a manuscript |
-| `interpretation` | `Html` | `Interpretation Guide` |  |
+| `interpretation` | `Html` | `Interpretation Guide` | `(show_interpretation && length(dep_var) > 0 && length(group_var) > 0)` |
 
 ## 4. Architecture & Data Flow Diagram
 
