@@ -28,7 +28,7 @@
 | `highlight` | `Level` | `NULL` | Highlight Level |
 | `aggregation` | `List` | `mean` | Data Aggregation (`none`, `mean`, `median`, `sum`) |
 | `sortBy` | `List` | `original` | Sort Order |
-| `orientation` | `List` | `vertical` | Chart orientation |
+| `orientation` | `List` | `vertical` | Plot orientation |
 | `showValues` | `Bool` | `FALSE` | Value labels |
 | `showMean` | `Bool` | `FALSE` | Mean reference line |
 | `colorScheme` | `List` | `default` | Color Scheme |
@@ -41,9 +41,9 @@
 | `colorThreshold` | `Number` | `0` | Color Threshold |
 | `xlabel` | `String` | `` | X-axis Label |
 | `ylabel` | `String` | `` | Y-axis Label |
-| `title` | `String` | `` | Chart title |
-| `width` | `Integer` | `800` | Plot Width |
-| `height` | `Integer` | `600` | Plot Height |
+| `title` | `String` | `` | Plot title |
+| `width` | `Integer` | `800` | Plot width (pixels) |
+| `height` | `Integer` | `600` | Plot height (pixels) |
 
 ## 3. Results Definition (`.r.yaml`)
 

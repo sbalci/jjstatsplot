@@ -2108,9 +2108,6 @@
             "Adjusted p": [
                 ""
             ],
-            "Adjustment method": [
-                "Düzeltme yöntemi"
-            ],
             "Advanced": [
                 "Gelişmiş"
             ],
@@ -2471,14 +2468,14 @@
             "Assumption Checks:": [
                 ""
             ],
+            "Assumptions": [
+                "Varsayımlar"
+            ],
             "Assumptions & Guidelines": [
                 ""
             ],
             "Assumptions & guidelines": [
                 ""
-            ],
-            "Assumptions & warnings": [
-                "Varsayımlar ve uyarılar"
             ],
             "Assumptions and interpretation": [
                 "Varsayımlar ve yorumlama"
@@ -2567,9 +2564,6 @@
             "Automatically selects and generates the most appropriate statistical visualization based on variable data types (numeric variables are continuous; nominal and ordinal variables are categorical). Features enhanced error messages with contextual guidance, robust data validation, and comprehensive fallback options. Supports both independent and repeated measures designs with various plot types including violin plots, scatter plots, bar charts, and alluvial diagrams.": [
                 ""
             ],
-            "Average values": [
-                ""
-            ],
             "Background box color": [
                 ""
             ],
@@ -2650,12 +2644,6 @@
             ],
             "Bar label type": [
                 "Çubuk etiket türü"
-            ],
-            "Bar Orientation": [
-                ""
-            ],
-            "Bar orientation": [
-                ""
             ],
             "Bar width": [
                 "Çubuk genişliği"
@@ -3332,9 +3320,6 @@
             "Centrality markers": [
                 "Merkezi eğilim işaretleri"
             ],
-            "Centrality measure": [
-                ""
-            ],
             "Centrality Not Available": [
                 "Merkezilik hesaplanamadı"
             ],
@@ -3343,9 +3328,6 @@
             ],
             "Centrality path": [
                 ""
-            ],
-            "Centrality type": [
-                "Merkezi eğilim türü"
             ],
             "Change = follow-up minus baseline ('%s'). Follow-up level(s) used: %s.": [
                 ""
@@ -3398,9 +3380,6 @@
             "Chart Options": [
                 ""
             ],
-            "Chart orientation": [
-                ""
-            ],
             "Chart Style": [
                 ""
             ],
@@ -3408,9 +3387,6 @@
                 ""
             ],
             "Chart Summary": [
-                ""
-            ],
-            "Chart title": [
                 ""
             ],
             "Chart Type": [
@@ -3638,14 +3614,8 @@
             "Clinical Examples:": [
                 ""
             ],
-            "Clinical explanations": [
-                "Klinik açıklamalar"
-            ],
             "Clinical Guidance": [
                 ""
-            ],
-            "Clinical guidance": [
-                "Klinik rehberlik"
             ],
             "Clinical guidance preset": [
                 ""
@@ -3857,9 +3827,6 @@
             "Combined box-violin plot": [
                 "Birleşik kutu-keman grafiği"
             ],
-            "Companion color palette": [
-                "Eşlikçi renk paleti"
-            ],
             "Companion panel test: {method}": [
                 "Eşlikçi panel testi: {method}"
             ],
@@ -3877,9 +3844,6 @@
             ],
             "Companion plot type": [
                 "Eşlikçi grafik türü"
-            ],
-            "Companion publication plot": [
-                "Yayına hazır eşlikçi grafik"
             ],
             "Comparative Analysis:": [
                 ""
@@ -4139,9 +4103,6 @@
             "Confidence level": [
                 "Güven düzeyi"
             ],
-            "Confidence level (0.50-0.99)": [
-                ""
-            ],
             "Confidence level for proportion comparisons and 2x2 exact odds ratio intervals.": [
                 ""
             ],
@@ -4326,9 +4287,6 @@
                 ""
             ],
             "Copy-Ready Summary": [
-                ""
-            ],
-            "Copy-ready summary": [
                 ""
             ],
             "Copy-Ready Text:": [
@@ -4807,9 +4765,6 @@
             ],
             "Decimal places (percentages)": [
                 "Ondalık basamak (yüzdeler)"
-            ],
-            "Decimal places (plot annotation)": [
-                "Ondalık basamak sayısı (grafik açıklaması)"
             ],
             "Decimal places (statistics)": [
                 "Ondalık basamak (istatistikler)"
@@ -5378,9 +5333,6 @@
             "Effect Size Estimates": [
                 ""
             ],
-            "Effect size for parametric tests": [
-                ""
-            ],
             "Effect Size Interpretation (Cohen's g for McNemar's test):": [
                 ""
             ],
@@ -5401,9 +5353,6 @@
             ],
             "Effect size intervals are shown where estimable.": [
                 "Etki büyüklüğüne ait güven aralıkları hesaplanabildiğinde gösterilir."
-            ],
-            "Effect size measure": [
-                "Etki Büyüklüğü Ölçütü"
             ],
             "Effect size measures and confidence intervals": [
                 ""
@@ -5696,9 +5645,6 @@
             "Explanations": [
                 "Açıklamalar"
             ],
-            "Explanations and guides": [
-                "Açıklamalar ve kılavuzlar"
-            ],
             "Exploratory analysis, hypothesis generation, presentation of patterns": [
                 ""
             ],
@@ -5775,15 +5721,15 @@
                 ""
             ],
             "Facet Variable (Optional)": [
-                ""
+                "Panel Değişkeni (İsteğe Bağlı)"
+            ],
+            "Facet Variable (Optional):": [
+                "Panel Değişkeni (İsteğe Bağlı):"
             ],
             "Facet variable {var} not found in data": [
                 ""
             ],
             "Facet Variable:": [
-                ""
-            ],
-            "Faceting Variable (Optional)": [
                 ""
             ],
             "Factor variable '{xVar}' has no valid levels for {plotType}.": [
@@ -6227,12 +6173,6 @@
             "Group Statistics": [
                 ""
             ],
-            "Group statistics": [
-                ""
-            ],
-            "Group statistics table (means, sample sizes)": [
-                ""
-            ],
             "Group Summaries": [
                 "Grup Özetleri"
             ],
@@ -6290,6 +6230,9 @@
             "Grouping variable \"{var}\" contains only missing values. Remove Split By or select a grouping variable with valid levels.": [
                 ""
             ],
+            "Grouping Variable (Optional)": [
+                "Gruplama Değişkeni (İsteğe Bağlı)"
+            ],
             "Grouping Variable (x-axis)": [
                 ""
             ],
@@ -6315,9 +6258,6 @@
                 ""
             ],
             "Grouping Variable:": [
-                ""
-            ],
-            "Grouping Variable: (Optional)": [
                 ""
             ],
             "Groups": [
@@ -6385,9 +6325,6 @@
             ],
             "Hedges' g / partial omega-squared (unbiased)": [
                 "Hedges g / kısmi omega-kare (yansız)"
-            ],
-            "Height (pixels)": [
-                ""
             ],
             "Help & Guidance": [
                 ""
@@ -7076,8 +7013,8 @@
             "Laboratory Values (Guidance Only - Suggests Robust)": [
                 ""
             ],
-            "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values, and enable 'Average values' to see the overall trend.": [
-                ""
+            "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values, and enable 'Central tendency lines' to see the overall trend.": [
+                "Laboratuvar değerleri (yalnızca rehberlik): hazır ayarlar seçenekleri kendiliğinden değiştirmez (şu an çalışan: {test}). Klinik laboratuvar değerlerinde sık görülen aykırı değerlerin etkisini azaltmak için 'Robust' seçeneğini seçin ve genel eğilimi görmek için 'Merkezi eğilim çizgileri' seçeneğini etkinleştirin."
             ],
             "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values.": [
                 ""
@@ -7899,9 +7836,6 @@
                 ""
             ],
             "Multimodality:": [
-                ""
-            ],
-            "Multiple comparison adjustment": [
                 ""
             ],
             "Multiple endpoint correction": [
@@ -9365,12 +9299,6 @@
             "Panel {panel}: significant association (p < {alpha})": [
                 ""
             ],
-            "Panel Variable (Optional)": [
-                ""
-            ],
-            "Panel Variable (Optional):": [
-                ""
-            ],
             "Panel(s) {strata}: asymptotic Pearson Chi-square p-values may be inaccurate; consider merging sparse categories or a Bayesian contingency analysis (distribution='bf').": [
                 ""
             ],
@@ -9764,9 +9692,6 @@
             "Plot Height": [
                 ""
             ],
-            "Plot height": [
-                "Grafik yüksekliği"
-            ],
             "Plot height (inches)": [
                 ""
             ],
@@ -9784,9 +9709,6 @@
             ],
             "Plot orientation": [
                 "Grafik yönü"
-            ],
-            "Plot Orientation": [
-                ""
             ],
             "Plot preparation failed: {err}": [
                 ""
@@ -9827,9 +9749,6 @@
             "Plot title": [
                 "Grafik başlığı"
             ],
-            "Plot title (leave empty for default)": [
-                "Grafik başlığı (varsayılan için boş bırakın)"
-            ],
             "Plot Type": [
                 ""
             ],
@@ -9859,9 +9778,6 @@
             ],
             "Plot Width": [
                 ""
-            ],
-            "Plot width": [
-                "Grafik genişliği"
             ],
             "Plot width (inches)": [
                 ""
@@ -9903,9 +9819,6 @@
                 ""
             ],
             "Point Styling": [
-                ""
-            ],
-            "Point Transparency": [
                 ""
             ],
             "Point transparency": [
@@ -10106,9 +10019,6 @@
             "Publication Graphics:": [
                 ""
             ],
-            "Publication plot": [
-                ""
-            ],
             "Publication Plot": [
                 ""
             ],
@@ -10126,9 +10036,6 @@
             ],
             "Publication-Ready Companion Plot": [
                 "Yayına Hazır Eşlikçi Grafik"
-            ],
-            "Publication-ready histogram": [
-                ""
             ],
             "Publication-Ready Histogram": [
                 ""
@@ -11537,9 +11444,6 @@
             "Split By (Optional)": [
                 "Alt Gruba Göre Böl (İsteğe Bağlı)"
             ],
-            "Split by (optional)": [
-                ""
-            ],
             "Split By level(s) '{levels}' contain at least one group with fewer than 2 observations, so statistical test subtitles could not be computed for those panel(s).": [
                 "Alt Gruba Göre Böl düzey(ler)i '{levels}', 2'den az gözleme sahip en az bir grup içerdiğinden bu panel(ler) için istatistiksel test alt başlıkları hesaplanamadı."
             ],
@@ -11666,9 +11570,6 @@
             "Statistical Assumptions": [
                 "İstatistiksel Varsayımlar"
             ],
-            "Statistical assumptions": [
-                ""
-            ],
             "Statistical Assumptions & Caveats": [
                 ""
             ],
@@ -11729,9 +11630,6 @@
             "Statistical power may be severely limited": [
                 ""
             ],
-            "Statistical precision (decimal places)": [
-                "İstatistiksel Hassasiyet (Ondalık Basamak)"
-            ],
             "Statistical results": [
                 "İstatistiksel sonuçlar"
             ],
@@ -11763,9 +11661,6 @@
                 "İstatistiksel test sonuçları hesaplanamadı ({reason}); bu nedenle grafikte test alt başlığı gösterilmemektedir."
             ],
             "Statistical Test Skipped": [
-                ""
-            ],
-            "Statistical test type": [
                 ""
             ],
             "Statistical test: <strong>Nonparametric (Spearman correlation)</strong>": [
@@ -11947,9 +11842,6 @@
             ],
             "Style for alluvial diagrams when comparing two categorical variables in repeated measures": [
                 ""
-            ],
-            "Subgroup Analysis (Optional)": [
-                "Alt Grup Analizi (İsteğe Bağlı)"
             ],
             "Subgroup Analysis:": [
                 "Alt Grup Analizi:"
@@ -12181,9 +12073,6 @@
             ],
             "test statistic = {stat}{df}, {p}": [
                 ""
-            ],
-            "Test type": [
-                "Test türü"
             ],
             "Test unavailable because the paired changes have no residual variation.": [
                 "Eşleştirilmiş ölçümlerdeki değişimlerde artık varyasyon olmadığından test uygulanamıyor."
@@ -13268,9 +13157,6 @@
             "Tip: Use this glossary as a quick reference when interpreting network statistics and visualizations.": [
                 ""
             ],
-            "Title": [
-                "Başlık"
-            ],
             "Titles": [
                 ""
             ],
@@ -13466,11 +13352,8 @@
             "Two-sided non-parametric rank test evaluated at alpha = 0.05 (exact or asymptotic p-value reported directly without significance stars).": [
                 ""
             ],
-            "Type of Statistic": [
-                "İstatistik Türü"
-            ],
             "Type of statistic": [
-                ""
+                "İstatistik türü"
             ],
             "Type of statistic must be parametric, nonparametric, robust, or bayes.": [
                 ""
@@ -13560,9 +13443,6 @@
                 "Üst GA"
             ],
             "Upper Triangle": [
-                ""
-            ],
-            "Usage guide": [
                 ""
             ],
             "Use <strong>Facet By</strong> to compare across subgroups": [
@@ -14216,9 +14096,6 @@
             "Wider ridges = more variability; Narrow ridges = consistent values": [
                 ""
             ],
-            "Width (pixels)": [
-                ""
-            ],
             "Width of distribution indicates variability": [
                 ""
             ],
@@ -14450,12 +14327,6 @@
             "X and Y variables are on appropriate scales for comparison": [
                 ""
             ],
-            "X Axis Label": [
-                ""
-            ],
-            "X axis label": [
-                ""
-            ],
             "X is a date-time, so one unit of X is one second.": [
                 ""
             ],
@@ -14492,23 +14363,11 @@
             "X-axis and Y-axis variables must be different.": [
                 ""
             ],
-            "X-Axis Label": [
-                ""
-            ],
             "X-axis Label": [
                 ""
             ],
             "X-axis label": [
                 "X ekseni etiketi"
-            ],
-            "X-axis label (leave empty for variable name)": [
-                "X ekseni etiketi (değişken adı için boş bırakın)"
-            ],
-            "X-axis label (measurement)": [
-                "X ekseni etiketi (ölçüm)"
-            ],
-            "X-axis label (values)": [
-                "X Ekseni Etiketi (Değerler)"
             ],
             "X-axis marginal fill color": [
                 ""
@@ -14545,12 +14404,6 @@
             ],
             "X-axis:": [
                 "X ekseni:"
-            ],
-            "Y Axis Label": [
-                ""
-            ],
-            "Y axis label": [
-                ""
             ],
             "Y Maximum": [
                 ""
@@ -14591,20 +14444,11 @@
             "Y-axis jittering enabled for ordinal data": [
                 ""
             ],
-            "Y-Axis Label": [
-                ""
-            ],
             "Y-axis Label": [
                 ""
             ],
             "Y-axis label": [
-                ""
-            ],
-            "Y-axis label (groups)": [
-                "Y ekseni etiketi (gruplar)"
-            ],
-            "Y-axis label (leave empty for variable name)": [
-                "Y ekseni etiketi (değişken adı için boş bırakın)"
+                "Y ekseni etiketi"
             ],
             "Y-axis marginal fill color": [
                 ""

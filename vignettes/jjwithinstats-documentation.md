@@ -28,14 +28,14 @@
 | `dep4` | `Variable` | `NULL` | Fourth Measurement (Optional) |
 | `pointpath` | `Bool` | `FALSE` | Point path |
 | `centralitypath` | `Bool` | `FALSE` | Centrality path |
-| `centralityplotting` | `Bool` | `FALSE` | Average values |
-| `centralitytype` | `List` | `parametric` | Centrality Type |
+| `centralityplotting` | `Bool` | `FALSE` | Central tendency lines |
+| `centralitytype` | `List` | `parametric` | Central tendency measure |
 | `clinicalpreset` | `List` | `custom` | Clinical guidance preset |
-| `typestatistics` | `List` | `parametric` | Statistical Test Type |
+| `typestatistics` | `List` | `parametric` | Type of statistic |
 | `seed` | `Integer` | `20250101` | Random seed |
 | `pairwisecomparisons` | `Bool` | `FALSE` | Pairwise comparisons |
 | `pairwisedisplay` | `List` | `significant` | Pairwise Display |
-| `padjustmethod` | `List` | `holm` | Adjustment Method |
+| `padjustmethod` | `List` | `holm` | P-value adjustment method |
 | `pairedEffects` | `Bool` | `FALSE` | Paired changes table |
 | `pairedEstimator` | `List` | `mean` | Change estimate (`mean`, `median`, `hodges_lehmann`) |
 | `pairedCIMethod` | `List` | `standard` | Change confidence intervals (`standard`, `bootstrap`) |
@@ -46,7 +46,7 @@
 | `violin` | `Bool` | `TRUE` | Violin plot |
 | `boxplot` | `Bool` | `TRUE` | Box plot |
 | `point` | `Bool` | `TRUE` | Points |
-| `mytitle` | `String` | `Within Group Comparison` | Title |
+| `mytitle` | `String` | `Within Group Comparison` | Plot title |
 | `xtitle` | `String` | `` | X-axis label |
 | `ytitle` | `String` | `` | Y-axis label |
 | `originaltheme` | `Bool` | `FALSE` | ggstatsplot theme |
@@ -54,9 +54,9 @@
 | `bfmessage` | `Bool` | `FALSE` | Bayes factor message |
 | `conflevel` | `Number` | `0.95` | Confidence Level |
 | `k` | `Integer` | `2` | Decimal Places |
-| `plotwidth` | `Integer` | `650` | Plot Width |
-| `plotheight` | `Integer` | `450` | Plot Height |
-| `addGGPubrPlot` | `Bool` | `FALSE` | Publication plot (ggpubr) |
+| `plotwidth` | `Integer` | `650` | Plot width (pixels) |
+| `plotheight` | `Integer` | `450` | Plot height (pixels) |
+| `addGGPubrPlot` | `Bool` | `FALSE` | Publication-ready plot (ggpubr) |
 | `ggpubrPlotType` | `List` | `boxplot` | ggpubr Plot Type |
 | `ggpubrPalette` | `List` | `jco` | ggpubr Color Palette |
 | `ggpubrAddStats` | `Bool` | `FALSE` | Statistical comparisons |

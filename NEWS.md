@@ -26,6 +26,7 @@
 
 - **Lists show choices in words** in Box-Violin Within Groups, Between Groups, Correlation Matrix and Pie Charts, for example "All comparisons" instead of `everything`. The values used in R are unchanged.
 - **Labels that repeated the name of the control below them** are removed in 12 analyses, most of them in Hull Plot. The same checkbox now has the same name everywhere: "ggstatsplot theme" and "Statistical results".
+- **An option that does the same thing has the same name in every analysis**, for example "Type of statistic", "P-value adjustment method", "Confidence level", "Plot width (pixels)" and "Summary statistics". Names of arguments in R are unchanged.
 
 ## Other changes in 1.2.3
 

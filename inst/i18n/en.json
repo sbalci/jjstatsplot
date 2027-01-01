@@ -2108,9 +2108,6 @@
             "Adjusted p": [
                 ""
             ],
-            "Adjustment method": [
-                ""
-            ],
             "Advanced": [
                 ""
             ],
@@ -2471,13 +2468,13 @@
             "Assumption Checks:": [
                 ""
             ],
+            "Assumptions": [
+                ""
+            ],
             "Assumptions & Guidelines": [
                 ""
             ],
             "Assumptions & guidelines": [
-                ""
-            ],
-            "Assumptions & warnings": [
                 ""
             ],
             "Assumptions and interpretation": [
@@ -2567,9 +2564,6 @@
             "Automatically selects and generates the most appropriate statistical visualization based on variable data types (numeric variables are continuous; nominal and ordinal variables are categorical). Features enhanced error messages with contextual guidance, robust data validation, and comprehensive fallback options. Supports both independent and repeated measures designs with various plot types including violin plots, scatter plots, bar charts, and alluvial diagrams.": [
                 ""
             ],
-            "Average values": [
-                ""
-            ],
             "Background box color": [
                 ""
             ],
@@ -2649,12 +2643,6 @@
                 ""
             ],
             "Bar label type": [
-                ""
-            ],
-            "Bar Orientation": [
-                ""
-            ],
-            "Bar orientation": [
                 ""
             ],
             "Bar width": [
@@ -3332,9 +3320,6 @@
             "Centrality markers": [
                 ""
             ],
-            "Centrality measure": [
-                ""
-            ],
             "Centrality Not Available": [
                 ""
             ],
@@ -3342,9 +3327,6 @@
                 ""
             ],
             "Centrality path": [
-                ""
-            ],
-            "Centrality type": [
                 ""
             ],
             "Change = follow-up minus baseline ('%s'). Follow-up level(s) used: %s.": [
@@ -3398,9 +3380,6 @@
             "Chart Options": [
                 ""
             ],
-            "Chart orientation": [
-                ""
-            ],
             "Chart Style": [
                 ""
             ],
@@ -3408,9 +3387,6 @@
                 ""
             ],
             "Chart Summary": [
-                ""
-            ],
-            "Chart title": [
                 ""
             ],
             "Chart Type": [
@@ -3638,13 +3614,7 @@
             "Clinical Examples:": [
                 ""
             ],
-            "Clinical explanations": [
-                ""
-            ],
             "Clinical Guidance": [
-                ""
-            ],
-            "Clinical guidance": [
                 ""
             ],
             "Clinical guidance preset": [
@@ -3857,9 +3827,6 @@
             "Combined box-violin plot": [
                 ""
             ],
-            "Companion color palette": [
-                ""
-            ],
             "Companion panel test: {method}": [
                 ""
             ],
@@ -3876,9 +3843,6 @@
                 ""
             ],
             "Companion plot type": [
-                ""
-            ],
-            "Companion publication plot": [
                 ""
             ],
             "Comparative Analysis:": [
@@ -4139,9 +4103,6 @@
             "Confidence level": [
                 ""
             ],
-            "Confidence level (0.50-0.99)": [
-                ""
-            ],
             "Confidence level for proportion comparisons and 2x2 exact odds ratio intervals.": [
                 ""
             ],
@@ -4326,9 +4287,6 @@
                 ""
             ],
             "Copy-Ready Summary": [
-                ""
-            ],
-            "Copy-ready summary": [
                 ""
             ],
             "Copy-Ready Text:": [
@@ -4806,9 +4764,6 @@
                 ""
             ],
             "Decimal places (percentages)": [
-                ""
-            ],
-            "Decimal places (plot annotation)": [
                 ""
             ],
             "Decimal places (statistics)": [
@@ -5378,9 +5333,6 @@
             "Effect Size Estimates": [
                 ""
             ],
-            "Effect size for parametric tests": [
-                ""
-            ],
             "Effect Size Interpretation (Cohen's g for McNemar's test):": [
                 ""
             ],
@@ -5400,9 +5352,6 @@
                 ""
             ],
             "Effect size intervals are shown where estimable.": [
-                ""
-            ],
-            "Effect size measure": [
                 ""
             ],
             "Effect size measures and confidence intervals": [
@@ -5696,9 +5645,6 @@
             "Explanations": [
                 ""
             ],
-            "Explanations and guides": [
-                ""
-            ],
             "Exploratory analysis, hypothesis generation, presentation of patterns": [
                 ""
             ],
@@ -5777,13 +5723,13 @@
             "Facet Variable (Optional)": [
                 ""
             ],
+            "Facet Variable (Optional):": [
+                ""
+            ],
             "Facet variable {var} not found in data": [
                 ""
             ],
             "Facet Variable:": [
-                ""
-            ],
-            "Faceting Variable (Optional)": [
                 ""
             ],
             "Factor variable '{xVar}' has no valid levels for {plotType}.": [
@@ -6227,12 +6173,6 @@
             "Group Statistics": [
                 ""
             ],
-            "Group statistics": [
-                ""
-            ],
-            "Group statistics table (means, sample sizes)": [
-                ""
-            ],
             "Group Summaries": [
                 ""
             ],
@@ -6290,6 +6230,9 @@
             "Grouping variable \"{var}\" contains only missing values. Remove Split By or select a grouping variable with valid levels.": [
                 ""
             ],
+            "Grouping Variable (Optional)": [
+                ""
+            ],
             "Grouping Variable (x-axis)": [
                 ""
             ],
@@ -6315,9 +6258,6 @@
                 ""
             ],
             "Grouping Variable:": [
-                ""
-            ],
-            "Grouping Variable: (Optional)": [
                 ""
             ],
             "Groups": [
@@ -6384,9 +6324,6 @@
                 ""
             ],
             "Hedges' g / partial omega-squared (unbiased)": [
-                ""
-            ],
-            "Height (pixels)": [
                 ""
             ],
             "Help & Guidance": [
@@ -7076,7 +7013,7 @@
             "Laboratory Values (Guidance Only - Suggests Robust)": [
                 ""
             ],
-            "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values, and enable 'Average values' to see the overall trend.": [
+            "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values, and enable 'Central tendency lines' to see the overall trend.": [
                 ""
             ],
             "Laboratory values (guidance only): presets do not change settings automatically (currently running: {test}). Select 'Robust' to reduce the influence of outliers common in clinical laboratory values.": [
@@ -7899,9 +7836,6 @@
                 ""
             ],
             "Multimodality:": [
-                ""
-            ],
-            "Multiple comparison adjustment": [
                 ""
             ],
             "Multiple endpoint correction": [
@@ -9365,12 +9299,6 @@
             "Panel {panel}: significant association (p < {alpha})": [
                 ""
             ],
-            "Panel Variable (Optional)": [
-                ""
-            ],
-            "Panel Variable (Optional):": [
-                ""
-            ],
             "Panel(s) {strata}: asymptotic Pearson Chi-square p-values may be inaccurate; consider merging sparse categories or a Bayesian contingency analysis (distribution='bf').": [
                 ""
             ],
@@ -9764,9 +9692,6 @@
             "Plot Height": [
                 ""
             ],
-            "Plot height": [
-                ""
-            ],
             "Plot height (inches)": [
                 ""
             ],
@@ -9783,9 +9708,6 @@
                 ""
             ],
             "Plot orientation": [
-                ""
-            ],
-            "Plot Orientation": [
                 ""
             ],
             "Plot preparation failed: {err}": [
@@ -9827,9 +9749,6 @@
             "Plot title": [
                 ""
             ],
-            "Plot title (leave empty for default)": [
-                ""
-            ],
             "Plot Type": [
                 ""
             ],
@@ -9858,9 +9777,6 @@
                 ""
             ],
             "Plot Width": [
-                ""
-            ],
-            "Plot width": [
                 ""
             ],
             "Plot width (inches)": [
@@ -9903,9 +9819,6 @@
                 ""
             ],
             "Point Styling": [
-                ""
-            ],
-            "Point Transparency": [
                 ""
             ],
             "Point transparency": [
@@ -10106,9 +10019,6 @@
             "Publication Graphics:": [
                 ""
             ],
-            "Publication plot": [
-                ""
-            ],
             "Publication Plot": [
                 ""
             ],
@@ -10125,9 +10035,6 @@
                 ""
             ],
             "Publication-Ready Companion Plot": [
-                ""
-            ],
-            "Publication-ready histogram": [
                 ""
             ],
             "Publication-Ready Histogram": [
@@ -11537,9 +11444,6 @@
             "Split By (Optional)": [
                 ""
             ],
-            "Split by (optional)": [
-                ""
-            ],
             "Split By level(s) '{levels}' contain at least one group with fewer than 2 observations, so statistical test subtitles could not be computed for those panel(s).": [
                 ""
             ],
@@ -11666,9 +11570,6 @@
             "Statistical Assumptions": [
                 ""
             ],
-            "Statistical assumptions": [
-                ""
-            ],
             "Statistical Assumptions & Caveats": [
                 ""
             ],
@@ -11729,9 +11630,6 @@
             "Statistical power may be severely limited": [
                 ""
             ],
-            "Statistical precision (decimal places)": [
-                ""
-            ],
             "Statistical results": [
                 ""
             ],
@@ -11763,9 +11661,6 @@
                 ""
             ],
             "Statistical Test Skipped": [
-                ""
-            ],
-            "Statistical test type": [
                 ""
             ],
             "Statistical test: <strong>Nonparametric (Spearman correlation)</strong>": [
@@ -11946,9 +11841,6 @@
                 ""
             ],
             "Style for alluvial diagrams when comparing two categorical variables in repeated measures": [
-                ""
-            ],
-            "Subgroup Analysis (Optional)": [
                 ""
             ],
             "Subgroup Analysis:": [
@@ -12180,9 +12072,6 @@
                 ""
             ],
             "test statistic = {stat}{df}, {p}": [
-                ""
-            ],
-            "Test type": [
                 ""
             ],
             "Test unavailable because the paired changes have no residual variation.": [
@@ -13268,9 +13157,6 @@
             "Tip: Use this glossary as a quick reference when interpreting network statistics and visualizations.": [
                 ""
             ],
-            "Title": [
-                ""
-            ],
             "Titles": [
                 ""
             ],
@@ -13466,9 +13352,6 @@
             "Two-sided non-parametric rank test evaluated at alpha = 0.05 (exact or asymptotic p-value reported directly without significance stars).": [
                 ""
             ],
-            "Type of Statistic": [
-                ""
-            ],
             "Type of statistic": [
                 ""
             ],
@@ -13560,9 +13443,6 @@
                 ""
             ],
             "Upper Triangle": [
-                ""
-            ],
-            "Usage guide": [
                 ""
             ],
             "Use <strong>Facet By</strong> to compare across subgroups": [
@@ -14216,9 +14096,6 @@
             "Wider ridges = more variability; Narrow ridges = consistent values": [
                 ""
             ],
-            "Width (pixels)": [
-                ""
-            ],
             "Width of distribution indicates variability": [
                 ""
             ],
@@ -14450,12 +14327,6 @@
             "X and Y variables are on appropriate scales for comparison": [
                 ""
             ],
-            "X Axis Label": [
-                ""
-            ],
-            "X axis label": [
-                ""
-            ],
             "X is a date-time, so one unit of X is one second.": [
                 ""
             ],
@@ -14492,22 +14363,10 @@
             "X-axis and Y-axis variables must be different.": [
                 ""
             ],
-            "X-Axis Label": [
-                ""
-            ],
             "X-axis Label": [
                 ""
             ],
             "X-axis label": [
-                ""
-            ],
-            "X-axis label (leave empty for variable name)": [
-                ""
-            ],
-            "X-axis label (measurement)": [
-                ""
-            ],
-            "X-axis label (values)": [
                 ""
             ],
             "X-axis marginal fill color": [
@@ -14544,12 +14403,6 @@
                 ""
             ],
             "X-axis:": [
-                ""
-            ],
-            "Y Axis Label": [
-                ""
-            ],
-            "Y axis label": [
                 ""
             ],
             "Y Maximum": [
@@ -14591,19 +14444,10 @@
             "Y-axis jittering enabled for ordinal data": [
                 ""
             ],
-            "Y-Axis Label": [
-                ""
-            ],
             "Y-axis Label": [
                 ""
             ],
             "Y-axis label": [
-                ""
-            ],
-            "Y-axis label (groups)": [
-                ""
-            ],
-            "Y-axis label (leave empty for variable name)": [
                 ""
             ],
             "Y-axis marginal fill color": [

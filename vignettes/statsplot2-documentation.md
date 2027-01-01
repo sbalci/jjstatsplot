@@ -29,7 +29,7 @@
 | `direction` | `List` | `independent` | Study Design |
 | `distribution` | `List` | `p` | Statistical Approach |
 | `alluvsty` | `List` | `t1` | Alluvial Plot Style |
-| `showSummary` | `Bool` | `FALSE` | Result sentence |
+| `showSummary` | `Bool` | `FALSE` | Analysis summary |
 | `showExplanations` | `Bool` | `FALSE` | Explanation and interpretation |
 | `excl` | `Bool` | `FALSE` | Exclude missing values |
 | `sampleLarge` | `Bool` | `FALSE` | Sample large datasets |

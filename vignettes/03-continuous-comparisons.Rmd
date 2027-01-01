@@ -255,7 +255,7 @@ To use these in jamovi:
 2. Click **JJStatsPlot -> Categorical vs Continuous -> Box-Violin Plots to Compare Within Groups**.
 3. Place the first measurement column in **First Measurement** (`dep1`) and the second in **Second Measurement** (`dep2`) (and optionally **Third/Fourth Measurement** in `dep3`/`dep4`).
 4. Choose **Parametric** (paired $t$-test / repeated-measures ANOVA), **Nonparametric** (Wilcoxon signed-rank / Friedman test), **Robust** (Yuen paired trimmed-means test / trimmed-means repeated-measures ANOVA), or **Bayesian** (Bayesian paired $t$ / RM-ANOVA).
-5. Enable **Point path** (`pointpath`) to connect each subject's measurements, and **Average values** (`centralityplotting`) with its child **Centrality path** (`centralitypath`) to connect the group centres. Tick **Statistical results** (`resultssubtitle`) to show the test in the subtitle (off by default).
+5. Enable **Point path** (`pointpath`) to connect each subject's measurements, and **Central tendency lines** (`centralityplotting`) with its child **Centrality path** (`centralitypath`) to connect the group centres. Tick **Statistical results** (`resultssubtitle`) to show the test in the subtitle (off by default).
 
 ## Advanced customization
 

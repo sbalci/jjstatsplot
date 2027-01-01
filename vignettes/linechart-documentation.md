@@ -26,11 +26,11 @@
 | reflineLabel | TextBox | Reference label | reflineLabel | format: string, default: "Reference" | enable: (showRefline) |
 | theme | ComboBox | Plot theme | theme | options: [jamovi, minimal, classic, publication], default: jamovi | Always visible |
 | colorPalette | ComboBox | Color scheme | colorPalette | options: [default, colorblind, viridis, clinical], default: default | Always visible |
-| title | TextBox | Chart Title | title | format: string | Always visible |
+| title | TextBox | Plot title | title | format: string | Always visible |
 | xlabel | TextBox | X-axis Label | xlabel | format: string | Always visible |
 | ylabel | TextBox | Y-axis Label | ylabel | format: string | Always visible |
-| width | TextBox | Width (pixels) | width | format: number, default: 800, min: 300, max: 1200 | Always visible |
-| height | TextBox | Height (pixels) | height | format: number, default: 600, min: 300, max: 1000 | Always visible |
+| width | TextBox | Plot width (pixels) | width | format: number, default: 800, min: 300, max: 1200 | Always visible |
+| height | TextBox | Plot height (pixels) | height | format: number, default: 600, min: 300, max: 1000 | Always visible |
 
 ## 3. Options Reference (.a.yaml)
 

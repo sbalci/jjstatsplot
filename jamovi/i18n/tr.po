@@ -4194,11 +4194,6 @@ msgstr ""
 msgid "Adjusted p"
 msgstr ""
 
-#: jjbetweenstats/options/padjustmethod.title
-#: jjwithinstats/options/padjustmethod.title
-msgid "Adjustment method"
-msgstr "Düzeltme yöntemi"
-
 #: statsplot2/ui[4].label
 msgid "Advanced"
 msgstr "Gelişmiş"
@@ -4551,6 +4546,7 @@ msgstr "Analiz Kurulumu"
 msgid "Analysis Summary"
 msgstr "Analiz Özeti"
 
+#: jjarcdiagram/options/showSummary.title
 #: jjbarstats/options/showSummary.title
 #: jjbarstats/ui[5][0][0]/showSummary.label
 #: jjpiestats/options/showSummary.title
@@ -4558,6 +4554,7 @@ msgstr "Analiz Özeti"
 #: jjscatterstats/options/showSummary.title
 #: jwaffle/options/showSummaries.title
 #: jwaffle/ui[3][0][0]/showSummaries.label
+#: statsplot2/options/showSummary.title
 msgid "Analysis summary"
 msgstr "Analiz özeti"
 
@@ -4808,21 +4805,23 @@ msgstr ""
 msgid "Assumption Checks:"
 msgstr ""
 
+#: jjarcdiagram/options/showAssumptions.title
+#: jjbarstats/options/showAssumptions.title
+#: jjbarstats/ui[5][0][0]/showAssumptions.label
+#: jjpiestats/options/showAssumptions.title
+#: jjpiestats/ui[4][0][0]/showAssumptions.label
+#: jjridges/options/showAssumptions.title
+#: jjridges/ui[8][0]/showAssumptions.label
+msgid "Assumptions"
+msgstr "Varsayımlar"
+
 #: hullplot/results/assumptions.title
 msgid "Assumptions & Guidelines"
 msgstr ""
 
 #: hullplot/options/show_assumptions.title
-#: jjarcdiagram/options/showAssumptions.title
 msgid "Assumptions & guidelines"
 msgstr ""
-
-#: jjbarstats/options/showAssumptions.title
-#: jjbarstats/ui[5][0][0]/showAssumptions.label
-#: jjpiestats/options/showAssumptions.title
-#: jjpiestats/ui[4][0][0]/showAssumptions.label
-msgid "Assumptions & warnings"
-msgstr "Varsayımlar ve uyarılar"
 
 #: jjdotplotstats/options/showexplanation.title
 msgid "Assumptions and interpretation"
@@ -4982,10 +4981,6 @@ msgid ""
 "plots, bar charts, and alluvial diagrams."
 msgstr ""
 
-#: jjwithinstats/options/centralityplotting.title
-msgid "Average values"
-msgstr ""
-
 #: jjsegmentedtotalbar/ui[6][0]/flerlage_box_color.label
 msgid "Background box color"
 msgstr ""
@@ -5117,14 +5112,6 @@ msgstr ""
 #: jjbarstats/ui[3][1][0]/label.label
 msgid "Bar label type"
 msgstr "Çubuk etiket türü"
-
-#: jjsegmentedtotalbar/options/orientation.title
-msgid "Bar Orientation"
-msgstr ""
-
-#: jjsegmentedtotalbar/ui[4][0]/orientation.label
-msgid "Bar orientation"
-msgstr ""
 
 #: jjsegmentedtotalbar/ui[8][0]/bar_width.label
 msgid "Bar width"
@@ -6208,11 +6195,15 @@ msgid "Central tendency displayed"
 msgstr ""
 
 #: jjdotplotstats/options/centralityplotting.title
+#: jjwithinstats/options/centralityplotting.title
 msgid "Central tendency lines"
 msgstr "Merkezi eğilim çizgileri"
 
+#: jjbetweenstats/options/centralitytype.title
 #: jjdotchart/options/centralitytype.title
 #: jjdotplotstats/options/centralitytype.title
+#: jjhistostats/options/centralitytype.title
+#: jjwithinstats/options/centralitytype.title
 msgid "Central tendency measure"
 msgstr "Merkezi eğilim ölçüsü"
 
@@ -6249,10 +6240,6 @@ msgstr ""
 msgid "Centrality markers"
 msgstr "Merkezi eğilim işaretleri"
 
-#: jjhistostats/options/centralitytype.title
-msgid "Centrality measure"
-msgstr ""
-
 #: R/jjarcdiagram.b.R
 msgid "Centrality Not Available"
 msgstr "Merkezilik hesaplanamadı"
@@ -6264,11 +6251,6 @@ msgstr "Merkezi Eğilim Seçenekleri"
 #: jjwithinstats/options/centralitypath.title
 msgid "Centrality path"
 msgstr ""
-
-#: jjbetweenstats/options/centralitytype.title
-#: jjwithinstats/options/centralitytype.title
-msgid "Centrality type"
-msgstr "Merkezi eğilim türü"
 
 #: R/advancedraincloud.b.R
 msgid "Change = follow-up minus baseline ('%s'). Follow-up level(s) used: %s."
@@ -6356,11 +6338,6 @@ msgstr ""
 msgid "Chart Options"
 msgstr ""
 
-#: lollipop/options/orientation.title
-#: lollipop/ui[1][0]/orientation.label
-msgid "Chart orientation"
-msgstr ""
-
 #: jjsegmentedtotalbar/options/chart_style.title
 msgid "Chart Style"
 msgstr ""
@@ -6372,14 +6349,6 @@ msgstr ""
 
 #: jjsegmentedtotalbar/results/summary.title
 msgid "Chart Summary"
-msgstr ""
-
-#: jjsegmentedtotalbar/ui[7][0]/plot_title.label
-#: jwaffle/ui[2][0][0]/mytitle.label
-#: linechart/ui[4][0]/title.label
-#: lollipop/options/title.title
-#: lollipop/ui[4][0]/title.label
-msgid "Chart title"
 msgstr ""
 
 #: jjsegmentedtotalbar/results/summary.columns.title
@@ -6738,19 +6707,9 @@ msgstr "Klinik örnekler"
 msgid "Clinical Examples:"
 msgstr ""
 
-#: jjbarstats/options/showexplanations.title
-#: jjpiestats/options/showexplanations.title
-msgid "Clinical explanations"
-msgstr "Klinik açıklamalar"
-
 #: R/jjridges.b.R
 msgid "Clinical Guidance"
 msgstr ""
-
-#: jjbarstats/ui[1]/showexplanations.label
-#: jjpiestats/ui[1]/showexplanations.label
-msgid "Clinical guidance"
-msgstr "Klinik rehberlik"
 
 #: jjwithinstats/options/clinicalpreset.title
 msgid "Clinical guidance preset"
@@ -6995,6 +6954,7 @@ msgstr ""
 #: hullplot/ui[2][0][1]/color_palette.label
 #: jjbarstats/options/palette.title
 #: jjbarstats/ui[3][0][0]/palette.label
+#: jjbetweenstats/options/ggpubrPalette.title
 #: jjdotplotstats/options/colorpalette.title
 #: jjridges/ui[4][0]/color_palette.label
 #: jjscatterstats/options/ggpubrPalette.title
@@ -7090,10 +7050,6 @@ msgstr ""
 msgid "Combined box-violin plot"
 msgstr "Birleşik kutu-keman grafiği"
 
-#: jjbetweenstats/options/ggpubrPalette.title
-msgid "Companion color palette"
-msgstr "Eşlikçi renk paleti"
-
 #: R/jjbetweenstats.b.R
 msgid "Companion panel test: {method}"
 msgstr "Eşlikçi panel testi: {method}"
@@ -7121,10 +7077,6 @@ msgstr "Eşlikçi Grafik Seçenekleri"
 #: jjbetweenstats/options/ggpubrPlotType.title
 msgid "Companion plot type"
 msgstr "Eşlikçi grafik türü"
-
-#: jjbetweenstats/options/addGGPubrPlot.title
-msgid "Companion publication plot"
-msgstr "Yayına hazır eşlikçi grafik"
 
 #: R/jwaffle.b.R
 msgid "Comparative Analysis:"
@@ -7596,26 +7548,23 @@ msgstr "Güven aralıkları"
 msgid "Confidence Intervals:"
 msgstr ""
 
-#: jjbarstats/options/conflevel.title
-#: jjpiestats/options/conflevel.title
 #: jjsegmentedtotalbar/options/confidence_level.title
 msgid "Confidence Level"
 msgstr "Güven Düzeyi"
 
+#: jjbarstats/options/conflevel.title
 #: jjbarstats/ui[2][2][0]/conflevel.label
 #: jjbetweenstats/options/conflevel.title
 #: jjdotchart/options/conflevel.title
 #: jjdotplotstats/options/conflevel.title
 #: jjhistostats/options/confLevel.title
+#: jjpiestats/options/conflevel.title
+#: jjpiestats/ui[2][2][0]/conflevel.label
 #: jjscatterstats/options/conflevel.title
 #: jjsegmentedtotalbar/ui[10][0]/confidence_level.label
 #: jjwithinstats/options/conflevel.title
 msgid "Confidence level"
 msgstr "Güven düzeyi"
-
-#: jjpiestats/ui[2][2][0]/conflevel.label
-msgid "Confidence level (0.50-0.99)"
-msgstr ""
 
 #: jjsegmentedtotalbar/options/confidence_level.description.jamovi
 msgid ""
@@ -7917,10 +7866,6 @@ msgstr ""
 msgid "Copy-Ready Summary"
 msgstr ""
 
-#: jjarcdiagram/options/showSummary.title
-msgid "Copy-ready summary"
-msgstr ""
-
 #: R/hullplot.b.R
 msgid "Copy-Ready Text:"
 msgstr ""
@@ -8081,8 +8026,6 @@ msgid "Counts"
 msgstr "Sayılar"
 
 #: jjbarstats/options/counts.title
-#: jwaffle/options/counts.title
-#: jwaffle/ui[0][2].label
 msgid "Counts (Optional)"
 msgstr "Sayımlar (İsteğe Bağlı)"
 
@@ -8748,6 +8691,8 @@ msgstr "Ondalık Basamak Sayısı"
 
 #: jjbetweenstats/options/k.title
 #: jjcorrmat/options/k.title
+#: jjdotchart/options/k.title
+#: jjdotplotstats/options/k.title
 #: jjhistostats/options/digits.title
 #: jjscatterstats/options/k.title
 #: jjwithinstats/options/k.title
@@ -8764,10 +8709,6 @@ msgstr ""
 #: jjpiestats/ui[3][1][0]/digitsperc.label
 msgid "Decimal places (percentages)"
 msgstr "Ondalık basamak (yüzdeler)"
-
-#: jjdotchart/options/k.title
-msgid "Decimal places (plot annotation)"
-msgstr "Ondalık basamak sayısı (grafik açıklaması)"
 
 #: jjbarstats/ui[3][1][0]/digits.label
 #: jjpiestats/ui[3][1][0]/digits.label
@@ -9756,10 +9697,6 @@ msgstr ""
 msgid "Effect Size Estimates"
 msgstr ""
 
-#: jjwithinstats/options/effsizetype.title
-msgid "Effect size for parametric tests"
-msgstr ""
-
 #: R/jjbarstats.b.R
 msgid "Effect Size Interpretation (Cohen's g for McNemar's test):"
 msgstr ""
@@ -9787,10 +9724,6 @@ msgstr ""
 #: R/jjbetweenstats.b.R
 msgid "Effect size intervals are shown where estimable."
 msgstr "Etki büyüklüğüne ait güven aralıkları hesaplanabildiğinde gösterilir."
-
-#: jjdotplotstats/options/effsizetype.title
-msgid "Effect size measure"
-msgstr "Etki Büyüklüğü Ölçütü"
 
 #: R/jjbarstats.b.R
 msgid "Effect size measures and confidence intervals"
@@ -10283,7 +10216,12 @@ msgstr "Açıklama"
 #: R/jjscatterstats.b.R
 #: R/jjsegmentedtotalbar.b.R
 #: R/jjwithinstats.b.R
+#: jjbarstats/options/showexplanations.title
+#: jjbarstats/ui[1]/showexplanations.label
+#: jjbetweenstats/options/showexplanations.title
 #: jjcorrmat/options/showexplanations.title
+#: jjpiestats/options/showexplanations.title
+#: jjpiestats/ui[1]/showexplanations.label
 #: jjscatterstats/options/showExplanations.title
 #: jjscatterstats/results/explanations.title
 #: jjsegmentedtotalbar/options/showExplanations.title
@@ -10296,10 +10234,6 @@ msgstr "Açıklama"
 #: statsplot2/options/showExplanations.title
 msgid "Explanations"
 msgstr "Açıklamalar"
-
-#: jjbetweenstats/options/showexplanations.title
-msgid "Explanations and guides"
-msgstr "Açıklamalar ve kılavuzlar"
 
 #: R/hullplot.b.R
 msgid "Exploratory analysis, hypothesis generation, presentation of patterns"
@@ -10418,8 +10352,16 @@ msgstr ""
 
 #: jjridges/options/facet_var.title
 #: jjridges/ui[0][3].label
+#: jjsegmentedtotalbar/options/facet_var.title
+#: jjsegmentedtotalbar/ui[0][3].label
+#: raincloud/options/facet_var.title
+#: raincloud/ui[0][2].label
 msgid "Facet Variable (Optional)"
-msgstr ""
+msgstr "Panel Değişkeni (İsteğe Bağlı)"
+
+#: R/jjsegmentedtotalbar.b.R
+msgid "Facet Variable (Optional):"
+msgstr "Panel Değişkeni (İsteğe Bağlı):"
 
 #: R/jjsegmentedtotalbar.b.R
 msgid "Facet variable {var} not found in data"
@@ -10427,11 +10369,6 @@ msgstr ""
 
 #: R/jjridges.b.R
 msgid "Facet Variable:"
-msgstr ""
-
-#: raincloud/options/facet_var.title
-#: raincloud/ui[0][2].label
-msgid "Faceting Variable (Optional)"
 msgstr ""
 
 #: R/statsplot2.b.R
@@ -10901,6 +10838,8 @@ msgstr ""
 
 #: jjbarstats/ui[0][3].label
 #: jjpiestats/ui[0][3].label
+#: jwaffle/options/counts.title
+#: jwaffle/ui[0][2].label
 msgid "Frequency Counts (Optional)"
 msgstr "Frekans Sayımları (İsteğe Bağlı)"
 
@@ -11203,14 +11142,6 @@ msgstr ""
 msgid "Group Statistics"
 msgstr ""
 
-#: hullplot/options/show_statistics.title
-msgid "Group statistics"
-msgstr ""
-
-#: hullplot/ui[4][0]/show_statistics.label
-msgid "Group statistics table (means, sample sizes)"
-msgstr ""
-
 #: R/jjdotchart.b.R
 msgid "Group Summaries"
 msgstr "Grup Özetleri"
@@ -11320,6 +11251,11 @@ msgid ""
 "select a grouping variable with valid levels."
 msgstr ""
 
+#: jjpiestats/options/group.title
+#: jjpiestats/ui[0][1].label
+msgid "Grouping Variable (Optional)"
+msgstr "Gruplama Değişkeni (İsteğe Bağlı)"
+
 #: statsplot2/ui[0][1].label
 msgid "Grouping Variable (x-axis)"
 msgstr ""
@@ -11358,11 +11294,6 @@ msgstr ""
 #: R/hullplot.b.R
 #: R/raincloud.b.R
 msgid "Grouping Variable:"
-msgstr ""
-
-#: jjpiestats/options/group.title
-#: jjpiestats/ui[0][1].label
-msgid "Grouping Variable: (Optional)"
 msgstr ""
 
 #: R/jjarcdiagram.b.R
@@ -11491,11 +11422,6 @@ msgstr "Hedges' g"
 #: jjwithinstats/options/effsizetype/unbiased.title
 msgid "Hedges' g / partial omega-squared (unbiased)"
 msgstr "Hedges g / kısmi omega-kare (yansız)"
-
-#: linechart/ui[5][0]/height.label
-#: lollipop/ui[5][0]/height.label
-msgid "Height (pixels)"
-msgstr ""
 
 #: jjridges/ui[8].label
 msgid "Help & Guidance"
@@ -12350,6 +12276,7 @@ msgstr ""
 msgid "Interpretation Guide"
 msgstr "Yorum Kılavuzu"
 
+#: advancedraincloud/options/show_interpretation.title
 #: hullplot/options/show_interpretation.title
 #: hullplot/ui[4][0]/show_interpretation.label
 #: jjbarstats/options/showInterpretation.title
@@ -12749,8 +12676,8 @@ msgid ""
 "Laboratory values (guidance only): presets do not change settings "
 "automatically (currently running: {test}). Select 'Robust' to reduce the "
 "influence of outliers common in clinical laboratory values, and enable "
-"'Average values' to see the overall trend."
-msgstr ""
+"'Central tendency lines' to see the overall trend."
+msgstr "Laboratuvar değerleri (yalnızca rehberlik): hazır ayarlar seçenekleri kendiliğinden değiştirmez (şu an çalışan: {test}). Klinik laboratuvar değerlerinde sık görülen aykırı değerlerin etkisini azaltmak için 'Robust' seçeneğini seçin ve genel eğilimi görmek için 'Merkezi eğilim çizgileri' seçeneğini etkinleştirin."
 
 #: R/jjwithinstats.b.R
 msgid ""
@@ -14074,10 +14001,6 @@ msgstr ""
 
 #: R/raincloud.b.R
 msgid "Multimodality:"
-msgstr ""
-
-#: jjdotplotstats/options/padjustmethod.title
-msgid "Multiple comparison adjustment"
 msgstr ""
 
 #: jjbetweenstats/options/multiEndpointCorrection.title
@@ -16241,7 +16164,10 @@ msgstr ""
 msgid "P-value adjustment"
 msgstr "P değeri düzeltmesi"
 
+#: jjbetweenstats/options/padjustmethod.title
 #: jjcorrmat/options/padjustmethod.title
+#: jjdotplotstats/options/padjustmethod.title
+#: jjwithinstats/options/padjustmethod.title
 msgid "P-value adjustment method"
 msgstr "P-değeri düzeltme yöntemi"
 
@@ -16575,15 +16501,6 @@ msgstr ""
 msgid "Panel {panel}: significant association (p < {alpha})"
 msgstr ""
 
-#: jjsegmentedtotalbar/options/facet_var.title
-#: jjsegmentedtotalbar/ui[0][3].label
-msgid "Panel Variable (Optional)"
-msgstr ""
-
-#: R/jjsegmentedtotalbar.b.R
-msgid "Panel Variable (Optional):"
-msgstr ""
-
 #: R/statsplot2.b.R
 msgid ""
 "Panel(s) {strata}: asymptotic Pearson Chi-square p-values may be inaccurate; "
@@ -16645,6 +16562,8 @@ msgstr ""
 "parametrik karşılaştırmalar yapılamadı: {vars}."
 
 #: jjbetweenstats/options/effsizetype.title
+#: jjdotplotstats/options/effsizetype.title
+#: jjwithinstats/options/effsizetype.title
 msgid "Parametric effect size"
 msgstr "Parametrik etki büyüklüğü"
 
@@ -17240,28 +17159,27 @@ msgstr "Grafik Gösterimi"
 msgid "Plot Display and Appearance"
 msgstr "Grafik Görünümü ve Biçimi"
 
-#: jjridges/options/height.title
 #: jjsegmentedtotalbar/options/plot_height.title
-#: linechart/options/height.title
 msgid "Plot Height"
 msgstr ""
-
-#: jjbetweenstats/options/plotheight.title
-#: jjcorrmat/options/plotheight.title
-#: jjhistostats/options/plotheight.title
-#: jjridges/ui[7][0]/height.label
-#: jjscatterstats/options/plotheight.title
-#: jjwithinstats/options/plotheight.title
-#: lollipop/options/height.title
-msgid "Plot height"
-msgstr "Grafik yüksekliği"
 
 #: jjsegmentedtotalbar/ui[9][0]/plot_height.label
 msgid "Plot height (inches)"
 msgstr ""
 
+#: jjbetweenstats/options/plotheight.title
+#: jjcorrmat/options/plotheight.title
 #: jjdotchart/options/plotheight.title
 #: jjdotplotstats/options/plotheight.title
+#: jjhistostats/options/plotheight.title
+#: jjridges/options/height.title
+#: jjridges/ui[7][0]/height.label
+#: jjscatterstats/options/plotheight.title
+#: jjwithinstats/options/plotheight.title
+#: linechart/options/height.title
+#: linechart/ui[5][0]/height.label
+#: lollipop/options/height.title
+#: lollipop/ui[5][0]/height.label
 msgid "Plot height (pixels)"
 msgstr "Grafik yüksekliği (piksel)"
 
@@ -17282,13 +17200,14 @@ msgstr "Değişken paneli başına piksel cinsinden grafik yüksekliği (300 - 8
 msgid "Plot Labels"
 msgstr "Grafik Etiketleri"
 
+#: jjsegmentedtotalbar/options/orientation.title
+#: jjsegmentedtotalbar/ui[4][0]/orientation.label
+#: lollipop/options/orientation.title
+#: lollipop/ui[1][0]/orientation.label
+#: raincloud/options/orientation.title
 #: raincloud/ui[1][1]/orientation.label
 msgid "Plot orientation"
 msgstr "Grafik yönü"
-
-#: raincloud/options/orientation.title
-msgid "Plot Orientation"
-msgstr ""
 
 #: R/jjbarstats.b.R
 #: R/jjpiestats.b.R
@@ -17347,14 +17266,13 @@ msgid "Plot theme"
 msgstr "Grafik teması"
 
 #: jjridges/options/plot_title.title
-#: jjsegmentedtotalbar/options/plot_title.title
-#: linechart/options/title.title
 #: raincloud/options/plot_title.title
 msgid "Plot Title"
 msgstr "Grafik Başlığı"
 
 #: advancedraincloud/options/plot_title.title
 #: hullplot/options/plot_title.title
+#: hullplot/ui[3][0]/plot_title.label
 #: jjarcdiagram/options/plotTitle.title
 #: jjbetweenstats/options/mytitle.title
 #: jjcorrmat/options/title.title
@@ -17362,13 +17280,19 @@ msgstr "Grafik Başlığı"
 #: jjdotplotstats/options/mytitle.title
 #: jjhistostats/options/title.title
 #: jjridges/ui[5][1]/plot_title.label
+#: jjscatterstats/options/mytitle.title
+#: jjsegmentedtotalbar/options/plot_title.title
+#: jjsegmentedtotalbar/ui[7][0]/plot_title.label
+#: jjwithinstats/options/mytitle.title
+#: jwaffle/options/mytitle.title
+#: jwaffle/ui[2][0][0]/mytitle.label
+#: linechart/options/title.title
+#: linechart/ui[4][0]/title.label
+#: lollipop/options/title.title
+#: lollipop/ui[4][0]/title.label
 #: raincloud/ui[4][0]/plot_title.label
 msgid "Plot title"
 msgstr "Grafik başlığı"
-
-#: hullplot/ui[3][0]/plot_title.label
-msgid "Plot title (leave empty for default)"
-msgstr "Grafik başlığı (varsayılan için boş bırakın)"
 
 #: jjridges/options/plot_type.title
 #: jjsegmentedtotalbar/options/plot_type.title
@@ -17425,28 +17349,27 @@ msgstr ""
 msgid "Plot type: {plotType}"
 msgstr ""
 
-#: jjridges/options/width.title
 #: jjsegmentedtotalbar/options/plot_width.title
-#: linechart/options/width.title
 msgid "Plot Width"
 msgstr ""
-
-#: jjbetweenstats/options/plotwidth.title
-#: jjcorrmat/options/plotwidth.title
-#: jjhistostats/options/plotwidth.title
-#: jjridges/ui[7][0]/width.label
-#: jjscatterstats/options/plotwidth.title
-#: jjwithinstats/options/plotwidth.title
-#: lollipop/options/width.title
-msgid "Plot width"
-msgstr "Grafik genişliği"
 
 #: jjsegmentedtotalbar/ui[9][0]/plot_width.label
 msgid "Plot width (inches)"
 msgstr ""
 
+#: jjbetweenstats/options/plotwidth.title
+#: jjcorrmat/options/plotwidth.title
 #: jjdotchart/options/plotwidth.title
 #: jjdotplotstats/options/plotwidth.title
+#: jjhistostats/options/plotwidth.title
+#: jjridges/options/width.title
+#: jjridges/ui[7][0]/width.label
+#: jjscatterstats/options/plotwidth.title
+#: jjwithinstats/options/plotwidth.title
+#: linechart/options/width.title
+#: linechart/ui[5][0]/width.label
+#: lollipop/options/width.title
+#: lollipop/ui[5][0]/width.label
 msgid "Plot width (pixels)"
 msgstr "Grafik genişliği (piksel)"
 
@@ -17506,20 +17429,17 @@ msgstr ""
 msgid "Point Styling"
 msgstr ""
 
-#: jjridges/options/point_alpha.title
-msgid "Point Transparency"
-msgstr ""
-
 #: R/advancedraincloud.b.R
 #: R/hullplot.b.R
-#: advancedraincloud/options/point_alpha.title
-#: hullplot/options/point_alpha.title
-#: jjridges/ui[2][0]/point_alpha.label
 #: jjscatterstats/options/pointalpha.title
 msgid "Point transparency"
 msgstr ""
 
+#: advancedraincloud/options/point_alpha.title
+#: hullplot/options/point_alpha.title
 #: hullplot/ui[2][0][0]/point_alpha.label
+#: jjridges/options/point_alpha.title
+#: jjridges/ui[2][0]/point_alpha.label
 msgid "Point transparency (0 = invisible, 1 = solid)"
 msgstr "Nokta saydamlığı (0 = görünmez, 1 = opak)"
 
@@ -17831,10 +17751,6 @@ msgstr ""
 msgid "Publication Graphics:"
 msgstr ""
 
-#: jjwithinstats/options/addGGPubrPlot.title
-msgid "Publication plot"
-msgstr ""
-
 #: jjwithinstats/ui[5].label
 msgid "Publication Plot"
 msgstr ""
@@ -17861,15 +17777,14 @@ msgstr ""
 msgid "Publication-Ready Companion Plot"
 msgstr "Yayına Hazır Eşlikçi Grafik"
 
-#: jjhistostats/options/addGGPubrPlot.title
-msgid "Publication-ready histogram"
-msgstr ""
-
 #: jjhistostats/results/ggpubrPlot.title
 msgid "Publication-Ready Histogram"
 msgstr ""
 
+#: jjbetweenstats/options/addGGPubrPlot.title
+#: jjhistostats/options/addGGPubrPlot.title
 #: jjscatterstats/options/addGGPubrPlot.title
+#: jjwithinstats/options/addGGPubrPlot.title
 msgid "Publication-ready plot"
 msgstr "Yayına hazır grafik"
 
@@ -18544,7 +18459,6 @@ msgid "Result"
 msgstr "Sonuç"
 
 #: R/statsplot2.b.R
-#: statsplot2/options/showSummary.title
 #: statsplot2/results/summary.title
 msgid "Result sentence"
 msgstr ""
@@ -20193,6 +20107,7 @@ msgid "Split By '{slv}': {wmsg}"
 msgstr "Alt Grup '{slv}': {wmsg}"
 
 #: jjbarstats/options/grvar.title
+#: jjbarstats/ui[0][2].label
 #: jjbetweenstats/options/grvar.title
 #: jjbetweenstats/ui[0][2].label
 #: jjcorrmat/options/grvar.title
@@ -20201,6 +20116,8 @@ msgstr "Alt Grup '{slv}': {wmsg}"
 #: jjdotchart/ui[0][2].label
 #: jjdotplotstats/options/grvar.title
 #: jjdotplotstats/ui[0][2].label
+#: jjhistostats/options/grvar.title
+#: jjhistostats/ui[0][1].label
 #: jjpiestats/options/grvar.title
 #: jjpiestats/ui[0][2].label
 #: jjscatterstats/options/grvar.title
@@ -20209,11 +20126,6 @@ msgstr "Alt Grup '{slv}': {wmsg}"
 #: statsplot2/ui[0][2].label
 msgid "Split By (Optional)"
 msgstr "Alt Gruba Göre Böl (İsteğe Bağlı)"
-
-#: jjhistostats/options/grvar.title
-#: jjhistostats/ui[0][1].label
-msgid "Split by (optional)"
-msgstr ""
 
 #: R/jjdotplotstats.b.R
 msgid ""
@@ -20421,7 +20333,6 @@ msgstr ""
 msgid "Statistical Approach"
 msgstr ""
 
-#: jjbetweenstats/options/typestatistics.title
 #: statsplot2/options/distribution.title
 msgid "Statistical approach"
 msgstr "İstatistiksel yaklaşım"
@@ -20456,11 +20367,6 @@ msgstr ""
 #: jjcorrmat/results/assumptions.title
 msgid "Statistical Assumptions"
 msgstr "İstatistiksel Varsayımlar"
-
-#: jjridges/options/showAssumptions.title
-#: jjridges/ui[8][0]/showAssumptions.label
-msgid "Statistical assumptions"
-msgstr ""
 
 #: jjridges/results/assumptionsPanel.title
 msgid "Statistical Assumptions & Caveats"
@@ -20551,10 +20457,6 @@ msgstr ""
 msgid "Statistical power may be severely limited"
 msgstr ""
 
-#: jjdotplotstats/options/k.title
-msgid "Statistical precision (decimal places)"
-msgstr "İstatistiksel Hassasiyet (Ondalık Basamak)"
-
 #: jjbarstats/options/resultssubtitle.title
 #: jjbarstats/ui[3][0][0]/resultssubtitle.label
 #: jjbetweenstats/options/resultssubtitle.title
@@ -20597,7 +20499,6 @@ msgstr "İstatistiksel Özet"
 msgid "Statistical Test"
 msgstr "İstatistiksel Test"
 
-#: jjdotchart/options/typestatistics.title
 #: jjridges/ui[3][0]/test_type.label
 msgid "Statistical test"
 msgstr "İstatistiksel test"
@@ -20616,12 +20517,6 @@ msgstr ""
 
 #: R/jjsegmentedtotalbar.b.R
 msgid "Statistical Test Skipped"
-msgstr ""
-
-#: jjdotplotstats/options/typestatistics.title
-#: jjscatterstats/options/typestatistics.title
-#: jjwithinstats/options/typestatistics.title
-msgid "Statistical test type"
 msgstr ""
 
 #: R/jjscatterstats.b.R
@@ -20927,10 +20822,6 @@ msgid ""
 "repeated measures"
 msgstr ""
 
-#: jjbarstats/ui[0][2].label
-msgid "Subgroup Analysis (Optional)"
-msgstr "Alt Grup Analizi (İsteğe Bağlı)"
-
 #: R/jjbarstats.b.R
 #: R/jjbetweenstats.b.R
 msgid "Subgroup Analysis:"
@@ -21055,6 +20946,8 @@ msgid "Summary Statistics"
 msgstr ""
 
 #: advancedraincloud/options/show_statistics.title
+#: hullplot/options/show_statistics.title
+#: hullplot/ui[4][0]/show_statistics.label
 #: raincloud/options/show_statistics.title
 #: raincloud/ui[5][0]/show_statistics.label
 msgid "Summary statistics"
@@ -21331,10 +21224,6 @@ msgstr ""
 #: R/statsplot2.b.R
 msgid "test statistic = {stat}{df}, {p}"
 msgstr ""
-
-#: jjbarstats/ui[2][1][0]/typestatistics.label
-msgid "Test type"
-msgstr "Test türü"
 
 #: R/jjwithinstats.b.R
 msgid "Test unavailable because the paired changes have no residual variation."
@@ -22574,7 +22463,13 @@ msgid ""
 "original (untransformed) scale. The box and whiskers are drawn from the "
 "log10 values, so they need not agree with the outlier markers, which use the "
 "selected outlier rule on the original values."
-msgstr "Grafiğin X ekseni (bağımlı değişken) log10 ölçeğini kullanır; özet istatistikler, aykırı değer analizi, normallik testleri ve grup karşılaştırmaları özgün (dönüştürülmemiş) ölçekte hesaplanır. Kutu ve bıyıklar log10 değerlerinden çizilir; bu nedenle, seçilen aykırı değer kuralını özgün değerlere uygulayan aykırı değer işaretleriyle uyuşmaları gerekmez."
+msgstr ""
+"Grafiğin X ekseni (bağımlı değişken) log10 ölçeğini kullanır; özet "
+"istatistikler, aykırı değer analizi, normallik testleri ve grup "
+"karşılaştırmaları özgün (dönüştürülmemiş) ölçekte hesaplanır. Kutu ve "
+"bıyıklar log10 değerlerinden çizilir; bu nedenle, seçilen aykırı değer "
+"kuralını özgün değerlere uygulayan aykırı değer işaretleriyle uyuşmaları "
+"gerekmez."
 
 #: R/raincloud.b.R
 msgid ""
@@ -22583,7 +22478,12 @@ msgid ""
 "(untransformed) scale. The box and whiskers are drawn from the log10 values, "
 "so they need not agree with the outlier markers, which use the selected "
 "outlier rule on the original values."
-msgstr "Grafiğin Y ekseni log10 ölçeğini kullanır; özet istatistikler, aykırı değer analizi, normallik testleri ve grup karşılaştırmaları özgün (dönüştürülmemiş) ölçekte hesaplanır. Kutu ve bıyıklar log10 değerlerinden çizilir; bu nedenle, seçilen aykırı değer kuralını özgün değerlere uygulayan aykırı değer işaretleriyle uyuşmaları gerekmez."
+msgstr ""
+"Grafiğin Y ekseni log10 ölçeğini kullanır; özet istatistikler, aykırı değer "
+"analizi, normallik testleri ve grup karşılaştırmaları özgün "
+"(dönüştürülmemiş) ölçekte hesaplanır. Kutu ve bıyıklar log10 değerlerinden "
+"çizilir; bu nedenle, seçilen aykırı değer kuralını özgün değerlere uygulayan "
+"aykırı değer işaretleriyle uyuşmaları gerekmez."
 
 #: R/jjbetweenstats.b.R
 msgid "The plots summarize the distributions by group."
@@ -23670,12 +23570,6 @@ msgid ""
 "statistics and visualizations."
 msgstr ""
 
-#: jjscatterstats/options/mytitle.title
-#: jjwithinstats/options/mytitle.title
-#: jwaffle/options/mytitle.title
-msgid "Title"
-msgstr "Başlık"
-
 #: jwaffle/ui[2][0].label
 msgid "Titles"
 msgstr ""
@@ -23982,14 +23876,17 @@ msgid ""
 msgstr ""
 
 #: jjbarstats/options/typestatistics.title
-msgid "Type of Statistic"
-msgstr "İstatistik Türü"
-
+#: jjbarstats/ui[2][1][0]/typestatistics.label
+#: jjbetweenstats/options/typestatistics.title
 #: jjcorrmat/options/typestatistics.title
+#: jjdotchart/options/typestatistics.title
+#: jjdotplotstats/options/typestatistics.title
 #: jjhistostats/options/typestatistics.title
 #: jjpiestats/options/typestatistics.title
+#: jjscatterstats/options/typestatistics.title
+#: jjwithinstats/options/typestatistics.title
 msgid "Type of statistic"
-msgstr ""
+msgstr "İstatistik türü"
 
 #: R/jjhistostats.b.R
 msgid "Type of statistic must be parametric, nonparametric, robust, or bayes."
@@ -24128,10 +24025,6 @@ msgstr "Üst GA"
 
 #: jjcorrmat/options/matrixtype/upper.title
 msgid "Upper Triangle"
-msgstr ""
-
-#: advancedraincloud/options/show_interpretation.title
-msgid "Usage guide"
 msgstr ""
 
 #: R/jwaffle.b.R
@@ -25175,11 +25068,6 @@ msgstr ""
 msgid "Wider ridges = more variability; Narrow ridges = consistent values"
 msgstr ""
 
-#: linechart/ui[5][0]/width.label
-#: lollipop/ui[5][0]/width.label
-msgid "Width (pixels)"
-msgstr ""
-
 #: R/raincloud.b.R
 msgid "Width of distribution indicates variability"
 msgstr ""
@@ -25662,14 +25550,6 @@ msgstr ""
 msgid "X and Y variables are on appropriate scales for comparison"
 msgstr ""
 
-#: jjridges/options/x_label.title
-msgid "X Axis Label"
-msgstr ""
-
-#: jjridges/ui[5][2]/x_label.label
-msgid "X axis label"
-msgstr ""
-
 #: R/linechart.b.R
 msgid "X is a date-time, so one unit of X is one second."
 msgstr ""
@@ -25723,36 +25603,28 @@ msgstr ""
 msgid "X-axis and Y-axis variables must be different."
 msgstr ""
 
-#: raincloud/options/x_label.title
-msgid "X-Axis Label"
-msgstr ""
-
 #: linechart/options/xlabel.title
 msgid "X-axis Label"
 msgstr ""
 
 #: advancedraincloud/options/x_label.title
 #: hullplot/options/x_label.title
+#: hullplot/ui[3][0]/x_label.label
+#: jjbetweenstats/options/xtitle.title
+#: jjdotchart/options/xtitle.title
+#: jjdotplotstats/options/xtitle.title
 #: jjhistostats/options/xlab.title
+#: jjridges/options/x_label.title
+#: jjridges/ui[5][2]/x_label.label
+#: jjscatterstats/options/xtitle.title
 #: jjwithinstats/options/xtitle.title
 #: linechart/ui[4][1]/xlabel.label
 #: lollipop/options/xlabel.title
 #: lollipop/ui[4][1]/xlabel.label
+#: raincloud/options/x_label.title
 #: raincloud/ui[4][1]/x_label.label
 msgid "X-axis label"
 msgstr "X ekseni etiketi"
-
-#: hullplot/ui[3][0]/x_label.label
-msgid "X-axis label (leave empty for variable name)"
-msgstr "X ekseni etiketi (değişken adı için boş bırakın)"
-
-#: jjdotchart/options/xtitle.title
-msgid "X-axis label (measurement)"
-msgstr "X ekseni etiketi (ölçüm)"
-
-#: jjdotplotstats/options/xtitle.title
-msgid "X-axis label (values)"
-msgstr "X Ekseni Etiketi (Değerler)"
 
 #: jjscatterstats/options/xsidefill.title
 msgid "X-axis marginal fill color"
@@ -25762,8 +25634,6 @@ msgstr ""
 msgid "X-axis Title"
 msgstr ""
 
-#: jjbetweenstats/options/xtitle.title
-#: jjscatterstats/options/xtitle.title
 #: jjsegmentedtotalbar/ui[7][0]/x_title.label
 msgid "X-axis title"
 msgstr "X-ekseni başlığı"
@@ -25805,14 +25675,6 @@ msgstr ""
 #: R/jjsegmentedtotalbar.b.R
 msgid "X-axis:"
 msgstr "X ekseni:"
-
-#: jjridges/options/y_label.title
-msgid "Y Axis Label"
-msgstr ""
-
-#: jjridges/ui[5][2]/y_label.label
-msgid "Y axis label"
-msgstr ""
 
 #: R/linechart.b.R
 msgid "Y Maximum"
@@ -25868,32 +25730,27 @@ msgstr ""
 msgid "Y-axis jittering enabled for ordinal data"
 msgstr ""
 
-#: raincloud/options/y_label.title
-msgid "Y-Axis Label"
-msgstr ""
-
 #: linechart/options/ylabel.title
 msgid "Y-axis Label"
 msgstr ""
 
 #: advancedraincloud/options/y_label.title
 #: hullplot/options/y_label.title
+#: hullplot/ui[3][0]/y_label.label
+#: jjbetweenstats/options/ytitle.title
+#: jjdotchart/options/ytitle.title
+#: jjdotplotstats/options/ytitle.title
+#: jjridges/options/y_label.title
+#: jjridges/ui[5][2]/y_label.label
+#: jjscatterstats/options/ytitle.title
 #: jjwithinstats/options/ytitle.title
 #: linechart/ui[4][1]/ylabel.label
 #: lollipop/options/ylabel.title
 #: lollipop/ui[4][1]/ylabel.label
+#: raincloud/options/y_label.title
 #: raincloud/ui[4][1]/y_label.label
 msgid "Y-axis label"
-msgstr ""
-
-#: jjdotchart/options/ytitle.title
-#: jjdotplotstats/options/ytitle.title
-msgid "Y-axis label (groups)"
-msgstr "Y ekseni etiketi (gruplar)"
-
-#: hullplot/ui[3][0]/y_label.label
-msgid "Y-axis label (leave empty for variable name)"
-msgstr "Y ekseni etiketi (değişken adı için boş bırakın)"
+msgstr "Y ekseni etiketi"
 
 #: jjscatterstats/options/ysidefill.title
 msgid "Y-axis marginal fill color"
@@ -25903,8 +25760,6 @@ msgstr ""
 msgid "Y-axis Title"
 msgstr ""
 
-#: jjbetweenstats/options/ytitle.title
-#: jjscatterstats/options/ytitle.title
 #: jjsegmentedtotalbar/ui[7][0]/y_title.label
 msgid "Y-axis title"
 msgstr "Y-ekseni başlığı"
