@@ -15,6 +15,8 @@ Raincloud plot using ggdist for comprehensive distribution analysis
 
 ### Public methods
 
+- [`raincloudClass$new()`](#method-raincloudClass-initialize)
+
 - [`raincloudClass$asSource()`](#method-raincloudClass-asSource)
 
 - [`raincloudClass$clone()`](#method-raincloudClass-clone)
@@ -48,7 +50,22 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `raincloudBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `raincloudClass$new()`
+
+Create a new `raincloudClass` analysis instance.
+
+#### Usage
+
+    raincloudClass$new(...)
+
+#### Arguments
+
+- `...`:
+
+  Arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

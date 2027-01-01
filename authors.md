@@ -10,13 +10,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/sbalci/jjstatsplot/blob/HEAD/DESCRIPTION)
 
-Balci S (2026). *jjstatsplot: Wrapper for 'ggstatsplot'*. R package
-version 1.2.2, <https://www.serdarbalci.com/jjstatsplot/>.
+Balci S (2027). *jjstatsplot: Wrapper for 'ggstatsplot'*. R package
+version 1.2.3, <https://www.serdarbalci.com/jjstatsplot/>.
 
     @Manual{,
       title = {jjstatsplot: Wrapper for 'ggstatsplot'},
       author = {Serdar Balci},
-      year = {2026},
-      note = {R package version 1.2.2},
+      year = {2027},
+      note = {R package version 1.2.3},
       url = {https://www.serdarbalci.com/jjstatsplot/},
     }

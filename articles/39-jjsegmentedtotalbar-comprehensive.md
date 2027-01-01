@@ -53,10 +53,10 @@ res$summary$asDF
 #>                             chart_type
 #> "1" Segmented Total Bar (100% Stacked)
 res$statistical_tests$asDF
-#>              test_name statistic df    p_value cramers_v
-#> 1 Pearson's Chi-square  9.355024  4 0.05281295 0.1765883
-#>                                                                                                                             interpretation
-#> 1 No significant association was detected between cohort and stage (p >= 0.05); this does not establish that the variables are independent
+#>                    test_name statistic df    p_value cramers_v
+#> "chisq" Pearson's Chi-square  9.355024  4 0.05281295 0.1765883
+#>                                                                                                                                   interpretation
+#> "chisq" No significant association was detected between cohort and stage (p >= 0.05); this does not establish that the variables are independent
 ```
 
 ### Compare workflows and sites in the jamovi Data Library

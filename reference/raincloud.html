@@ -19,7 +19,7 @@ on Allen et al. (2021) and the ggdist package."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -120,7 +120,8 @@ on Allen et al. (2021) and the ggdist package.</p>
 <span>  comparison_method <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  adjust_method <span class="op">=</span> <span class="st">"none"</span>,</span>
 <span>  effect_size <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  log_transform <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  log_transform <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  show_interpretation <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -268,10 +269,15 @@ groups.</p></dd>
 horizontal axis in the default horizontal orientation; requires all
 positive values).</p></dd>
 
+
+<dt id="arg-show-interpretation">show_interpretation<a class="anchor" aria-label="anchor" href="#arg-show-interpretation"></a></dt>
+<dd><p>If TRUE, explain how to read a raincloud plot
+and which distribution patterns to look for.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$statistics</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$outliers</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$normality</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparison</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$pairwise</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparisonReport</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$interpretation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$statistics</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$outliers</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$normality</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparison</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$pairwise</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$comparisonReport</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$interpretation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$statistics$asDF</code></p>
 <p><code>as.data.frame(results$statistics)</code></p>
     </div>

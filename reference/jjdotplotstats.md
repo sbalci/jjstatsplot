@@ -186,7 +186,7 @@ jjdotplotstats(
   positive values favor the null hypothesis of no difference (above
   +1.10 moderate; above +2.30 strong; Jeffreys, 1961; Lee & Wagenmakers,
   2014). Applies only when Statistical Test Type is parametric and
-  Statistical results in plot is enabled.
+  Statistical results is enabled.
 
 - conflevel:
 
@@ -210,13 +210,9 @@ jjdotplotstats(
 
 - centralityparameter:
 
-  Whether a central tendency line is drawn. Only 'none' has an effect of
-  its own: it suppresses the line. 'mean' and 'median' both simply allow
-  the line, and which statistic it marks is decided by 'Central Tendency
-  Measure' (centralitytype), not here - selecting 'mean' while
-  centralitytype is 'nonparametric' still draws the median, and the
-  analysis says so. Retained with all three levels so existing scripts
-  keep running.
+  No longer used. Accepted so that existing scripts keep running, but it
+  has no effect: centralityplotting decides whether the central tendency
+  line is drawn, and centralitytype which statistic it marks.
 
 - centralityk:
 

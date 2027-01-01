@@ -25,7 +25,7 @@ Value) instead."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -274,7 +274,7 @@ values favor a group difference (below -1.10 moderate evidence, BF_10 &gt; 3;
 below -2.30 strong evidence, BF_10 &gt; 10), and positive values favor the
 null hypothesis of no difference (above +1.10 moderate; above +2.30 strong;
 Jeffreys, 1961; Lee &amp; Wagenmakers, 2014). Applies only when Statistical
-Test Type is parametric and Statistical results in plot is enabled.</p></dd>
+Test Type is parametric and Statistical results is enabled.</p></dd>
 
 
 <dt id="arg-conflevel">conflevel<a class="anchor" aria-label="anchor" href="#arg-conflevel"></a></dt>
@@ -298,13 +298,10 @@ is a visual annotation only.</p></dd>
 
 
 <dt id="arg-centralityparameter">centralityparameter<a class="anchor" aria-label="anchor" href="#arg-centralityparameter"></a></dt>
-<dd><p>Whether a central tendency line is drawn. Only
-'none' has an effect of its own: it suppresses the line. 'mean' and
-'median' both simply allow the line, and which statistic it marks is
-decided by 'Central Tendency Measure' (centralitytype), not here -
-selecting 'mean' while centralitytype is 'nonparametric' still draws the
-median, and the analysis says so. Retained with all three levels so
-existing scripts keep running.</p></dd>
+<dd><p>No longer used. Accepted so that existing
+scripts keep running, but it has no effect: centralityplotting decides
+whether the central tendency line is drawn, and centralitytype which
+statistic it marks.</p></dd>
 
 
 <dt id="arg-centralityk">centralityk<a class="anchor" aria-label="anchor" href="#arg-centralityk"></a></dt>

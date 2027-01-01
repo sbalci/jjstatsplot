@@ -167,7 +167,7 @@ A results object containing:
 | `results$todo`           |     |     |     |     | a html   |
 | `results$plot`           |     |     |     |     | an image |
 | `results$statistics`     |     |     |     |     | a table  |
-| `results$outliers`       |     |     |     |     | a html   |
+| `results$outliers`       |     |     |     |     | a table  |
 | `results$interpretation` |     |     |     |     | a html   |
 | `results$summary`        |     |     |     |     | a html   |
 | `results$assumptions`    |     |     |     |     | a html   |

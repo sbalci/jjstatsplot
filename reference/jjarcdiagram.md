@@ -219,12 +219,21 @@ jjarcdiagram(
 
 A results object containing:
 
-|                          |     |     |     |     |          |
-|--------------------------|-----|-----|-----|-----|----------|
-| `results$instructions`   |     |     |     |     | a html   |
-| `results$todo`           |     |     |     |     | a html   |
-| `results$plot`           |     |     |     |     | an image |
-| `results$networkStats`   |     |     |     |     | a html   |
-| `results$assumptions`    |     |     |     |     | a html   |
-| `results$reportSentence` |     |     |     |     | a html   |
-| `results$glossary`       |     |     |     |     | a html   |
+|                                 |     |     |     |     |          |
+|---------------------------------|-----|-----|-----|-----|----------|
+| `results$instructions`          |     |     |     |     | a html   |
+| `results$todo`                  |     |     |     |     | a html   |
+| `results$plot`                  |     |     |     |     | an image |
+| `results$networkStats`          |     |     |     |     | a table  |
+| `results$networkInterpretation` |     |     |     |     | a html   |
+| `results$assumptions`           |     |     |     |     | a html   |
+| `results$reportSentence`        |     |     |     |     | a html   |
+| `results$glossary`              |     |     |     |     | a html   |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$networkStats$asDF`
+
+`as.data.frame(results$networkStats)`

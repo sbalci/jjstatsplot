@@ -96,8 +96,8 @@ jjwithinstats(
 - clinicalpreset:
 
   Display scenario-specific methodological checklist notes in Messages
-  without overriding Statistical test type, or select Custom for no
-  preset guidance.
+  without overriding Type of statistic, or select Custom for no preset
+  guidance.
 
 - typestatistics:
 

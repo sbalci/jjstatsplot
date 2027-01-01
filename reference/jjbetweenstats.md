@@ -217,8 +217,6 @@ A results object containing:
 |                           |     |     |     |     |          |
 |---------------------------|-----|-----|-----|-----|----------|
 | `results$todo`            |     |     |     |     | a html   |
-| `results$mecGuidance`     |     |     |     |     | a html   |
-| `results$diagnostics`     |     |     |     |     | a html   |
 | `results$clinicalSummary` |     |     |     |     | a html   |
 | `results$about`           |     |     |     |     | a html   |
 | `results$summary`         |     |     |     |     | a html   |

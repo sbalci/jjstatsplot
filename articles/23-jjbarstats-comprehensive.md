@@ -51,11 +51,11 @@ Bar Charts**.
 
 ### Check the denominator and the null hypothesis
 
-When **Subgroup Analysis (Optional)** is set, a row without a subgroup
-label contributes to neither the pooled bars nor the panels. Pie Charts
-retain that row in the pooled chart if the other required fields are
-complete. To compare the same population, filter to the same complete
-records first and check the sums of **Frequency Counts**.
+When **Split By (Optional)** is set, a row without a subgroup label
+contributes to neither the pooled bars nor the panels. Pie Charts retain
+that row in the pooled chart if the other required fields are complete.
+To compare the same population, filter to the same complete records
+first and check the sums of **Frequency Counts**.
 
 The association test uses the table margins. Each within-bar test
 instead uses the specified proportions and that bar’s total. If the

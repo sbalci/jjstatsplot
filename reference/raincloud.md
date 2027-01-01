@@ -40,7 +40,8 @@ raincloud(
   comparison_method = "auto",
   adjust_method = "none",
   effect_size = FALSE,
-  log_transform = FALSE
+  log_transform = FALSE,
+  show_interpretation = FALSE
 )
 ```
 
@@ -177,6 +178,11 @@ raincloud(
   Draw the dependent-variable axis on a log10 scale (the horizontal axis
   in the default horizontal orientation; requires all positive values).
 
+- show_interpretation:
+
+  If TRUE, explain how to read a raincloud plot and which distribution
+  patterns to look for.
+
 ## Value
 
 A results object containing:
@@ -186,7 +192,7 @@ A results object containing:
 | `results$todo`             |     |     |     |     | a html   |
 | `results$plot`             |     |     |     |     | an image |
 | `results$statistics`       |     |     |     |     | a table  |
-| `results$outliers`         |     |     |     |     | a html   |
+| `results$outliers`         |     |     |     |     | a table  |
 | `results$normality`        |     |     |     |     | a table  |
 | `results$comparison`       |     |     |     |     | a table  |
 | `results$pairwise`         |     |     |     |     | a table  |

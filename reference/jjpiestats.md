@@ -158,13 +158,11 @@ jjpiestats(
 
 - showAbout:
 
-  Display the optional analysis guide. Also enabled by Clinical
-  explanations.
+  Display the optional analysis guide. Also enabled by Explanations.
 
 - showReport:
 
-  Display the optional report template. Also enabled by Clinical
-  explanations.
+  Display the optional report template. Also enabled by Explanations.
 
 - showSummary:
 

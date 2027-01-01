@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jjstatsplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,6 +66,72 @@
       <small>Source: <a href="https://github.com/sbalci/jjstatsplot/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.3" id="jjstatsplot-123-2026-12-27">jjstatsplot 1.2.3 (2026-12-27)<a class="anchor" aria-label="anchor" href="#jjstatsplot-123-2026-12-27"></a></h2>
+<ul><li>No default setting has changed since 1.2.1, and no test, estimate or p-value is calculated differently. The changes below affect what is shown, where it is shown, and how R scripts read some results.</li>
+</ul><div class="section level3">
+<h3 id="changes-that-r-scripts-and-saved-files-will-notice-1-2-3">Changes that R scripts and saved files will notice<a class="anchor" aria-label="anchor" href="#changes-that-r-scripts-and-saved-files-will-notice-1-2-3"></a></h3>
+<ul><li>
+<strong>Raincloud Plot and Hull Plot:</strong> <code>outliers</code> is a table (group, N, outliers). Read it with <code>results$outliers$asDF</code>; <code>results$outliers$content</code> no longer exists.</li>
+<li>
+<strong>Arc Diagram:</strong> <code>networkStats</code> is a table (measure, count, value, details) with unrounded values. Read it with <code>results$networkStats$asDF</code>. Its explanatory text moved to <code>networkInterpretation</code>.</li>
+<li>
+<strong>Between Groups:</strong> the <code>diagnostics</code> and <code>mecGuidance</code> panels are gone. Their messages are now jamovi notices above the results. The step-by-step Bonferroni, Holm and Benjamini-Hochberg instructions are in the Interpretation Guide.</li>
+<li>
+<strong>Advanced Raincloud Plot:</strong> the reason a change score could not be calculated is a notice, no longer text in <code>change_analysis</code>. The remark that a test with three or more groups is an overall test is a note under the comparison table.</li>
+<li>
+<strong>Groups without usable values</strong> keep their row, left blank with a footnote, in Raincloud Plot, Hull Plot, Correlation Matrix, Dot Chart, Ridge Plot, Advanced Raincloud Plot, Advanced Ridge Plot, Segmented Total Bar Charts and Line Chart. A script that counts rows may find more of them. In very large tables (more than 200 rows), Raincloud Plot and Hull Plot list only the groups that have data.</li>
+<li>
+<strong>Horizontal Box-Violin:</strong> <code>centralityparameter</code> no longer does anything and has left the panel. “Central tendency lines” alone decides whether the line is drawn. A saved analysis or script that had both the checkbox on and the value <code>'none'</code> shows the line on its next run.</li>
+<li>
+<strong>Raincloud Plot:</strong> the divider lines “— GraphPad Prism Palettes —” and “— GraphPad Prism Themes —” can no longer be selected. Files and scripts that contain one still open and draw the same plot as before.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="results-and-messages-1-2-3">Results and messages<a class="anchor" aria-label="anchor" href="#results-and-messages-1-2-3"></a></h3>
+<ul><li>
+<strong>Explanations are optional and off by default.</strong> Raincloud Plot has a new checkbox “Interpretation guide”. “About This Analysis” in Bar Charts, “Results Summary” in Box-Violin Between Groups and “Clinical Interpretation” in Box-Violin Within Groups appear with the explanations checkbox each of them already had. What you need to read the plot correctly is still always shown: the log scale in Raincloud Plot and the limits of “Equal variances” are now notices.</li>
+<li>
+<strong>Correlation Matrix and Box-Violin Within Groups:</strong> the start-up instructions leave once enough variables are chosen. Before, a sentence without information took their place.</li>
+<li>
+<strong>Box-Violin Within Groups:</strong> the plots are no longer hidden by a mistake during setup. The previous plot stays, greyed, below the error message.</li>
+<li>
+<strong>Raincloud Plot:</strong> the pairwise table stays in place when it has nothing to test, and a note says why. Cautions about small or very unequal groups, unsuitable grouping or facet variables, excluded values and a skipped log scale are notices instead of red text.</li>
+<li>
+<strong>Tables keep their shape while the analysis runs</strong> in Raincloud Plot, Hull Plot, Correlation Matrix, Dot Chart, Ridge Plot and Box-Violin Within Groups, because their rows are laid out first. The same now applies to Advanced Raincloud Plot (group summary, effect sizes, change scores by arm), Advanced Ridge Plot (pairwise tests), Segmented Total Bar Charts (statistical tests) and Line Chart (correlation).</li>
+<li>
+<strong>Warnings</strong> use jamovi’s own notices throughout. The amber and red panels are gone.</li>
+<li>
+<strong>Ridge Plot:</strong> means, SDs, quartiles, test statistics and effect sizes follow the number format chosen in jamovi’s settings.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="options-panel-1-2-3">Options panel<a class="anchor" aria-label="anchor" href="#options-panel-1-2-3"></a></h3>
+<ul><li>
+<strong>Lists show choices in words</strong> in Box-Violin Within Groups, Between Groups, Correlation Matrix and Pie Charts, for example “All comparisons” instead of <code>everything</code>. The values used in R are unchanged.</li>
+<li>
+<strong>Labels that repeated the name of the control below them</strong> are removed in 12 analyses, most of them in Hull Plot. The same checkbox now has the same name everywhere: “ggstatsplot theme” and “Statistical results”.</li>
+<li>
+<strong>An option that does the same thing has the same name in every analysis</strong>, for example “Type of statistic”, “P-value adjustment method”, “Confidence level”, “Plot width (pixels)” and “Summary statistics”. Names of arguments in R are unchanged.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-in-1-2-3">Other changes in 1.2.3<a class="anchor" aria-label="anchor" href="#other-changes-in-1-2-3"></a></h3>
+<ul><li>
+<strong>Advanced Raincloud Plot:</strong> the Percentage and Missing Percentage columns hold proportions (0.667 instead of 66.7) and are no longer rounded. jamovi shows them as percentages, with the number format chosen in its settings. R scripts that read <code>responseTable$percent</code> or <code>missingDataTable$percent</code> need this change. Re-run saved analyses that show these tables.</li>
+<li>
+<strong>Correlation Matrix:</strong> the plots are titled <em>Correlation Matrix</em> and <em>Correlation Matrix by</em> the grouping variable. Both were called <em>Chart</em>.</li>
+<li>
+<strong>Bar Charts, Pie Charts and Automatic Plot Selection</strong> work with ggstatsplot 1.1.4, which stores its statistics in a new place. Without this change, a p-value of 0.046 could be drawn as 0.05 with that version, and some corrected statistics in the subtitle were not applied.</li>
+<li>
+<strong>After an input error</strong> the previous results stay on screen, greyed, below the error message. Earlier versions cleared them, which left an empty pane. jamovi still removes tables and plots that depend on the setting you changed.</li>
+<li>
+<strong>For developers:</strong> the longest functions of six analyses are split into short ones. Their results were compared before and after the split and are identical.</li>
+<li>
+<strong>Segmented Total Bar Charts</strong> no longer stops when a panel name is blank. The panel is labelled “blank”.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.2" id="jjstatsplot-122-2026-12-27">jjstatsplot 1.2.2 (2026-12-27)<a class="anchor" aria-label="anchor" href="#jjstatsplot-122-2026-12-27"></a></h2>
+<ul><li>Corrected a Turkish translation, and updated the version number and release date. No calculation, default or option changed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.1" id="jjstatsplot-121-2026-12-24">jjstatsplot 1.2.1 (2026-12-24)<a class="anchor" aria-label="anchor" href="#jjstatsplot-121-2026-12-24"></a></h2>
 <div class="section level3">

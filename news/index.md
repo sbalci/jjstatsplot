@@ -1,5 +1,119 @@
 # Changelog
 
+## jjstatsplot 1.2.3 (2026-12-27)
+
+- No default setting has changed since 1.2.1, and no test, estimate or
+  p-value is calculated differently. The changes below affect what is
+  shown, where it is shown, and how R scripts read some results.
+
+### Changes that R scripts and saved files will notice
+
+- **Raincloud Plot and Hull Plot:** `outliers` is a table (group, N,
+  outliers). Read it with `results$outliers$asDF`;
+  `results$outliers$content` no longer exists.
+- **Arc Diagram:** `networkStats` is a table (measure, count, value,
+  details) with unrounded values. Read it with
+  `results$networkStats$asDF`. Its explanatory text moved to
+  `networkInterpretation`.
+- **Between Groups:** the `diagnostics` and `mecGuidance` panels are
+  gone. Their messages are now jamovi notices above the results. The
+  step-by-step Bonferroni, Holm and Benjamini-Hochberg instructions are
+  in the Interpretation Guide.
+- **Advanced Raincloud Plot:** the reason a change score could not be
+  calculated is a notice, no longer text in `change_analysis`. The
+  remark that a test with three or more groups is an overall test is a
+  note under the comparison table.
+- **Groups without usable values** keep their row, left blank with a
+  footnote, in Raincloud Plot, Hull Plot, Correlation Matrix, Dot Chart,
+  Ridge Plot, Advanced Raincloud Plot, Advanced Ridge Plot, Segmented
+  Total Bar Charts and Line Chart. A script that counts rows may find
+  more of them. In very large tables (more than 200 rows), Raincloud
+  Plot and Hull Plot list only the groups that have data.
+- **Horizontal Box-Violin:** `centralityparameter` no longer does
+  anything and has left the panel. “Central tendency lines” alone
+  decides whether the line is drawn. A saved analysis or script that had
+  both the checkbox on and the value `'none'` shows the line on its next
+  run.
+- **Raincloud Plot:** the divider lines “— GraphPad Prism Palettes —”
+  and “— GraphPad Prism Themes —” can no longer be selected. Files and
+  scripts that contain one still open and draw the same plot as before.
+
+### Results and messages
+
+- **Explanations are optional and off by default.** Raincloud Plot has a
+  new checkbox “Interpretation guide”. “About This Analysis” in Bar
+  Charts, “Results Summary” in Box-Violin Between Groups and “Clinical
+  Interpretation” in Box-Violin Within Groups appear with the
+  explanations checkbox each of them already had. What you need to read
+  the plot correctly is still always shown: the log scale in Raincloud
+  Plot and the limits of “Equal variances” are now notices.
+- **Correlation Matrix and Box-Violin Within Groups:** the start-up
+  instructions leave once enough variables are chosen. Before, a
+  sentence without information took their place.
+- **Box-Violin Within Groups:** the plots are no longer hidden by a
+  mistake during setup. The previous plot stays, greyed, below the error
+  message.
+- **Raincloud Plot:** the pairwise table stays in place when it has
+  nothing to test, and a note says why. Cautions about small or very
+  unequal groups, unsuitable grouping or facet variables, excluded
+  values and a skipped log scale are notices instead of red text.
+- **Tables keep their shape while the analysis runs** in Raincloud Plot,
+  Hull Plot, Correlation Matrix, Dot Chart, Ridge Plot and Box-Violin
+  Within Groups, because their rows are laid out first. The same now
+  applies to Advanced Raincloud Plot (group summary, effect sizes,
+  change scores by arm), Advanced Ridge Plot (pairwise tests), Segmented
+  Total Bar Charts (statistical tests) and Line Chart (correlation).
+- **Warnings** use jamovi’s own notices throughout. The amber and red
+  panels are gone.
+- **Ridge Plot:** means, SDs, quartiles, test statistics and effect
+  sizes follow the number format chosen in jamovi’s settings.
+
+### Options panel
+
+- **Lists show choices in words** in Box-Violin Within Groups, Between
+  Groups, Correlation Matrix and Pie Charts, for example “All
+  comparisons” instead of `everything`. The values used in R are
+  unchanged.
+- **Labels that repeated the name of the control below them** are
+  removed in 12 analyses, most of them in Hull Plot. The same checkbox
+  now has the same name everywhere: “ggstatsplot theme” and “Statistical
+  results”.
+- **An option that does the same thing has the same name in every
+  analysis**, for example “Type of statistic”, “P-value adjustment
+  method”, “Confidence level”, “Plot width (pixels)” and “Summary
+  statistics”. Names of arguments in R are unchanged.
+
+### Other changes in 1.2.3
+
+- **Advanced Raincloud Plot:** the Percentage and Missing Percentage
+  columns hold proportions (0.667 instead of 66.7) and are no longer
+  rounded. jamovi shows them as percentages, with the number format
+  chosen in its settings. R scripts that read `responseTable$percent` or
+  `missingDataTable$percent` need this change. Re-run saved analyses
+  that show these tables.
+- **Correlation Matrix:** the plots are titled *Correlation Matrix* and
+  *Correlation Matrix by* the grouping variable. Both were called
+  *Chart*.
+- **Bar Charts, Pie Charts and Automatic Plot Selection** work with
+  ggstatsplot 1.1.4, which stores its statistics in a new place. Without
+  this change, a p-value of 0.046 could be drawn as 0.05 with that
+  version, and some corrected statistics in the subtitle were not
+  applied.
+- **After an input error** the previous results stay on screen, greyed,
+  below the error message. Earlier versions cleared them, which left an
+  empty pane. jamovi still removes tables and plots that depend on the
+  setting you changed.
+- **For developers:** the longest functions of six analyses are split
+  into short ones. Their results were compared before and after the
+  split and are identical.
+- **Segmented Total Bar Charts** no longer stops when a panel name is
+  blank. The panel is labelled “blank”.
+
+## jjstatsplot 1.2.2 (2026-12-27)
+
+- Corrected a Turkish translation, and updated the version number and
+  release date. No calculation, default or option changed.
+
 ## jjstatsplot 1.2.1 (2026-12-24)
 
 ### Additional checks for the 1.2.1 candidate

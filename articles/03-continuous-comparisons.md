@@ -340,10 +340,10 @@ To use these in jamovi:
     (Yuen paired trimmed-means test / trimmed-means repeated-measures
     ANOVA), or **Bayesian** (Bayesian paired $`t`$ / RM-ANOVA).
 5.  Enable **Point path** (`pointpath`) to connect each subject’s
-    measurements, and **Average values** (`centralityplotting`) with its
-    child **Centrality path** (`centralitypath`) to connect the group
-    centres. Tick **Statistical results** (`resultssubtitle`) to show
-    the test in the subtitle (off by default).
+    measurements, and **Central tendency lines** (`centralityplotting`)
+    with its child **Centrality path** (`centralitypath`) to connect the
+    group centres. Tick **Statistical results** (`resultssubtitle`) to
+    show the test in the subtitle (off by default).
 
 ## Advanced customization
 

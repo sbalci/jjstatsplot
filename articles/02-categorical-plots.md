@@ -16,9 +16,9 @@ associated with study group (`Group`: Control vs Treatment).
     -\> Bar Charts**.
 3.  Assign `LVI` to **Outcome Variable** and `Group` to **Group
     Variable**.
-4.  Keep **Test type** at **Frequentist (chi-squared)** and enable
-    **Statistics in plot subtitle**. Study groups in this example are
-    independent.
+4.  Keep **Type of statistic** at **Frequentist (chi-squared)** and
+    enable **Statistics in plot subtitle**. Study groups in this example
+    are independent.
 
 ## Step 2: Equivalent R Code
 
@@ -52,10 +52,10 @@ jjbarstats(
   each agreement or disagreement cell. The test uses only discordant
   pairs. It is unavailable with fewer than ten pairs or when no pairs
   are discordant.
-- **Split panels.** **Subgroup Analysis (Optional)** (`grvar`) repeats
-  the analysis for each subgroup. Any per-panel $`p`$-values are
-  unadjusted across panels. Use a formal interaction test to compare
-  associations across panels.
+- **Split panels.** **Split By (Optional)** (`grvar`) repeats the
+  analysis for each subgroup. Any per-panel $`p`$-values are unadjusted
+  across panels. Use a formal interaction test to compare associations
+  across panels.
 - **Interpretation.** Report the effect size and uncertainty produced by
   the displayed method. The association test addresses independence
   under its sampling assumptions. Clinical benefit requires evidence
