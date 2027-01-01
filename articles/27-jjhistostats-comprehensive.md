@@ -737,7 +737,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] jjstatsplot_1.2.3
+#> [1] jjstatsplot_1.2.4
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] RColorBrewer_1.1-3        ggrain_0.1.2             
